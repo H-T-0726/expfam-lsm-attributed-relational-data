@@ -534,3 +534,57 @@ Claim ledger は `RESEARCH_MASTER.md` §19。Phase 9 の Candidate B とその�
 - 「平均 edge 確率を揃えた実験は純粋な関係信号の効果を示した」「loading scale の実験は純粋な属性の情報の効果を示した」
 - 「実データでも正しい K を選べる」
 - 「Phase 9 の Candidate B は本文に採用済み」（MANUSCRIPT_ADOPTION_STATUS: NOT_DECIDED_BY_HUMAN）
+
+## 2026-11-29 forward update（先行研究モデルとの比較 `A-REPRO` の評価状態の違い）
+
+根拠: `docs/research_results/14b_records_preservation_and_requalification_20261129.md` §2。コードは結果と同じ一括取り込み commit `7c3040f` のもので、`1b5030b` まで変更なし。
+既存の記述・比較結果・`reproduction/reports/` の報告は変更しない。新しい計算はしていない。
+
+### S. 新規 KI-022 — `A-REPRO` で、RMSE を評価する状態の選び方が Baseline と Dual で違う
+
+**重要度: 中（暫定。研究者が確定する）**
+
+**FACT（コード、`7c3040f`）**
+- Baseline（`reproduction/src/experiment_compare_with_dual.py` の `run_baseline_on_dual_data`、L.162-201）：
+  各反復の M-step の後に、その反復の最後の E-step サンプル `Z` と更新後の θ で完全データ対数尤度（`_calc_log_likelihood_baseline`、L.51-80）を計算する。
+  **最大だった反復の状態**を保存し、RMSE(Z)・RMSE(F)・RMSE(X)・RMSE(Y)・w0/w の誤差・BIC をすべてその状態で計算する。
+- Dual（`expfam/src/utils_expfam.py` の `run_em_dual`、L.543）：**最終反復の最後の E-step サンプル**と最終の M-step の θ で評価する。反復中の状態は選ばない。
+- BIC の尤度項も違う。Baseline は上の最良状態 1 点の完全データ対数尤度（L.83-89、L.201）、Dual は `calc_bic_dual` に渡す `Q_strict`（Q 関数の MC 近似、L.309-312）。
+  `comparison_summary.md` の「BIC formula: Same」が同じなのは罰則項だけである。
+- NaN 時の処理も違う。Dual は alpha を半減して最大 2 回やり直す（seed＋1000·retry、`utils_expfam.py` L.433-438）。Baseline にはこの処理が無い。やり直しが起きたかどうかは出力に無い。
+- 共通の条件（fit ごとの出力・実行スクリプトの報告・コードで確認）：同じデータ（`generate_dual_data`、データ seed 4000＋100·trial）、初期値 seed ＋50、L=5、8 反復、n=150、d=15、K_TRUE=3、K=1..6、5 試行。
+
+**過去の報告での扱い**
+- 次の資料は、いずれもこの違いを書いていない。
+  - `reproduction/reports/comparison_summary.md`：L.9-16 の同条件化の表、L.29「same data, same L=5, same num_iter=8, same seeds」。差の原因の候補には L.79 で「BIC formula, sigma update, scaling」だけを挙げる。
+  - `reproduction/reports/comparison_summary_final.md`
+  - `reports/claims_and_evidence.md` L.37
+  - `RESEARCH_MASTER.md` L.300・L.338・L.748（Claim Ledger）
+  - `reports/thesis/thesis_detailed_outline_20260905.md` L.45
+  - `reports/experiment_summary_table.md` L.27
+
+**OBSERVED（既存の `comparison_control_exp1.csv` だけで計算。新しい fit なし）**
+- RMSE(Z) は 30 組のうち 15 組で差が 1.4e-8 以下、15 組で 1.2e-3〜6.8e-2 の差がある。差のある 15 組では Dual が小さいものが 9 組、大きいものが 6 組。
+- BIC は 30 組すべてで異なる。
+- K=3 では試行 1–4 の差が 1e-16 程度、試行 0 の差が 2.7e-3 で、報告の記載と一致する。
+
+**INTERPRETATION（未検証）**
+- 差がほぼ 0 の組は、両者の反復経路が同じで、Baseline の最良反復が最終反復だった場合と整合する。
+- 差のある組の原因が状態選択の違いか、他の実装の違い（NaN 時の処理など）かは、新しい計算なしには分けられない。
+- **状態選択の違いが比較結果に与える影響の大きさと、どちらに有利かは未確認である。**
+
+**影響と制約**
+- 評価状態の違いを解消または検証するまで、次のことを書かない（下の T）。
+- 既存の結果から書けるのは、例えば次の範囲である。
+  - 「同じデータ・seed・L・反復数で両モデルを実行し、K=3 の平均 RMSE(Z) の差は 0.00054 だった（5 試行）。」
+  - 「ただし、評価に使う状態の選び方（Baseline は反復中の完全データ対数尤度が最大の状態、Dual は最終反復の状態）と、BIC の尤度項が両モデルで異なる。」
+- `RESEARCH_MASTER.md` Claim Ledger の「先行研究の再現実装と一致する（RMSE(Z) 差 < 0.001、5 試行）」を引用するときは、この注記を付ける。Ledger の行は書き換えない。
+- 補助比較（Scenario A、`run_comparison_exp1_scenario_a`、L.372 以降。両モデルの呼び出しは L.417-432）も同じ関数を使うので、同じ注記が要る。
+- 違いを解消するには、両モデルを同じ規則の状態で評価し直す計算が要る。新しい実験の開始は Human Gate であり、ここでは行わない。
+
+### T. 追加された「まだ主張してはいけないこと」（2026-11-29、KI-022）
+
+- 「先行研究モデルと Dual-ExpFam は同条件で公平に比較された」（評価状態の選び方と BIC の尤度項が異なる）
+- 「先行研究モデルと同等の性能が証明された」「両モデルは数値的に同等である」
+- 「差は BIC 式・σ の更新・スケーリングなどの細部だけによる」（評価状態の違いが検討されていない）
+- 「評価状態の違いは結果に影響しない」「Baseline（または Dual）が有利になっている」（どちらも未確認）
