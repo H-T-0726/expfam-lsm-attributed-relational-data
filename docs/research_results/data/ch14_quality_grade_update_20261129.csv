@@ -1,0 +1,11 @@
+experiment_id,grade_ch14,grade_reapplied,missing_key_fields_ch14,missing_key_fields_now,main_result_status,completeness,reason_now
+A-REPRO,B,B,n;d;data_seed;init_seed;mcem_iters;mc_samples_L;runinfo;data_generator,runinfo,VERIFIED,CONFIRMED,主要条件の欠落 runinfo
+B-FIXED-EXP1,B,B,mcem_iters;mc_samples_L;code;runinfo;data_generator,runinfo,VERIFIED,CONFIRMED,主要条件の欠落 runinfo
+B-FIXED-EXP2,B,B,mcem_iters;mc_samples_L;runinfo;data_generator,runinfo,VERIFIED,CONFIRMED,主要条件の欠落 runinfo
+B-FIXED-EXP3,B,B,k_true;mcem_iters;mc_samples_L;runinfo;data_generator,runinfo,VERIFIED,CONFIRMED,主要条件の欠落 runinfo
+B-FIXED-EXP4,B,B,k_true;family_x;family_y;mcem_iters;mc_samples_L;runinfo;data_generator,runinfo,VERIFIED,CONFIRMED,主要条件の欠落 runinfo
+B-OLD05-EXP1-4,B,A,runinfo,,VERIFIED,CONFIRMED,主要数値照合済み・主要 14 項目に MISSING なし
+C-CORA-SH1,B,A,data_generator,,VERIFIED,CONFIRMED,主要数値照合済み・主要 14 項目に MISSING なし
+F-162,C,B,d;init_seed;mc_samples_L;data_generator,,DOCUMENTED,NEEDS_LOCAL_NPZ,主要数値は未照合、再評価に repository 外の NPZ が必要
+F-165,B,A,init_seed;data_generator,,VERIFIED,CONFIRMED,主要数値照合済み・主要 14 項目に MISSING なし
+F-CLAP-REEVAL,B,B,,,DOCUMENTED,NEEDS_LOCAL_NPZ,主要数値は未照合、再評価に repository 外の NPZ が必要
