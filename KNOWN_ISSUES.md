@@ -588,3 +588,35 @@ Claim ledger は `RESEARCH_MASTER.md` §19。Phase 9 の Candidate B とその�
 - 「先行研究モデルと同等の性能が証明された」「両モデルは数値的に同等である」
 - 「差は BIC 式・σ の更新・スケーリングなどの細部だけによる」（評価状態の違いが検討されていない）
 - 「評価状態の違いは結果に影響しない」「Baseline（または Dual）が有利になっている」（どちらも未確認）
+
+## 2026-11-30 forward update（KI-022 の重要度を「高」に変更）
+
+根拠: `docs/research_results/14c_records_final_consolidation_20261130.md` §1。
+2026-11-29 の S 節（「重要度: 中（暫定）」）と T 節は書き換えずに残し、S 節の制約と T 節の禁止事項は引き続き有効とする。新しい計算はしていない。
+
+### U. KI-022 の重要度を「高」に変更する
+
+**重要度: 高**（2026-11-29 の「中（暫定）」から変更）
+
+**FACT（2026-11-30 に一次コードを再確認）**
+- 該当する 2 ファイル（`reproduction/src/experiment_compare_with_dual.py`、`expfam/src/utils_expfam.py`）は、結果を取り込んだ `7c3040f` から `1b5030b` まで差分が無い。
+- **評価する状態**：Baseline は各反復の M-step 後に完全データ対数尤度を計算し、最大だった反復の状態（`best_state`）で RMSE・BIC を計算する（`experiment_compare_with_dual.py` L.162-201）。
+  Dual は最終反復の最後の E-step サンプルで評価する（`utils_expfam.py` L.543 `Z_est = Z_samples[:, :, -1]`）。
+- **BIC の尤度項**：Baseline は最良状態 1 点の完全データ対数尤度 `best_logL`（L.201、`_calc_bic_baseline` L.83-89）。
+  Dual は `calc_bic_dual` に渡す `Q_strict`（Q 関数の MC 近似、L.310-313）。同じなのは罰則項の式だけである。
+- **NaN 時の処理**：Dual だけが alpha を半減し、seed＋1000·retry で最大 2 回やり直す（`utils_expfam.py` L.433-438）。Baseline にこの処理は無い。やり直しの有無は出力に無い。
+
+**「高」とする理由**
+- 上の 3 つの違いは、すべて一次コードで確認できた。
+- この比較は「同じ条件で比べた」ことを前提に、canonical docs と修論の計画で強い主張として扱われている。
+  - `RESEARCH_MASTER.md` §11「強く言えること」L.338
+  - §14 Claim Ledger「ALLOWED」L.748
+  - `reports/thesis/thesis_detailed_outline_20260905.md` §2.2 L.45「ALLOWED」
+- 違いは RMSE(Z) と BIC の両方の比較に関わる。差の大きさと向きは、既存の結果だけでは分けられない。
+
+**変わらないこと**
+- 既存の数値（K=3 の平均 RMSE(Z) の差 0.00054、5 試行など）は、CSV の値としては正しい。問題は、それを「同条件の比較」として解釈することである。
+- 差の大きさと向きは未確認のままである。解消には新しい計算が必要で、Human Gate とする。
+
+**修論で主張を限定する箇所**
+- ファイル・節・行・根拠の一覧は 14c 章 §1.3 にある。修論の本文と既存の記述は変更しない。

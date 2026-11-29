@@ -1,0 +1,93 @@
+experiment_id,grade_ch14,grade_v2,changed,missing_key_fields_ch14,missing_key_fields_v2,gap_rows_resolved,reason_v2
+A-PAPER,B,B,no,,,0,主要数値は未照合
+A-MATLAB,B,B,no,,,0,主要数値は未照合
+A-REPRO,B,B,no,n;d;data_seed;init_seed;mcem_iters;mc_samples_L;runinfo;data_generator,runinfo,8,主要条件の欠落 1 項目
+A-HALF,C,C,no,n;d;k_true;family_x;family_y;mcem_iters;mc_samples_L;runinfo;data_generator,n;d;k_true;mcem_iters;mc_samples_L;runinfo;data_generator,2,主要数値が未照合で、主要条件の欠落 7 項目
+A-THEORY0718,B,B,no,,,0,主要数値は未照合
+B-OLD05-EXP1-4,B,A,yes,runinfo,,1,主要数値が照合済みで、主要 14 項目に MISSING なし
+B-OLD05-AUX,C,C,no,n;d;family_x;family_y;data_seed;init_seed;mcem_iters;mc_samples_L;runinfo;data_generator,family_x;family_y;data_seed;mcem_iters;mc_samples_L;runinfo;data_generator,3,主要数値が未照合で、主要条件の欠落 7 項目
+B-FIXED-EXP1,B,B,no,mcem_iters;mc_samples_L;code;runinfo;data_generator,runinfo,4,主要条件の欠落 1 項目
+B-FIXED-EXP2,B,B,no,mcem_iters;mc_samples_L;runinfo;data_generator,runinfo,3,主要条件の欠落 1 項目
+B-FIXED-EXP3,B,B,no,k_true;mcem_iters;mc_samples_L;runinfo;data_generator,runinfo,4,主要条件の欠落 1 項目
+B-FIXED-EXP4,B,B,no,k_true;family_x;family_y;mcem_iters;mc_samples_L;runinfo;data_generator,runinfo,6,主要条件の欠落 1 項目
+B-FIXED-GRID,C,B,yes,family_x;family_y;mcem_iters;data_generator,mcem_iters;data_generator,2,主要数値は未照合、主要条件の欠落 2 項目
+B-ARCHIVE,C,C,no,,,0,completeness=OLD_NOT_ADOPTED・record_kind=archive（主要な根拠に使わない記録）
+C-WINE,B,B,no,n;d;init_seed;mcem_iters;mc_samples_L;runinfo;data_generator,n;d;init_seed;mcem_iters;mc_samples_L;runinfo;data_generator,0,主要条件の欠落 7 項目
+C-WINE-AUDIT,B,B,no,runinfo,runinfo,0,主要数値は未照合、主要条件の欠落 1 項目
+C-CORA-BFS,C,C,no,init_seed;mcem_iters;mc_samples_L;runinfo;data_generator,mcem_iters;mc_samples_L;runinfo;data_generator,1,completeness=OLD_NOT_ADOPTED・record_kind=experiment_real（主要な根拠に使わない記録）
+C-CORA-OLD,B,B,no,d;init_seed;mcem_iters;mc_samples_L;runinfo;data_generator,d;init_seed;mcem_iters;mc_samples_L;runinfo;data_generator,0,主要条件の欠落 6 項目
+C-ML-INSAMPLE,C,C,no,n;d;family_x;family_y;init_seed;mcem_iters;mc_samples_L;code;runinfo;data_generator,n;d;family_x;family_y;init_seed;mcem_iters;mc_samples_L;code;runinfo;data_generator,0,主要数値が未照合で、主要条件の欠落 10 項目
+C-RECON,C,C,no,n;d;init_seed;mcem_iters;mc_samples_L;runinfo;data_generator,init_seed;mcem_iters;mc_samples_L;runinfo;data_generator,2,主要数値が未照合で、主要条件の欠落 5 項目
+C-OD-DIAG,B,B,no,n;d;family_x;family_y;runinfo,family_x;runinfo,3,主要条件の欠落 2 項目
+C-OD-STRICT,B,B,no,family_x;data_generator,family_x;data_generator,0,主要数値は未照合、主要条件の欠落 2 項目
+C-OD-SYN,B,B,no,family_x;family_y;data_generator,family_x;data_generator,1,主要数値は未照合、主要条件の欠落 2 項目
+C-ML-SHAREDZ,B,B,no,family_x;data_generator,family_x;data_generator,0,主要数値は未照合、主要条件の欠落 2 項目
+C-ML-MIXED,C,C,no,d;family_x;family_y;data_generator,d;family_x;family_y;data_generator,0,主要数値が未照合で、主要条件の欠落 4 項目
+C-ML-USERDISJ,B,B,no,d;data_generator,d;data_generator,0,主要条件の欠落 2 項目
+C-CORA-SH1,B,A,yes,data_generator,,1,主要数値が照合済みで、主要 14 項目に MISSING なし
+C-NIPS12,B,B,no,,,0,主要数値は未照合
+D-PC-DEMO,B,B,no,family_x;data_generator,family_x;data_generator,0,主要数値は未照合、主要条件の欠落 2 項目
+D-PC-MATH,B,B,no,,,0,主要数値は未照合
+D-YSPARSE,B,B,no,family_x;data_generator,family_x;data_generator,0,主要数値は未照合、主要条件の欠落 2 項目
+D-COMPL,B,B,no,family_x;family_y;data_generator,family_x;family_y;data_generator,0,主要条件の欠落 3 項目
+D-COVER,B,B,no,family_x;family_y;data_generator,family_x;family_y;data_generator,0,主要条件の欠落 3 項目
+D-M1,A,A,no,,,0,主要数値が照合済みで、主要 14 項目に MISSING なし
+D-E1,A,A,no,,,0,主要数値が照合済みで、主要 14 項目に MISSING なし
+D-E2A,B,B,no,,,0,主要数値は未照合
+D-E2C,B,B,no,,,0,主要数値は未照合
+D-MX2,B,B,no,mcem_iters,mcem_iters,0,主要条件の欠落 1 項目
+D-PCMIX-K,A,A,no,,,0,主要数値が照合済みで、主要 14 項目に MISSING なし
+E-9C,B,B,no,mcem_iters;code,mcem_iters;code,0,主要数値は未照合、主要条件の欠落 2 項目
+E-9D,B,B,no,mcem_iters,mcem_iters,0,主要数値は未照合、主要条件の欠落 1 項目
+E-129,B,B,no,family_x;mcem_iters,family_x;mcem_iters,0,主要数値は未照合、主要条件の欠落 2 項目
+E-HARDCASE,B,B,no,,,0,主要数値は未照合
+E-AF1,A,A,no,,,0,主要数値が照合済みで、主要 14 項目に MISSING なし
+E-AF2,B,B,no,family_x,family_x,0,主要数値は未照合、主要条件の欠落 1 項目
+E-AF3-5,C,C,no,k_true;family_x;family_y;init_seed;mcem_iters;data_generator,k_true;family_x;family_y;init_seed;mcem_iters;data_generator,0,主要数値が未照合で、主要条件の欠落 6 項目
+E-AF6,B,B,no,d;k_true;family_x;family_y;mcem_iters,d;k_true;family_x;family_y;mcem_iters,0,主要条件の欠落 5 項目
+E-AF7,B,B,no,,,0,主要数値は未照合
+E-AF8,C,C,no,n;d;k_true;family_x;family_y;init_seed;mcem_iters;mc_samples_L;data_generator,n;d;k_true;family_x;family_y;init_seed;mcem_iters;mc_samples_L;data_generator,0,completeness=STOPPED・record_kind=experiment（主要な根拠に使わない記録）
+E-AF8V3,B,B,no,,,0,主要数値は未照合
+F-7A,B,B,no,,,0,主要数値は未照合
+F-7B,B,B,no,data_generator,data_generator,0,主要数値は未照合、主要条件の欠落 1 項目
+F-7E,B,B,no,data_generator,data_generator,0,主要条件の欠落 1 項目
+F-8B-SMOKE,B,B,no,data_generator,data_generator,0,主要数値は未照合、主要条件の欠落 1 項目
+F-8B-A1,C,C,no,n;d;family_x;family_y;mcem_iters;mc_samples_L;data_generator,n;d;family_x;family_y;mcem_iters;mc_samples_L;data_generator,0,completeness=STOPPED・record_kind=experiment_stopped（主要な根拠に使わない記録）
+F-8B-A2,B,B,no,data_generator,data_generator,0,主要条件の欠落 1 項目
+F-CLEAN-N,A,A,no,,,0,主要数値が照合済みで、主要 14 項目に MISSING なし
+F-EMCONV,B,B,no,,,0,主要数値は未照合
+F-HPB,B,B,no,data_generator,data_generator,0,主要条件の欠落 1 項目
+F-GAUSSY,A,A,no,,,0,主要数値が照合済みで、主要 14 項目に MISSING なし
+F-9E,B,B,no,mcem_iters,mcem_iters,0,主要条件の欠落 1 項目
+F-9H-9J,B,B,no,mcem_iters,mcem_iters,0,主要数値は未照合、主要条件の欠落 1 項目
+F-9K,B,B,no,mcem_iters,mcem_iters,0,主要条件の欠落 1 項目
+F-9M-9O,C,C,no,n;d;k_true;family_x;family_y;runinfo,n;d;k_true;family_x;family_y;runinfo,0,主要数値が未照合で、主要条件の欠落 6 項目
+F-9P-9V,B,B,no,mcem_iters,mcem_iters,0,主要数値は未照合、主要条件の欠落 1 項目
+F-9W-9Y,B,B,no,mcem_iters,mcem_iters,0,主要数値は未照合、主要条件の欠落 1 項目
+F-128,B,B,no,,,0,主要数値は未照合
+F-CLAP-REEVAL,B,B,no,,,0,主要数値は未照合、再評価に repository 外の NPZ が必要
+F-DSWEEP,B,B,no,data_generator,data_generator,0,主要条件の欠落 1 項目
+F-R1R2,B,B,no,family_x;family_y;data_generator,family_x;family_y;data_generator,0,主要数値は未照合、主要条件の欠落 3 項目
+F-155,B,B,no,mc_samples_L;data_generator,mc_samples_L;data_generator,0,主要数値は未照合、主要条件の欠落 2 項目
+F-156,C,C,no,family_x;family_y;mc_samples_L;data_generator,family_x;family_y;mc_samples_L;data_generator,0,主要数値が未照合で、主要条件の欠落 4 項目
+F-157,C,C,no,n;d;k_true;family_x;family_y;mcem_iters;data_generator,n;d;k_true;family_x;family_y;mcem_iters;data_generator,0,主要数値が未照合で、主要条件の欠落 7 項目
+F-158,B,B,no,n;d,d,1,主要数値は未照合、主要条件の欠落 1 項目
+F-159,C,B,yes,n;d;family_x;family_y,family_x;family_y,2,主要数値は未照合、主要条件の欠落 2 項目
+F-160,B,B,no,data_generator,data_generator,0,主要数値は未照合、主要条件の欠落 1 項目
+F-161,B,B,no,family_x;family_y,family_x;family_y,0,主要数値は未照合、主要条件の欠落 2 項目
+F-162,C,B,yes,d;init_seed;mc_samples_L;data_generator,,4,主要数値は未照合、再評価に repository 外の NPZ が必要
+F-163,B,B,no,,,0,主要数値は未照合
+F-164,B,B,no,family_y;mcem_iters;mc_samples_L;runinfo;data_generator,family_y;mcem_iters;mc_samples_L;data_generator,1,主要条件の欠落 4 項目
+F-165,B,A,yes,init_seed;data_generator,,2,主要数値が照合済みで、主要 14 項目に MISSING なし
+F-KEXP2-MAIN,A,A,no,,,0,主要数値が照合済みで、主要 14 項目に MISSING なし
+F-KEXP2-CONV,B,B,no,n;d,n;d,0,主要条件の欠落 2 項目
+F-KEXP2-CLAP,A,A,no,,,0,主要数値が照合済みで、主要 14 項目に MISSING なし
+F-KEXP2-A,B,B,no,,,0,主要数値は未照合
+F-KEXP2-B,B,B,no,,,0,主要数値は未照合
+F-KEXP2-C,A,A,no,,,0,主要数値が照合済みで、主要 14 項目に MISSING なし
+G-IDENT,B,B,no,,,0,主要数値は未照合
+G-LOCAL-ONLY,C,C,no,,,0,completeness=REPORT_ONLY・record_kind=theory（主要な根拠に使わない記録）
+TG-A,A,A,no,,,0,主要数値が照合済みで、主要 14 項目に MISSING なし
+TG-B,A,A,no,,,0,主要数値が照合済みで、主要 14 項目に MISSING なし
+TG-DIAG,B,B,no,runinfo,runinfo,0,主要条件の欠落 1 項目、訂正・食い違いあり
+TG-CORR,B,B,no,runinfo,runinfo,0,主要条件の欠落 1 項目
