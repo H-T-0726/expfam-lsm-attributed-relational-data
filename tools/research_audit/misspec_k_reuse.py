@@ -11,10 +11,12 @@ Rules (frozen in RULE; its SHA-256 is written into protocol.json at freeze time 
 re-checked before a decision is written, so the rule cannot be changed after seeing
 any value):
 
-  S1 code   SHA-256 of the 13 files in the K-exp2 protocol_v2 ``code_sha256`` AND of
-            every repository module they import (transitive, discovered by AST), at the
-            run head vs. the K-exp2 start head d4e5eb9.  Listed files must also equal
-            the frozen protocol hash.  PASS iff every file matches.
+  S1 code   the 13 files in the K-exp2 protocol_v2 ``code_sha256`` AND every repository
+            module they import (transitive, discovered by AST): git blob content at the
+            run HEAD equals the K-exp2 start head d4e5eb9, the working-tree file is
+            unmodified, and a listed file's frozen hash equals sha256 of its working-tree
+            bytes or blob bytes (K-exp2 hashed CRLF working-tree bytes; blobs are LF).
+            PASS iff every file passes.
   S2 env    python / numpy / BLAS threads compared with K-exp2 runinfo; platform and
             scipy recorded.  scipy is NOT recorded in K-exp2 runinfo -> UNCHECKABLE.
             S2 is recorded; per r2 the decision uses S1, S3, S4 (see DECISION_REQUIRES).
@@ -50,7 +52,7 @@ RULE = {
     "kexp2_per_fit": "expfam/results/k_selection/k_exp2_generalization_20261125/main/per_fit.csv",
     "kexp2_runinfo": "expfam/results/k_selection/k_exp2_generalization_20261125/main/runinfo.json",
     "import_search_dirs": ["expfam/src/experimental", "expfam/src", "reproduction/src", "tools/research_audit"],
-    "s1": "sha256 equal at run head and reference_commit for the 13 listed files plus their transitive repository imports; listed files also equal the frozen protocol hash",
+    "s1": "for the 13 listed files plus their transitive repository imports: git blob content at run HEAD equals reference_commit, working-tree file unmodified, and (listed files) frozen sha256 equals sha256 of the working-tree bytes or of the blob bytes; line-ending independent (core.autocrlf)",
     "s2": "python version, numpy version, blas_threads compared with kexp2_runinfo; scipy and platform recorded; scipy UNCHECKABLE (not recorded in reference)",
     "s3": "x_hash and y_hash of all 60 regenerated datasets equal the unique values in kexp2_per_fit; any mismatch or ambiguity -> STOP",
     "s4": "6 pre-specified refits; float.hex(Q_strict) and float.hex(C_Q) bit-identical to kexp2_per_fit; tolerance agreement is diagnostic only",
@@ -120,23 +122,49 @@ def import_closure(entry_files: Iterable[str], read_text: Callable[[str], str | 
     return sorted(seen)
 
 
-def s1_code(listed: dict[str, str], read_current: Callable[[str], bytes | None],
-            read_ref: Callable[[str], bytes | None], search_dirs: Iterable[str]) -> dict:
-    """listed: {path: frozen sha256} from the K-exp2 protocol."""
+def s1_code(listed: dict[str, str], read_head: Callable[[str], bytes | None],
+            read_ref: Callable[[str], bytes | None], search_dirs: Iterable[str],
+            read_worktree: Callable[[str], bytes | None] | None = None,
+            is_clean: Callable[[str], bool] | None = None) -> dict:
+    """listed: {path: frozen sha256} from the K-exp2 protocol.
+
+    Line-ending independent (core.autocrlf=true on the run machine: working-tree files
+    are CRLF, git blobs are LF, and K-exp2 froze sha256 of the WORKING-TREE bytes):
+      (a) git blob content at the run HEAD == blob content at the reference commit;
+      (b) the working-tree file is unmodified (is_clean);
+      (c) for listed files, the frozen sha256 equals sha256 of the working-tree bytes OR of
+          the blob bytes (which one matched is recorded).
+    A file passes iff (a), (b) and (if listed) (c) hold."""
+    read_worktree = read_worktree or read_head
+    is_clean = is_clean or (lambda p: True)
+
     def _txt(p):
-        b = read_current(p)
+        b = read_head(p)
         return None if b is None else b.decode("utf-8")
     files = import_closure(sorted(listed), _txt, search_dirs)
     rows, ok = [], True
     for f in files:
-        cur, ref = read_current(f), read_ref(f)
-        cur_h = None if cur is None else sha256_bytes(cur)
+        head, ref, wt = read_head(f), read_ref(f), read_worktree(f)
+        head_h = None if head is None else sha256_bytes(head)
         ref_h = None if ref is None else sha256_bytes(ref)
+        wt_h = None if wt is None else sha256_bytes(wt)
+        blob_equal = head_h is not None and head_h == ref_h
+        clean = bool(is_clean(f))
         frozen = listed.get(f)
-        match = cur_h is not None and cur_h == ref_h and (frozen is None or frozen == cur_h)
+        if frozen is None:
+            frozen_match = "NOT_LISTED"
+        elif frozen == wt_h:
+            frozen_match = "WORKTREE_BYTES"
+        elif frozen == head_h:
+            frozen_match = "BLOB_BYTES"
+        else:
+            frozen_match = "NO_MATCH"
+        match = blob_equal and clean and frozen_match != "NO_MATCH"
         ok &= match
-        rows.append({"file": f, "in_kexp2_code_sha256": f in listed, "sha256_current": cur_h,
-                     "sha256_reference": ref_h, "sha256_frozen": frozen, "match": match})
+        rows.append({"file": f, "in_kexp2_code_sha256": f in listed, "sha256_head_blob": head_h,
+                     "sha256_reference_blob": ref_h, "sha256_worktree": wt_h, "worktree_clean": clean,
+                     "sha256_frozen": frozen, "frozen_matches": frozen_match, "blob_equal": blob_equal,
+                     "match": match})
     return {"status": "PASS" if ok else "FAIL", "n_files": len(files),
             "n_not_in_kexp2_list": sum(not r["in_kexp2_code_sha256"] for r in rows), "files": rows}
 

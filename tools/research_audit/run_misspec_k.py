@@ -338,7 +338,8 @@ def frozen_calibration(kexp2_protocol: dict) -> dict:
 
 def reuse_check(out: Path, proto_path: Path, wrong_out: Path, allow_generate: bool, allow_em: bool,
                 confirm_s4: bool, generate_fn=None, s4_fit_fn=None, ref_rows=None, kexp2_protocol=None,
-                ref_runinfo=None, read_current=None, read_ref=None, now=None) -> dict:
+                ref_runinfo=None, read_current=None, read_ref=None, read_worktree=None, is_clean=None,
+                now=None) -> dict:
     if not (allow_generate and allow_em and confirm_s4):
         raise SystemExit("STOP: --reuse-check needs --allow-generate --allow-em --confirm-s4-refit "
                          "(S3 regenerates data, S4 re-runs 6 fits); requires explicit human authorisation")
@@ -353,9 +354,12 @@ def reuse_check(out: Path, proto_path: Path, wrong_out: Path, allow_generate: bo
     if ref_rows is None:
         with open(ROOT / rule["kexp2_per_fit"], encoding="utf-8") as f:
             ref_rows = list(csv.DictReader(f))
-    read_current = read_current or read_current_bytes
+    read_head = read_current or (lambda p: git_show_bytes("HEAD", p))
     read_ref = read_ref or (lambda p: git_show_bytes(rule["reference_commit"], p))
-    steps = {"S1": ru.s1_code(kexp2_protocol["code_sha256"], read_current, read_ref, rule["import_search_dirs"]),
+    read_wt = read_worktree or read_current_bytes
+    clean = is_clean or (lambda p: git("status", "--porcelain", "--", p) == "")
+    steps = {"S1": ru.s1_code(kexp2_protocol["code_sha256"], read_head, read_ref, rule["import_search_dirs"],
+                              read_worktree=read_wt, is_clean=clean),
              "S2": ru.s2_env(ru.current_env(), ref_runinfo)}
     table = None
     if generate_fn is None:

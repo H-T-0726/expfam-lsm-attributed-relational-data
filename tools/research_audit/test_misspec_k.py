@@ -123,6 +123,22 @@ def test_s1_pass_and_fail_cases():
     assert _s1(cur, dict(cur), {"pkg/a.py": "0" * 64})["status"] == "FAIL"       # bad frozen code SHA
 
 
+def test_s1_is_line_ending_independent_and_requires_clean_tree():
+    blob = {"pkg/a.py": b"import b\nx = 1\n", "pkg/b.py": b"y = 2\n"}          # LF blobs (HEAD = reference)
+    wt = {k: v.replace(b"\n", b"\r\n") for k, v in blob.items()}             # CRLF working tree
+    frozen_crlf = {"pkg/a.py": ru.sha256_bytes(wt["pkg/a.py"])}              # K-exp2 hashed working-tree bytes
+    r = ru.s1_code(frozen_crlf, blob.get, dict(blob).get, ["pkg"], read_worktree=wt.get, is_clean=lambda p: True)
+    assert r["status"] == "PASS"
+    assert {f["file"]: f["frozen_matches"] for f in r["files"]} == {"pkg/a.py": "WORKTREE_BYTES", "pkg/b.py": "NOT_LISTED"}
+    frozen_lf = {"pkg/a.py": ru.sha256_bytes(blob["pkg/a.py"])}
+    assert ru.s1_code(frozen_lf, blob.get, blob.get, ["pkg"], read_worktree=wt.get)["files"][0]["frozen_matches"] == "BLOB_BYTES"
+    dirty = ru.s1_code(frozen_crlf, blob.get, blob.get, ["pkg"], read_worktree=wt.get,
+                       is_clean=lambda p: p != "pkg/b.py")
+    assert dirty["status"] == "FAIL"                                          # modified unlisted import
+    old = dict(blob, **{"pkg/b.py": b"y = 3\n"})
+    assert ru.s1_code(frozen_crlf, blob.get, old.get, ["pkg"], read_worktree=wt.get)["status"] == "FAIL"
+
+
 def test_s2_records_and_marks_scipy_uncheckable():
     env = {"python": "3.13.14", "numpy": "2.3.5", "scipy": "1.16.3", "platform": "X",
            "blas_threads_env": {"OMP_NUM_THREADS": "1"}}
