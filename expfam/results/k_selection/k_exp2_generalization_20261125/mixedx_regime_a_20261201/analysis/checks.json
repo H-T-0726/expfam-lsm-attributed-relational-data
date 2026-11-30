@@ -1,0 +1,18 @@
+{
+  "n_fits": 600,
+  "fit_status": {
+    "OK": 600
+  },
+  "lap_status": {
+    "OK": 598,
+    "NOT_STATIONARY": 2
+  },
+  "lap400_status": {
+    "NOT_STATIONARY": 2
+  },
+  "max_C_Q_recomputed_absdiff": 0.0,
+  "max_terms_closure_absdiff": 3.637978807091713e-12,
+  "n_unique_fit_ids": 600,
+  "regime_b_recomputation_matches_committed": true,
+  "regime_b_inputs_sha256_unchanged": true
+}

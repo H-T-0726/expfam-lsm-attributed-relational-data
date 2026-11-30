@@ -1,0 +1,13 @@
+regime,k_true,criterion,n_both_inits_complete,agree,agree_rate
+a,5,Q,10,10,1.0
+a,5,Lap,8,8,1.0
+a,7,Q,10,10,1.0
+a,7,Lap,10,10,1.0
+a,9,Q,10,10,1.0
+a,9,Lap,10,10,1.0
+b,5,Q,10,10,1.0
+b,5,Lap,6,6,1.0
+b,7,Q,10,10,1.0
+b,7,Lap,10,10,1.0
+b,9,Q,10,5,0.5
+b,9,Lap,10,10,1.0

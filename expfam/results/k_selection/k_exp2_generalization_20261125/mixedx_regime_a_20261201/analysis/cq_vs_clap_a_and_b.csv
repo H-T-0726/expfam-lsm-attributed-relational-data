@@ -1,0 +1,7 @@
+regime,k_true,n_both_complete,same,Lap_gt_Q,Lap_lt_Q,Q_exact_Lap_not,Lap_exact_Q_not,Lap_incomplete
+a,5,8,8,0,0,2,0,2
+a,7,10,10,0,0,0,0,0
+a,9,10,10,0,0,0,0,0
+b,5,6,6,0,0,4,0,4
+b,7,10,6,4,0,0,4,0
+b,9,10,0,10,0,0,9,0
