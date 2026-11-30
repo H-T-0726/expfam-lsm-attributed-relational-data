@@ -1,0 +1,10 @@
+k_true,criterion,n_pairs,exact_a,exact_b,incomplete_a,incomplete_b,both_exact,a_exact_b_not,b_exact_a_not,n_both_complete,a_gt_b,a_eq_b,a_lt_b,mcnemar_exact_p
+5,Q,10,10,10,0,0,10,0,0,10,0,10,0,1.0
+5,Lap,10,8,6,2,4,4,4,2,4,0,4,0,0.6875
+5,Lap_secondary400,10,8,7,2,3,5,3,2,5,0,5,0,1.0
+7,Q,10,10,6,0,0,6,4,0,10,4,6,0,0.125
+7,Lap,10,10,10,0,0,10,0,0,10,0,10,0,1.0
+7,Lap_secondary400,10,10,10,0,0,10,0,0,10,0,10,0,1.0
+9,Q,10,10,0,0,0,0,10,0,10,10,0,0,0.001953125
+9,Lap,10,10,9,0,0,9,1,0,10,1,9,0,1.0
+9,Lap_secondary400,10,10,9,0,0,9,1,0,10,1,9,0,1.0

@@ -1,0 +1,2 @@
+{"event": "start", "time": "2026-12-01T04:51:11+09:00", "git_head": "d07f147f1b9e7c1e5acce408f390c4b94cf86cda", "done": 0, "todo": 600, "workers": 6, "deadline": "2026-12-01T12:00:00+09:00"}
+{"event": "finished", "time": "2026-12-01T07:07:28+09:00", "fits_run": 600, "wall_s": 8176.6}

@@ -1,0 +1,21 @@
+{
+  "sessions": [
+    {
+      "started": "2026-12-01T04:51:11+09:00",
+      "workers": 6,
+      "deadline": "2026-12-01T12:00:00+09:00",
+      "resume": false
+    }
+  ],
+  "protocol": "expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_regime_a_20261201/protocol/protocol.json",
+  "protocol_sha256": "df45ff942969b8369154931aedd37c051dcb9fc2bcfa734e237316b7f8c01797",
+  "environment": {
+    "python": "3.13.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "blas_threads": "1"
+  },
+  "git_head": "d07f147f1b9e7c1e5acce408f390c4b94cf86cda",
+  "git_branch": "experiment/mixedx-kexp2-regime-a-20261201"
+}
