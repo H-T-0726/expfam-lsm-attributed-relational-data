@@ -1,0 +1,161 @@
+{
+  "script": "tools/research_audit/tally_af9_refit_validation.py",
+  "imports_runner_or_analyzer": false,
+  "git_head": "cf37b04149d6d19bdad6ceafef5edeb51b856249",
+  "checks": {
+    "six_shard_runinfos": true,
+    "runinfo_same_protocol_and_head": true,
+    "runinfo_tracked_clean": true,
+    "cells_80_unique_match_manifest": true,
+    "cell_json_sha256_match": true,
+    "each_cell_attempted_once": true,
+    "attempts_same_git_head": true,
+    "seeds_follow_rule_and_seed_manifest": true,
+    "data_seeds_unique_40": true,
+    "fit_rows_2000_25_per_cell": true,
+    "fit_keys_unique": true,
+    "no_FAILED_em_run": true,
+    "em_runs_1962_reused_38": true,
+    "S2_xyz_hash_identical_within_cell": true,
+    "y_train_mask_identical_within_cell": true,
+    "S1_observed_counts_final540_fold420": true,
+    "fold_masks_differ_from_final": true,
+    "S4_Q_finite_for_OK": true,
+    "S6_failed_em_le_20pct": true,
+    "S5_main_wall_below_10h": true,
+    "selection_rows_1920": true,
+    "selection_one_row_per_cell_method_count_column": true,
+    "true_model_column_mapping": true,
+    "correct_flag_recomputed": true,
+    "failed_selection_never_correct": true,
+    "failed_D_selections_match_registry": true,
+    "accuracy_table_recounted": true,
+    "P1_dense_mean_matches": true,
+    "P1_dense_ci_matches_within_0.05": true,
+    "P1_dense_sign_counts_match": true,
+    "P1_sparse_mean_matches": true,
+    "P1_sparse_ci_matches_within_0.05": true,
+    "P1_sparse_sign_counts_match": true,
+    "final_models_320_all_OK": true,
+    "S4_testx_finite": true,
+    "P2_dense_mean_matches": true,
+    "P2_dense_ci_matches_within_0.5": true,
+    "P2_sparse_mean_matches": true,
+    "P2_sparse_ci_matches_within_0.5": true,
+    "primary_verdicts_not_supported_consistent": true,
+    "npz_sample_sha256_match": true,
+    "AF1_AF8_artefacts_unchanged_since_base": true,
+    "tracked_files_clean": true
+  },
+  "n_checks": 43,
+  "n_pass": 43,
+  "all_pass": true,
+  "primary_recomputed": {
+    "P1_dense": {
+      "n": 40,
+      "mean": -0.35,
+      "ci": [
+        -0.6,
+        -0.125
+      ],
+      "reported": [
+        -0.35,
+        -0.6,
+        -0.125
+      ],
+      "pos_zero_neg": [
+        3,
+        23,
+        14
+      ]
+    },
+    "P1_sparse": {
+      "n": 40,
+      "mean": -0.775,
+      "ci": [
+        -1.225,
+        -0.325
+      ],
+      "reported": [
+        -0.775,
+        -1.225,
+        -0.325
+      ],
+      "pos_zero_neg": [
+        8,
+        12,
+        20
+      ]
+    },
+    "P2_dense": {
+      "n": 40,
+      "mean": -0.6002795372449888,
+      "ci": [
+        -1.555767498450354,
+        0.14264581372099422
+      ],
+      "reported": [
+        -0.6002795372449888,
+        -1.555767498450354,
+        0.14264581372099422
+      ]
+    },
+    "P2_sparse": {
+      "n": 40,
+      "mean": -3.715542298800238,
+      "ci": [
+        -9.475456281875317,
+        -0.3224844545186424
+      ],
+      "reported": [
+        -3.715542298800238,
+        -9.475456281875317,
+        -0.3224844545186424
+      ]
+    }
+  },
+  "notes": {
+    "runinfo_git_head": "be93787a0222447da0085da59ba1fb48b56a4658",
+    "seed_disjointness": {
+      "n_new_seed_values": 303,
+      "n_prior_integers_scanned": 14196,
+      "n_sources": 362,
+      "overlaps": {},
+      "internal_duplicates": false,
+      "pass": true
+    },
+    "fit_status": {
+      "OK": 1962,
+      "REUSED": 38
+    },
+    "mode_status": {
+      "OK": 1960,
+      "NOT_STATIONARY": 1,
+      "HESSIAN_NOT_PD": 1
+    },
+    "main_wall_hours_from_runinfo_start_to_last_log": 3.528549619648192,
+    "failed_selections": {
+      "sparse|refit_val": 7
+    },
+    "failure_registry": [
+      {
+        "cell": "rep12_sparse",
+        "fit_key": "rep12_sparse_D_f1_c8",
+        "stage_of_failure": "predictive:validation",
+        "error": "FloatingPointError: predictive needs a PD Hessian (status NOT_STATIONARY)"
+      },
+      {
+        "cell": "rep20_sparse",
+        "fit_key": "rep20_sparse_D_f0_base",
+        "stage_of_failure": "predictive:validation",
+        "error": "FloatingPointError: predictive needs a PD Hessian (status HESSIAN_NOT_PD)"
+      }
+    ],
+    "npz_outside_repo": {
+      "dir": "D:\\tento\\kennkyu_artifacts\\af9_refit_validation_20261201",
+      "expected": 1962,
+      "present": 1962
+    },
+    "npz_sha_checked": 41
+  }
+}

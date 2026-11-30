@@ -1,0 +1,14 @@
+regime,role,em_runs,failed,reused,mode_not_ok,columns,stages
+dense,final,135,0,25,0,,
+dense,D_fold,840,0,0,0,,
+dense,selection:oracle,,0,,,240,
+dense,selection:support_only,,0,,,240,
+dense,selection:hard_q,,0,,,240,
+dense,selection:refit_val,,0,,,240,
+sparse,final,147,0,13,0,,
+sparse,D_fold,840,0,0,2,,
+sparse,selection:oracle,,0,,,240,
+sparse,selection:support_only,,0,,,240,
+sparse,selection:hard_q,,0,,,240,
+sparse,selection:refit_val,,7,,,240,
+all,failure_registry_rows,,2,,,,predictive:validation

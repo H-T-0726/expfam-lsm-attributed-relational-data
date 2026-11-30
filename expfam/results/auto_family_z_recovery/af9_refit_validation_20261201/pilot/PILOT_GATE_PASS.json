@@ -1,0 +1,52 @@
+{
+  "complete": true,
+  "S3_em_failure_rate": {
+    "value": 0.0,
+    "limit": 0.1,
+    "pass": true
+  },
+  "S3_predictive_failure_rate": {
+    "value": 0.0,
+    "limit": 0.1,
+    "pass": true
+  },
+  "S4_nonfinite_ok_rows": {
+    "value": 0,
+    "pass": true
+  },
+  "S5_projected_main_hours_6_workers": {
+    "value": 3.454567901234568,
+    "limit": 6.0,
+    "pass": true
+  },
+  "row_counts": {
+    "expected": {
+      "selection": 144,
+      "final": 24,
+      "cv": 216,
+      "rq1_columns": 108
+    },
+    "got": {
+      "selection": 144,
+      "final": 24,
+      "cv": 216,
+      "rq1_columns": 108
+    },
+    "pass": true
+  },
+  "no_stop_file": {
+    "pass": true
+  },
+  "mode_status_counts": {
+    "OK": 146
+  },
+  "em_runs": 146,
+  "em_failed": 0,
+  "em_reused": 4,
+  "failure_stages": [],
+  "rq1_failures": 0,
+  "max_rq1_grad_inf": 9.767711721682393e-06,
+  "mean_cell_wall_s": 932.7333333333332,
+  "note": "technical gate only; no selection correctness, accuracy or score difference was read",
+  "gate_pass": true
+}
