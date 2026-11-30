@@ -66,8 +66,9 @@ DECISION_REQUIRES = tuple(RULE["decision_requires"])
 RULE_SHA256 = hashlib.sha256(json.dumps(RULE, sort_keys=True).encode()).hexdigest()
 
 DECISION_KEYS = ("schema", "rule", "rule_sha256", "protocol_sha256", "git_head", "created_at",
-                 "steps", "rule_outcome", "rerun_fit_count_if_rerun", "auto_start", "human_gate",
-                 "notes")
+                 "reference_files", "steps", "rule_outcome", "rerun_fit_count_if_rerun", "auto_start",
+                 "human_gate", "notes")
+REFERENCE_FILE_KEYS = ("kexp2_per_fit", "kexp2_protocol", "kexp2_runinfo")
 STEP_STATUSES = {"PASS", "FAIL", "STOP", "RECORDED"}
 
 
@@ -90,36 +91,75 @@ def _module_candidates(name: str, search_dirs: Iterable[str]) -> list[str]:
     return out
 
 
-def import_closure(entry_files: Iterable[str], read_text: Callable[[str], str | None],
-                   search_dirs: Iterable[str]) -> list[str]:
-    """Repository files reachable from ``entry_files`` through import statements.
-    ``read_text(path)`` returns file text or None if absent.  Stdlib / third-party
-    imports are ignored because they resolve to no repository file."""
+DYNAMIC_IMPORT_CALLS = ("import_module", "__import__", "spec_from_file_location", "run_path", "exec_module")
+
+
+def import_closure_detail(entry_files: Iterable[str], read_text: Callable[[str], str | None],
+                          search_dirs: Iterable[str],
+                          read_text_worktree: Callable[[str], str | None] | None = None) -> tuple[list[str], list[dict]]:
+    """Repository files reachable from ``entry_files`` through import statements, and issues.
+
+    - absolute imports: EVERY existing candidate across ``search_dirs`` is included (a name that
+      resolves in more than one directory is recorded as AMBIGUOUS_MODULE, all files hashed);
+    - relative imports (level > 0) are resolved against the importing file's directory;
+    - imports inside functions are found (ast.walk);
+    - dynamic imports (importlib.import_module, __import__, runpy, spec_from_file_location,
+      exec_module) cannot be resolved statically -> DYNAMIC_IMPORT (S1 FAIL);
+    - a candidate that exists only in the working tree (untracked / not committed) ->
+      UNTRACKED_DEPENDENCY (S1 FAIL).
+    Stdlib / third-party imports resolve to no repository file and are ignored."""
     search_dirs = list(search_dirs)
     seen: set[str] = set()
+    issues: list[dict] = []
     stack = list(entry_files)
     while stack:
         path = stack.pop()
         if path in seen:
             continue
+        seen.add(path)
         text = read_text(path)
         if text is None:
-            seen.add(path)          # recorded; S1 will FAIL on a missing file
-            continue
-        seen.add(path)
+            continue                    # recorded; S1 FAILs on a missing file
         tree = ast.parse(text, filename=path)
-        names = []
+        base = path.rsplit("/", 1)[0] if "/" in path else ""
+        targets: list[list[str]] = []
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
-                names += [a.name for a in node.names]
-            elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
-                names.append(node.module)
-        for nm in names:
-            for cand in _module_candidates(nm, search_dirs):
-                if read_text(cand) is not None:
-                    stack.append(cand)
-                    break
-    return sorted(seen)
+                targets += [_module_candidates(a.name, search_dirs) for a in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                if node.level == 0 and node.module:
+                    targets.append(_module_candidates(node.module, search_dirs))
+                    targets += [_module_candidates(f"{node.module}.{a.name}", search_dirs) for a in node.names]
+                elif node.level > 0:
+                    up = base
+                    for _ in range(node.level - 1):
+                        up = up.rsplit("/", 1)[0] if "/" in up else ""
+                    mods = [node.module] if node.module else [a.name for a in node.names]
+                    for m in mods:
+                        targets.append(_module_candidates(m, [up]))
+                    issues.append({"file": path, "issue": "RELATIVE_IMPORT", "detail": ast.dump(node)[:200]})
+            elif isinstance(node, ast.Call):
+                fn = node.func
+                name = fn.attr if isinstance(fn, ast.Attribute) else fn.id if isinstance(fn, ast.Name) else ""
+                if name in DYNAMIC_IMPORT_CALLS:
+                    issues.append({"file": path, "issue": "DYNAMIC_IMPORT", "detail": name})
+        for cands in targets:
+            found = [c for c in cands if read_text(c) is not None]
+            if len(found) > 1:
+                issues.append({"file": path, "issue": "AMBIGUOUS_MODULE", "detail": found})
+            stack += found
+            if read_text_worktree is not None:
+                wt_only = [c for c in cands if read_text(c) is None and read_text_worktree(c) is not None]
+                for c in wt_only:
+                    issues.append({"file": path, "issue": "UNTRACKED_DEPENDENCY", "detail": c})
+    return sorted(seen), issues
+
+
+def import_closure(entry_files, read_text, search_dirs) -> list[str]:
+    return import_closure_detail(entry_files, read_text, search_dirs)[0]
+
+
+FAILING_CLOSURE_ISSUES = ("DYNAMIC_IMPORT", "UNTRACKED_DEPENDENCY")
 
 
 def s1_code(listed: dict[str, str], read_head: Callable[[str], bytes | None],
@@ -141,8 +181,12 @@ def s1_code(listed: dict[str, str], read_head: Callable[[str], bytes | None],
     def _txt(p):
         b = read_head(p)
         return None if b is None else b.decode("utf-8")
-    files = import_closure(sorted(listed), _txt, search_dirs)
-    rows, ok = [], True
+
+    def _wt_txt(p):
+        b = read_worktree(p)
+        return None if b is None else b.decode("utf-8")
+    files, issues = import_closure_detail(sorted(listed), _txt, search_dirs, _wt_txt)
+    rows, ok = [], not any(i["issue"] in FAILING_CLOSURE_ISSUES for i in issues)
     for f in files:
         head, ref, wt = read_head(f), read_ref(f), read_worktree(f)
         head_h = None if head is None else sha256_bytes(head)
@@ -166,7 +210,8 @@ def s1_code(listed: dict[str, str], read_head: Callable[[str], bytes | None],
                      "sha256_frozen": frozen, "frozen_matches": frozen_match, "blob_equal": blob_equal,
                      "match": match})
     return {"status": "PASS" if ok else "FAIL", "n_files": len(files),
-            "n_not_in_kexp2_list": sum(not r["in_kexp2_code_sha256"] for r in rows), "files": rows}
+            "n_not_in_kexp2_list": sum(not r["in_kexp2_code_sha256"] for r in rows), "files": rows,
+            "closure_issues": issues}
 
 
 # ----------------------------------------------------------------------------- S2
@@ -281,13 +326,16 @@ def check_rule_frozen(protocol: dict) -> None:
         raise ReuseStop("STOP: reuse rule differs from the frozen protocol (rule_sha256 mismatch)")
 
 
-def build_decision(steps: dict, protocol_sha256: str, git_head: str, now: str | None = None) -> dict:
+def build_decision(steps: dict, protocol_sha256: str, git_head: str, now: str | None = None,
+                   reference_files: dict | None = None) -> dict:
+    """reference_files: {kexp2_per_fit, kexp2_protocol, kexp2_runinfo: sha256 of the file bytes
+    read for this decision}.  The analysis refuses a reference per_fit.csv with another hash."""
     for name in ("S1", "S2", "S3", "S4"):
         if name not in steps or steps[name].get("status") not in STEP_STATUSES:
             raise ReuseStop(f"STOP: step {name} missing or invalid")
     d = {
         "schema": SCHEMA, "rule": RULE, "rule_sha256": RULE_SHA256,
-        "protocol_sha256": protocol_sha256, "git_head": git_head,
+        "protocol_sha256": protocol_sha256, "git_head": git_head, "reference_files": reference_files,
         "created_at": now or _dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "steps": steps, "rule_outcome": rule_outcome(steps),
         "rerun_fit_count_if_rerun": RULE["rerun_fit_count"], "auto_start": False,
@@ -304,6 +352,9 @@ def validate_decision(d: dict) -> None:
         raise ReuseStop(f"STOP: decision keys differ from the fixed schema: {sorted(d)}")
     if d["schema"] != SCHEMA or d["rule_sha256"] != RULE_SHA256 or d["rule"] != RULE:
         raise ReuseStop("STOP: decision schema or rule mismatch")
+    rf = d["reference_files"]
+    if not isinstance(rf, dict) or sorted(rf) != sorted(REFERENCE_FILE_KEYS) or not all(rf.values()):
+        raise ReuseStop("STOP: reference_files must give the sha256 of the K-exp2 per_fit, protocol and runinfo")
     if d["rule_outcome"] != rule_outcome(d["steps"]):
         raise ReuseStop("STOP: rule_outcome inconsistent with steps")
     if d["auto_start"] is not False or d["human_gate"]["status"] != "PENDING":

@@ -165,6 +165,7 @@ def analyse(wrong_manifest: list[dict], wrong_fits: dict, correct_fits: dict,
                "wrong_status": w["status"], "wrong_selected_k": w["selected_k"],
                "wrong_missing_kt": w["missing_kt"], "wrong_failed_kt": w["failed_kt"],
                "correct_status": c["status"], "correct_selected_k": c["selected_k"],
+               "correct_missing_kt": c["missing_kt"], "correct_failed_kt": c["failed_kt"],
                "pair_status": "COMPLETE" if both else "INCOMPLETE",
                "delta_k": dk, "change": change,
                "wrong_equals_k_true_descriptive": (w["selected_k"] == kt) if w["status"] == "COMPLETE" else "",
@@ -200,7 +201,20 @@ def summarise(per_ds: list[dict]) -> list[dict]:
         n = N_DATASETS_PER_CELL                 # INCOMPLETE stays in the denominator
         cnt = {c: sum(r["change"] == c for r in rs) for c in ("unchanged", "smaller", "larger")}
         inc = sum(r["pair_status"] != "COMPLETE" for r in rs)
-        row = {"arm": arm, "k_true": kt, "n_datasets": n, "n_incomplete": inc, **{f"n_{c}": v for c, v in cnt.items()}}
+
+        def _n(side, kind):
+            return sum(json.loads(r[f"{side}_{kind}_kt"]) != [] for r in rs)
+
+        def _fits(side, kind):
+            return sum(len(json.loads(r[f"{side}_{kind}_kt"])) for r in rs)
+        row = {"arm": arm, "k_true": kt, "n_datasets": n, "n_incomplete": inc, **{f"n_{c}": v for c, v in cnt.items()},
+               # why a dataset is INCOMPLETE (a dataset can appear in more than one column)
+               "n_datasets_wrong_missing": _n("wrong", "missing"), "n_datasets_wrong_failed": _n("wrong", "failed"),
+               "n_datasets_correct_missing": _n("correct", "missing"),
+               "n_datasets_correct_failed": _n("correct", "failed"),
+               "n_fits_wrong_missing": _fits("wrong", "missing"), "n_fits_wrong_failed": _fits("wrong", "failed"),
+               "n_fits_correct_missing": _fits("correct", "missing"),
+               "n_fits_correct_failed": _fits("correct", "failed")}
         for c, v in cnt.items():
             lo, hi = clopper_pearson(v, n)
             row[f"{c}_ci95_lo"], row[f"{c}_ci95_hi"] = lo, hi
@@ -226,25 +240,68 @@ def write_outputs(res: dict, out: Path) -> None:
             w.writerows(rows)
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--wrong-run", type=Path, required=True, help="dir with per_fit.csv of W1-W4")
-    ap.add_argument("--correct-source", choices=("kexp2", "rerun"), required=True)
-    ap.add_argument("--correct-per-fit", type=Path, required=True)
-    ap.add_argument("--out", type=Path, required=True)
-    a = ap.parse_args()
+def _validated(path: Path, manifest: list[dict]) -> list[dict]:
+    try:
+        return md.check_fit_records(Path(path).read_text(encoding="utf-8"), {m["fit_id"]: m for m in manifest})
+    except md.RecordError as e:
+        raise AnalysisStop(f"STOP: {path}: {e}")
+
+
+def run_analysis(wrong_run: Path, decision_path: Path, approval_path: Path, correct_per_fit: Path,
+                 out: Path, allow_partial: bool = False) -> dict:
+    """The correct-arm source is fixed by the human approval of the reuse decision:
+    REUSE -> K-exp2 main/per_fit.csv (its SHA-256 must equal the one the decision used);
+    RERUN -> the 1,200-fit correct-arm rerun.  The K-exp2 fits are never used under RERUN."""
+    import misspec_k_reuse as ru
+    approved = ru.check_approval(decision_path, json.loads(Path(approval_path).read_text(encoding="utf-8")))
+    decision = json.loads(Path(decision_path).read_text(encoding="utf-8"))
     manifest = md.build_wrong_manifest()
-    wrong = index_fits(read_csv(a.wrong_run / "per_fit.csv"), {m["fit_id"] for m in manifest})
-    if a.correct_source == "kexp2":
+    wrong_rows = _validated(wrong_run / "per_fit.csv", manifest)
+    if approved == "REUSE":
+        sha = __import__("hashlib").sha256(Path(correct_per_fit).read_bytes()).hexdigest()
+        if sha != decision["reference_files"]["kexp2_per_fit"]:
+            raise AnalysisStop("STOP: K-exp2 per_fit.csv differs from the file the reuse decision examined")
         needed = {m["kexp2_fit_id"] for m in manifest}
-        rows = [r for r in read_csv(a.correct_per_fit) if r["fit_id"] in needed]
-        correct = index_fits(rows, needed)
-        res = analyse(manifest, wrong, correct, "kexp2_fit_id")
+        correct = index_fits([r for r in read_csv(correct_per_fit) if r["fit_id"] in needed], needed)
+        key, cor_manifest = "kexp2_fit_id", None
     else:
-        cor_ids = {m["fit_id"] for m in md.build_correct_rerun_manifest()}
-        correct = index_fits(read_csv(a.correct_per_fit), cor_ids)
-        res = analyse(manifest, wrong, correct, "cor")
-    write_outputs(res, a.out)
+        cor_manifest = md.build_correct_rerun_manifest()
+        correct = {r["fit_id"]: r for r in _validated(correct_per_fit, cor_manifest)}
+        key = "cor"
+    stops = [r["fit_id"] for r in wrong_rows + list(correct.values()) if r.get("status") in md.STOP_STATUSES]
+    if stops:
+        raise AnalysisStop(f"STOP: run contains STOP rows (invalid run): {stops[:5]}")
+    n_missing_wrong = len(manifest) - len(wrong_rows)
+    n_correct_expected = (len({m["kexp2_fit_id"] for m in manifest}) if cor_manifest is None
+                          else len(cor_manifest))                              # 1,200 either way
+    n_missing_correct = n_correct_expected - len(correct)
+    if (n_missing_wrong or n_missing_correct) and not allow_partial:
+        raise AnalysisStop(f"STOP: {n_missing_wrong} wrong-arm and {n_missing_correct} correct-arm fits have "
+                           "no record (run not finished?); use --allow-partial only for a diagnostic analysis")
+    res = analyse(manifest, {r["fit_id"]: r for r in wrong_rows}, correct, key)
+    write_outputs(res, out)
+    status = {"analysis_status": "FINAL" if not (n_missing_wrong or n_missing_correct) else "PARTIAL_DIAGNOSTIC",
+              "correct_source": "kexp2" if approved == "REUSE" else "rerun", "approved_outcome": approved,
+              "n_fits_missing_wrong": n_missing_wrong, "n_fits_missing_correct": n_missing_correct,
+              "n_fits_failed_wrong": sum(r["status"] == md.STATUS_FAILED for r in wrong_rows),
+              "n_fits_failed_correct": sum(r.get("status") == md.STATUS_FAILED for r in correct.values())}
+    with open(out / "analysis_status.json", "x", encoding="utf-8") as f:
+        json.dump(status, f, indent=2, sort_keys=True)
+    return status
+
+
+def main():
+    ap = argparse.ArgumentParser(description="P0-2 MISSPEC-K pre-specified analysis")
+    ap.add_argument("--wrong-run", type=Path, required=True, help="dir with per_fit.csv of W1-W4")
+    ap.add_argument("--decision", type=Path, required=True)
+    ap.add_argument("--approval", type=Path, required=True)
+    ap.add_argument("--correct-per-fit", type=Path, required=True,
+                    help="K-exp2 main/per_fit.csv if the approval is REUSE, the rerun per_fit.csv if RERUN")
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--allow-partial", action="store_true")
+    a = ap.parse_args()
+    print(json.dumps(run_analysis(a.wrong_run, a.decision, a.approval, a.correct_per_fit, a.out,
+                                  a.allow_partial), indent=2))
 
 
 if __name__ == "__main__":

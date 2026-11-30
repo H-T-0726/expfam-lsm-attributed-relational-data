@@ -166,3 +166,75 @@ def preprocess(X: np.ndarray, how: str) -> tuple[np.ndarray, dict]:
 
 def manifest_sha256(rows: list[dict]) -> str:
     return hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
+
+
+def expected_num_params(k: int, fit_family_x: str, fit_family_y: str, d: int = D) -> int:
+    """p_K of eval_utils.calc_bic_exp for a scalar-family fit (w0, w not counted)."""
+    return k * d - k * (k - 1) // 2 + (d if fit_family_x == "gaussian" else 0) + (1 if fit_family_y == "gaussian" else 0)
+
+
+# ----------------------------------------------------------------------------- fit records
+
+FIT_FIELDS = [
+    "fit_id", "arm", "dataset_id", "series", "regime", "k_true", "rep", "k", "t",
+    "fit_family_x", "fit_family_y", "true_family_x", "true_family_y", "preprocess",
+    "data_seed", "init_seed", "mc_seed", "kexp2_fit_id",
+    "status", "failure_reason", "Q_strict", "C_Q", "num_params", "C_Q_recomputed_absdiff",
+    "w0_hat", "w_hat", "sigma_y_hat", "retry_count", "replacement_count", "seed_rescue_count",
+    "nan_count", "q_after_last", "q_after_prev", "q_rel_change_last", "mstep_q_decreases",
+    "x_hash", "y_hash", "x_used_hash", "column_mean_hash", "runtime_s", "worker_pid",
+    "state_file", "state_sha256",
+]
+STATUS_OK = "OK"
+STATUS_FAILED = "FAILED"                       # the fit ran (or was attempted) and is not usable
+STOP_STATUSES = ("STOP_GENERATOR", "STOP_DATA_HASH")   # the run must stop; human decision required
+ALL_STATUSES = (STATUS_OK, STATUS_FAILED) + STOP_STATUSES
+MANIFEST_FIELDS_IN_RECORD = ("arm", "dataset_id", "series", "regime", "k_true", "rep", "k", "t",
+                             "fit_family_x", "fit_family_y", "true_family_x", "true_family_y",
+                             "preprocess", "data_seed", "init_seed", "mc_seed", "kexp2_fit_id")
+C_Q_RECOMPUTE_RTOL = 1e-9                      # integrity: -2 Q + p ln n must reproduce C_Q
+
+
+class RecordError(ValueError):
+    """per_fit.csv is not a faithful record of the manifest (STOP; never auto-repaired)."""
+
+
+def check_fit_records(text: str, manifest_by_id: dict) -> list[dict]:
+    """Parse and validate per_fit.csv text written by the runner.
+
+    STOP (RecordError) on: missing trailing newline (interrupted append), wrong header,
+    truncated or over-long rows, duplicated or unknown fit_id, a manifest field that differs
+    from the manifest, an unknown status, an OK row whose Q_strict / C_Q is not finite."""
+    import csv
+    import io
+    import math
+    if text and not text.endswith("\n"):
+        raise RecordError("per_fit.csv does not end with a newline (interrupted write?)")
+    reader = csv.DictReader(io.StringIO(text))
+    if reader.fieldnames != FIT_FIELDS:
+        raise RecordError(f"per_fit.csv header differs from FIT_FIELDS: {reader.fieldnames}")
+    rows, seen = [], set()
+    for i, r in enumerate(reader, start=2):
+        if None in r or any(v is None for v in r.values()):
+            raise RecordError(f"line {i}: wrong number of fields")
+        fid = r["fit_id"]
+        if fid in seen:
+            raise RecordError(f"line {i}: duplicated fit_id {fid}")
+        seen.add(fid)
+        m = manifest_by_id.get(fid)
+        if m is None:
+            raise RecordError(f"line {i}: fit_id not in manifest {fid}")
+        bad = [f for f in MANIFEST_FIELDS_IN_RECORD if str(m[f]) != r[f]]
+        if bad:
+            raise RecordError(f"line {i}: {fid} differs from manifest in {bad}")
+        if r["status"] not in ALL_STATUSES:
+            raise RecordError(f"line {i}: unknown status {r['status']!r}")
+        if r["status"] == STATUS_OK:
+            try:
+                ok = math.isfinite(float(r["C_Q"])) and math.isfinite(float(r["Q_strict"]))
+            except ValueError:
+                ok = False
+            if not ok:
+                raise RecordError(f"line {i}: OK row with non-finite Q_strict / C_Q ({fid})")
+        rows.append(r)
+    return rows

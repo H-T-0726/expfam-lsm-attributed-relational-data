@@ -24,6 +24,17 @@ import misspec_k_reuse as ru  # noqa: E402
 import run_misspec_k as rk  # noqa: E402
 import analyze_misspec_k as an  # noqa: E402
 
+REF_FILES = {"kexp2_per_fit": "a" * 64, "kexp2_protocol": "b" * 64, "kexp2_runinfo": "c" * 64}
+
+
+@pytest.fixture(autouse=True)
+def _no_real_git(monkeypatch):
+    """Tests never depend on the git state of the checkout."""
+    monkeypatch.setattr(rk, "_own_blob", lambda f: (ROOT / f).read_bytes().replace(b"\r\n", b"\n"))
+    monkeypatch.setattr(rk, "_own_clean", lambda f: True)
+    monkeypatch.setattr(rk, "git_dirty", lambda: "")
+    monkeypatch.setattr(rk, "git_head", lambda: "f" * 40)
+
 
 # ============================================================================ design
 
@@ -195,7 +206,7 @@ def _steps(s1="PASS", s3="PASS", s4="PASS"):
 
 
 def test_rule_outcome_and_fixed_schema(tmp_path):
-    d = ru.build_decision(_steps(), "p" * 64, "h" * 40, now="2026-11-30T00:00:00+09:00")
+    d = ru.build_decision(_steps(), "p" * 64, "h" * 40, now="2026-11-30T00:00:00+09:00", reference_files=REF_FILES)
     assert d["rule_outcome"] == "REUSE_ELIGIBLE"
     assert d["auto_start"] is False and d["human_gate"] == {
         "id": "H-P2", "status": "PENDING",
@@ -203,7 +214,7 @@ def test_rule_outcome_and_fixed_schema(tmp_path):
     assert tuple(sorted(d)) == tuple(sorted(ru.DECISION_KEYS))
     assert d["rerun_fit_count_if_rerun"] == 1200
     for bad in (_steps(s1="FAIL"), _steps(s4="FAIL")):
-        assert ru.build_decision(bad, "p" * 64, "h" * 40)["rule_outcome"] == "RERUN_REQUIRED"
+        assert ru.build_decision(bad, "p" * 64, "h" * 40, reference_files=REF_FILES)["rule_outcome"] == "RERUN_REQUIRED"
     with pytest.raises(ru.ReuseStop):
         ru.build_decision({"S1": {"status": "PASS"}}, "p", "h")
     p = tmp_path / "reuse_decision.json"
@@ -235,8 +246,8 @@ def _approval(decision_path, outcome, **kw):
 
 def test_approval_rules(tmp_path):
     ok_p, rr_p = tmp_path / "ok.json", tmp_path / "rr.json"
-    ru.write_decision(ok_p, ru.build_decision(_steps(), "p", "h"))
-    ru.write_decision(rr_p, ru.build_decision(_steps(s4="FAIL"), "p", "h"))
+    ru.write_decision(ok_p, ru.build_decision(_steps(), "p", "h", reference_files=REF_FILES))
+    ru.write_decision(rr_p, ru.build_decision(_steps(s4="FAIL"), "p", "h", reference_files=REF_FILES))
     assert ru.check_approval(ok_p, _approval(ok_p, "REUSE")) == "REUSE"
     assert ru.check_approval(ok_p, _approval(ok_p, "RERUN")) == "RERUN"
     assert ru.check_approval(rr_p, _approval(rr_p, "RERUN")) == "RERUN"
@@ -248,6 +259,17 @@ def test_approval_rules(tmp_path):
 
 # ============================================================================ runner
 
+def _fake_result(cq, npar, **over):
+    r = {"Q_strict": -(cq - npar * math.log(md.N)) / 2, "bic": cq, "num_params": npar,
+         "mstep_q_history": [{"q_after": -1.0, "decreased": False}, {"q_after": -0.9, "decreased": False}],
+         "F": np.zeros((2, 2)), "sigma": np.ones(2), "w0": 0.0, "w": 1.0, "q_bic_failed": False,
+         "retry_count": 0, "replacement_count": 0, "seed_rescue_count": 0, "nan_count": 0, "nan_occurred": False,
+         "sigma_y_est": 1.0, "Z_est": np.zeros((3, 2)), "Z_samples": np.zeros((3, 2, 2)), "var_z": 1.0,
+         "failure_reason": None}
+    r.update(over)
+    return r
+
+
 def _fake_em(target_by_arm):
     """Mock of run_em_experimental: C_Q(K) = 50 (K - target)^2 + 3000; records its inputs."""
     calls = []
@@ -256,13 +278,13 @@ def _fake_em(target_by_arm):
         calls.append((job["fit_id"], job["fit_family_x"], job["fit_family_y"], X.mean(axis=0).copy()))
         tgt = target_by_arm[job["arm"]][(job["dataset_id"], job["t"])]
         cq = 50.0 * (job["k"] - tgt) ** 2 + 3000.0
-        npar = job["k"] * md.D - job["k"] * (job["k"] - 1) // 2
-        return {"Q_strict": -(cq - npar * math.log(md.N)) / 2, "bic": cq, "num_params": npar,
-                "mstep_q_history": [{"q_after": -1.0, "decreased": False}, {"q_after": -0.9, "decreased": False}],
-                "F": np.zeros((2, 2)), "sigma": np.ones(2), "w0": 0.0, "w": 1.0, "q_bic_failed": False,
-                "retry_count": 0, "replacement_count": 0, "seed_rescue_count": 0, "nan_count": 0,
-                "sigma_y_est": 1.0, "failure_reason": None}
+        npar = md.expected_num_params(job["k"], job["fit_family_x"], job["fit_family_y"])
+        return _fake_result(cq, npar)
     return fit, calls
+
+
+def _gen_s3(series, kt, rep, table):
+    return _fake_data(series, kt, rep)
 
 
 def _fake_gen(series, kt, rep, table):
@@ -331,7 +353,8 @@ def _reuse_mocks(s4_exact=True):
     return dict(generate_fn=_fake_data, s4_fit_fn=s4, ref_rows=ref_rows,
                 kexp2_protocol={"code_sha256": {"pkg/a.py": ru.sha256_bytes(files["pkg/a.py"])}},
                 ref_runinfo={"python": "3.13.14", "numpy": "2.3.5", "blas_threads": 1},
-                read_current=files.get, read_ref=files.get)
+                read_current=files.get, read_ref=files.get, read_worktree=files.get, is_clean=lambda p: True,
+                reference_files=REF_FILES)
 
 
 def test_reuse_check_requires_authorisation_and_writes_pending_decision(tmp_path, monkeypatch):
@@ -363,8 +386,8 @@ def _setup_execute(tmp_path, monkeypatch, s4_exact):
     p = tmp_path / "proto" / "protocol.json"
     rk.reuse_check(tmp_path / "rc", p, tmp_path / "wrong", True, True, True, **_reuse_mocks(s4_exact))
     dec = tmp_path / "rc" / "reuse_decision.json"
-    monkeypatch.setattr(rk, "git_dirty", lambda: "")
     monkeypatch.setattr(rk, "git_tracked", lambda path: True)
+    monkeypatch.setattr(rk, "_head_blob_sha", lambda f: ru.sha256_bytes(b"x=1\n"))
     return p, dec
 
 
@@ -418,7 +441,7 @@ def test_execute_with_mocks_then_analysis_end_to_end(tmp_path, monkeypatch):
     appr = tmp_path / "approval.json"
     appr.write_text(json.dumps(_approval(dec, "REUSE")), encoding="utf-8")
     fit, _ = _fake_em(_targets("shift"))
-    mapper = lambda args: rk.fit_one(args[0], args[1], None, generate_fn=_fake_gen, fit_fn=fit,  # noqa: E731
+    mapper = lambda args: rk.fit_one(args[0], args[1], args[2], generate_fn=_gen_s3, fit_fn=fit,  # noqa: E731
                                      validate_fn=lambda *a: None)
     n = rk.execute(tmp_path / "wrong", p, dec, appr, allow_em=True, confirm=True, resume=False, table={}, mapper=mapper)
     assert n == 1600
@@ -528,3 +551,331 @@ def test_correct_rerun_source_keys():
             {"status": "OK", "C_Q": repr((m["k"] - 3) ** 2)} for m in ms}
     res = an.analyse(ms, wrong, corr, "cor")
     assert res["summary"][0]["n_unchanged"] == 10
+
+
+# ============================================================================ review (safety / completeness)
+
+def _job_w1(k=3, t=0, rep=0, kt=3):
+    return next(j for j in md.build_wrong_manifest()
+                if j["arm"] == "W1" and j["k"] == k and j["t"] == t and j["rep"] == rep and j["k_true"] == kt)
+
+
+def _run_one(result, job=None, state_dir=None):
+    job = job or _job_w1()
+    npar = md.expected_num_params(job["k"], job["fit_family_x"], job["fit_family_y"])
+    r = result(npar) if callable(result) else result
+    return rk.fit_one(job, None, state_dir, generate_fn=_fake_gen, fit_fn=lambda X, Y, j: r,
+                      validate_fn=lambda *a: None)
+
+
+@pytest.mark.parametrize("over,reason", [
+    ({"seed_rescue_count": 1}, "seed_rescue_count"),
+    ({"nan_count": 2}, "nan_count"),
+    ({"nan_occurred": True}, "nan_occurred"),
+    ({"retry_count": 1}, "retry_count"),
+    ({"replacement_count": 1}, "replacement_count"),
+    ({"q_bic_failed": True}, "q_bic_failed"),
+    ({"Z_est": np.array([[np.nan, 0.0]])}, "non-finite Z_est"),
+    ({"sigma_y_est": np.inf}, "non-finite sigma_y_est"),
+    ({"F": np.array([[np.inf]])}, "non-finite F"),
+])
+def test_ok_requires_every_integrity_condition(over, reason):
+    row = _run_one(lambda npar: _fake_result(3000.0, npar, **over))
+    assert row["status"] == "FAILED" and reason in row["failure_reason"]
+
+
+def test_c_q_recompute_and_parameter_count_must_match():
+    row = _run_one(lambda npar: _fake_result(3000.0, npar, bic=3000.5))
+    assert row["status"] == "FAILED" and "C_Q recompute" in row["failure_reason"]
+    row = _run_one(lambda npar: _fake_result(3000.0, npar - 15, num_params=npar - 15))   # Gaussian variances missing
+    assert row["status"] == "FAILED" and "num_params" in row["failure_reason"]
+    assert _run_one(lambda npar: _fake_result(3000.0, npar))["status"] == "OK"
+    row = _run_one(lambda npar: _fake_result(float("nan"), npar))
+    assert row["status"] == "FAILED" and "non-finite Q_strict or C_Q" in row["failure_reason"]
+
+
+def test_generator_error_and_data_hash_mismatch_are_recorded_as_stop():
+    def bad_gen(*a):
+        raise RuntimeError("GeneratorStop: Poisson rate too large")
+    row = rk.fit_one(_job_w1(), None, None, generate_fn=bad_gen, fit_fn=None, validate_fn=None)
+    assert row["status"] == "STOP_GENERATOR" and "GeneratorStop" in row["failure_reason"]
+    assert set(row) == set(md.FIT_FIELDS)                                 # a complete audit row
+    job = dict(_job_w1(), expected_x_hash="0" * 16, expected_y_hash="0" * 16)
+    row = rk.fit_one(job, None, None, generate_fn=_fake_gen, fit_fn=None, validate_fn=None)
+    assert row["status"] == "STOP_DATA_HASH" and row["x_hash"] and "differs from S3" in row["failure_reason"]
+
+
+def test_run_jobs_writes_stop_row_then_stops(tmp_path):
+    jobs = md.build_wrong_manifest()[:5]
+    calls = []
+
+    def mapper(args):
+        calls.append(args[0]["fit_id"])
+        if len(calls) == 3:
+            return rk.fit_one(args[0], None, None, generate_fn=lambda *a: (_ for _ in ()).throw(ValueError("x")))
+        return _run_one(lambda npar: _fake_result(1.0 + len(calls), npar), job=args[0])
+    with pytest.raises(SystemExit, match="STOP_GENERATOR"):
+        rk.run_jobs(jobs, None, tmp_path, None, mapper=mapper)
+    rows = rk.load_records(tmp_path, md.build_wrong_manifest())
+    assert [r["status"] for r in rows] == ["OK", "OK", "STOP_GENERATOR"] and len(calls) == 3   # 4th never started
+
+
+def _write_per_fit(out, rows):
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "per_fit.csv", "w", newline="", encoding="utf-8") as f:
+        w = __import__("csv").DictWriter(f, fieldnames=md.FIT_FIELDS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def _ok_rows(n):
+    return [_run_one(lambda npar: _fake_result(10.0, npar), job=j) for j in md.build_wrong_manifest()[:n]]
+
+
+@pytest.mark.parametrize("damage", ["unknown_id", "duplicate", "truncated_line", "short_row", "long_row",
+                                    "seed_changed", "bad_status", "ok_nan", "header"])
+def test_resume_refuses_damaged_or_foreign_records(tmp_path, damage):
+    rows = _ok_rows(3)
+    out = tmp_path / "run"
+    if damage == "unknown_id":
+        rows[1] = dict(rows[1], fit_id="MK-W9-A-a-KT3-r0-k01-t0")
+    elif damage == "duplicate":
+        rows.append(dict(rows[0]))
+    elif damage == "seed_changed":
+        rows[1] = dict(rows[1], init_seed=1)
+    elif damage == "bad_status":
+        rows[1] = dict(rows[1], status="DONE")
+    elif damage == "ok_nan":
+        rows[1] = dict(rows[1], C_Q="nan")
+    _write_per_fit(out, rows)
+    p = out / "per_fit.csv"
+    text = p.read_text(encoding="utf-8")
+    if damage == "truncated_line":
+        p.write_text(text[:-25], encoding="utf-8", newline="")          # interrupted append
+    elif damage == "short_row":
+        lines = text.splitlines()
+        lines[2] = ",".join(lines[2].split(",")[:10])
+        p.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
+    elif damage == "long_row":
+        lines = text.splitlines()
+        lines[2] = lines[2] + ",extra"
+        p.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
+    elif damage == "header":
+        p.write_text(text.replace("fit_id,arm", "fit_id,ARM", 1), encoding="utf-8", newline="")
+    with pytest.raises(SystemExit, match="per_fit.csv integrity"):
+        rk.load_records(out, md.build_wrong_manifest())
+
+
+def test_crash_and_resume_completes_without_duplicates(tmp_path, monkeypatch):
+    p, dec = _setup_execute(tmp_path, monkeypatch, s4_exact=True)
+    appr = tmp_path / "approval.json"
+    appr.write_text(json.dumps(_approval(dec, "REUSE")), encoding="utf-8")
+    fit, _ = _fake_em(_targets("same"))
+    n_calls = {"n": 0}
+
+    def crashing(args):
+        n_calls["n"] += 1
+        if n_calls["n"] == 101:
+            raise KeyboardInterrupt                                       # abnormal termination
+        return rk.fit_one(args[0], args[1], args[2], generate_fn=_gen_s3, fit_fn=fit, validate_fn=lambda *a: None)
+    with pytest.raises(KeyboardInterrupt):
+        rk.execute(tmp_path / "wrong", p, dec, appr, allow_em=True, confirm=True, resume=False, table={}, mapper=crashing)
+    assert len(rk.load_records(tmp_path / "wrong", md.build_wrong_manifest())) == 100
+    ok = lambda args: rk.fit_one(args[0], args[1], args[2], generate_fn=_gen_s3, fit_fn=fit,  # noqa: E731
+                                 validate_fn=lambda *a: None)
+    assert rk.execute(tmp_path / "wrong", p, dec, appr, allow_em=True, confirm=True, resume=True,
+                      table={}, mapper=ok) == 1500
+    rows = rk.load_records(tmp_path / "wrong", md.build_wrong_manifest())
+    assert len(rows) == 1600 and len({r["fit_id"] for r in rows}) == 1600
+    events = (tmp_path / "wrong" / "run_events.jsonl").read_text(encoding="utf-8").splitlines()
+    assert [json.loads(e)["event"] for e in events] == ["start", "resume"]
+
+
+def test_resume_refuses_stop_rows_and_other_protocol(tmp_path, monkeypatch):
+    p, dec = _setup_execute(tmp_path, monkeypatch, s4_exact=True)
+    appr = tmp_path / "approval.json"
+    appr.write_text(json.dumps(_approval(dec, "REUSE")), encoding="utf-8")
+    stop_row = rk.fit_one(md.build_wrong_manifest()[0], None, None,
+                          generate_fn=lambda *a: (_ for _ in ()).throw(RuntimeError("DesignStop")))
+    _write_per_fit(tmp_path / "wrong", [stop_row])
+    with pytest.raises(SystemExit, match="STOP rows"):
+        rk.execute(tmp_path / "wrong", p, dec, appr, allow_em=True, confirm=True, resume=True, table={})
+    (tmp_path / "w2").mkdir()
+    (tmp_path / "w2" / "runinfo.json").write_text(json.dumps({"protocol_sha256": "0" * 64, "mode": "wrong_arms"}))
+    with pytest.raises(SystemExit, match="different protocol"):
+        rk.execute(tmp_path / "w2", p, dec, appr, allow_em=True, confirm=True, resume=True, table={})
+
+
+def test_execute_stops_if_fit_code_changed_since_decision(tmp_path, monkeypatch):
+    p, dec = _setup_execute(tmp_path, monkeypatch, s4_exact=True)
+    appr = tmp_path / "approval.json"
+    appr.write_text(json.dumps(_approval(dec, "REUSE")), encoding="utf-8")
+    monkeypatch.setattr(rk, "_head_blob_sha", lambda f: "0" * 64)
+    with pytest.raises(SystemExit, match="fit code changed"):
+        rk.execute(tmp_path / "wrong", p, dec, appr, allow_em=True, confirm=True, resume=False, table={})
+
+
+def test_reuse_check_requires_clean_tree_and_records_s3_stop(tmp_path, monkeypatch):
+    rk.freeze(tmp_path / "proto")
+    p = tmp_path / "proto" / "protocol.json"
+    monkeypatch.setattr(rk, "git_dirty", lambda: "?? expfam/src/experimental/new_helper.py")
+    with pytest.raises(SystemExit, match="untracked"):
+        rk.reuse_check(tmp_path / "rc", p, tmp_path / "wrong", True, True, True, **_reuse_mocks())
+    monkeypatch.setattr(rk, "git_dirty", lambda: "")
+    bad = _reuse_mocks()
+    bad["ref_rows"] = [dict(r, y_hash="0" * 16) for r in bad["ref_rows"]]
+    with pytest.raises(ru.ReuseStop):
+        rk.reuse_check(tmp_path / "rc2", p, tmp_path / "wrong", True, True, True, **bad)
+    stop = json.loads((tmp_path / "rc2" / "reuse_check_stop.json").read_text(encoding="utf-8"))
+    assert "S3 STOP" in stop["stop"] and stop["steps_completed"]["S1"]["status"] == "PASS"
+    assert not (tmp_path / "rc2" / "reuse_decision.json").exists()
+
+
+# ---------------------------------------------------------------------------- NPZ
+
+def _arrays():
+    return {"F": np.ones((2, 2)), "Z_last": np.zeros((3, 2))}
+
+
+def test_state_save_is_atomic_and_never_overwrites(tmp_path):
+    p = tmp_path / "a.npz"
+    sha = rk.save_state_atomic(p, _arrays())
+    assert sha == rk.sha256_file(p) and not list(tmp_path.glob("*.tmp-*"))
+    before = p.read_bytes()
+    with pytest.raises(rk.StateExists):
+        rk.save_state_atomic(p, {"F": np.zeros(1)})
+    assert p.read_bytes() == before                                        # untouched
+    np.load(p)                                                             # a valid NPZ
+
+
+def test_fit_one_records_failed_when_state_file_exists(tmp_path):
+    job = _job_w1()
+    (tmp_path / f"{job['fit_id']}.npz").write_bytes(b"orphan")
+    row = _run_one(lambda npar: _fake_result(3000.0, npar), job=job, state_dir=str(tmp_path))
+    assert row["status"] == "FAILED" and "StateExists" in row["failure_reason"] and row["state_file"] == ""
+    assert (tmp_path / f"{job['fit_id']}.npz").read_bytes() == b"orphan"
+
+
+@pytest.mark.parametrize("damage", ["tmp_leftover", "orphan", "corrupt", "missing"])
+def test_check_states_detects_interrupted_or_corrupt_npz(tmp_path, damage):
+    sd = tmp_path / "states"
+    sd.mkdir()
+    rows = [_run_one(lambda npar: _fake_result(3000.0, npar), job=j, state_dir=str(sd))
+            for j in md.build_wrong_manifest()[:3]]
+    rk.check_states(sd, rows)                                              # intact: passes
+    name = rows[1]["state_file"]
+    if damage == "tmp_leftover":
+        (sd / f"{name}.tmp-999").write_bytes(b"partial")
+    elif damage == "orphan":
+        (sd / "MK-W1-A-a-KT3-r9-k10-t1.npz").write_bytes(b"x")
+    elif damage == "corrupt":
+        b = (sd / name).read_bytes()
+        (sd / name).write_bytes(b[:-10] + b"0123456789")
+    else:
+        (sd / name).unlink()
+    with pytest.raises(SystemExit, match="STOP"):
+        rk.check_states(sd, rows)
+
+
+# ---------------------------------------------------------------------------- S1 closure
+
+def test_closure_handles_relative_dynamic_ambiguous_and_untracked():
+    head = {"p/a.py": "from .b import f\nimport c\n", "p/b.py": "", "p/c.py": "",
+            "q/c.py": "", "p/d.py": "import importlib\nm = importlib.import_module('x')\n"}
+    files, issues = ru.import_closure_detail(["p/a.py"], head.get, ["p", "q"])
+    assert files == ["p/a.py", "p/b.py", "p/c.py", "q/c.py"]               # relative + both candidates
+    kinds = {i["issue"] for i in issues}
+    assert {"RELATIVE_IMPORT", "AMBIGUOUS_MODULE"} <= kinds
+    _, issues = ru.import_closure_detail(["p/d.py"], head.get, ["p"])
+    assert any(i["issue"] == "DYNAMIC_IMPORT" for i in issues)
+    wt = dict(head, **{"p/e.py": ""})
+    _, issues = ru.import_closure_detail(["p/f.py"], {**head, "p/f.py": "import e\n"}.get, ["p"],
+                                         {**wt, "p/f.py": "import e\n"}.get)
+    assert any(i["issue"] == "UNTRACKED_DEPENDENCY" and i["detail"] == "p/e.py" for i in issues)
+    blob = {k: v.encode() for k, v in {"p/f.py": "import e\n"}.items()}
+    wtb = {**blob, "p/e.py": b""}
+    r = ru.s1_code({"p/f.py": ru.sha256_bytes(blob["p/f.py"])}, blob.get, blob.get, ["p"], read_worktree=wtb.get)
+    assert r["status"] == "FAIL"                                           # untracked dependency fails S1
+
+
+# ---------------------------------------------------------------------------- analysis source / partial
+
+def _analysis_setup(tmp_path, outcome_s4_exact, approve):
+    ok_p = tmp_path / "decision.json"
+    steps = _steps() if outcome_s4_exact else _steps(s4="FAIL")
+    kexp2 = tmp_path / "kexp2_per_fit.csv"
+    manifest = md.build_wrong_manifest()
+    with open(kexp2, "w", newline="", encoding="utf-8") as f:
+        w = __import__("csv").DictWriter(f, fieldnames=["fit_id", "status", "C_Q"], lineterminator="\n")
+        w.writeheader()
+        for kid in sorted({m["kexp2_fit_id"] for m in manifest}):
+            k = int(kid.split("-k")[1][:2])
+            w.writerow({"fit_id": kid, "status": "OK", "C_Q": repr(float((k - 3) ** 2))})
+    ref = dict(REF_FILES, kexp2_per_fit=rk.sha256_file(kexp2))
+    d = ru.build_decision(steps, "p", "h", reference_files=ref)
+    ru.write_decision(ok_p, d)
+    appr = tmp_path / "approval.json"
+    appr.write_text(json.dumps(_approval(ok_p, approve)), encoding="utf-8")
+    wrong_dir = tmp_path / "wrong"
+    _write_per_fit(wrong_dir, [_run_one(lambda npar: _fake_result(float((j["k"] - 3) ** 2), npar), job=j)
+                               for j in manifest])
+    return ok_p, appr, kexp2, wrong_dir
+
+
+def test_analysis_source_fixed_by_approval(tmp_path):
+    dec, appr, kexp2, wrong = _analysis_setup(tmp_path, True, "REUSE")
+    st = an.run_analysis(wrong, dec, appr, kexp2, tmp_path / "out")
+    assert st["analysis_status"] == "FINAL" and st["correct_source"] == "kexp2"
+    kexp2.write_text(kexp2.read_text(encoding="utf-8") + "\n", encoding="utf-8")       # a different file
+    with pytest.raises(an.AnalysisStop, match="differs from the file"):
+        an.run_analysis(wrong, dec, appr, kexp2, tmp_path / "out2")
+
+
+def test_analysis_refuses_kexp2_fits_under_rerun(tmp_path):
+    dec, appr, kexp2, wrong = _analysis_setup(tmp_path, False, "RERUN")
+    with pytest.raises(an.AnalysisStop):                                  # K-exp2 file is not a rerun record
+        an.run_analysis(wrong, dec, appr, kexp2, tmp_path / "out")
+
+
+def test_analysis_partial_and_stop_rows(tmp_path):
+    dec, appr, kexp2, wrong = _analysis_setup(tmp_path, True, "REUSE")
+    rows = rk.load_records(wrong, md.build_wrong_manifest())
+    _write_per_fit(wrong, rows[:-5])                                      # 5 fits never recorded
+    with pytest.raises(an.AnalysisStop, match="no record"):
+        an.run_analysis(wrong, dec, appr, kexp2, tmp_path / "out")
+    st = an.run_analysis(wrong, dec, appr, kexp2, tmp_path / "out_p", allow_partial=True)
+    assert st["analysis_status"] == "PARTIAL_DIAGNOSTIC" and st["n_fits_missing_wrong"] == 5
+    summ = list(__import__("csv").DictReader(open(tmp_path / "out_p" / "summary_by_arm.csv", encoding="utf-8")))
+    w4 = [r for r in summ if r["arm"] == "W4" and r["k_true"] == "7"][0]
+    assert w4["n_datasets"] == "10" and int(w4["n_incomplete"]) >= 1 and int(w4["n_fits_wrong_missing"]) == 5
+    assert w4["n_fits_wrong_failed"] == "0" and w4["n_datasets_correct_missing"] == "0"
+    rows[0] = dict(rows[0], status="STOP_GENERATOR")
+    _write_per_fit(wrong, rows)
+    with pytest.raises(an.AnalysisStop, match="STOP rows"):
+        an.run_analysis(wrong, dec, appr, kexp2, tmp_path / "out3")
+
+
+def test_summary_separates_missing_failed_and_side():
+    ms = _manifest_one_cell("W3", 3)
+    wrong = _rows(ms, lambda m: (m["k"] - 3) ** 2)
+    corr = _rows(ms, lambda m: (m["k"] - 3) ** 2, "kexp2_fit_id")
+    del wrong[ms[0]["fit_id"]]                                            # wrong side missing (rep 0)
+    corr[ms[25]["kexp2_fit_id"]]["status"] = "FAILED"                     # correct side failed (rep 1)
+    s = an.analyse(ms, wrong, corr)["summary"][0]
+    assert (s["n_incomplete"], s["n_datasets_wrong_missing"], s["n_datasets_correct_failed"]) == (2, 1, 1)
+    assert (s["n_datasets_wrong_failed"], s["n_datasets_correct_missing"]) == (0, 0)
+    assert s["n_unchanged"] + s["n_smaller"] + s["n_larger"] + s["n_incomplete"] == s["n_datasets"] == 10
+
+
+def test_resume_tolerates_only_untracked_files_of_its_own_output(tmp_path, monkeypatch):
+    out = rk.ROOT / "expfam" / "results" / "misspec_k_test_out_never_created"
+    monkeypatch.setattr(rk, "git_dirty", lambda: "?? expfam/results/misspec_k_test_out_never_created/per_fit.csv\n"
+                                                 "?? expfam/results/misspec_k_test_out_never_created/states/")
+    assert rk._dirty_outside(out) == []
+    assert rk._dirty_outside(None) != []                                  # a fresh start still needs a clean tree
+    monkeypatch.setattr(rk, "git_dirty", lambda: " M expfam/src/experimental/em_runner.py\n"
+                                                 "?? expfam/results/misspec_k_test_out_never_created/per_fit.csv")
+    assert rk._dirty_outside(out) == [" M expfam/src/experimental/em_runner.py"]
+    monkeypatch.setattr(rk, "git_dirty", lambda: "?? expfam/results/misspec_k_test_out_never_created_other/x.csv")
+    assert rk._dirty_outside(out) != []                                   # a sibling directory is not the output
+    assert not out.exists()
