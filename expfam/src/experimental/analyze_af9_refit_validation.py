@@ -349,7 +349,7 @@ def analyze(stage="main") -> int:
     for role_key, pred in (("A_oracle", lambda k: k.endswith("_A_oracle")),
                            ("B_support_only", lambda k: k.endswith("_B_support_only")),
                            ("C_hard_q(explore+refit)", lambda k: k.endswith("_C_hard_q")),
-                           ("D_fold_fit", lambda k: "_D_f" in k),
+                           ("D_fold_fit", lambda k: "_D_f" in k and "_D_final" not in k),
                            ("D_final", lambda k: k.endswith("_D_final"))):
         w = [fnum(r["wall_s"]) for r in fits if pred(r["fit_key"]) and r["status"] in ("OK", "FAILED")]
         rt.append(dict(fit_type=role_key, n=len(w), mean_wall_s=float(np.mean(w)) if w else float("nan"),

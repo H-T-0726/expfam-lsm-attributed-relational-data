@@ -2,7 +2,9 @@
 
 Written after the main analysis was inspected. Purely descriptive; it changes no primary or
 secondary result. Reads main/candidate_scores_validation.csv and main/family_selection.csv and writes
-main/exploratory/validation_score_distribution.csv and main/exploratory/validation_margin_vs_q_margin.csv.
+main/exploratory/validation_score_distribution.csv, validation_margin_vs_q_margin.csv,
+validation_gain_summary.csv and hardq_errors_on_support_only_state{,_summary}.csv.
+Note: the q01..min statistics are over fold-level per-entry MEANS, not over single entries.
 """
 from __future__ import annotations
 
@@ -55,6 +57,22 @@ def main() -> int:
         "iqr_val_gain_total": g2.val_gain_true_minus_other.apply(lambda v: float(v.quantile(.75) - v.quantile(.25))),
     }).reset_index()
     summ.to_csv(out / "validation_gain_summary.csv", index=False)
+    # Hard-Q wrong columns classified on the SUPPORT-ONLY state (audit W1): the hard_q-refit state already
+    # carries the wrong family as incumbent, so its classification cannot tell what triggered the error.
+    rq = pd.read_csv(SD / "rq1_column_summary.csv")
+    so = rq[rq.state == "support_only"].copy()
+    so["so_class"] = np.select(
+        [so.status != "OK", so.systematic_error.astype(str) == "True", so.mc_unstable.astype(str) == "True",
+         so.pooled_correct.astype(str) == "True"],
+        ["not_ok", "systematic_error", "mc_unstable", "stable_correct"], default="pooled_wrong_within_2se")
+    hq2 = fs[fs.method == "hard_q"][["cell", "regime", "column", "true_model", "correct", "n_changes"]]
+    lk = hq2.merge(so[["cell", "column", "so_class", "e5", "pooled_margin", "pooled_jk_se"]],
+                   on=["cell", "column"], how="left")
+    lk.to_csv(out / "hardq_errors_on_support_only_state.csv", index=False)
+    tab = (lk.groupby(["regime", "true_model", "correct", "so_class"]).size()
+           .rename("columns").reset_index())
+    tab.to_csv(out / "hardq_errors_on_support_only_state_summary.csv", index=False)
+    print(tab.to_string())
     print(dist.round(3).to_string())
     print(summ.round(3).to_string())
     return 0
