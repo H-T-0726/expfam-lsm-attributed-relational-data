@@ -8,6 +8,8 @@
 
 リンクはすべて固定 commit を指す（GitHub `H-T-0726/expfam-lsm-attributed-relational-data`）。
 
+> **版：r2（2026-11-30、設計レビュー後）。** r1 は commit `ecdeed2`。§3 の Q1・Q4、§4 の D1〜D6、§5 の R7 を改訂した。何をなぜ変えたかは [`design_review_r2_20261130.md`](design_review_r2_20261130.md) に記録している。
+
 ## 0. 調査した範囲と基準点
 
 | 項目 | 値 |
@@ -86,17 +88,17 @@
 **数式から言えること（DERIVED、§4 の D4・D5）**
 
 - 尤度が列ごとに因子分解されるので、C_Q で K を 1 つ増やす条件 $2\Delta\ell>n(1+\ln2\pi)+(d-K+1)\ln n$ の左辺は $2\Delta\ell_Y+\sum_l 2\Delta\ell_{X,l}$ になる。**「混ぜること」に対応する項は基準の中にない。** 構成の違いは、列ごとの改善の和と、全列で共有する Z の事後分布を通してだけ効く。
-- 3 つの family の期待 Fisher 情報は、どれも列ごとに $c_l f_l f_l^\top$ の形（rank 1）になる。したがって、**列ごとに分散 $\sigma_l^2=1/c_l$ を決めた Gaussian-X は、任意の混合構成と期待 Fisher 情報行列全体が一致する**（Exp B は trace だけの一致だった）。
+- 3 つの family の、z についての期待 Fisher 情報は、どれも列ごとに $c_l f_l f_l^\top$ の形（rank 1）になる。したがって、**列ごとに分散 $\sigma_l^2=1/c_l$ を決めた Gaussian-X は、任意の混合構成と、z についての期待 Fisher 情報行列が一致する**（Exp B は trace だけの一致だった）。ただし、ノードごとの情報・loading についての情報・尤度の形は一致しない（D4）。
 
-**結論**：PARTIAL。「混ぜること自体の効果」は、期待 Fisher 情報行列を一致させた Gaussian の対照を置けば、既存の対応設計（Z・F・Y 共有）の延長で統制できる。天井を避けるため、Bernoulli-Y・regime b・高めの K_TRUE・sparse-Y で行う必要がある → P0-1（[`priority_experiment_protocols.md`](priority_experiment_protocols.md) §1）。
+**結論**：PARTIAL。z についての期待 Fisher 情報行列を一致させた Gaussian の対照を置けば、「その情報行列の違いでは説明できない、混合 X に固有の差があるか」を、既存の対応設計（Z・F・Y 共有）の延長で調べられる。**「混ぜること自体の効果」を完全に分離できるわけではなく、「情報量だけで説明できる」という結論も出せない**（残る交絡は [P0-1 §1.12](priority_experiment_protocols.md#112-比較の公平性統制できる要因と残る交絡)）。天井を避けるため、Bernoulli-Y・regime b・高めの K_TRUE・sparse-Y で行う → P0-1。
 
 ### Q2：潜在次元 K を誤指定すると分布の自動選択は悪化するのか
 
 - FACT：AF1〜AF8 と PR #129 はすべて K=K_TRUE 固定（F6）。Phase 9D だけが K=1..5 のそれぞれで family を選んでいた（F2）。
-- DERIVED（D1）：{0,1} 列の Bernoulli vs Poisson は、どの Z・どの K でも Bernoulli が勝つ（列ごとの score を同じ Z サンプルで比べる場合）。したがって **この候補対では K の誤指定は選択に影響しない**。Phase 9D の 180/180 はこれと一致する（OBSERVED）。
+- DERIVED（D1、r2 で範囲を限定）：{0,1} 列の Bernoulli vs Poisson は、**同じ Z サンプルの上で列ごとの score を比べる場合**（9D・AF1 の方式）と、他のパラメータを共通にした正確な最大周辺尤度の場合には、どの K でも Bernoulli が選ばれる。この範囲では **K の誤指定は選択に影響しない**。Phase 9D の 180/180 はこれと一致する（OBSERVED）。family ごとに再推定した C_Q・C_Lap で選ぶ場合は保証されない（§4 D1 (d)）。
 - 非自明な候補対（Poisson vs CMP2、Poisson vs NB）では未検証。ただし、その選択基準自体が AF6 で確認されていない（Laplace vs Q が未達成）。
 - K の誤指定が Z の推定・予測に与える影響：A-REPRO の k_est=3,4,6（0.5 系列、KI-022 で公平性に問題）、held-out score の K 依存（7e/8b、CORA-SH1 K=3/6）があるだけで、体系的ではない。
-- **結論**：{0,1} の候補対は DONE（新しい実験は不要）。非自明な候補対は NOT_DONE だが、選択基準が確立していないため P2。
+- **結論**：{0,1} の候補対は、列ごとの score で選ぶ限り DONE（新しい実験は不要）。非自明な候補対は NOT_DONE だが、選択基準が確立していないため P2。
 
 ### Q3：分布族を誤指定すると K 選択は悪化するのか
 
@@ -114,8 +116,8 @@
 
 | 論点 | 判定 |
 |---|---|
-| 正規化定数（support と測度） | Gaussian の密度と Bernoulli/Poisson の確率質量は**別の測度**に関する量で、そのまま比べられない。support が違う候補をまたぐ比較は、共通の測度（例：Gaussian を区間で積分した離散化尤度）を定義しない限り **BLOCKED**。9D・PR #129 は support gate／support class で避けていた |
-| C_Q の family 間比較 | 厳密な事後分布での理想化では $C_Q\approx C_{\rm marg}+2H(\pi_f)$（#163）。**事後エントロピー $H(\pi_f)$ は family の情報量で系統的に変わる**ので、C_Q による family 比較は周辺尤度の比較に、情報量の多い family を有利にする項が加わる（DERIVED）。AF3 の「Q スコアは Z を作った分布に引き寄せられる」と整合する（INTERPRETATION） |
+| 正規化定数（support と測度） | Gaussian の密度と Bernoulli/Poisson の確率質量は**別の測度**に関する量で、そのまま比べられない。support が違う候補をまたぐ比較には、D3 の必要条件を満たす共通の観測モデルが要る。今の実装にはそれがない。9D・PR #129 は support gate／support class で避けていた |
+| C_Q の family 間比較（r2 で訂正） | 実装の C_Q は `scale_Z` で事前分布の項が定数になる。理想化（厳密な事後分布 π、尺度変換を無視）では $C_Q-c_K\approx C_{\rm marg}-2\,\mathrm{KL}(\pi_f\Vert p_Z)$（D2、#163 の $(C_Q-P_Z)^\ast$ と同じ）。**事後分布が事前分布から離れる（情報の多い）family ほど、周辺尤度とは別に有利になる**。r1 の「$+2H(\pi_f)$」は、事前分布の項がデータに依存する（尺度変換しない）場合の式で、実装には当てはまらない。どちらの式でも、family ごとに別の事後分布で評価した値を比べるので、周辺尤度の比較とは一致しない |
 | パラメータ数 | Gaussian-X の分散の数だけ p が変わる。family の離散探索（$2^{\#列}$ 通り）は罰則に入っていない |
 | K をまたぐ比較 | C_Q には K だけで決まる $nK(1+\ln2\pi)$ がある（`scale_Z`、命題 D）。family をまたいでも同じ K なら打ち消すが、(family, K) の同時探索では K 方向のコストの形を決める |
 | C_Lap | 原理的には周辺尤度の近似なので family 間で比べられるが、近似誤差の大きさ・向きは family と K で違いうる（未測定、T3）。AF6 で Q より良いとは示せなかった |
@@ -123,9 +125,12 @@
 
 **4 条件（A：Oracle+Oracle、B：Oracle+自動 K、C：自動 family+Oracle K、D：自動+自動）の設計について**
 
-- 候補対が {0,1} 列の Bernoulli/Poisson なら、D1 から C = A、D = B が解析的に決まる。実験しても新しい知見はない（NOT_NEEDED）。
-- 非自明な候補対では、family 選択の基準そのものが確認されていない（AF6 未達成）。この状態で A/B/C/D を実行すると、D の失敗が「同時選択の難しさ」なのか「family 基準の欠陥」なのか区別できない。
-- **結論：同時選択の本実験は BLOCKED。** 先に、(i) 比較する候補を同じ support・同じ測度の中に限るか離散化尤度を使うか、(ii) family 比較に C_Q・C_Lap・held-out 予測のどれを使うか、を決める必要がある（Human Gate H-7）。この決定は fit なしでできる。
+- 候補対が {0,1} 列の Bernoulli/Poisson で、family を**同じ Z サンプルの上の列ごとの score**（9D・AF1 の方式）で選ぶなら、D1 から C = A、D = B がほぼ決まる。実験しても新しい知見は少ない（NOT_NEEDED）。ただし、family ごとに再推定した C_Q で選ぶ場合は D1 の範囲外（D1 の (c)）。
+- 同じ support の非自明な候補対（Poisson vs CMP2、Poisson vs NB）では、family 選択の基準そのものが確認されていない（AF6 で主要評価項目が未達成）。この状態で A/B/C/D を実行すると、D の失敗が「同時選択の難しさ」なのか「family 基準の欠陥」なのか区別しにくい。
+- **結論（r2 で表現を修正）**：
+  - **support をまたぐ候補**（例：count 列で Gaussian と Poisson）の同時選択は、共通の観測モデル（D3）がない今の実装では **BLOCKED**。
+  - **同じ support の候補**の同時選択は、原理的には設計できる。ただし family の基準を先に決める必要があり、本実験は**前提条件の解決待ち**（DEFERRED、P2）とする。r1 の「同時選択の本実験は BLOCKED」は、この 2 つを区別していなかった。
+  - 先に決めること（H-7、fit なしでできる）：(i) 候補を同じ support に限るか、共通の観測モデルを定義するか、(ii) family の比較に、同じ Z の上の列ごとの score・C_Q・C_Lap・held-out 予測のどれを使うか。
 
 ### Q5：Y の分布と観測量は K 選択にどう影響するか
 
@@ -155,7 +160,7 @@
 | M1 | C_Q は Schwarz BIC ではない（Q ベースの ICL 型。KI-010） | 確定 | 名前を「C_Q」で統一。BIC の一致性の議論を当てはめない |
 | M2 | C_Lap は同時 mode でのラプラス近似で、誤差は未測定（T3）。θ̂ は C_Lap の停留点ではない（T4） | UNRESOLVED | C_Lap は副次指標にとどめる。INCOMPLETE は分母に残す |
 | M3 | K_TRUE と K* の違い。Gaussian-X の K_TRUE=9 は Anderson–Rubin の十分条件外。混合 X の識別可能性は未証明（T7） | UNRESOLVED | 「K_TRUE との一致」とだけ書く。P0-1 は K_TRUE=7（d=15 で Anderson–Rubin の十分条件 d ≥ 2K+1 の範囲内。ただし混合 X での識別可能性は別問題） |
-| M4 | family で Fisher 情報が違う | 一部（Exp B） | P0-1 で期待 Fisher 情報行列全体をそろえる対照を置く |
+| M4 | family で Fisher 情報が違う | 一部（Exp B） | P0-1 で z についての期待 Fisher 情報行列をそろえる対照を置く（loading の情報・ノードごとの情報は一致しない。D4） |
 | M5 | 多峰性・局所解（初期値の不一致、margin が小さい） | 観測あり | 2 初期値の平均を事前に決め、初期値ごとの選択と一致率を報告する |
 | M6 | MCEM の有限反復（10 反復）と MC 雑音 | 観測あり（#157） | 固定予算として明示。最後の Q の相対変化を記録するがゲートにしない |
 | M7 | 実装系列の違い（B・C・E・E-3） | 確定 | P0 はどちらも E 系列（prototype）。結果を fixed・旧 0.5 と同じ表にしない |
@@ -169,23 +174,62 @@
 
 以下は既存の式（RESEARCH_MASTER §6・§17、#163、13 章 §4）からの短い導出で、既存の数式を変更するものではない。新しい主張として使う前に研究者の確認が必要（Human Gate H-8）。
 
-**D1（{0,1} 列の Bernoulli vs Poisson は K と Z によらない）**
-同じ $\eta$ で $\log p_B(x\mid\eta)-\log p_P(x\mid\eta)=e^\eta-\log(1+e^\eta)>0$（$x\in\{0,1\}$、AF1 README §0）。列 $l$ の loading を family ごとに最適化した score を $S_B=\max_f\ell_B(f)$、$S_P=\max_f\ell_P(f)$ とすると、Poisson の最適解 $f_P^\ast$ で $S_B\ge\ell_B(f_P^\ast)>\ell_P(f_P^\ast)=S_P$。どの Z サンプル・どの K でも成り立つ。2 つの候補のパラメータ数は同じ（K 個の loading、分散なし）。
+r2 で D1〜D6 を見直した（[`design_review_r2_20261130.md`](design_review_r2_20261130.md) §2）。r1 の文面は commit `ecdeed2` に残っている。
 
-**D2（C_Q の family 間比較の偏り）**
-$Q_{\rm strict}\approx\mathbb E_\pi[\log p(X,Y,Z)]=\log p(X,Y)-H(\pi)$ なので $C_Q\approx-2\log p_f(X,Y)+2H(\pi_f)+p_f\ln n$（厳密な事後分布 $\pi$ での理想化。#163 の $C_Q^\ast\approx C_{\rm marg}+2H(\pi)$ と同じ）。family $f,f'$ の比較では $2[H(\pi_f)-H(\pi_{f'})]$ が周辺尤度の比較に加わる。
+**D1（{0,1} 列の Bernoulli vs Poisson）— 成り立つ範囲を限定した**
 
-**D3（測度）**
-Gaussian は Lebesgue 測度に関する密度、Bernoulli/Poisson は計数測度に関する確率質量なので、対数尤度の差は測度の取り方に依存する。support が違う候補を比べるには、共通の測度の上で定義した尤度（例：$\Pr(x-\tfrac12<X\le x+\tfrac12)$）が必要。
+- (a) 要素ごと：$x\in\{0,1\}$ では $\ln x!=0$ なので、どの $\eta$ でも $\ln p_B(x\mid\eta)-\ln p_P(x\mid\eta)=e^\eta-\ln(1+e^\eta)>0$（$\ln(1+u)<u$、$u>0$）。
+- (b) **Z を固定した列ごとの score**：同じ Z サンプル $\{Z^{(l)}\}$ の上で、同じ形 $\eta=f^\top z$（切片・分散パラメータなし）の loading を family ごとに最適化した $S_B=\sup_f\ell_B(f)$、$S_P=\sup_f\ell_P(f)$ について、どの $f$ でも $\ell_B(f)>\ell_P(f)$ だから $S_B\ge S_P$（Poisson の最大が達成されれば $S_B>S_P$）。K・Z・L によらない。9D・AF1 の score はこの形で、9D の 180/180 はこれと一致する。
+- (c) **他のパラメータを共通にした周辺尤度**：(a) から、どの Z でも $p_B(X\mid Z,F)>p_P(X\mid Z,F)$（{0,1} 列の積。他の列は同じ）。同じ $p(Z)p(Y\mid Z)$ で積分しても順序は保たれるので、どの θ でも $p_B(X,Y\mid\theta)>p_P(X,Y\mid\theta)$、最大化しても $\max_\theta$ の順序は同じ。パラメータ数も同じなので、正確な最大周辺尤度に基づく基準でも Bernoulli が選ばれる。
+- (d) **保証されないもの**：family ごとに MCEM で再推定し、それぞれ別の事後サンプルで評価した Q_strict・C_Q の比較（D2 の KL 項が入る）。C_Lap（family ごとに別の mode で評価する近似）。最適化が収束していない score（(b) の不等式は、Bernoulli 側の最適化が少なくとも $\ell_B(\hat f_P)$ に達したときだけ実際の値で成り立つ。9D には収束の WARNING があるが margin は 45〜58 と大きい）。切片・過分散などのパラメータを持つ候補、{0,1} 以外の値を含む列。
+- 結論：「K によらない」は (b)・(c) の範囲の主張で、「family ごとに再推定した C_Q でも K によらない」とは言えない。
 
-**D4（期待 Fisher 情報行列の一致）**
-canonical link で $\eta=f_l^\top z$、$z\sim N(0,I_K)$ のとき、列 $l$ の期待 Fisher 情報は $c_l f_lf_l^\top$。$c_l$ は Gaussian で $1/\sigma_l^2$、Bernoulli で $\mathbb E[\sigma(\eta)(1-\sigma(\eta))]$、Poisson で $\mathbb E[e^\eta]=e^{\lVert f_l\rVert^2/2}$（$\eta\sim N(0,\lVert f_l\rVert^2)$）。したがって列ごとに $\sigma_l^2=1/c_l$ とした Gaussian-X の期待情報 $\sum_l c_lf_lf_l^\top$ は、同じ F の任意の混合構成の期待情報と**行列として**一致する。一致しないのは、z ごとの局所的な情報の変動と尤度の形。
+**D2（C_Q による family 比較に加わる項）— 実装に合わせて訂正した**
 
-**D5（C_Q の加法性）**
-C_Q で K を 1 つ増やす条件（13 章 §4.2、`c035df7` で訂正済み）：$2\Delta\ell>n(1+\ln2\pi)+(d-K+1)\ln n$。尤度の因子分解から $\Delta\ell=\Delta\ell_Y+\sum_l\Delta\ell_{X,l}$。Gaussian 列の分散の数は K によらないので、構成によって p が変わっても選択には影響しない。
+任意の分布 $q(Z)$ について、次の恒等式が成り立つ（$\pi=p(Z\mid X,Y,\theta)$、$p_Z=N(0,I)$）。
 
-**D6（Y の観測量のスケーリング）**
-$\ell_Y$ は観測したペアについての和なので、観測率 ρ のとき $\Delta\ell_Y$ はおよそ ρ 倍になる（ペアの寄与が均一なら期待値で厳密、実際は Z の推定を通して非線形）。右辺のコストは ρ によらない。
+$$
+\mathbb E_q[\ln p(X,Y,Z)]=\ln p(X,Y)-H(q)-\mathrm{KL}(q\Vert\pi),\qquad
+\mathbb E_q[\ln p(X,Y\mid Z)]=\ln p(X,Y)+\mathrm{KL}(q\Vert p_Z)-\mathrm{KL}(q\Vert\pi)
+$$
+
+- 尺度変換をしない Q（事前分布の項がデータに依存する）なら、$q=\pi$ で $-2Q=-2\ln p(X,Y)+2H(\pi)$（r1 の式、#163 の $C_Q^\ast\approx C_{\rm marg}+2H$）。
+- **実装（V1・V2）**では、`scale_Z` で尺度をそろえたサンプル $\tilde Z$ を尤度にも事前分布にも使い、事前分布の項は定数 $c_K=nK(1+\ln2\pi)$ になる。$\tilde q\approx\pi$ と仮定すると
+  $$C_Q-c_K\approx-2\ln p_f(X,Y\mid\hat\theta_f)-2\,\mathrm{KL}(\pi_f\Vert p_Z)+p_f\ln n$$
+  （#163 の $(C_Q-P_Z)^\ast\approx C_{\rm marg}-2\mathrm{KL}(\pi\Vert p_Z)$ と同じ）。
+- 同じ K で family $f,f'$ を比べると、周辺尤度の差に $-2[\mathrm{KL}(\pi_f\Vert p_Z)-\mathrm{KL}(\pi_{f'}\Vert p_Z)]$ が加わる。**事後分布が事前分布から離れる（z についての情報が多い）family ほど有利になる。** 向きは r1 と同じだが、項は $+2H$ ではなく $-2\mathrm{KL}$。
+- 恒等式は厳密（DERIVED）。$\tilde q\approx\pi$（尺度変換と有限 MCEM の影響を無視する）は仮定で、その誤差（$\mathrm{KL}(q\Vert\pi)$、MC 誤差、尺度変換による歪み）は測っていない。
+
+**D3（測度）— 共通の観測モデルの必要条件を書いた**
+
+尤度に基づく基準で support の違う family を比べるには、次がすべて必要（必要条件。満たしても基準の一致性は別問題）。
+
+1. **同じ標本空間**：どの候補も、データを記録した空間（count なら $\mathbb Z_{\ge0}$、2 値なら {0,1}）の上の確率分布であること。$\mathbb R$ 上の Gaussian 密度は $\mathbb Z_{\ge0}$ 上の分布ではない。
+2. **同じ支配測度**：尤度が同じ測度（記録した support の上の計数測度など）に関する密度であること。そうでないと、データの単位を変えるだけで（Gaussian 密度には Jacobian が掛かり、確率質量には掛からない）対数尤度の差が変わる。
+3. **その空間の上での正規化**：例えば区間で積分した Gaussian $\Pr(x-\tfrac12<X\le x+\tfrac12)$ を、support の外の確率の扱い（切り捨てて再正規化する、端に寄せる）も含めて定義すること。
+4. **同じデータ**：中心化・log 変換などの前処理を family ごとに変えると、尤度は別のデータについての量になる。変換した場合は Jacobian または離散の対応を含める。
+5. **パラメータの数え方**：追加したパラメータ（区間の幅、切片、過分散）を罰則に入れること。
+
+今の実装はこれを満たす共通の観測モデルを持たないので、support をまたぐ比較は BLOCKED。同じ support の候補（{0,1} 上の Bernoulli/Poisson、$\mathbb Z_{\ge0}$ 上の Poisson/NB/CMP）は 1・2・3 を満たす。
+
+**D4（z についての期待 Fisher 情報行列の一致）— 独立に検証し、範囲を明記した**
+
+- ノード i の X 行から得る z の情報は、canonical link では $x$ によらず $I_i(z)=\sum_l A_l''(f_l^\top z)\,f_lf_l^\top/\phi_l$。$z\sim N(0,I_K)$ では $f_l^\top z\sim N(0,s_l^2)$（$s_l^2=\lVert f_l\rVert^2$）なので $\mathbb E[I_i(z)]=\sum_l c_lf_lf_l^\top$。$c_l$ は Gaussian で $1/\sigma_l^2$、Bernoulli で $\mathbb E[\sigma(\eta)(1-\sigma(\eta))]$、Poisson で $e^{s_l^2/2}$。
+- 数値検証（V8、乱数なし）：Bernoulli の $c$ は Gauss–Hermite 200 点と適応積分、Poisson は解析式と有限区間の適応積分で、$s^2\in\{0.3,0.5,1,2\}$ の差は最大 $1.3\times10^{-15}$。
+- 一致**しない**もの：
+  - ノードごとの情報 $I_i(z)$ の z による変動（Gaussian は一定、Poisson は $e^\eta$ で大きく変わる）。E-step の精度行列はこの局所的な値を使う。
+  - **loading F についての情報** $\mathbb E[A''(f^\top z)zz^\top]/\phi$。f 方向と直交方向の比は Gaussian 1、Poisson $1+s^2$（解析式 $e^{s^2/2}(I+ff^\top)$）、Bernoulli 1 未満（$s^2=0.5$ で 0.81、$s^2=1$ で 0.70）。
+  - 尤度の形（裾・歪み）と、K−1 と K のモデルの大域的な当てはまりの差（$2\Delta\ell$ は局所的な情報だけでは決まらない）。
+
+**D5（C_Q の加法性）— 意味を限定した**
+
+C_Q で K を 1 つ増やす条件 $2\Delta\ell>n(1+\ln2\pi)+(d-K+1)\ln n$（13 章 §4.2）と、尤度の因子分解 $\Delta\ell=\Delta\ell_Y+\sum_l\Delta\ell_{X,l}$ は、**与えられた fit の状態の上での**分解である。各列の改善は、全列で共有する Z の事後分布と θ̂ を通して他の列に依存するので、「構成の効果は列ごとの効果の和になる」という意味ではない。Gaussian 列の分散の数は K によらないので、G と選択には影響しない。
+
+**D6（Y の観測率）— コードで依存関係を確認した**
+
+- strict Q の Y の項は、学習 mask の上三角のペア $O$ だけの和（V3）。Poisson・Gaussian の Y の正規化の補正も $O$ の上だけ。X の項は全ノード・全列。事前分布の項は定数 $c_K$。罰則 $p_K\ln n$ の $n$ はノード数で ρ によらない（V4）。
+- したがって ρ を変えると、C_Q の中で変わるのは Y の項のペア数と、それを通した事後分布・θ̂ だけ。Y の改善 $\Delta\ell_Y$ はおよそ ρ 倍になる（ペアの寄与が均一なら期待値で厳密、実際は Z の推定を通して非線形）。固定コストは変わらない。
+- C_Q の絶対値は ρ が違うと比べられない。比べるのは、同じ ρ の中の K 間・構成間の差だけ。
 
 ## 5. 実装前に解決すべき問題（P0 共通）
 
@@ -197,7 +241,7 @@ $\ell_Y$ は観測したペアについての和なので、観測率 ρ のと�
 | R4 | 期待 Fisher 情報を一致させる関数（Gauss–Hermite の 1 次元積分）と、独立な経路（数値積分）での照合 | 新規実装 | 生成前に決定論的に計算でき、データを見ない |
 | R5 | Z・F・Y を共有し X だけを変える生成関数（Exp B の方式の拡張） | 新規実装 | 既存生成器は変更しない |
 | R6 | K-exp2 データの再生成と `x_hash`・`y_hash` の一致（P0-2） | 再現確認 | 生成だけで確認できる（fit なし）。ただし生成も本作業では禁止なので、承認後に行う |
-| R7 | K-exp2 の正しい family の fit を再利用してよいか（コードの差分がないこと、少数 fit のビット一致） | 再現確認 | `d4e5eb9` と実行時の head の該当ファイルの差分、fit 2〜4 回の再現 |
+| R7 | K-exp2 の正しい family の fit を再利用してよいか | 再現確認 | r2：事前に決めた S1〜S4 の手順（[P0-2 §2.8](priority_experiment_protocols.md#28-正の-arm-を再利用するための事前の判定手順)）。`code_sha256` にない import 先も照合し、6 fit のビット一致で判定する |
 | R8 | 解析スクリプトを本実験の前に commit し、偽データだけで test する | 手順 | K-exp2・Exp A/B と同じ |
 
 ## 6. 次に人間が判断すること
