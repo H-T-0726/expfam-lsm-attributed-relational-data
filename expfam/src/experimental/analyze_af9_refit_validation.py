@@ -490,7 +490,7 @@ def figures(stage="main") -> int:
     ax.set_title("AF3：同じ Q スコアでも「どの分布を仮定して作った Z か」で選択が変わる\n"
                  "（AF2 の 20 データ、各族 60 列、出典 AF3 full/analysis/arm_summary.csv @f71c04d）",
                  fontsize=9, loc="left")
-    ax.legend(frameon=False, fontsize=8, loc="lower left")
+    ax.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(1.0, 1.0))
     _grid(ax)
     fig.tight_layout()
     fig.savefig(out / "fig1_af3_problem.png")
@@ -519,7 +519,7 @@ def figures(stage="main") -> int:
         ax.set_ylim(0, 1.18)
         _grid(ax)
     axes[0].set_ylabel("count 列の選択正解率（データ平均）")
-    axes[0].legend(frameon=False, fontsize=8, loc="lower left")
+    axes[1].legend(frameon=False, fontsize=8, loc="upper right", ncol=2)
     fig.suptitle(f"AF9：方法別・真の分布別の選択正解率（{stage}、統計単位 = データセット、各族 3 列/データ、"
                  f"95% bootstrap CI、FAILED は不正解扱い、EM 失敗 {summ['em_failed']}/{summ['em_runs']}）\n"
                  f"出典 {stage}/accuracy_by_family.csv", fontsize=8.5, x=0.01, ha="left")
