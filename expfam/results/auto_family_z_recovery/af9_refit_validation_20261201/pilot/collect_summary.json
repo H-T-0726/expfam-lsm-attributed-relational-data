@@ -1,0 +1,17 @@
+{
+  "stage": "pilot",
+  "expected_cells": 6,
+  "completed_cells": 6,
+  "missing_cells": [],
+  "em_runs": 146,
+  "em_failed": 0,
+  "em_reused": 4,
+  "predictive_failures": 0,
+  "rq1_failures": 0,
+  "mode_status_counts": {
+    "OK": 146
+  },
+  "cell_wall_s_total": 5596.4,
+  "cell_wall_s_max": 954.0,
+  "complete": true
+}
