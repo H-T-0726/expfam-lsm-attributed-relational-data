@@ -1,0 +1,101 @@
+{
+ "experiment": "AF9 main",
+ "protocol_sha256": [
+  "b8a75d0d95cdb6acade4ce40f3e86e5ea19321610d0e08743849fdd08c686d81"
+ ],
+ "git_head": [
+  "be93787a0222447da0085da59ba1fb48b56a4658"
+ ],
+ "git_branch": [
+  "experiment/af9-candidate-refit-validation-20261201"
+ ],
+ "tracked_dirty_any": false,
+ "started_utc_min": "2026-11-30T15:52:23.552139+00:00",
+ "finished_utc_max": "2026-11-30T19:24:06.331096+00:00",
+ "python": [
+  "3.13.14"
+ ],
+ "numpy": [
+  "2.3.5"
+ ],
+ "scipy": [
+  "1.16.3"
+ ],
+ "platform": [
+  "Windows-11-10.0.26300-SP0"
+ ],
+ "omp_num_threads": [
+  "2"
+ ],
+ "requirements_sha256": [
+  "1b773ed97fd6a53fdd19de18477edcbb045764a47c9f1fe67ed8f83d5712d5fa"
+ ],
+ "shards": [
+  {
+   "shard": "0/6",
+   "n_cells": 14
+  },
+  {
+   "shard": "1/6",
+   "n_cells": 14
+  },
+  {
+   "shard": "2/6",
+   "n_cells": 13
+  },
+  {
+   "shard": "3/6",
+   "n_cells": 13
+  },
+  {
+   "shard": "4/6",
+   "n_cells": 13
+  },
+  {
+   "shard": "5/6",
+   "n_cells": 13
+  }
+ ],
+ "collect_summary": {
+  "stage": "main",
+  "expected_cells": 80,
+  "completed_cells": 80,
+  "missing_cells": [],
+  "em_runs": 1962,
+  "em_failed": 0,
+  "em_reused": 38,
+  "predictive_failures": 2,
+  "rq1_failures": 0,
+  "mode_status_counts": {
+   "HESSIAN_NOT_PD": 1,
+   "NOT_STATIONARY": 1,
+   "OK": 1960
+  },
+  "cell_wall_s_total": 72674.2,
+  "cell_wall_s_max": 1004.6,
+  "complete": true
+ },
+ "csv_sha256": {
+  "accuracy_by_family.csv": "a9a38a3fbf3d80621f6d1ae5cc83a957b5766c5bb8e6894b716af507ab82672b",
+  "candidate_scores.csv": "8f611017598d3ad7c2eefaf34b06a56edb7a79d9b5b6884c1bb4e045ebab4efd",
+  "candidate_scores_validation.csv": "42296a69f44b5699b47a545686b51211d2b0d183c5d0eea4f9fbb97807d45d67",
+  "cells.csv": "1b7bedf67e2cdfee19ecca236113c52b9cb77dcc937d0db4d966fdb790c40927",
+  "corrections_side_effects.csv": "f0a7fb42bed6ad1721f0d1d48da053e7ef51192bf123e8f22c0bb8f2f47686a8",
+  "failure_registry.csv": "b6922cbf1acc3cf1d09ea7f22ebf9706c7ac1daf6270f94cb123e5db47d9e8ed",
+  "failure_summary.csv": "fe952d242245efb330f3f5cddfd14495186010bf23244e0634c6b83088ed2250",
+  "family_selection.csv": "9e704b4b679da63758533ed9a17b6ff945a6bf10b957708782d5538d34d4db82",
+  "final_models.csv": "881d3ac42c46b0bbc8c3c9aa0394a85d8d1a7476c5af88260a54937fc42840d7",
+  "fit_results.csv": "ab269ebc66b66aa7b65113de498d3729b6a49660a68c8b8839c96cdce460d815",
+  "heldout_prediction.csv": "cbccb1d68a01bbb59a3df83ee04ba0e31501162f62084f6290fe491c74539bd8",
+  "heldout_x_by_column.csv": "5ad4b019a15c475a61f89e667582884918d4c8cdd55fe8949b627dfecc7754f5",
+  "rq1_column_summary.csv": "671a071a6c1838a4950168355bfda42cd4fa48075baf3f8713a8402a8951b85a",
+  "rq1_hardq_error_linkage.csv": "fffac982ee0f7444d5499c43db9067aa758694c60951aef0eda4a6a3652d8115",
+  "rq1_hardq_error_linkage_summary.csv": "4e03c314e6011132feee0f18df88c529eb90445a75b423ae21fe0d325bbd1c54",
+  "rq1_mc_replicates.csv": "1efc08d8c8f964151bb719882aa0d345e7570ec919275a0dd317aa5c16956335",
+  "rq1_summary.csv": "9347c9abb407603a3978643ff2c8d89534a78db65259e0a4952888a823a4b55c",
+  "runtime_summary.csv": "ffa6af26560465b7f183713ea63d4d49206e0aa99173e8b0f67d021835525736",
+  "statistical_analysis.csv": "9444c498267e3a6bca7152e61aaddde25ec3909f059425b92fd8e66e716030d8",
+  "z_recovery.csv": "ab9de4736a91bfa0956ab7c9c4598310a1803307eaf8cb9c7e6fc7829c499f24"
+ },
+ "state_root_outside_repo": "D:/tento/kennkyu_artifacts/af9_refit_validation_20261201"
+}

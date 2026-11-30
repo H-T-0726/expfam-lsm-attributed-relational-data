@@ -1,0 +1,9 @@
+regime,true_family,hard_q_decision,columns,n_systematic_error,n_mc_unstable_pooled_correct,n_stable_correct,n_pooled_wrong_within_2SE
+dense,poisson,wrong,5,5,,,
+dense,poisson,correct,115,,8,107,
+dense,cmp_nu2p0,wrong,10,9,,,1
+dense,cmp_nu2p0,correct,110,,2,108,
+sparse,poisson,wrong,9,9,,,
+sparse,poisson,correct,111,,5,106,
+sparse,cmp_nu2p0,wrong,41,39,1,,1
+sparse,cmp_nu2p0,correct,79,,1,78,

@@ -1,0 +1,19 @@
+{
+  "stage": "main",
+  "expected_cells": 80,
+  "completed_cells": 80,
+  "missing_cells": [],
+  "em_runs": 1962,
+  "em_failed": 0,
+  "em_reused": 38,
+  "predictive_failures": 2,
+  "rq1_failures": 0,
+  "mode_status_counts": {
+    "HESSIAN_NOT_PD": 1,
+    "NOT_STATIONARY": 1,
+    "OK": 1960
+  },
+  "cell_wall_s_total": 72674.2,
+  "cell_wall_s_max": 1004.6,
+  "complete": true
+}

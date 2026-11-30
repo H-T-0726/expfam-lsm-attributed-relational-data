@@ -1,0 +1,13 @@
+regime,new,reference,true_family,corrections,side_effects,both_correct,both_wrong,net
+dense,refit_val,hard_q,poisson,2,4,111,3,-2
+dense,refit_val,hard_q,cmp_nu2p0,2,14,96,8,-12
+dense,refit_val,support_only,poisson,0,7,113,0,-7
+dense,refit_val,support_only,cmp_nu2p0,98,0,0,22,98
+dense,hard_q,support_only,poisson,0,5,115,0,-5
+dense,hard_q,support_only,cmp_nu2p0,110,0,0,10,110
+sparse,refit_val,hard_q,poisson,4,21,90,5,-17
+sparse,refit_val,hard_q,cmp_nu2p0,11,25,54,30,-14
+sparse,refit_val,support_only,poisson,0,26,94,0,-26
+sparse,refit_val,support_only,cmp_nu2p0,65,0,0,55,65
+sparse,hard_q,support_only,poisson,0,9,111,0,-9
+sparse,hard_q,support_only,cmp_nu2p0,79,0,0,41,79

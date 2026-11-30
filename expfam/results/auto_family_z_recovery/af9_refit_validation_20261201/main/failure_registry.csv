@@ -1,0 +1,17 @@
+stage,cell,replicate,r,regime,data_seed,model_seed,fit_key,stage_of_failure,role,error,traceback_tail
+main,rep12_sparse,rep12,11,sparse,3120012,3121011,rep12_sparse_D_f1_c8,predictive:validation,D_fold,FloatingPointError: predictive needs a PD Hessian (status NOT_STATIONARY),"Traceback (most recent call last):
+  File ""D:\tento\kennkyu-af9\expfam\src\experimental\run_af9_refit_validation.py"", line 441, in predict
+    out = ax.heldout_predictive(res[""model""], self.ds.X, res[""mode""], entries,
+                                pred_eps(self.r, self.regime, split))
+  File ""D:\tento\kennkyu-af9\expfam\src\experimental\af9_xmask.py"", line 486, in heldout_predictive
+    raise FloatingPointError(f""predictive needs a PD Hessian (status {mode['status']})"")
+FloatingPointError: predictive needs a PD Hessian (status NOT_STATIONARY)
+"
+main,rep20_sparse,rep20,19,sparse,3120020,3121019,rep20_sparse_D_f0_base,predictive:validation,D_fold,FloatingPointError: predictive needs a PD Hessian (status HESSIAN_NOT_PD),"Traceback (most recent call last):
+  File ""D:\tento\kennkyu-af9\expfam\src\experimental\run_af9_refit_validation.py"", line 441, in predict
+    out = ax.heldout_predictive(res[""model""], self.ds.X, res[""mode""], entries,
+                                pred_eps(self.r, self.regime, split))
+  File ""D:\tento\kennkyu-af9\expfam\src\experimental\af9_xmask.py"", line 486, in heldout_predictive
+    raise FloatingPointError(f""predictive needs a PD Hessian (status {mode['status']})"")
+FloatingPointError: predictive needs a PD Hessian (status HESSIAN_NOT_PD)
+"

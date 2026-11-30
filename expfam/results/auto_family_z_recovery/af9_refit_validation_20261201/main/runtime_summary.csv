@@ -1,0 +1,8 @@
+fit_type,n,mean_wall_s,total_wall_s
+A_oracle,80,30.114875,2409.19
+B_support_only,80,16.898374999999998,1351.87
+C_hard_q(explore+refit),80,56.684124999999995,4534.73
+D_fold_fit,1680,26.692315476190473,44843.09
+D_final,42,29.18642857142857,1225.83
+per cell (all of A-D + modes + predictive + RQ1),80,908.4275,72674.2
+"EM runs per dataset-regime: C=2, D=22 (21 fold + final)",22,,

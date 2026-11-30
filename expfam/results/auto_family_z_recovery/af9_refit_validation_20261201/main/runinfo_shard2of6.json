@@ -1,0 +1,71 @@
+{
+  "stage": "main",
+  "shard": "2/6",
+  "started_utc": "2026-11-30T15:52:23.564462+00:00",
+  "protocol_sha256": "b8a75d0d95cdb6acade4ce40f3e86e5ea19321610d0e08743849fdd08c686d81",
+  "git_head": "be93787a0222447da0085da59ba1fb48b56a4658",
+  "git_branch": "experiment/af9-candidate-refit-validation-20261201",
+  "tracked_dirty": false,
+  "python": "3.13.14",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "sklearn": "1.8.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "omp_num_threads": "2",
+  "requirements_sha256": "1b773ed97fd6a53fdd19de18477edcbb045764a47c9f1fe67ed8f83d5712d5fa",
+  "cells": [
+    {
+      "cell": "rep02_dense",
+      "wall_s": 919.9
+    },
+    {
+      "cell": "rep05_dense",
+      "wall_s": 908.8
+    },
+    {
+      "cell": "rep08_dense",
+      "wall_s": 867.6
+    },
+    {
+      "cell": "rep11_dense",
+      "wall_s": 897.2
+    },
+    {
+      "cell": "rep14_dense",
+      "wall_s": 848.6
+    },
+    {
+      "cell": "rep17_dense",
+      "wall_s": 949.5
+    },
+    {
+      "cell": "rep20_dense",
+      "wall_s": 980.4
+    },
+    {
+      "cell": "rep23_dense",
+      "wall_s": 942.0
+    },
+    {
+      "cell": "rep26_dense",
+      "wall_s": 912.5
+    },
+    {
+      "cell": "rep29_dense",
+      "wall_s": 932.6
+    },
+    {
+      "cell": "rep32_dense",
+      "wall_s": 922.3
+    },
+    {
+      "cell": "rep35_dense",
+      "wall_s": 893.6
+    },
+    {
+      "cell": "rep38_dense",
+      "wall_s": 847.5
+    }
+  ],
+  "finished_utc": "2026-11-30T19:09:27.893213+00:00"
+}
