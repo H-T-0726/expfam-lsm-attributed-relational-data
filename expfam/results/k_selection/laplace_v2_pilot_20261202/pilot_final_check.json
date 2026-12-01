@@ -1,0 +1,57 @@
+{
+ "n_states": 100,
+ "n_starts": 200,
+ "n_ok_starts": 200,
+ "certificate_max_both_starts": 8.305505616590381e-08,
+ "certificate_max_Z_last_only": 6.574737199116498e-08,
+ "different_mode_vs_v1": [
+  "B-a-KT3-r3-k10-t1",
+  "O-a-KT1-r4-k09-t1",
+  "O-b-KT1-r4-k08-t0"
+ ],
+ "v1_fail_recovered": [
+  [
+   "B-b-KT5-r5-k09-t1",
+   "NOT_STATIONARY",
+   "OK"
+  ]
+ ],
+ "manifest_equals_dry_run": true,
+ "results_set_equals_manifest": true,
+ "manifest_sha256": "3bda6117ba93bd6bc32006852c8d9fc2ce461f5f9fe772e97470a5d31a2673b3",
+ "gates": {
+  "R": true,
+  "G1": true,
+  "G3": true,
+  "V": true,
+  "T": true,
+  "NPZ": true,
+  "DATA": true
+ },
+ "git_head_at_run": "8ada8e0af281c2216a0f44a48edf57e25461b5ef",
+ "settings_at_run": {
+  "eps_decrement": 1e-16,
+  "eps_floor": 1e-10,
+  "grad_inf_cap": 1e-05,
+  "cert_tol": 1e-06,
+  "max_iter": 1000,
+  "time_limit_s": 600.0,
+  "delta0_per_coord": null,
+  "weak_curvature": 0.1,
+  "nonquadratic_tol": 0.25,
+  "mode_rms_tol": 0.0001,
+  "mode_phi_tol": 1e-06,
+  "v1_grad_tol": 1e-08
+ },
+ "aborted_attempt1_kept": true,
+ "resource_projection_main": {
+  "pilot_mean_v1_s": 1.3387446719990113,
+  "pilot_mean_v2_s_two_starts": 10.125118446004343,
+  "unique_states_main": 7200,
+  "projected_cpu_h": 22.92772623600671,
+  "projected_wall_h_6_workers": 3.8212877060011183,
+  "max_state_seconds_v1_plus_v2": 88.0560528000351,
+  "peak_traced_MB_per_worker": 103.75898361206055,
+  "note": "pilot sample is K-stratified, so the per-state mean approximates the main mix"
+ }
+}

@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT_NOT_FROZEN (r2, 2026-12-02)",
+  "status": "DRAFT_NOT_FROZEN (r3, 2026-12-02)",
   "title": "Laplace evaluator v2: re-evaluation of saved K-exp2 / mixed-X states",
   "nature": "EXPLORATORY post-hoc re-evaluation planned after v1 results were seen; no MCEM",
   "lineage": "E (prototype); not manuscript evidence",
@@ -14,7 +14,15 @@
     "total_states": 7800,
     "datasets": 390,
     "datasets_unique_excluding_ab_KT3_duplicates": 360,
-    "excluded": "series C (Gaussian Y)"
+    "excluded": "series C (Gaussian Y)",
+    "unique_states": 7200,
+    "duplicates": "600 groups: main10 K_TRUE=3 regime a/b, same series/rep/K/init; evaluated once, mapped to both rows",
+    "sha_sources": {
+      "main10": "clap_comparison/protocol/manifest.csv + main/states_sha256_manifest.csv (NOT main/per_fit.csv 16-hex prefix)",
+      "conv40": "clap_comparison/protocol/manifest.csv + convergence_sensitivity/run/states_sha256_manifest.csv",
+      "mixB": "mixedx_highk_20261126/run/per_fit.csv + states_sha256_manifest.csv",
+      "mixA": "mixedx_regime_a_20261201/run/per_fit.csv + states_sha256_manifest.csv"
+    }
   },
   "quantity": {
     "Phi": "laplace_k_criterion.complete_log_density (v1, unchanged)",
@@ -34,7 +42,7 @@
     "Delta0": 1.0,
     "Delta_max": "10*sqrt(nK)",
     "max_iter": 1000,
-    "time_limit_s": "TBD from pilot (proposal 600)",
+    "time_limit_s": 600,
     "precision_path": "if predicted gain < 100*eps*|Phi|: accept iff H PD, delta^2(trial) <= delta^2, Phi drop <= 100*eps*|Phi|"
   },
   "convergence_ok": {
@@ -61,7 +69,15 @@
       "log-sum-exp over distinct modes (diagnostic)"
     ],
     "distinct_mode_rule": "rms(dZ) > 1e-4 or |dPhi| > 1e-6",
-    "caveat": "local Laplace value of the Phi-maximal mode does not represent the whole integral under multimodality"
+    "caveat": "local Laplace value of the Phi-maximal mode does not represent the whole integral under multimodality",
+    "mode_identity_rule": "same mode iff rms(dZ) <= 1e-4 AND |dPhi| <= 1e-6 (numerical classification, not a proof)",
+    "relation_classes": [
+      "SAME",
+      "DIFFERENT",
+      "ONE_OK",
+      "NONE_OK"
+    ],
+    "rank_disagree": "defined only for DIFFERENT (mode-level); start-label comparisons within one mode are not analysed"
   },
   "status_codes": [
     "OK",
@@ -84,7 +100,8 @@
   "primary_endpoints": {
     "P1": "selection (exact/under/over/INCOMPLETE) on the 56 (unique 48) v1-INCOMPLETE datasets",
     "P2": "number of over-selections on the 35 (unique 29) datasets with negative-curvature failures",
-    "note": "post-hoc 35/35 restricted selection is NOT added to any count [D-5]"
+    "note": "post-hoc 35/35 restricted selection is NOT added to any count [D-5]",
+    "primary_question": "number of datasets where v2 outcome is over and v1 outcome is not over (all and unique); F56/F35 breakdown and v1->v2 transitions"
   },
   "gates": {
     "G1": "v1-OK and same mode (rms dZ <= 1e-6, Z_last start) => |dC| <= max(1e-6, 2*v1_certificate), else STOP",
@@ -110,11 +127,16 @@
     "output_dir": "expfam/results/k_selection/laplace_v2_reeval_<date>/",
     "registry": "append one row after results only"
   },
-  "revision": "r2: researcher decisions D-1..D-7 applied; thresholds from synthetic technical checks; G1 tolerance tied to v1 certificate",
+  "revision": "r3: mode-level comparison and numerical mode-identity rule; evaluation-target limits; 7,200 unique states (600 permitted a/b duplicates evaluated once); selection/focus/duplicate definitions; main runner, analysis, independent audit; resources from pilot. No change to thresholds, starts, algorithm or mode selection.",
   "implementation": {
     "optimizer": "expfam/src/experimental/trust_region_mode.py",
     "evaluator": "expfam/src/experimental/laplace_k_criterion_v2.py",
-    "tests": "tools/research_audit/test_laplace_v2.py (23 tests)"
+    "tests": "tools/research_audit/test_laplace_v2.py (23 tests)",
+    "main_core": "tools/research_audit/laplace_v2_main_core.py",
+    "main_runner": "tools/research_audit/run_laplace_v2_main.py",
+    "analysis": "tools/research_audit/analyze_laplace_v2_main.py",
+    "independent_audit": "tools/research_audit/audit_laplace_v2_main_independent.py",
+    "fake_tests": "tools/research_audit/test_laplace_v2_main.py (16 tests)"
   },
   "v1_file_sha256": {
     "expfam/src/experimental/laplace_k_criterion.py": "d96009f97704262dfd390236eb4a026b5546156016a04229471161654d07fcf9",
@@ -129,5 +151,65 @@
     "D-5": "applied",
     "D-6": "series C excluded",
     "D-7": "v1 official, v2 reported alongside"
-  }
+  },
+  "limits": [
+    "single-mode Laplace around the Phi-maximal local maximum found from two starts",
+    "no global-maximum guarantee",
+    "not an accurate approximation of the full marginal likelihood under multimodality",
+    "conditional on the start set and algorithm settings",
+    "Laplace approximation error itself is not reduced"
+  ],
+  "selection": {
+    "unit": "dataset (source, dataset_id), 10 K x 2 inits",
+    "aggregate": "unweighted mean over the two inits per K",
+    "argmin_ties": "within 1e-9 -> smaller K",
+    "incomplete": "C_Lap v1/v2: any of 20 not OK -> INCOMPLETE; no imputation, no restricted selection",
+    "outcomes": [
+      "exact",
+      "under",
+      "over",
+      "INCOMPLETE"
+    ],
+    "aggregations": [
+      "condition-wise (390 datasets)",
+      "unique (360 datasets by the set of 20 state sha256)"
+    ]
+  },
+  "resources": {
+    "workers": 6,
+    "blas_threads": 1,
+    "time_limit_s_per_start": 600,
+    "max_iter": 1000,
+    "mem_stop_mb": 1500,
+    "projected_cpu_h": 22.9,
+    "projected_wall_h_6_workers": 3.8,
+    "source": "expfam/results/k_selection/laplace_v2_pilot_20261202/pilot_final_check.json"
+  },
+  "run_gates": {
+    "per_result_stop": [
+      "NPZ sha256",
+      "data hash",
+      "R v1 recomputation bitwise",
+      "G1"
+    ],
+    "end": [
+      "T ERROR <= 1%",
+      "G3 first 20 unique states bitwise"
+    ],
+    "resource_stop": "available memory < 1500 MB twice -> STOPPED (partial, not success)",
+    "refuse_to_start": [
+      "protocol not FROZEN",
+      "preflight not PASS or different git head",
+      "dirty working tree",
+      "v1 code changed",
+      "output dir exists without --resume"
+    ]
+  },
+  "freeze_procedure": [
+    "researcher approval of r3",
+    "set status FROZEN and record sha256 of this JSON and 03",
+    "re-run preflight at the frozen commit (PASS)",
+    "researcher approval of the main run",
+    "run -> analyze -> independent audit (--rehash --repro 20) -> report"
+  ]
 }
