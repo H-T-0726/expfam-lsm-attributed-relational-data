@@ -130,12 +130,16 @@ def evaluate_start(model, X, Y, Z0: np.ndarray, *, d_K: int, N: float,
     # certificate: one pure Newton step
     gz = lk.gradient(model, X, Y, Z).ravel()
     Zp = Z + np.linalg.solve(H, gz).reshape(n, k)
+    cert_dphi = cert_dlogdet = float("nan")
     try:
         phi_p, _, sign_p, logdet_p = _parts(model, X, Y, Zp)
         _, clap_p = _c_lap(phi_p, logdet_p, n, k, d_K, N)
         cert = abs(clap_p - clap) if sign_p > 0 else float("inf")
+        cert_dphi, cert_dlogdet = phi_p - phi, logdet_p - logdet      # logging only
     except FloatingPointError:
         cert = float("inf")
+    rec.update(cert_dphi=cert_dphi, cert_dlogdet=cert_dlogdet,
+               cert_step_rms=float(np.sqrt(np.mean((Zp - Z) ** 2))))
     # local-quadratic diagnostic along the flattest direction, s = 1 posterior SD
     v = evec[:, 0].reshape(n, k)
     s = 1.0 / math.sqrt(lam_min)

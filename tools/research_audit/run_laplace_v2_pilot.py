@@ -102,6 +102,11 @@ def evaluate_pair(model, X, Y, Zl, Zm, k, official_status, official_C):
     peak = tracemalloc.get_traced_memory()[1] / 2 ** 20
     tracemalloc.stop()
     zl = out["per_start"]["Z_last"]
+    zm = out["per_start"]["Z_mean"]
+    v1_lmax = (float(np.linalg.eigvalsh(v2._parts(model, X, Y, r1.Z_hat)[1])[-1])
+               if r1.ok else float("nan"))                      # logging only
+    ok_ell = {s_: out["per_start"][s_]["ell_Lap"] for s_ in ("Z_last", "Z_mean")
+              if out["per_start"][s_]["status"] == v2.OK}
     same = bool(r1.ok and zl.get("Z_hat") is not None
                 and float(np.sqrt(np.mean((zl["Z_hat"] - r1.Z_hat) ** 2))) <= 1e-6)
     rec = dict(k=k, v1_status_official=official_status, v1_status_repro=r1.status,
@@ -109,6 +114,16 @@ def evaluate_pair(model, X, Y, Zl, Zm, k, official_status, official_C):
                v1_repro_bitwise=(r1.status == official_status
                                  and (not r1.ok or c1 == official_C)),
                v1_phi=r1.phi_at_mode, v1_certificate=cert1, v1_seconds=t1,
+               v1_grad_inf=r1.grad_inf, v1_iterations=r1.iterations,
+               v1_lambda_min=r1.min_eigenvalue_H, v1_lambda_max=v1_lmax,
+               v1_cond=(v1_lmax / r1.min_eigenvalue_H if r1.ok else float("nan")),
+               zlast_vs_zmean_rms=(float(np.sqrt(np.mean((zl["Z_hat"] - zm["Z_hat"]) ** 2)))
+                                   if zl.get("Z_hat") is not None and zm.get("Z_hat") is not None
+                                   else float("nan")),
+               zlast_vs_zmean_dphi=(zl.get("phi", float("nan")) - zm.get("phi", float("nan"))),
+               ell_max_start=(max(ok_ell, key=ok_ell.get) if ok_ell else None),
+               ell_Lap_max_over_modes=out.get("ell_Lap_max_over_modes"),
+               C_Lap_logsumexp_diag=out.get("C_Lap_logsumexp_diag"),
                v2_status=out["status"], v2_primary=out.get("primary_start"),
                v2_C_Lap_primary=out["C_Lap"], v2_phi_primary=out.get("phi"),
                v2_C_Lap_Z_last=zl.get("C_Lap"), v2_Z_last_status=zl["status"],
@@ -123,8 +138,12 @@ def evaluate_pair(model, X, Y, Zl, Zm, k, official_status, official_C):
                v2_seconds=t2, v2_peak_traced_MB=peak)
     for s_ in ("Z_last", "Z_mean"):
         p_ = out["per_start"][s_]
-        for key in ("status", "convergence_type", "iterations", "decrement_sq", "grad_inf",
-                    "lambda_min", "certificate_abs_dC", "n_indefinite_iterates", "phi"):
+        for key in ("status", "convergence_type", "tr_status", "iterations", "decrement_sq",
+                    "grad_inf", "lambda_min", "lambda_max", "cond", "certificate_abs_dC",
+                    "cert_dphi", "cert_dlogdet", "cert_step_rms", "n_indefinite_iterates",
+                    "n_hard_case", "n_precision_accepts", "n_rejected", "precision_limited",
+                    "flag_weak_curvature", "flag_nonquadratic", "q_plus", "q_minus",
+                    "v1_grad_criterion_met", "phi", "ell_Lap", "C_Lap", "seconds", "error"):
             rec[f"{s_}_{key}"] = p_.get(key)
     rec["G1_pass"] = (not same) or abs(rec["dC_Z_last_minus_v1"]) <= rec["G1_tol"]
     rec["_digest"] = hashlib.sha256(repr((out["C_Lap"], zl.get("C_Lap"),
@@ -134,13 +153,17 @@ def evaluate_pair(model, X, Y, Zl, Zm, k, official_status, official_C):
 
 
 def one(job):
+    npz = Path(job["states_root"]) / dg.STATE_SUB[job["source"]] / job["state_file"]
+    npz_ok = hashlib.sha256(npz.read_bytes()).hexdigest() == job["state_sha256"]
+    if not npz_ok:
+        raise RuntimeError(f"STOP: NPZ sha256 mismatch {npz}")
     model, X, Y, stt, data_ok = dg._restore_and_data(job, Path(job["states_root"]))
     with np.load(Path(job["states_root"]) / dg.STATE_SUB[job["source"]] / job["state_file"]) as z:
         Zl, Zm = np.array(z["Z_last"], float), np.array(z["Z_mean"], float)
     rec = evaluate_pair(model, np.asarray(X, float), np.asarray(Y, float), Zl, Zm, job["k"],
                         job["lap_status"], job["C_Lap"])
     return dict(source=job["source"], fit_id=job["fit_id"], k_true=job["k_true"],
-                data_equal=data_ok, **rec)
+                data_equal=data_ok, npz_sha256_ok=npz_ok, **rec)
 
 
 def main():
@@ -173,15 +196,45 @@ def main():
         return
     roots = {s: str(Path(a.states_root) / REL) for s in ("main10", "conv40", "mixB")}
     roots["mixA"] = str(Path(a.states_root_mixA) / REL)
+    sha_map = {}
+    for src, p in (("main10", dg.BASE / "main/per_fit.csv"),
+                   ("conv40", dg.BASE / "convergence_sensitivity/run/per_fit.csv")):
+        for r in dg.read(p):
+            sha_map[(src, r["fit_id"])] = r["state_sha256"]
+    for src in ("mixB", "mixA"):
+        for r in dg.read(dg.SRC_FILES[src]):
+            sha_map[(src, r["fit_id"])] = r["state_sha256"]
     for j in jobs:
         j["states_root"] = roots[j["source"]]
+        j["state_sha256"] = sha_map[(j["source"], j["fit_id"])]
+    import dataclasses
+    import os
+    import platform
+    for p_ in ("expfam/src", "expfam/src/experimental", "reproduction/src"):
+        if str(dg.ROOT / p_) not in sys.path:
+            sys.path.insert(0, str(dg.ROOT / p_))
+    import laplace_k_criterion_v2 as v2mod
+    import trust_region_mode as trmod
+    env = {"python": platform.python_version(), "platform": platform.platform(),
+           "numpy": np.__version__, "workers": a.workers,
+           "threads_env": {k: os.environ.get(k) for k in
+                           ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")},
+           "git_head": subprocess.run(["git", "rev-parse", "HEAD"], cwd=dg.ROOT,
+                                      capture_output=True, text=True).stdout.strip(),
+           "v2_defaults": v2mod.DEFAULTS,
+           "trust_region_settings": dataclasses.asdict(trmod.TRSettings())}
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         res = list(ex.map(one, jobs))
     rerun = [one(j) for j in jobs[:10]]                          # G3 single process
     g3 = all(x["_digest"] == y["_digest"] for x, y in zip(res[:10], rerun))
     dg.write(out / "pilot_results.csv", res)
-    summ = dict(info, wall_s=round(time.time() - t0, 1),
+    summ = dict(info, environment=env, wall_s=round(time.time() - t0, 1),
+                npz_sha256_ok=sum(bool(r["npz_sha256_ok"]) for r in res),
+                data_equal=sum(bool(r["data_equal"]) for r in res),
+                v2_error=[(r["fit_id"], r.get("Z_last_error"), r.get("Z_mean_error"))
+                          for r in res if "ERROR" in (r.get("Z_last_status"),
+                                                      r.get("Z_mean_status"))],
                 v1_repro_bitwise=sum(bool(r["v1_repro_bitwise"]) for r in res),
                 G1_fail=[r["fit_id"] for r in res if not r["G1_pass"]],
                 G2_different_mode=sum(r["v1_status_repro"] == "OK" and not r["same_mode_as_v1"]
@@ -193,6 +246,13 @@ def main():
                 total_v2_cpu_s=sum(r["v2_seconds"] for r in res),
                 max_peak_MB=max(r["v2_peak_traced_MB"] for r in res),
                 v1_files_unchanged={p: sha(p) == info["v1_file_sha256"][p] for p in V1_FILES})
+    summ["gates"] = {"R": summ["v1_repro_bitwise"] == len(res),
+                     "G1": not summ["G1_fail"], "G3": bool(g3),
+                     "V": all(summ["v1_files_unchanged"].values()),
+                     "T": len(summ["v2_error"]) <= 0.01 * len(res),
+                     "NPZ": summ["npz_sha256_ok"] == len(res),
+                     "DATA": summ["data_equal"] == len(res)}
+    summ["all_gates_pass"] = all(summ["gates"].values())
     (out / "pilot_summary.json").write_text(json.dumps(summ, indent=1, default=str),
                                             encoding="utf-8")
     print(json.dumps(summ, indent=1, default=str))
