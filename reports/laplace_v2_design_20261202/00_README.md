@@ -12,7 +12,8 @@
 | `03_preregistration_protocol_DRAFT.md`・`protocol_v2_draft.json` | 事前登録の案（未凍結）。凍結前の判断事項 D-1〜D-7 |
 | `04_tests_implementation_resources.md` | 単体テスト T1〜T11、実装段階、計算資源、Issue・PR との関係、研究者の判断事項（r1。テストと資源の最新は `05`） |
 | `05_math_and_implementation.md` | **r2（2026-12-02）**：数学的な再確認 7 項目、v2 の実装と v1 との差、単体テスト 23 件と技術検証の結果、計算負荷、未解決事項 |
-| `06_pilot_protocol.md`・`pilot_protocol.json` | 100 状態の技術 pilot（本評価とは別、未実行、Human Gate） |
+| `06_pilot_protocol.md`・`pilot_protocol.json` | 100 状態の技術 pilot の protocol（本評価とは別） |
+| `07_pilot_results.md` | 技術 pilot の結果（2026-12-02 承認・実行、全ゲート通過、protocol は未凍結） |
 
 **r2 での変更**：研究者の判断 D-1〜D-7 を `03`（r2 として全面改訂）と `protocol_v2_draft.json`（未凍結のまま）に反映し、`02` に数学的な訂正を加えた。v2 を実装した（`expfam/src/experimental/trust_region_mode.py`、`laplace_k_criterion_v2.py`）。v1 のファイルは変更していない。
 
