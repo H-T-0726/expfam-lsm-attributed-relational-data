@@ -1,0 +1,78 @@
+{
+  "status": "DRAFT_NOT_FROZEN",
+  "title": "Laplace evaluator v2: re-evaluation of saved K-exp2 / mixed-X states",
+  "nature": "EXPLORATORY post-hoc re-evaluation planned after v1 results were seen; no MCEM",
+  "lineage": "E (prototype); not manuscript evidence",
+  "design_doc": "reports/laplace_v2_design_20261202/03_preregistration_protocol_DRAFT.md",
+  "targets": {
+    "sources": {"main10": 6000, "conv40": 600, "mixB": 600, "mixA": 600},
+    "total_states": 7800,
+    "datasets": 390,
+    "datasets_unique_excluding_ab_KT3_duplicates": 360,
+    "excluded": "series C (Gaussian Y)"
+  },
+  "quantity": {
+    "Phi": "laplace_k_criterion.complete_log_density (v1, unchanged)",
+    "H": "laplace_k_criterion.negative_hessian (v1, unchanged), no ridge",
+    "C_Lap": "-2*[Phi(Zhat) + (nK/2) ln 2pi - 1/2 ln|H(Zhat)|] + d_K ln N",
+    "d_K": "K d - K(K-1)/2",
+    "N": 150
+  },
+  "optimizer": {
+    "method": "exact-Hessian trust-region Newton (maximisation), More-Sorensen exact subproblem incl. hard case",
+    "newton_step_if": "H positive definite (Cholesky) and ||H^-1 g|| <= Delta",
+    "eta1_accept": 0.1,
+    "shrink_if_rho_below": 0.25,
+    "shrink_factor": 0.25,
+    "expand_if_rho_above": 0.75,
+    "expand_factor": 2.0,
+    "Delta0": 1.0,
+    "Delta_max": "10*sqrt(nK)",
+    "precision_guard": "if predicted increase < 100*eps*|Phi| skip rho and go to convergence test",
+    "max_iter": "TBD (proposal 1000)",
+    "time_limit_s": "TBD (proposal 600)"
+  },
+  "convergence_ok": {
+    "lambda_min_H_gt": 0.0,
+    "newton_decrement_sq_le": "TBD (proposal 1e-10)",
+    "max_abs_grad_le": 1e-5,
+    "certificate_abs_dC_after_one_newton_step_le": 1e-6
+  },
+  "starts": {
+    "proposal": ["Z_last", "Z_mean"],
+    "primary": "TBD (proposal: highest ell_Lap among OK modes from the start set)",
+    "secondary": ["Z_last only", "log-sum-exp over distinct modes (diagnostic)"],
+    "distinct_mode_rule": "rms(dZ) > 1e-4 or |dPhi| > 1e-6"
+  },
+  "status_codes": ["OK", "NOT_CONVERGED", "STATIONARY_NOT_PD", "CERTIFICATE_FAIL", "NONFINITE", "ERROR"],
+  "flags": {
+    "WEAK_CURVATURE": "lambda_min < 0.1",
+    "NONQUADRATIC": "|Phi(Zhat)-Phi(Zhat +- v/sqrt(lambda_min)) - 0.5| > 0.25",
+    "MULTIMODAL": "distinct OK modes from the start set",
+    "SADDLE_ENCOUNTERED": "an iterate with indefinite H"
+  },
+  "dataset_rule": "INCOMPLETE if any of the 20 evaluations is not OK; no imputation",
+  "selection_rule": "argmin_K of the unweighted mean over the two MCEM inits; ties within 1e-9 -> smaller K (same as v1)",
+  "primary_endpoints": {
+    "P1": "selection (exact/under/over/INCOMPLETE) on the 56 (unique 48) v1-INCOMPLETE datasets",
+    "P2": "number of over-selections on the 35 (unique 29) datasets with negative-curvature failures"
+  },
+  "gates": {
+    "G1": "v1-OK evaluation, v2 from Z_last reaches same mode (rms dZ <= 1e-6) => |dC_Lap| <= 1e-6, else STOP",
+    "G2": "record v1-OK evaluations reaching a different mode (not a stop)",
+    "G3": "bitwise determinism across reruns and worker counts"
+  },
+  "pilot": "100 states, stratified by (source, K), fixed seed, no selection computed",
+  "stop_conditions": ["unit test failure", "G1 or G3 violation", "input/NPZ/protocol sha256 mismatch",
+                      "v1 code sha256 changed", "ERROR > 1% of evaluations", "repeated memory stops"],
+  "protection": {
+    "new_module": "expfam/src/experimental/laplace_k_criterion_v2.py",
+    "v1_files_unchanged": ["expfam/src/experimental/laplace_k_criterion.py",
+                           "expfam/src/experimental/eval_utils.py",
+                           "expfam/src/experimental/model_dual_expfam_consistent.py"],
+    "output_dir": "expfam/results/k_selection/laplace_v2_reeval_<date>/",
+    "registry": "append one row after results only"
+  },
+  "decisions_pending": ["D-1 start rule", "D-2 epsilon_delta", "D-3 limits", "D-4 flag thresholds",
+                        "D-5 primary endpoint", "D-6 series C", "D-7 reporting position"]
+}
