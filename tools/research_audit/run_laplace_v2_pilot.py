@@ -197,16 +197,20 @@ def main():
     roots = {s: str(Path(a.states_root) / REL) for s in ("main10", "conv40", "mixB")}
     roots["mixA"] = str(Path(a.states_root_mixA) / REL)
     sha_map = {}
-    for src, p in (("main10", dg.BASE / "main/per_fit.csv"),
-                   ("conv40", dg.BASE / "convergence_sensitivity/run/per_fit.csv")):
-        for r in dg.read(p):
-            sha_map[(src, r["fit_id"])] = r["state_sha256"]
+    # main10: per_fit.csv stores only a 16-hex prefix; the full hashes are in the manifest
+    full = {r["state_file"]: r["sha256"] for r in dg.read(dg.BASE / "main/states_sha256_manifest.csv")}
+    for r in dg.read(dg.BASE / "main/per_fit.csv"):
+        assert full[r["state_file"]].startswith(r["state_sha256"])
+        sha_map[("main10", r["fit_id"])] = full[r["state_file"]]
+    for r in dg.read(dg.BASE / "convergence_sensitivity/run/per_fit.csv"):
+        sha_map[("conv40", r["fit_id"])] = r["state_sha256"]
     for src in ("mixB", "mixA"):
         for r in dg.read(dg.SRC_FILES[src]):
             sha_map[(src, r["fit_id"])] = r["state_sha256"]
     for j in jobs:
         j["states_root"] = roots[j["source"]]
         j["state_sha256"] = sha_map[(j["source"], j["fit_id"])]
+        assert len(j["state_sha256"]) == 64, j["fit_id"]
     import dataclasses
     import os
     import platform
