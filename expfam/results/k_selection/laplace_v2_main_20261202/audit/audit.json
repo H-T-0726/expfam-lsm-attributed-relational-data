@@ -1,0 +1,24 @@
+{
+ "A1_n_rows": true,
+ "A1_unique_keys": true,
+ "A1_per_source": true,
+ "A1_target_set_equals_original": true,
+ "A2_sha_equals_manifest": true,
+ "A2_each_unique_state_once": true,
+ "A2_flags_true": true,
+ "A2_rehash_all_npz": true,
+ "A3_duplicates_identical": true,
+ "A3_n_unique_states": 7200,
+ "A4_formula_max_rel_err": 0.0,
+ "A4_formula_ok": true,
+ "A5_selection_mismatches": [],
+ "A5_selection_ok": true,
+ "A6_counts_all_and_unique_ok": true,
+ "A6_n_datasets_all_unique": [
+  390,
+  360
+ ],
+ "A7_v1_correspondence": true,
+ "A8_repro_bitwise": true,
+ "PASS": true
+}

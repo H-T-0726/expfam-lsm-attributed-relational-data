@@ -15,6 +15,8 @@
 | `06_pilot_protocol.md`・`pilot_protocol.json` | 100 状態の技術 pilot の protocol（本評価とは別） |
 | `07_pilot_results.md` | 技術 pilot の結果（2026-12-02 承認・実行、全ゲート通過、protocol は未凍結） |
 | `08_main_run_preparation.md` | 本評価の準備：pilot の確定、protocol r3（未凍結）、runner・解析・独立監査の実装、偽データのテスト、preflight（評価なし）、資源の見積もり |
+| `protocol_v2_FROZEN.json`・`FROZEN_SHA256.txt` | 本評価の protocol r3（凍結、commit `a39398d`） |
+| `09_main_results.md` | 凍結 protocol による 7,800 状態の本評価の結果、事前に決めた解析、独立監査、重点の記述解析（v2 は正式採用していない） |
 
 **r2 での変更**：研究者の判断 D-1〜D-7 を `03`（r2 として全面改訂）と `protocol_v2_draft.json`（未凍結のまま）に反映し、`02` に数学的な訂正を加えた。v2 を実装した（`expfam/src/experimental/trust_region_mode.py`、`laplace_k_criterion_v2.py`）。v1 のファイルは変更していない。
 
