@@ -1,0 +1,12 @@
+{
+ "n": 24,
+ "v1_status": {
+  "OK": 24
+ },
+ "v2_status": {
+  "OK": 24
+ },
+ "max_v2_seconds_both_starts": 73.503,
+ "max_v2_peak_traced_MB": 103.8,
+ "note": "synthetic data only; thresholds not tuned on these results"
+}

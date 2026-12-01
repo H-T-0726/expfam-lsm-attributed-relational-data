@@ -1,11 +1,16 @@
 {
-  "status": "DRAFT_NOT_FROZEN",
+  "status": "DRAFT_NOT_FROZEN (r2, 2026-12-02)",
   "title": "Laplace evaluator v2: re-evaluation of saved K-exp2 / mixed-X states",
   "nature": "EXPLORATORY post-hoc re-evaluation planned after v1 results were seen; no MCEM",
   "lineage": "E (prototype); not manuscript evidence",
   "design_doc": "reports/laplace_v2_design_20261202/03_preregistration_protocol_DRAFT.md",
   "targets": {
-    "sources": {"main10": 6000, "conv40": 600, "mixB": 600, "mixA": 600},
+    "sources": {
+      "main10": 6000,
+      "conv40": 600,
+      "mixB": 600,
+      "mixA": 600
+    },
     "total_states": 7800,
     "datasets": 390,
     "datasets_unique_excluding_ab_KT3_duplicates": 360,
@@ -28,51 +33,101 @@
     "expand_factor": 2.0,
     "Delta0": 1.0,
     "Delta_max": "10*sqrt(nK)",
-    "precision_guard": "if predicted increase < 100*eps*|Phi| skip rho and go to convergence test",
-    "max_iter": "TBD (proposal 1000)",
-    "time_limit_s": "TBD (proposal 600)"
+    "max_iter": 1000,
+    "time_limit_s": "TBD from pilot (proposal 600)",
+    "precision_path": "if predicted gain < 100*eps*|Phi|: accept iff H PD, delta^2(trial) <= delta^2, Phi drop <= 100*eps*|Phi|"
   },
   "convergence_ok": {
     "lambda_min_H_gt": 0.0,
-    "newton_decrement_sq_le": "TBD (proposal 1e-10)",
-    "max_abs_grad_le": 1e-5,
-    "certificate_abs_dC_after_one_newton_step_le": 1e-6
+    "slogdet_sign": 1,
+    "either": {
+      "decrement": "delta^2 <= 1e-16",
+      "precision_floor": "PD, no further representable decrease, delta^2 <= 1e-10 (recorded separately)"
+    },
+    "max_abs_grad_le": 1e-05,
+    "certificate_abs_dC_after_one_newton_step_le": 1e-06,
+    "note": "local estimates near a non-degenerate local maximum; not bounds for non-concave Phi",
+    "v1_reference_recorded": "max|grad| <= 1e-8 (v1_grad_criterion_met)"
   },
   "starts": {
-    "proposal": ["Z_last", "Z_mean"],
-    "primary": "TBD (proposal: highest ell_Lap among OK modes from the start set)",
-    "secondary": ["Z_last only", "log-sum-exp over distinct modes (diagnostic)"],
-    "distinct_mode_rule": "rms(dZ) > 1e-4 or |dPhi| > 1e-6"
+    "set": [
+      "Z_last",
+      "Z_mean"
+    ],
+    "primary": "OK point with the largest Phi (ties -> Z_last) [D-1]",
+    "secondary": [
+      "Z_last only",
+      "ell_Lap-maximal mode (recorded)",
+      "log-sum-exp over distinct modes (diagnostic)"
+    ],
+    "distinct_mode_rule": "rms(dZ) > 1e-4 or |dPhi| > 1e-6",
+    "caveat": "local Laplace value of the Phi-maximal mode does not represent the whole integral under multimodality"
   },
-  "status_codes": ["OK", "NOT_CONVERGED", "STATIONARY_NOT_PD", "CERTIFICATE_FAIL", "NONFINITE", "ERROR"],
+  "status_codes": [
+    "OK",
+    "NOT_CONVERGED",
+    "STATIONARY_NOT_PD",
+    "CERTIFICATE_FAIL",
+    "NONFINITE",
+    "ERROR"
+  ],
   "flags": {
+    "MULTIMODAL": ">= 2 distinct OK modes",
+    "RANK_DISAGREE": "Phi-max mode != ell_Lap-max mode",
     "WEAK_CURVATURE": "lambda_min < 0.1",
-    "NONQUADRATIC": "|Phi(Zhat)-Phi(Zhat +- v/sqrt(lambda_min)) - 0.5| > 0.25",
-    "MULTIMODAL": "distinct OK modes from the start set",
-    "SADDLE_ENCOUNTERED": "an iterate with indefinite H"
+    "NONQUADRATIC": "|Phi(Zhat)-Phi(Zhat +- v/sqrt(lambda_min)) - 0.5| > 0.25 or non-finite",
+    "SADDLE_ENCOUNTERED": "indefinite H at an iterate of either start",
+    "precision_floor": "convergence_type"
   },
   "dataset_rule": "INCOMPLETE if any of the 20 evaluations is not OK; no imputation",
   "selection_rule": "argmin_K of the unweighted mean over the two MCEM inits; ties within 1e-9 -> smaller K (same as v1)",
   "primary_endpoints": {
     "P1": "selection (exact/under/over/INCOMPLETE) on the 56 (unique 48) v1-INCOMPLETE datasets",
-    "P2": "number of over-selections on the 35 (unique 29) datasets with negative-curvature failures"
+    "P2": "number of over-selections on the 35 (unique 29) datasets with negative-curvature failures",
+    "note": "post-hoc 35/35 restricted selection is NOT added to any count [D-5]"
   },
   "gates": {
-    "G1": "v1-OK evaluation, v2 from Z_last reaches same mode (rms dZ <= 1e-6) => |dC_Lap| <= 1e-6, else STOP",
-    "G2": "record v1-OK evaluations reaching a different mode (not a stop)",
-    "G3": "bitwise determinism across reruns and worker counts"
+    "G1": "v1-OK and same mode (rms dZ <= 1e-6, Z_last start) => |dC| <= max(1e-6, 2*v1_certificate), else STOP",
+    "G2": "record different-mode cases with sign of dPhi and dC",
+    "G3": "bitwise determinism across worker counts"
   },
-  "pilot": "100 states, stratified by (source, K), fixed seed, no selection computed",
-  "stop_conditions": ["unit test failure", "G1 or G3 violation", "input/NPZ/protocol sha256 mismatch",
-                      "v1 code sha256 changed", "ERROR > 1% of evaluations", "repeated memory stops"],
+  "pilot": "reports/laplace_v2_design_20261202/06_pilot_protocol.md (separate protocol; Human Gate)",
+  "stop_conditions": [
+    "unit test failure",
+    "G1 or G3 violation",
+    "input/NPZ/protocol sha256 mismatch",
+    "v1 code sha256 changed",
+    "ERROR > 1% of evaluations",
+    "repeated memory stops"
+  ],
   "protection": {
     "new_module": "expfam/src/experimental/laplace_k_criterion_v2.py",
-    "v1_files_unchanged": ["expfam/src/experimental/laplace_k_criterion.py",
-                           "expfam/src/experimental/eval_utils.py",
-                           "expfam/src/experimental/model_dual_expfam_consistent.py"],
+    "v1_files_unchanged": [
+      "expfam/src/experimental/laplace_k_criterion.py",
+      "expfam/src/experimental/eval_utils.py",
+      "expfam/src/experimental/model_dual_expfam_consistent.py"
+    ],
     "output_dir": "expfam/results/k_selection/laplace_v2_reeval_<date>/",
     "registry": "append one row after results only"
   },
-  "decisions_pending": ["D-1 start rule", "D-2 epsilon_delta", "D-3 limits", "D-4 flag thresholds",
-                        "D-5 primary endpoint", "D-6 series C", "D-7 reporting position"]
+  "revision": "r2: researcher decisions D-1..D-7 applied; thresholds from synthetic technical checks; G1 tolerance tied to v1 certificate",
+  "implementation": {
+    "optimizer": "expfam/src/experimental/trust_region_mode.py",
+    "evaluator": "expfam/src/experimental/laplace_k_criterion_v2.py",
+    "tests": "tools/research_audit/test_laplace_v2.py (23 tests)"
+  },
+  "v1_file_sha256": {
+    "expfam/src/experimental/laplace_k_criterion.py": "d96009f97704262dfd390236eb4a026b5546156016a04229471161654d07fcf9",
+    "expfam/src/experimental/eval_utils.py": "29cf72cbbb4366db6e693b8f340fbb20295b08b75f7e1a3eb3f2f8bb0b209821",
+    "expfam/src/experimental/model_dual_expfam_consistent.py": "c058bf87bae1f7890b9729e5106ad05df3ce04ef6e2ae3a3992a8106f97ba22c"
+  },
+  "decisions": {
+    "D-1": "applied",
+    "D-2": "applied (eps 1e-16 proposed from technical check; freeze before main run)",
+    "D-3": "max_iter 1000 common; time limit from pilot",
+    "D-4": "applied",
+    "D-5": "applied",
+    "D-6": "series C excluded",
+    "D-7": "v1 official, v2 reported alongside"
+  }
 }

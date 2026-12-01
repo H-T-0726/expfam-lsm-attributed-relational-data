@@ -1,7 +1,7 @@
 # Laplace 評価器 v2 の設計と、v1 の数値失敗の原因の確定（2026-12-02）
 
 - branch：`audit/laplace-v2-design-20261202`（親 `4c81c05` = 2026-12-01 の K 選択監査）
-- **新しい MCEM・7,800 状態の本評価・v2 の実装と採用は、いずれも行っていない。**
+- **新しい MCEM・7,800 状態の本評価・v2 の正式採用・protocol の凍結は、いずれも行っていない**（r2 で v2 の実装と単体テストまで進めた）。
 - 既存の CSV・NPZ・protocol・registry・v1 の評価器は変更していない。
 - 行った計算：一次 CSV の再集計と、凍結済み v1 の同時 mode 探索のログ付き再生（54 状態、最終勾配が公式とビット単位で一致）。
 
@@ -10,7 +10,11 @@
 | `01_audit_reverification.md` | 12-01 監査の再確認と訂正（「鞍点型」38 件の細分類、56/48・35/29、329/334 の意味、不一致 5 件） |
 | `02_v2_design.md` | v2 の数学的な対象、リッジの区別、最適化手法の比較、収束判定と誤差保証、多峰性、Laplace 近似の不適切さの診断、v2 で解決できること・できないこと |
 | `03_preregistration_protocol_DRAFT.md`・`protocol_v2_draft.json` | 事前登録の案（未凍結）。凍結前の判断事項 D-1〜D-7 |
-| `04_tests_implementation_resources.md` | 単体テスト T1〜T11、実装段階、計算資源、Issue・PR との関係、研究者の判断事項 |
+| `04_tests_implementation_resources.md` | 単体テスト T1〜T11、実装段階、計算資源、Issue・PR との関係、研究者の判断事項（r1。テストと資源の最新は `05`） |
+| `05_math_and_implementation.md` | **r2（2026-12-02）**：数学的な再確認 7 項目、v2 の実装と v1 との差、単体テスト 23 件と技術検証の結果、計算負荷、未解決事項 |
+| `06_pilot_protocol.md`・`pilot_protocol.json` | 100 状態の技術 pilot（本評価とは別、未実行、Human Gate） |
+
+**r2 での変更**：研究者の判断 D-1〜D-7 を `03`（r2 として全面改訂）と `protocol_v2_draft.json`（未凍結のまま）に反映し、`02` に数学的な訂正を加えた。v2 を実装した（`expfam/src/experimental/trust_region_mode.py`、`laplace_k_criterion_v2.py`）。v1 のファイルは変更していない。
 
 再現：
 
