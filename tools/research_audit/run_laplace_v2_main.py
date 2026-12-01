@@ -61,6 +61,42 @@ STATE_DIRS = {"main10": "main/states", "conv40": "convergence_sensitivity/run/st
               "mixB": "mixedx_highk_20261126/run/states",
               "mixA": "mixedx_regime_a_20261201/run/states"}
 G3_N = 20
+FROZEN_CODE_FILES = V1_FILES + (
+    "expfam/src/experimental/laplace_k_criterion_v2.py",
+    "expfam/src/experimental/trust_region_mode.py",
+    "tools/research_audit/laplace_v2_main_core.py",
+    "tools/research_audit/run_laplace_v2_main.py",
+    "tools/research_audit/analyze_laplace_v2_main.py",
+    "tools/research_audit/audit_laplace_v2_main_independent.py",
+    "tools/research_audit/run_k_exp2_clap_comparison.py",
+    "tools/research_audit/run_k_exp2_mixedx_highk.py",
+    "tools/research_audit/run_k_exp2_mixedx_regime_a.py",
+    "tools/research_audit/diag_k_completion_audit_20261201.py",
+)
+
+
+def current_settings():
+    import dataclasses
+    import laplace_k_criterion_v2 as v2
+    import trust_region_mode as trm
+    return {"v2_defaults": dict(v2.DEFAULTS),
+            "trust_region_settings": dataclasses.asdict(trm.TRSettings())}
+
+
+def check_protocol(proto: dict) -> list[str]:
+    """Problems that forbid an evaluation under this protocol (empty list = OK)."""
+    probs = []
+    if not str(proto.get("status", "")).startswith("FROZEN"):
+        probs.append("protocol is not FROZEN")
+    code = proto.get("code_sha256") or {}
+    if set(code) != set(FROZEN_CODE_FILES):
+        probs.append("protocol code_sha256 does not list exactly the frozen code files")
+    for f_, h in code.items():
+        if not (ROOT / f_).is_file() or file_sha(f_) != h:
+            probs.append(f"code differs from the frozen hash: {f_}")
+    if proto.get("settings") != json.loads(json.dumps(current_settings())):
+        probs.append("scientific settings in code differ from the frozen settings")
+    return probs
 
 
 def read(p):
@@ -311,6 +347,19 @@ def cmd_preflight(a):
     out.mkdir(parents=True, exist_ok=True)
     rep = {"time": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "git_head": git("rev-parse", "HEAD"),
            "git_clean": git("status", "--porcelain") == "", "checks": {}}
+    proto_ok = True
+    if getattr(a, "protocol", None):
+        proto = json.loads(Path(a.protocol).read_text(encoding="utf-8"))
+        probs = check_protocol(proto)
+        rep["protocol"] = {"path": str(a.protocol), "sha256": core.sha256_file(Path(a.protocol)),
+                           "status": proto.get("status"), "problems": probs}
+        proto_ok = not probs
+    if getattr(a, "run_out", None):
+        ro = Path(a.run_out).resolve()
+        sep = {"exists": ro.exists(), "inside_k_exp2_results": str(BASE.resolve()) in str(ro),
+               "inside_repo": str(ROOT.resolve()) in str(ro)}
+        rep["checks"]["run_output_separation"] = sep
+        proto_ok &= not any(sep.values())
     rows = build_targets()
     rep["checks"]["targets"] = core.check_targets(rows, EXPECTED,
                                                   allowed_duplicate=allowed_duplicate)
@@ -347,7 +396,8 @@ def cmd_preflight(a):
                                       ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS",
                                        "MKL_NUM_THREADS")}}
     passed = (not npz_problems and not bad_data and focus == EXPECTED_FOCUS
-              and all(rep["checks"]["v1_code"].values()))
+              and all(rep["checks"]["v1_code"].values()) and proto_ok
+              and (rep["git_clean"] or not getattr(a, "protocol", None)))
     rep["status"] = "PASS" if passed else "FAIL"
     core.write_csv(out / "targets.csv", rows)
     core.write_csv(out / "duplicates.csv", dmap)
@@ -363,9 +413,14 @@ def cmd_run(a):
     proto = json.loads(Path(a.protocol).read_text(encoding="utf-8"))
     if not str(proto.get("status", "")).startswith("FROZEN"):
         sys.exit("REFUSED: protocol is not FROZEN (main evaluation needs a frozen protocol)")
+    probs = check_protocol(proto)
+    if probs:
+        sys.exit(f"REFUSED: {probs}")
     pre = json.loads(Path(a.preflight).read_text(encoding="utf-8"))
     if pre.get("status") != "PASS":
         sys.exit("REFUSED: preflight did not PASS")
+    if (pre.get("protocol") or {}).get("sha256") != core.sha256_file(Path(a.protocol)):
+        sys.exit("REFUSED: preflight was not made with this frozen protocol")
     if pre["git_head"] != git("rev-parse", "HEAD") or git("status", "--porcelain"):
         sys.exit("REFUSED: git head differs from preflight or working tree not clean")
     if any(file_sha(p) != V1_SHA[p] for p in V1_FILES):
@@ -411,8 +466,10 @@ def main():
         s.add_argument("--out", required=True)
         s.add_argument("--states-root", required=True)
         s.add_argument("--states-root-mixA", required=True)
+        s.add_argument("--protocol", required=(name == "run"))
+        if name == "preflight":
+            s.add_argument("--run-out")
         if name == "run":
-            s.add_argument("--protocol", required=True)
             s.add_argument("--preflight", required=True)
             s.add_argument("--workers", type=int, default=6)
             s.add_argument("--mem-stop-mb", type=float, default=1500.0)

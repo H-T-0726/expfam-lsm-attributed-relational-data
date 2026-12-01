@@ -293,3 +293,22 @@ def test_main_evaluate_state_matches_pilot_on_smoke():
         c = -2 * (a["v2_phi"] + 0.5 * 150 * k * math.log(2 * math.pi) - 0.5 * a["v2_logdet"]) \
             + lk.loading_parameter_count(k, 15) * math.log(150)
         assert abs(c - a["v2_C_Lap"]) <= 1e-9 * abs(c)
+
+
+def test_check_protocol_binds_code_and_settings(tmp_path):
+    import run_laplace_v2_main as runner
+    good = {"status": "FROZEN", "settings": json.loads(json.dumps(runner.current_settings())),
+            "code_sha256": {f_: runner.file_sha(f_) for f_ in runner.FROZEN_CODE_FILES}}
+    assert runner.check_protocol(good) == []
+    bad = json.loads(json.dumps(good))
+    bad["code_sha256"]["tools/research_audit/analyze_laplace_v2_main.py"] = "0" * 64
+    assert any("code differs" in x for x in runner.check_protocol(bad))
+    bad = json.loads(json.dumps(good))
+    bad["settings"]["v2_defaults"]["eps_decrement"] = 1e-10
+    assert any("settings" in x for x in runner.check_protocol(bad))
+    bad = json.loads(json.dumps(good))
+    bad["status"] = "DRAFT"
+    assert any("not FROZEN" in x for x in runner.check_protocol(bad))
+    bad = json.loads(json.dumps(good))
+    del bad["code_sha256"]["tools/research_audit/laplace_v2_main_core.py"]
+    assert any("exactly" in x for x in runner.check_protocol(bad))
