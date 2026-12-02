@@ -73,6 +73,35 @@ def newcombe_paired_diff(a: int, b: int, c: int, d: int, z: float = Z95) -> dict
     return {"delta": delta, "lo": max(-1.0, lo), "hi": min(1.0, hi), "phi": phi}
 
 
+def wilson_cc(x: int, n: int, z: float = Z95) -> tuple[float, float]:
+    """Continuity-corrected Wilson score interval (Newcombe 1998, single proportion method 4)."""
+    p = x / n
+    lo = 0.0 if x == 0 else (2 * n * p + z * z - 1
+                             - z * math.sqrt(z * z - 2 - 1 / n + 4 * p * (n * (1 - p) + 1))) / (2 * (n + z * z))
+    hi = 1.0 if x == n else (2 * n * p + z * z + 1
+                             + z * math.sqrt(z * z + 2 - 1 / n + 4 * p * (n * (1 - p) - 1))) / (2 * (n + z * z))
+    return (max(0.0, lo), min(1.0, hi))
+
+
+def newcombe_paired_diff_cc(a: int, b: int, c: int, d: int, z: float = Z95) -> dict:
+    """Newcombe (1998) method 11 (continuity corrected): conservative SENSITIVITY interval.
+
+    Same combination as method 10 with continuity-corrected Wilson limits and
+    phi* = max(ad - bc - n/2, 0) / sqrt(efgh) if ad > bc, else (ad - bc) / sqrt(efgh).
+    """
+    n = a + b + c + d
+    p1, p2 = (a + b) / n, (a + c) / n
+    l1, u1 = wilson_cc(a + b, n, z)
+    l2, u2 = wilson_cc(a + c, n, z)
+    den = (a + b) * (c + d) * (a + c) * (b + d)
+    num = a * d - b * c
+    phi = 0.0 if den == 0 else (max(num - n / 2, 0.0) if num > 0 else num) / math.sqrt(den)
+    delta = p1 - p2
+    lo = delta - math.sqrt(max(0.0, (p1 - l1) ** 2 - 2 * phi * (p1 - l1) * (u2 - p2) + (u2 - p2) ** 2))
+    hi = delta + math.sqrt(max(0.0, (u1 - p1) ** 2 - 2 * phi * (u1 - p1) * (p2 - l2) + (p2 - l2) ** 2))
+    return {"delta": delta, "lo": max(-1.0, lo), "hi": min(1.0, hi), "phi": phi}
+
+
 def clopper_pearson(x: int, n: int, conf: float = 0.95) -> tuple[float, float]:
     a = (1 - conf) / 2
     lo = 0.0 if x == 0 else float(beta.ppf(a, x, n - x + 1))

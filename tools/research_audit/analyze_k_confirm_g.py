@@ -120,6 +120,7 @@ def analyze(rows: list[dict], proto: dict) -> dict:
         tcc = gs.paired_table((s["outcome_v2"] == "exact", s["outcome_Q"] == "exact") for s in cc)
         prim[c] = {"n": len(ss), "table": t, "discordant": t["b"] + t["c"], "p_one_sided": p,
                    "diff_ci95_newcombe10": gs.newcombe_paired_diff(**t),
+                   "diff_ci95_newcombe11_cc_sensitivity": gs.newcombe_paired_diff_cc(**t),
                    "rate_v2": (t["a"] + t["b"]) / len(ss), "rate_Q": (t["a"] + t["c"]) / len(ss),
                    "complete_case": {"n": len(cc), "table": tcc,
                                      "p_one_sided": gs.mcnemar_one_sided_exact(tcc["b"], tcc["c"])}}

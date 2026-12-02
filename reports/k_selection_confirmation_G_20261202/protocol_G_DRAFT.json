@@ -1,7 +1,7 @@
 {
  "protocol_id": "k-selection-confirmation-G",
- "version": "r2",
- "status": "DRAFT (NOT frozen; NOT executed). r2 = researcher decisions of 2026-12-02 applied (core option, R = 30, McNemar + Holm). r1 = commit 6e2c714.",
+ "version": "r2.1",
+ "status": "DRAFT (NOT frozen; NOT executed). r2.1 = r2 + the pre-freeze statistical audit of 2026-12-02 (method-11 sensitivity interval added; no scientific setting, hypothesis, test, R or decision rule changed). r2 = 0eb3215, r1 = 6e2c714.",
  "date": "2026-12-02",
  "purpose": "Pre-specified evaluation on NEW, independently generated data of the hypothesis, formed from the exploratory K-exp2 results (10 datasets per cell, cells chosen after seeing them), that in regime b at K_TRUE = 9 C_Lap v2 selects the generating K more often than C_Q on the SAME fitted states.",
  "exploratory_origin": "The cells, the one-sided direction and the effect sizes used for planning come from K-exp2 / Laplace v2 (exploratory, same data used to design v2). G is not a test of those data; it evaluates the pre-specified hypotheses on new data. Hypotheses, tests and R are NOT changed after G data exist.",
@@ -176,7 +176,7 @@
    "table": "a = both correct, b = v2 only, c = C_Q only, d = neither (unit = dataset, n = 30)",
    "test": "exact one-sided McNemar: p = P(Binomial(b + c, 1/2) >= b); b + c = 0 -> p = 1",
    "multiplicity": "Holm over exactly the two primary cells, familywise alpha 0.05 (step 1: min p <= 0.025; step 2: other p <= 0.05)",
-   "effect": "paired difference of correct rates (b - c)/30 with 95% CI by Newcombe (1998) method 10",
+   "effect": "paired difference of correct rates (b - c)/30. PRIMARY DESCRIPTIVE interval: Newcombe (1998) method 10 (95%). Its exact coverage at n = 30 is 0.90-0.98 over the planning scenarios but can fall to 0.79 elsewhere (stats_final_check_G.json). Pre-specified CONSERVATIVE SENSITIVITY interval: Newcombe method 11 (continuity corrected; exact coverage >= 0.96 over the planning scenarios, >= 0.93 on the whole grid). Both are reported; neither is used for the decision, which is the Holm-adjusted exact McNemar test.",
    "decision_wording": "'supported in G' if Holm rejects; otherwise 'not supported in G at this size' (a valid result; a small true effect may not be detected)"
   },
   "secondary": [
@@ -232,7 +232,14 @@
    "changing thresholds, starts, mode rule, evaluator, L, iterations after freeze",
    "re-tuning v2 on G data",
    "using pilot values to predict G outcomes"
-  ]
+  ],
+  "statistical_audit_pre_freeze": {
+   "file": "expfam/results/k_selection/k_confirmation_G_design_20261202/stats_final_check_G.json",
+   "script": "tools/research_audit/stats_final_check_G_20261202.py",
+   "rejection_rule": "cell rejected at Holm step with threshold alpha_s if P(Binomial(b + c, 1/2) >= b) <= alpha_s; step 1 alpha_s = 0.025 for the smaller p, step 2 alpha_s = 0.05 for the other (only if step 1 rejected). With c = 0: b >= 6 (0.025), b >= 5 (0.05).",
+   "power_reported": "per hypothesis, at 0.025 (Bonferroni = lower bound of Holm power) and exact joint Holm probabilities (reject H1, H2, both, any) for independent cells",
+   "interpretation_if_not_significant": "'not supported in G at this size'; no claim of no effect; effect estimate and both intervals reported"
+  }
  },
  "stop_gates": {
   "preflight": [

@@ -324,9 +324,10 @@ def gate(rec: dict) -> str | None:
         return f"runner exception in fit ({rec.get('failure_reason')})"
     if str(rec.get("error", "")).split(":")[0] in PROGRAMMING_ERRORS:
         return f"runner exception in evaluation ({rec.get('error')})"
-    if rec.get("data_equal") is False:
+    # numpy booleans are not identical to False: compare by truth value, None = not applicable
+    if rec.get("data_equal") is not None and not bool(rec["data_equal"]):
         return "data hash differs between fit and C_Lap evaluation"
-    if rec.get("G1_pass") is False:
+    if rec.get("G1_pass") is not None and not bool(rec["G1_pass"]):
         return "G1 (v2 Z_last start and v1 at the same mode disagree beyond tolerance)"
     return None
 
@@ -573,7 +574,8 @@ def cmd_pilot(a):
     if check_manifest(proto, rows, "pilot"):
         sys.exit(f"REFUSED: {check_manifest(proto, rows, 'pilot')}")
     t0 = time.time()
-    summ = execute(rows, real_job, out, workers=a.workers, mem_available_mb=_mem)
+    summ = execute(rows, real_job, out, workers=a.workers, mem_available_mb=_mem,
+                   max_new_jobs=a.max_new_jobs)
     extra = {"protocol_sha256": sha256_bytes(Path(a.protocol).read_bytes()),
              "git_head": git("rev-parse", "HEAD"), "wall_s": time.time() - t0,
              "environment": environment(),
@@ -684,6 +686,9 @@ def main():
         s.add_argument("--resume", action="store_true")
         if name == "run":
             s.add_argument("--preflight", required=True)
+        else:
+            s.add_argument("--max-new-jobs", type=int, default=None,
+                           help="technical resume check only: stop after this many new fits")
     q = sub.add_parser("seedscan")
     q.add_argument("--protocol", required=True)
     q.add_argument("--out", required=True)

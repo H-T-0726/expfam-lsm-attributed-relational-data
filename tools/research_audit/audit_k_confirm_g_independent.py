@@ -74,6 +74,33 @@ def newcombe_own(a, b, c, d):
     return p1 - p2, max(-1.0, p1 - p2 - dl), min(1.0, p1 - p2 + du)
 
 
+def wilson_cc_own(x, n):
+    p = x / n
+    z2 = Z * Z
+    lo = 0.0 if x == 0 else (2 * n * p + z2 - 1 - Z * math.sqrt(z2 - 2 - 1 / n + 4 * p * (n * (1 - p) + 1))) / (2 * (n + z2))
+    hi = 1.0 if x == n else (2 * n * p + z2 + 1 + Z * math.sqrt(z2 + 2 - 1 / n + 4 * p * (n * (1 - p) - 1))) / (2 * (n + z2))
+    return max(0.0, lo), min(1.0, hi)
+
+
+def newcombe_cc_own(a, b, c, d):
+    n = a + b + c + d
+    x1, x2 = a + b, a + c
+    p1, p2 = x1 / n, x2 / n
+    l1, u1 = wilson_cc_own(x1, n)
+    l2, u2 = wilson_cc_own(x2, n)
+    prod = (a + b) * (c + d) * (a + c) * (b + d)
+    num = a * d - b * c
+    if prod == 0:
+        r = 0.0
+    elif num > 0:
+        r = max(num - n / 2, 0) / math.sqrt(prod)
+    else:
+        r = num / math.sqrt(prod)
+    dl = math.sqrt(max(0.0, (p1 - l1) ** 2 + (u2 - p2) ** 2 - 2 * r * (p1 - l1) * (u2 - p2)))
+    du = math.sqrt(max(0.0, (u1 - p1) ** 2 + (p2 - l2) ** 2 - 2 * r * (u1 - p1) * (p2 - l2)))
+    return p1 - p2, max(-1.0, p1 - p2 - dl), min(1.0, p1 - p2 + du)
+
+
 def binom_cdf(k, n, p):
     return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(0, k + 1))
 
@@ -137,12 +164,31 @@ def git_time(root, rel):
     return int(out) if out else None
 
 
-def audit(run: Path, ana: Path, proto: dict, *, rehash=False, repro=0, repo_root: Path | None = None):
-    res = {}
+def gate_own(r):
+    """Independent re-statement of the technical stop gates (truth values, not identity)."""
+    def false(v):
+        return v is not None and str(v) not in ("True", "true", "1") and not (v is True)
+    prog = ("ImportError", "ModuleNotFoundError", "NameError", "AttributeError", "TypeError",
+            "KeyError", "SyntaxError", "IndentationError")
+    if r.get("status") == "FAILED" and str(r.get("failure_reason", "")).split(":")[0] in prog:
+        return "programming error"
+    if str(r.get("error") or "").split(":")[0] in prog:
+        return "programming error (evaluation)"
+    if r.get("data_equal") not in (None, "") and false(r.get("data_equal")):
+        return "data hash"
+    if r.get("G1_pass") not in (None, "") and false(r.get("G1_pass")):
+        return "G1"
+    return None
+
+
+def audit(run: Path, ana: Path | None, proto: dict, *, rehash=False, repro=0, repo_root: Path | None = None,
+          phase: str = "main"):
+    res = {"phase": phase}
     rows = list(csv.DictReader(open(run / "per_fit.csv", encoding="utf-8")))
     jl = [json.loads(x) for x in (run / "fits.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
-    man = own_manifest(proto, "main")
+    main_man = own_manifest(proto, "main")
     pil = own_manifest(proto, "pilot")
+    man = main_man if phase == "main" else pil
     # B1
     res["B1_fit_set_equals_manifest"] = sorted(r["fit_id"] for r in rows) == sorted(man)
     res["B1_seeds_match"] = all((int(r["data_seed"]), int(r["init_seed"]), int(r["mc_seed"]), r["cell"]) == man[r["fit_id"]]
@@ -152,8 +198,11 @@ def audit(run: Path, ana: Path, proto: dict, *, rehash=False, repro=0, repo_root
     i = {v[1] for v in man.values()}
     m = {v[2] for v in man.values()}
     res["B2_roles_disjoint"] = not (d & i or d & m or i & m)
+    d, i, m = ({v[0] for v in main_man.values()}, {v[1] for v in main_man.values()},
+               {v[2] for v in main_man.values()})
     allp = {x for v in pil.values() for x in v[:3]}
     res["B2_main_pilot_disjoint"] = not ((d | i | m) & allp)
+    res["B3_gate_violations"] = [(r["fit_id"], gate_own(r)) for r in jl if gate_own(r)]
     owners = defaultdict(set)
     for fid, v in man.items():
         owners[v[0]].add(v[3])
@@ -190,6 +239,11 @@ def audit(run: Path, ana: Path, proto: dict, *, rehash=False, repro=0, repo_root
         by[r["dataset_id"]].append(r)
     res["B6_same_data_within_dataset"] = all(
         len({(r["x_hash"], r["y_hash"]) for r in rs if r["status"] == "OK"}) <= 1 for rs in by.values())
+    mism = []
+    if phase == "pilot":                       # no selection, no statistics on pilot data
+        res["B7_B8"] = "not computed (technical pilot)"
+        res["B8_stats_ok"] = True
+        return _finish(res, run, jl, proto, repro, repo_root, phase, mism)
     # B7
     ks, ni = proto["design"]["k_candidates"], proto["design"]["n_inits"]
     sel = {s["dataset_id"]: s for s in csv.DictReader(open(ana / "selection_by_dataset.csv", encoding="utf-8"))}
@@ -224,6 +278,9 @@ def audit(run: Path, ana: Path, proto: dict, *, rehash=False, repro=0, repo_root
         ci = P["diff_ci95_newcombe10"]
         b8.append(P["table"] == t and abs(P["p_one_sided"] - pv[c]) <= 1e-12
                   and abs(ci["delta"] - delta) <= 1e-12 and abs(ci["lo"] - lo) <= 1e-9 and abs(ci["hi"] - hi) <= 1e-9)
+        _, lo11, hi11 = newcombe_cc_own(t["a"], t["b"], t["c"], t["d"])
+        c11 = P["diff_ci95_newcombe11_cc_sensitivity"]
+        b8.append(abs(c11["lo"] - lo11) <= 1e-9 and abs(c11["hi"] - hi11) <= 1e-9)
     rej, adj = holm_own(pv)
     for c in fam:
         b8.append(an["primary"][c]["reject_holm"] == rej[c] and abs(an["primary"][c]["p_holm"] - adj[c]) <= 1e-12)
@@ -237,8 +294,12 @@ def audit(run: Path, ana: Path, proto: dict, *, rehash=False, repro=0, repo_root
             for oc in ("under", "over", "INCOMPLETE"):
                 b8.append(cell[name][oc] == sum(o[name] == oc for o in own.values() if o["cell"] == c))
     res["B8_stats_ok"] = all(b8)
+    return _finish(res, run, jl, proto, repro, repo_root, phase, mism)
+
+
+def _finish(res, run, jl, proto, repro, repo_root, phase, mism):
     # B9
-    if repo_root is not None:
+    if repo_root is not None and phase == "main":
         ev = json.loads((run / "run_events.jsonl").read_text(encoding="utf-8").splitlines()[0])
         tt = {f: git_time(repo_root, f) for f in ("tools/research_audit/analyze_k_confirm_g.py",
                                                   "tools/research_audit/audit_k_confirm_g_independent.py")}
@@ -252,7 +313,7 @@ def audit(run: Path, ana: Path, proto: dict, *, rehash=False, repro=0, repo_root
         tmp.mkdir(exist_ok=True)
         rec = {r["fit_id"]: r for r in jl}
         pick = random.Random(7).sample(sorted(rec), min(repro, len(rec)))
-        mf = {r["fit_id"]: r for r in runner.build_manifest(proto, "main")}
+        mf = {r["fit_id"]: r for r in runner.build_manifest(proto, phase)}
         ok = []
         for fid in pick:
             new = runner.real_job(dict(mf[fid], _state_dir=str(tmp)))
@@ -263,6 +324,7 @@ def audit(run: Path, ana: Path, proto: dict, *, rehash=False, repro=0, repo_root
     res["PASS"] = (res["B1_fit_set_equals_manifest"] and res["B1_seeds_match"] and res["B2_roles_disjoint"]
                    and res["B2_main_pilot_disjoint"] and res["B2_only_designed_pairing"]
                    and res["B3_each_fit_once"] and res["B3_failed_have_no_clap"]
+                   and not res["B3_gate_violations"]
                    and not res.get("B4_npz_rehash_mismatch") and res["B5_ok"]
                    and res["B6_same_data_within_dataset"] and not mism and res["B8_stats_ok"]
                    and res.get("B9_committed_before_run", True) and res.get("B10_repro_bitwise", True))
@@ -272,7 +334,8 @@ def audit(run: Path, ana: Path, proto: dict, *, rehash=False, repro=0, repo_root
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
-    ap.add_argument("--analysis", required=True)
+    ap.add_argument("--analysis")
+    ap.add_argument("--phase", choices=("main", "pilot"), default="main")
     ap.add_argument("--protocol", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--rehash", action="store_true")
@@ -280,8 +343,10 @@ def main():
     ap.add_argument("--repo-root")
     a = ap.parse_args()
     proto = json.loads(Path(a.protocol).read_text(encoding="utf-8"))
-    res = audit(Path(a.run), Path(a.analysis), proto, rehash=a.rehash, repro=a.repro,
-                repo_root=Path(a.repo_root) if a.repo_root else None)
+    if a.phase == "main" and not a.analysis:
+        ap.error("--analysis is required for the main phase")
+    res = audit(Path(a.run), Path(a.analysis) if a.analysis else None, proto, rehash=a.rehash,
+                repro=a.repro, repo_root=Path(a.repo_root) if a.repo_root else None, phase=a.phase)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))

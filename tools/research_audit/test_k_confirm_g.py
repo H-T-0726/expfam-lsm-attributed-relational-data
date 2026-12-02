@@ -148,10 +148,22 @@ def test_mcnemar_holm_newcombe_units():
         assert abs(r["delta"] - dl) < 1e-12 and abs(r["lo"] - lo) < 1e-9 and abs(r["hi"] - hi) < 1e-9
         assert r["lo"] <= r["delta"] <= r["hi"]
         assert gs.mcnemar_one_sided_exact(b, c) == aud.p_mcnemar(b, c)
+        r11 = gs.newcombe_paired_diff_cc(a, b, c, d)
+        _, lo11, hi11 = aud.newcombe_cc_own(a, b, c, d)
+        assert abs(r11["lo"] - lo11) < 1e-9 and abs(r11["hi"] - hi11) < 1e-9
+        assert r11["lo"] <= r["lo"] + 1e-12 and r11["hi"] >= r["hi"] - 1e-12     # method 11 is wider
     for x in (0, 3, 15, 30):
         lo, hi = gs.clopper_pearson(x, 30)
         lo2, hi2 = aud.cp_own(x, 30)
         assert abs(lo - lo2) < 1e-7 and abs(hi - hi2) < 1e-7
+
+
+def test_newcombe11_exact_coverage_small_grid():
+    """Exact (enumeration) coverage of the method-11 sensitivity interval at planning points."""
+    import stats_final_check_G_20261202 as sf
+    ci11 = {t: gs.newcombe_paired_diff_cc(*t) for t in sf.TABLES}
+    for p11, p10, p01 in ((0.0, 0.6, 0.0), (0.37, 0.25, 0.0), (0.35, 0.3, 0.0), (0.5, 0.5, 0.0)):
+        assert sf.coverage(ci11, p11, p10, p01) >= 0.95
 
 
 def test_newcombe_coverage_monte_carlo():
@@ -166,7 +178,7 @@ def test_newcombe_coverage_monte_carlo():
                 t["a" if u < p11 else "b" if u < p11 + p10 else "c" if u < p11 + p10 + p01 else "d"] += 1
             r = gs.newcombe_paired_diff(**t)
             cover += r["lo"] <= p10 - p01 <= r["hi"]
-        assert cover / reps >= 0.92          # method 10 is near-nominal (Newcombe 1998)
+        assert cover / reps >= 0.92          # Monte Carlo floor only; exact coverage: stats_final_check_G
 
 
 # ------------------------------------------------------------------ run + analysis
@@ -366,3 +378,20 @@ def test_evaluation_path_on_existing_smoke_state():
     c = -2 * (g["v2_phi"] + 0.5 * 150 * k * math.log(2 * math.pi) - 0.5 * g["v2_logdet"]) \
         + (k * 15 - k * (k - 1) // 2) * math.log(150)
     assert abs(c - g["v2_C_Lap"]) <= 1e-9 * abs(c)
+
+
+def test_gates_with_numpy_booleans_and_pilot_audit_mode(tmp_path):
+    import numpy as np
+    assert runner.gate({"G1_pass": np.False_}) is not None
+    assert runner.gate({"G1_pass": np.True_, "data_equal": True}) is None
+    assert runner.gate({"data_equal": np.False_}) is not None
+    assert aud.gate_own({"G1_pass": "False"}) == "G1" and aud.gate_own({"G1_pass": True}) is None
+    p = fake_proto()
+    out = tmp_path / "pilot"
+    out.mkdir()
+    (out / "scenario.json").write_text("{}", encoding="utf-8")
+    rows = runner.build_manifest(p, "pilot")
+    s = runner.finish(rows, out, runner.execute(rows, fk.fake_job, out))
+    assert s["status"] == "COMPLETE"
+    r = aud.audit(out, None, p, rehash=True, phase="pilot")
+    assert r["PASS"] and r["B7_B8"].startswith("not computed")
