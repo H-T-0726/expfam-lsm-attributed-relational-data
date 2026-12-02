@@ -570,3 +570,16 @@ lineage E の scalar 版（`DualExpFamLSMConsistent`、prototype）による追�
 | k_confirmation_G_main_20261202 | 4 セル（A-b-9 PRIMARY-1、B-b-9 PRIMARY-2、A-b-3・A-a-9 は対照）× 新しい seed の 30 データ × 候補 K 1..10 × 2 初期値 = 2,400 fit。lineage E（K-exp2 の fit_one、L=10、10 反復、consistent、fail_fast）。同じ状態で C_Q と C_Lap v1・v2（r3）を評価。主要な検定：正確な片側 McNemar ＋ Holm（2 セル）。protocol r2.1 SHA-256 `48004e8c…5f3a`、凍結 commit `44aed7d`、本実行の head `6d28475`。6 worker、31,261 s | `tools/research_audit/run_k_confirm_g.py`、`tools/research_audit/analyze_k_confirm_g.py`、`tools/research_audit/k_confirm_g_stats.py`、`tools/research_audit/audit_k_confirm_g_independent.py` | `expfam/results/k_selection/k_confirmation_G_main_20261202/`、`reports/k_selection_confirmation_G_20261202/06_main_results.md` | なし | current_support | ✗ | 2,400/2,400 完了（MCEM FAILED 0、v2 OK 2,400、v1 NOT_STATIONARY 13）。正解数 C_Q / v2：A-b-9 0/26（b=26、c=0、Holm 後の p 2.98e-8、棄却）、B-b-9 22/30（b=8、c=0、Holm 後の p 0.0039、棄却）、A-b-3 30/30、A-a-9 30/30。差の 95 % 区間（Newcombe 10 / 11）：A-b-9 [0.668, 0.947] / [0.635, 0.956]、B-b-9 [0.098, 0.444] / [0.070, 0.462]。v2 による過大選択はすべてのセルで 0。独立監査 B1〜B10 PASS |
 
 注記（2026-12-03、追記のみ）：上の `k_confirmation_G_main_20261202` 行の「棄却」は、各セルの帰無仮説 H0（P(v2 だけ正解) = P(C_Q だけ正解)）を Holm 補正のもとで棄却したという意味であり、対立仮説（v2 の正解率 > C_Q の正解率）は G の条件で支持された。数値と判定は変わらない。統合と修論向けの表・図は `reports/k_selection_synthesis_20261203/`（新しい実験なし）。
+
+## 追記：registry-links の前方訂正（2026-12-03、append-only、既存行は変更しない）
+
+K-exp2 の registry 行（`k_exp2_generalization_20261125` から `k_exp2_mixedx_regime_a_20261201` まで）の「図」列などに、実験ディレクトリからの相対パスで書かれた参照が 6 件あり、CI の `registry-links` が TRUE_BROKEN と判定していた。既存行は書き換えず、正しい参照をここに記録する。`tools/validate_registry_paths.py` の `KNOWN_NOTATION_DEFECTS` に（文書, 元の表記）の完全一致で登録し、訂正先が実在する間だけ非ブロッキングにする。
+
+| 元の表記（既存行のまま） | 訂正後の参照 | 備考 |
+|---|---|---|
+| `analysis/fig_*.png` | `expfam/results/k_selection/k_exp2_generalization_20261125/analysis/fig_*.png` | git 管理下に 3 件 |
+| `convergence_sensitivity/analysis/fig_*.png` | `expfam/results/k_selection/k_exp2_generalization_20261125/convergence_sensitivity/analysis/fig_*.png` | 4 件 |
+| `clap_comparison/analysis/fig_*.png` | `expfam/results/k_selection/k_exp2_generalization_20261125/clap_comparison/analysis/fig_*.png` | 3 件 |
+| `mixedx_highk_20261126/analysis/fig_*.png` | `expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_highk_20261126/analysis/fig_*.png` | 2 件 |
+| `mixedx_regime_a_20261201/analysis/fig*.png` | `expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_regime_a_20261201/analysis/fig*.png` | 6 件 |
+| `main/states/` | `expfam/results/k_selection/k_exp2_generalization_20261125/main/states_sha256_manifest.csv` | 状態ファイル（.npz、132 MB）は元の行のとおり git の外にあり、repo にはない。訂正先は状態の SHA-256 manifest で、状態ファイルが存在するという意味ではない |
