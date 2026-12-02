@@ -1,0 +1,10 @@
+........................................................................ [ 59%]
+..................................................                       [100%]
+============================== warnings summary ===============================
+tools/research_audit/test_k_exp2_clap_comparison.py::test_evaluate_state_records_failures_without_retry
+  D:\tento\kennkyu\.venv\Lib\site-packages\numpy\linalg\_linalg.py:2374: RuntimeWarning: invalid value encountered in slogdet
+    sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+122 passed, 1 warning in 211.38s (0:03:31)
+exit 0
