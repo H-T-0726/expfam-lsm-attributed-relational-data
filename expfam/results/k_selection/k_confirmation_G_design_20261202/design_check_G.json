@@ -1,0 +1,151 @@
+{
+ "seeds": {
+  "roots": [
+   "D:/tento/kennkyu",
+   "D:/tento/kennkyu-142-e2c",
+   "D:/tento/kennkyu-92-is",
+   "D:/tento/kennkyu-af9",
+   "D:/tento/kennkyu-ai-phase2",
+   "D:/tento/kennkyu-canonical-gy-k-20260907",
+   "D:/tento/kennkyu-clap-cp",
+   "D:/tento/kennkyu-critical-records",
+   "D:/tento/kennkyu-family-hardcase-audit",
+   "D:/tento/kennkyu-kaudit",
+   "D:/tento/kennkyu-kcausal",
+   "D:/tento/kennkyu-kexp2",
+   "D:/tento/kennkyu-kexp2-logs",
+   "D:/tento/kennkyu-kfair",
+   "D:/tento/kennkyu-khist",
+   "D:/tento/kennkyu-kint",
+   "D:/tento/kennkyu-kmcem",
+   "D:/tento/kennkyu-kmcnoise",
+   "D:/tento/kennkyu-kqz",
+   "D:/tento/kennkyu-misspec-k",
+   "D:/tento/kennkyu-mixedx-a",
+   "D:/tento/kennkyu-percolumn-mixed-20260907",
+   "D:/tento/kennkyu-phase9-progress",
+   "D:/tento/kennkyu-preserve-20261124",
+   "D:/tento/kennkyu-r12",
+   "D:/tento/kennkyu-records-audit",
+   "D:/tento/kennkyu-records-final",
+   "D:/tento/kennkyu-records-preserve",
+   "D:/tento/kennkyu-research-planning-20261130",
+   "D:/tento/kennkyu-results",
+   "D:/tento/kennkyu-results-update",
+   "D:/tento/kennkyu-twogaps"
+  ],
+  "n_csv_files_with_seed_columns": 6149,
+  "n_existing_seed_values": 6416,
+  "existing_range": [
+   0,
+   322661271005
+  ],
+  "n_G_seeds": {
+   "data": 96,
+   "init": 192,
+   "mc": 192
+  },
+  "G_data_range": [
+   40261305000,
+   40266411101
+  ],
+  "G_init_mc_range": [
+   402613050000,
+   402664111016
+  ],
+  "n_G_internal_collisions_between_roles": 0,
+  "n_overlap_with_existing": 0,
+  "overlap_examples": [],
+  "note": "A-a and A-b share data/init/mc seeds by design (paired regimes, as in K-exp2)",
+  "PASS": true
+ },
+ "power_one_sided_exact_mcnemar": {
+  "10": {
+   "A-b-9 K-exp2 (0.6 / 0)": 0.633,
+   "A-b-9 half (0.3 / 0)": 0.047,
+   "B-b-9 K-exp2 (0.5 / 0)": 0.377,
+   "B-b-9 half (0.25 / 0)": 0.02,
+   "weak mixed (0.2 / 0.05)": 0.005
+  },
+  "20": {
+   "A-b-9 K-exp2 (0.6 / 0)": 0.998,
+   "A-b-9 half (0.3 / 0)": 0.584,
+   "B-b-9 K-exp2 (0.5 / 0)": 0.979,
+   "B-b-9 half (0.25 / 0)": 0.383,
+   "weak mixed (0.2 / 0.05)": 0.095
+  },
+  "30": {
+   "A-b-9 K-exp2 (0.6 / 0)": 1.0,
+   "A-b-9 half (0.3 / 0)": 0.923,
+   "B-b-9 K-exp2 (0.5 / 0)": 1.0,
+   "B-b-9 half (0.25 / 0)": 0.797,
+   "weak mixed (0.2 / 0.05)": 0.235
+  },
+  "40": {
+   "A-b-9 K-exp2 (0.6 / 0)": 1.0,
+   "A-b-9 half (0.3 / 0)": 0.991,
+   "B-b-9 K-exp2 (0.5 / 0)": 1.0,
+   "B-b-9 half (0.25 / 0)": 0.957,
+   "weak mixed (0.2 / 0.05)": 0.364
+  }
+ },
+ "alpha_per_test": 0.025,
+ "scenarios": [
+  {
+   "name": "A-b-9 K-exp2 (0.6 / 0)",
+   "p10": 0.6,
+   "p01": 0.0
+  },
+  {
+   "name": "A-b-9 half (0.3 / 0)",
+   "p10": 0.3,
+   "p01": 0.0
+  },
+  {
+   "name": "B-b-9 K-exp2 (0.5 / 0)",
+   "p10": 0.5,
+   "p01": 0.0
+  },
+  {
+   "name": "B-b-9 half (0.25 / 0)",
+   "p10": 0.25,
+   "p01": 0.0
+  },
+  {
+   "name": "weak mixed (0.2 / 0.05)",
+   "p10": 0.2,
+   "p01": 0.05
+  }
+ ],
+ "precision": {
+  "10": {
+   "CP95_for_0.6": [
+    0.262,
+    0.878
+   ],
+   "upper95_one_sided_for_0_events": 0.2589
+  },
+  "20": {
+   "CP95_for_0.6": [
+    0.361,
+    0.809
+   ],
+   "upper95_one_sided_for_0_events": 0.1391
+  },
+  "30": {
+   "CP95_for_0.6": [
+    0.406,
+    0.773
+   ],
+   "upper95_one_sided_for_0_events": 0.095
+  },
+  "40": {
+   "CP95_for_0.6": [
+    0.433,
+    0.751
+   ],
+   "upper95_one_sided_for_0_events": 0.0722
+  }
+ },
+ "PASS_seeds": true
+}

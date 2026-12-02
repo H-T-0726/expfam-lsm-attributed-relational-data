@@ -7,3 +7,7 @@ expfam/results/k_selection/k_true_robustness_full_20260902/* -text
 expfam/results/k_selection/k_true_robustness_full_attempt2_20260904/* -text
 # Laplace v2 main evaluation (2026-12-02): SHA256SUMS.txt must match on every platform.
 expfam/results/k_selection/laplace_v2_main_20261202/** -text
+# Experiment G technical pilot (2026-12-02): SHA256SUMS.txt must match on every platform.
+expfam/results/k_selection/k_confirmation_G_pilot_20261202/** -text
+# Experiment G main run (2026-12-02): SHA256SUMS.txt must match on every platform.
+expfam/results/k_selection/k_confirmation_G_main_20261202/** -text

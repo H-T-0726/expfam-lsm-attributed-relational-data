@@ -1,0 +1,78 @@
+{
+ "G-A-b-9": {
+  "n": 30,
+  "table": {
+   "a": 0,
+   "b": 26,
+   "c": 0,
+   "d": 4
+  },
+  "discordant": 26,
+  "p_one_sided": 1.4901161193847656e-08,
+  "diff_ci95_newcombe10": {
+   "delta": 0.8666666666666667,
+   "lo": 0.6676415951736719,
+   "hi": 0.9469034451594526,
+   "phi": 0.0
+  },
+  "diff_ci95_newcombe11_cc_sensitivity": {
+   "delta": 0.8666666666666667,
+   "lo": 0.6353798146079612,
+   "hi": 0.9564029163486614,
+   "phi": 0.0
+  },
+  "rate_v2": 0.8666666666666667,
+  "rate_Q": 0.0,
+  "complete_case": {
+   "n": 30,
+   "table": {
+    "a": 0,
+    "b": 26,
+    "c": 0,
+    "d": 4
+   },
+   "p_one_sided": 1.4901161193847656e-08
+  },
+  "p_holm": 2.9802322387695312e-08,
+  "reject_holm": true,
+  "wording": "supported in G"
+ },
+ "G-B-b-9": {
+  "n": 30,
+  "table": {
+   "a": 22,
+   "b": 8,
+   "c": 0,
+   "d": 0
+  },
+  "discordant": 8,
+  "p_one_sided": 0.00390625,
+  "diff_ci95_newcombe10": {
+   "delta": 0.2666666666666667,
+   "lo": 0.09793515097728997,
+   "hi": 0.444479616951889,
+   "phi": 0.0
+  },
+  "diff_ci95_newcombe11_cc_sensitivity": {
+   "delta": 0.2666666666666667,
+   "lo": 0.06990168117763457,
+   "hi": 0.4617278300554871,
+   "phi": 0.0
+  },
+  "rate_v2": 1.0,
+  "rate_Q": 0.7333333333333333,
+  "complete_case": {
+   "n": 30,
+   "table": {
+    "a": 22,
+    "b": 8,
+    "c": 0,
+    "d": 0
+   },
+   "p_one_sided": 0.00390625
+  },
+  "p_holm": 0.00390625,
+  "reject_holm": true,
+  "wording": "supported in G"
+ }
+}

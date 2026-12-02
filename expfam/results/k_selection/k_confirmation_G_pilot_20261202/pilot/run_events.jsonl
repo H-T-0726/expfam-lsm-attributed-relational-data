@@ -1,0 +1,4 @@
+{"event": "start_or_resume", "time": 1796185666.8998616, "git_head": "44aed7dcded52ea9d99a2f551929f510b9d19419", "already_done": 0, "to_do": 64, "notes": []}
+{"status": "PARTIAL", "stop_reason": null, "n_manifest": 64, "n_done": 20, "remaining": 44, "new_this_call": 20, "event": "end", "time": 1796185964.1006722}
+{"event": "start_or_resume", "time": 1796185972.1430726, "git_head": "44aed7dcded52ea9d99a2f551929f510b9d19419", "already_done": 20, "to_do": 44, "notes": []}
+{"status": "COMPLETE", "stop_reason": null, "n_manifest": 64, "n_done": 64, "remaining": 0, "new_this_call": 44, "event": "end", "time": 1796186655.8950853}

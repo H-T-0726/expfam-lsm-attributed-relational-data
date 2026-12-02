@@ -1,0 +1,63 @@
+{
+ "status": "COMPLETE",
+ "stop_reason": null,
+ "n_manifest": 64,
+ "n_done": 64,
+ "remaining": 0,
+ "new_this_call": 44,
+ "protocol_sha256": "48004e8c1e5cf881aae9b1fc487715e42e82ccfea991a9bb097d248ee4425f3a",
+ "git_head": "44aed7dcded52ea9d99a2f551929f510b9d19419",
+ "wall_s": 683.8484373092651,
+ "environment": {
+  "python": "3.13.14",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpus": 12,
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "scope": "technical pilot on pilot seeds; selections NOT computed",
+ "n_fit_ok": 64,
+ "n_fit_failed": 0,
+ "n_v2_ok": 64,
+ "n_v2_not_ok": [],
+ "npz_reload_reproduces_digest": true,
+ "n_reload_checked": 8,
+ "serial_rerun": [
+  {
+   "fit_id": "GP-A-b-KT3-r100-k09-t1",
+   "C_Q_equal": true,
+   "digest_equal": true,
+   "state_sha_equal": true
+  },
+  {
+   "fit_id": "GP-A-b-KT9-r100-k10-t1",
+   "C_Q_equal": true,
+   "digest_equal": true,
+   "state_sha_equal": true
+  },
+  {
+   "fit_id": "GP-A-a-KT9-r100-k01-t1",
+   "C_Q_equal": true,
+   "digest_equal": true,
+   "state_sha_equal": true
+  },
+  {
+   "fit_id": "GP-A-b-KT3-r100-k01-t0",
+   "C_Q_equal": true,
+   "digest_equal": true,
+   "state_sha_equal": true
+  }
+ ],
+ "serial_rerun_ok": true,
+ "job_seconds_mean": 86.67151385624675,
+ "job_seconds_max": 160.65824979997706,
+ "projected_main_cpu_h": 57.781009237497834,
+ "n_v2_error": 0,
+ "T_error_rate_ok": true,
+ "per_fit_sha256": "5949109da14c2fcc753bcf0ede4687255a91cf357d2ed32eb9196f0986340aa4"
+}
