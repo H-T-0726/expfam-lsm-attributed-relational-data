@@ -53,3 +53,15 @@
 - GitHub 上の CI は、#184〜#188 で**一度も実行されていない**（障害のため）。ローカルの同じコマンドの結果は §2 のとおりだが、**GitHub の CI が PASS したわけではない。**
 - #183 の既存の run（11-30）は registry-links が失敗、syntax・validator-self-test は成功。
 - 最新の状況は、本書の後の追記または最終報告に記録する。
+
+## 4. 追記：GitHub 上の CI の結果（2026-12-02 19:24 UTC 時点、FACT）
+
+| PR | head | run | 結果 |
+|---|---|---|---|
+| #188 | `fdb9c92` | 46936183863（18:10:27Z 作成、障害中に遅れて起動） | **success**（syntax・validator-self-test・registry-links の 3 job） |
+| #188 | `89f95b3` | 18:29:06Z 作成 | **success** |
+| #184〜#187 | `9d12dc4`・`177731c`・`4fc4480`・`2e51b68` | なし（check も 0 件） | **未実行**（PASS ではない） |
+
+- githubstatus.com の incident `121bhnw0ptrb` は 19:24 UTC 時点で monitoring（復旧の監視中）。障害中に失われた `pull_request` イベントは、GitHub 側で再送されていない。
+- workflow に `workflow_dispatch` はなく、run のない PR は Actions 画面から再実行できない。**再起動の方法**（研究者が実行）：PR を一度 close して reopen する（`reopened` イベント）、または各 branch に新しい commit を push する。agent は PR の close と、内容を変える push を行っていない。
+- #183〜#187 は、再起動しても registry-links は既存の 6 件で失敗する見込み（INTERPRETATION）。#188 を下へ順にマージした後で、各 PR の CI が通る。
