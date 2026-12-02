@@ -1,0 +1,5 @@
+基準,尤度の項,Z の扱い,K 依存の罰則,Schwarz BIC か,本研究での観察
+元論文 Eq.(26) 型,"条件付き尤度 ln p(X,Y|Z,θ)（Z の評価点は本文から決まらない）",代入,(K+1)d − K(K−1)/2（Gaussian-X）,いいえ,再構成した条件付き型は過大選択
+C_Q（calc_bic_dual / 列名 BIC）,−2·Q̄_strict（ln p(Z) を含む Q 関数、E-step 標本 L 個の平均）,近似事後標本で平均（事後エントロピーを含まない）,p_K·ln n、p_K = Kd − K(K−1)/2 + (K によらない分散の個数),いいえ（Q-based complete-data / ICL 型）,方向ごとの情報が少ない条件（regime b、高い K）で過小選択
+C_Lap v1,−2·[Φ(Ẑ) + (nK/2)ln 2π − ½ln|H(Ẑ)|]、Ẑ は Φ の同時 mode（Z_last から減衰 Newton）,Laplace 近似で積分（θ̂ は MCEM の値を代入）,d_K·ln N、d_K = Kd − K(K−1)/2、N = n,θ について BIC 型、Z について Laplace。厳密な周辺尤度ではない,"停留判定・鞍点で数値失敗（K-exp2 の 7,800 状態で 63）"
+C_Lap v2,v1 と同じ式（Φ・Hessian・罰則の関数は v1 を import）,信頼領域 Newton、開始点 Z_last と Z_mean、Φ 最大の OK の峰,v1 と同じ,v1 と同じ。大域最大の保証なし,"7,800 / 7,800 と G の 2,400 / 2,400 で証明書付きの停留点"
