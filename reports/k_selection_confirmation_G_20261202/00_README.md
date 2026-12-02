@@ -23,3 +23,7 @@ python tools/research_audit/design_check_G_20261202.py \
   --out-dir expfam/results/k_selection/k_confirmation_G_design_20261202 \
   --roots <検査する作業ツリー ...>
 ```
+
+## 追記（2026-12-02、第 4 段階）：本実行の完了
+
+- 2,400 fit の本実行（head `6d28475`）・凍結済みの解析・独立監査（PASS）を行った。結果は `06_main_results.md`、一次記録は `expfam/results/k_selection/k_confirmation_G_main_20261202/`（`SHA256SUMS.txt`）。上の「本実行は行っていない」は第 3 段階の時点の記述である。
