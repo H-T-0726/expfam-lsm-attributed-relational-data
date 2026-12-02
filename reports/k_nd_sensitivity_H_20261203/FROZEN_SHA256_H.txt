@@ -1,1 +1,2 @@
 867bea48111f87e4d722f5abb759cb17186441f3efa53e05ec20090e23a01f88  protocol_H_FROZEN.json (frozen at head 0cb75ab, before any H fit)
+f2f45b1cb115b8b54de0dac50fa6c880b34703483688714f75d70f696bf53531  protocol_H_FROZEN_r1.1.json (frozen at head 013c19c, before any H main fit; r1 = 867bea48...1f88 kept unchanged)
