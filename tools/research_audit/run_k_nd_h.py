@@ -325,18 +325,38 @@ def check_protocol(proto: dict) -> list[str]:
 
 
 # ------------------------------------------------------------------ seeds
+def own_pilot_seeds() -> set:
+    """Seeds written by H's own committed technical pilot record (fits.jsonl of the pilot)."""
+    out = set()
+    for p in ROOT.glob("expfam/results/k_selection/k_nd_sensitivity_H_pilot_*/fits.jsonl"):
+        for ln in p.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                out |= {int(r["data_seed"]), int(r["init_seed"]), int(r["mc_seed"])}
+    return out
+
+
 def seed_disjointness(proto: dict, roots: list[str], git_repo: str | None) -> dict:
+    """r1.1: MAIN seeds must occur nowhere (strict). PILOT seeds may occur only in H's own
+    pilot record (after the pilot ran, its record necessarily contains them; experiment G
+    excluded its own records by path for the same reason)."""
     import design_check_G_20261202 as dc
-    rows = build_manifest(proto, "main") + build_manifest(proto, "pilot")
-    h = {r["data_seed"] for r in rows} | {r["init_seed"] for r in rows} | {r["mc_seed"] for r in rows}
+    s = lambda rr: {r["data_seed"] for r in rr} | {r["init_seed"] for r in rr} | {r["mc_seed"] for r in rr}  # noqa: E731
+    main, pilot = s(build_manifest(proto, "main")), s(build_manifest(proto, "pilot"))
+    own = own_pilot_seeds()
     ex, nfiles = dc.existing_seeds(roots, Path(os.devnull))
-    rep = {"roots": roots, "n_files": nfiles, "n_existing": len(ex), "n_overlap_worktrees": len(h & ex),
-           "n_h_seeds": len(h)}
+    rep = {"roots": roots, "n_files": nfiles, "n_existing": len(ex), "n_main_seeds": len(main),
+           "n_pilot_seeds": len(pilot), "n_own_pilot_record_seeds": len(own),
+           "main_overlap_worktrees": len(main & ex), "pilot_overlap_worktrees": len(pilot & ex),
+           "pilot_overlap_not_own_worktrees": len((pilot & ex) - own)}
+    ok = rep["main_overlap_worktrees"] == 0 and rep["pilot_overlap_not_own_worktrees"] == 0
     if git_repo:
         refs, vals = dc.git_ref_seeds(git_repo)
         rep.update(n_refs=refs["n_refs"], n_blobs=refs["n_blobs"], n_existing_git=len(vals),
-                   n_overlap_git=len(h & vals))
-    rep["PASS"] = rep["n_overlap_worktrees"] == 0 and rep.get("n_overlap_git", 0) == 0
+                   main_overlap_git=len(main & vals), pilot_overlap_git=len(pilot & vals),
+                   pilot_overlap_not_own_git=len((pilot & vals) - own))
+        ok = ok and rep["main_overlap_git"] == 0 and rep["pilot_overlap_not_own_git"] == 0
+    rep["PASS"] = ok
     return rep
 
 

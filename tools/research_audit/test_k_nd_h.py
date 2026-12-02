@@ -250,3 +250,19 @@ def test_protocol_mismatch_refused():
     p["settings"] = H.current_settings()
     p["manifest_sha256_main"] = "f" * 64
     assert any("manifest" in x for x in H.check_protocol(p))
+
+
+def test_seed_scan_main_strict_pilot_own_only(tmp_path, monkeypatch):
+    import design_check_G_20261202 as dc
+    rows = H.build_manifest(PROTO, "main")
+    prow = H.build_manifest(PROTO, "pilot")
+    pil = {r["data_seed"] for r in prow} | {r["init_seed"] for r in prow} | {r["mc_seed"] for r in prow}
+    monkeypatch.setattr(dc, "git_ref_seeds", lambda repo: ({"n_refs": 0, "n_blobs": 0}, set()))
+    monkeypatch.setattr(H, "own_pilot_seeds", lambda: set(pil))
+    monkeypatch.setattr(dc, "existing_seeds", lambda roots, ex: (set(pil), 1))
+    assert H.seed_disjointness(PROTO, ["x"], "repo")["PASS"] is True          # own pilot record only
+    monkeypatch.setattr(dc, "existing_seeds", lambda roots, ex: (set(pil) | {rows[0]["init_seed"]}, 1))
+    assert H.seed_disjointness(PROTO, ["x"], "repo")["PASS"] is False         # a main seed exists elsewhere
+    monkeypatch.setattr(H, "own_pilot_seeds", lambda: set())
+    monkeypatch.setattr(dc, "existing_seeds", lambda roots, ex: (set(pil), 1))
+    assert H.seed_disjointness(PROTO, ["x"], "repo")["PASS"] is False         # pilot seeds not from H's record
