@@ -36,6 +36,15 @@ def cell_seeds(proto, cell, phase):
     return out
 
 
+# records of experiment G itself (design tables, manifests, runs) are not "existing" seeds
+G_OWN_PATTERNS = ("k_confirmation_g", "k_confirm_g", "confirmation_g_")
+
+
+def is_g_own(path: str) -> bool:
+    low = path.replace("\\", "/").lower()
+    return any(s in low for s in G_OWN_PATTERNS)
+
+
 def existing_seeds(roots, exclude: Path):
     seen, files = set(), 0
     exclude = exclude.resolve()
@@ -43,7 +52,7 @@ def existing_seeds(roots, exclude: Path):
         for p in Path(root).rglob("*.csv"):
             if any(part in (".git", "node_modules", ".venv") for part in p.parts):
                 continue
-            if exclude in p.resolve().parents:      # this check's own output
+            if exclude in p.resolve().parents or is_g_own(str(p)):   # G's own records
                 continue
             try:
                 with open(p, encoding="utf-8", errors="replace", newline="") as fh:
@@ -62,6 +71,64 @@ def existing_seeds(roots, exclude: Path):
             except (OSError, csv.Error):
                 continue
     return seen, files
+
+
+JSON_SEED = re.compile(r'"([^"]*seed[^"]*)"\s*:\s*(-?\d+)', re.IGNORECASE)
+
+
+def _seeds_from_csv_text(text: str, seen: set) -> bool:
+    rd = csv.reader(text.splitlines())
+    head = next(rd, None)
+    idx = [i for i, h in enumerate(head or []) if "seed" in h.lower()]
+    if not idx:
+        return False
+    for row in rd:
+        for i in idx:
+            v = row[i] if i < len(row) else ""
+            for tok in re.split(r"[|;, ]+", v.strip()):
+                if tok.lstrip("-").isdigit():
+                    seen.add(int(tok))
+    return True
+
+
+def git_ref_seeds(repo: str):
+    """Seeds in every *.csv / *.json blob reachable from any local or remote branch tip or tag
+    (covers branches without a worktree). Returns ({n_refs, n_blobs, n_files_with_seeds}, set)."""
+    import subprocess
+    refs = subprocess.run(["git", "-C", repo, "for-each-ref", "--format=%(objectname)",
+                           "refs/heads", "refs/remotes", "refs/tags"],
+                          capture_output=True, text=True, check=True).stdout.split()
+    blobs = {}
+    for ref in sorted(set(refs)):
+        ls = subprocess.run(["git", "-C", repo, "ls-tree", "-r", ref], capture_output=True,
+                            text=True, encoding="utf-8", errors="replace").stdout
+        for line in ls.splitlines():
+            meta, _, path = line.partition(chr(9))
+            parts = meta.split()
+            if len(parts) == 3 and parts[1] == "blob" and path.lower().endswith((".csv", ".json"))                     and not is_g_own(path):
+                blobs.setdefault(parts[2], path)
+    seen, nfiles = set(), 0
+    proc = subprocess.Popen(["git", "-C", repo, "cat-file", "--batch"], stdin=subprocess.PIPE,
+                            stdout=subprocess.PIPE)
+    assert proc.stdin is not None and proc.stdout is not None
+    for sha, path in blobs.items():
+        proc.stdin.write((sha + chr(10)).encode())
+        proc.stdin.flush()
+        header = proc.stdout.readline().split()
+        size = int(header[2])
+        data = proc.stdout.read(size)
+        proc.stdout.read(1)
+        text = data.decode("utf-8", errors="replace")
+        if path.lower().endswith(".csv"):
+            nfiles += _seeds_from_csv_text(text, seen)
+        else:
+            found = JSON_SEED.findall(text)
+            if found:
+                nfiles += 1
+                seen.update(int(v) for _, v in found)
+    proc.stdin.close()
+    proc.wait()
+    return {"n_refs": len(set(refs)), "n_blobs": len(blobs), "n_files_with_seeds": nfiles}, seen
 
 
 def mcnemar_power(n, p10, p01, alpha):
@@ -94,13 +161,13 @@ def main():
 
     # 1 + 2
     rows, sets = [], {"data": set(), "init": set(), "mc": set()}
-    for cell in proto["design"]["cells_all_options"]:
+    for cell in proto["design"].get("cells_all_options", proto["design"].get("cells")):
         for phase in ("main", "pilot"):
             for rep, ds, ini, mc in cell_seeds(proto, cell, phase):
                 sets["data"].add(ds)
                 sets["init"].update(ini)
                 sets["mc"].update(mc)
-                rows.append(dict(cell=cell["cell"], role=cell["role"], options="|".join(cell["options"]),
+                rows.append(dict(cell=cell["cell"], role=cell["role"], options="|".join(cell.get("options", ["core"])),
                                  series=cell["series"], regime=cell["regime"], k_true=cell["k_true"],
                                  family_x=cell["family_x"], family_y=cell["family_y"], phase=phase, rep=rep,
                                  data_seed=ds, init_seeds="|".join(map(str, ini)),
@@ -127,7 +194,7 @@ def main():
     seed_rep["PASS"] = seed_rep["n_G_internal_collisions_between_roles"] == 0 and seed_rep["n_overlap_with_existing"] == 0
 
     # 3
-    alpha = proto["analysis"]["primary"]["alpha_per_test_worst_case"]
+    alpha = proto["analysis"].get("alpha_per_test_worst_case") or proto["analysis"]["primary"]["alpha_per_test_worst_case"]
     scen = proto["analysis"]["power_scenarios"]
     power = {str(n): {s["name"]: round(mcnemar_power(n, s["p10"], s["p01"], alpha), 3) for s in scen}
              for n in (10, 20, 30, 40)}

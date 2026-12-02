@@ -67,3 +67,9 @@ v1（`k_exp2_clap_comparison_20261126`・混合 X の per_fit の C_Lap）を置
 ```
 
 - 状態は `current_support`（探索的な根拠）とし、`confirmatory` にはしない。原稿採用は ✗（Human Gate 未通過）。
+
+## 5. 追記（r2、2026-12-02）：実験 G の registry 登録の方針
+
+- 実験 G は、本実行と独立監査（B1〜B10 が PASS）が完了した後に、正式な記録として `EXPERIMENT_REGISTRY.md` の末尾に 1 行を追記する。設計・実装・pilot の段階では追記しない。
+- v2 本評価については、上の §4 の登録案（v1 を置き換えない、独立した事後評価の記録、`current_support`、原稿採用 ✗）を維持する。
+- 依存関係は 2026-12-02 に再確認した（`origin/main 1b5030b`、K-exp2 `9d12dc4`、#183 `bb7c5b2` OPEN Draft、変化なし）。G の実装は `experiment/k-confirmation-g-design-20261202` にあり、Draft PR を作る場合の base は `audit/laplace-v2-design-20261202`。

@@ -41,17 +41,17 @@
    322661271005
   ],
   "n_G_seeds": {
-   "data": 160,
-   "init": 320,
-   "mc": 320
+   "data": 96,
+   "init": 192,
+   "mc": 192
   },
   "G_data_range": [
    40261305000,
-   40266711101
+   40266411101
   ],
   "G_init_mc_range": [
    402613050000,
-   402667111016
+   402664111016
   ],
   "n_G_internal_collisions_between_roles": 0,
   "n_overlap_with_existing": 0,
@@ -61,53 +61,53 @@
  },
  "power_one_sided_exact_mcnemar": {
   "10": {
-   "K-exp2 A-b-9 effect (0.6 / 0)": 0.633,
-   "half effect (0.3 / 0)": 0.047,
-   "K-exp2 B-b-9 effect (0.5 / 0)": 0.377,
-   "half B effect (0.25 / 0)": 0.02,
+   "A-b-9 K-exp2 (0.6 / 0)": 0.633,
+   "A-b-9 half (0.3 / 0)": 0.047,
+   "B-b-9 K-exp2 (0.5 / 0)": 0.377,
+   "B-b-9 half (0.25 / 0)": 0.02,
    "weak mixed (0.2 / 0.05)": 0.005
   },
   "20": {
-   "K-exp2 A-b-9 effect (0.6 / 0)": 0.998,
-   "half effect (0.3 / 0)": 0.584,
-   "K-exp2 B-b-9 effect (0.5 / 0)": 0.979,
-   "half B effect (0.25 / 0)": 0.383,
+   "A-b-9 K-exp2 (0.6 / 0)": 0.998,
+   "A-b-9 half (0.3 / 0)": 0.584,
+   "B-b-9 K-exp2 (0.5 / 0)": 0.979,
+   "B-b-9 half (0.25 / 0)": 0.383,
    "weak mixed (0.2 / 0.05)": 0.095
   },
   "30": {
-   "K-exp2 A-b-9 effect (0.6 / 0)": 1.0,
-   "half effect (0.3 / 0)": 0.923,
-   "K-exp2 B-b-9 effect (0.5 / 0)": 1.0,
-   "half B effect (0.25 / 0)": 0.797,
+   "A-b-9 K-exp2 (0.6 / 0)": 1.0,
+   "A-b-9 half (0.3 / 0)": 0.923,
+   "B-b-9 K-exp2 (0.5 / 0)": 1.0,
+   "B-b-9 half (0.25 / 0)": 0.797,
    "weak mixed (0.2 / 0.05)": 0.235
   },
   "40": {
-   "K-exp2 A-b-9 effect (0.6 / 0)": 1.0,
-   "half effect (0.3 / 0)": 0.991,
-   "K-exp2 B-b-9 effect (0.5 / 0)": 1.0,
-   "half B effect (0.25 / 0)": 0.957,
+   "A-b-9 K-exp2 (0.6 / 0)": 1.0,
+   "A-b-9 half (0.3 / 0)": 0.991,
+   "B-b-9 K-exp2 (0.5 / 0)": 1.0,
+   "B-b-9 half (0.25 / 0)": 0.957,
    "weak mixed (0.2 / 0.05)": 0.364
   }
  },
  "alpha_per_test": 0.025,
  "scenarios": [
   {
-   "name": "K-exp2 A-b-9 effect (0.6 / 0)",
+   "name": "A-b-9 K-exp2 (0.6 / 0)",
    "p10": 0.6,
    "p01": 0.0
   },
   {
-   "name": "half effect (0.3 / 0)",
+   "name": "A-b-9 half (0.3 / 0)",
    "p10": 0.3,
    "p01": 0.0
   },
   {
-   "name": "K-exp2 B-b-9 effect (0.5 / 0)",
+   "name": "B-b-9 K-exp2 (0.5 / 0)",
    "p10": 0.5,
    "p01": 0.0
   },
   {
-   "name": "half B effect (0.25 / 0)",
+   "name": "B-b-9 half (0.25 / 0)",
    "p10": 0.25,
    "p01": 0.0
   },
