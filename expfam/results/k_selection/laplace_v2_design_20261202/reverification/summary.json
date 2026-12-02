@@ -1,0 +1,97 @@
+{
+ "V1_failures": 63,
+ "V1_unique_failure_states": 54,
+ "V1_duplicated_failure_pairs": 9,
+ "V1_duplicate_examples": [
+  [
+   "A-a-KT3-r5-k10-t0",
+   "A-b-KT3-r5-k10-t0"
+  ],
+  [
+   "B-a-KT3-r4-k10-t0",
+   "B-b-KT3-r4-k10-t0"
+  ],
+  [
+   "B-a-KT3-r7-k07-t1",
+   "B-b-KT3-r7-k07-t1"
+  ],
+  [
+   "O-a-KT3-r0-k09-t0",
+   "O-b-KT3-r0-k09-t0"
+  ],
+  [
+   "O-a-KT3-r5-k01-t0",
+   "O-b-KT3-r5-k01-t0"
+  ],
+  [
+   "O-a-KT3-r4-k09-t1",
+   "O-b-KT3-r4-k09-t1"
+  ],
+  [
+   "O-a-KT3-r9-k02-t0",
+   "O-b-KT3-r9-k02-t0"
+  ],
+  [
+   "O-a-KT3-r8-k07-t0",
+   "O-b-KT3-r8-k07-t0"
+  ],
+  [
+   "O-a-KT3-r8-k08-t0",
+   "O-b-KT3-r8-k08-t0"
+  ]
+ ],
+ "V1_duplicates_identical_records": true,
+ "V2_subclass_counts": {
+  "PD_STALL": 25,
+  "NONSTATIONARY_NEGCURV": 32,
+  "STATIONARY_SADDLE": 6
+ },
+ "V2_subclass_unique": {
+  "PD_STALL": 23,
+  "NONSTATIONARY_NEGCURV": 26,
+  "STATIONARY_SADDLE": 5
+ },
+ "V2_negcurv_grad_range": [
+  0.00013150474022072256,
+  0.4130018877359647
+ ],
+ "V3_incomplete": {
+  "all": 56,
+  "unique_states": 48,
+  "by_source": {
+   "conv40": 3,
+   "main10": 47,
+   "mixA": 2,
+   "mixB": 4
+  }
+ },
+ "V3_saddle_datasets": {
+  "all": 35,
+  "unique": 29
+ },
+ "V3_pd_only_datasets": {
+  "all": 21,
+  "unique": 19
+ },
+ "V4_saddle_all_failed_k_gt_ktrue": 35,
+ "V4_saddle_restricted_selection_eq_ktrue": 35,
+ "V4_saddle_restricted_margin_min_median": [
+  30.59593361059524,
+  83.22388919530022
+ ],
+ "V5_complete_datasets": {
+  "all": 334,
+  "unique": 312
+ },
+ "V5_agree": {
+  "dup=False|agree=False": 5,
+  "dup=False|agree=True": 307,
+  "dup=True|agree=True": 22
+ },
+ "V6_partB": {
+  "n": 126,
+  "data_equal": 126,
+  "status_equal": 126,
+  "grad_bitwise": 126
+ }
+}

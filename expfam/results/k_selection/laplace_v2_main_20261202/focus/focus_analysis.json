@@ -1,0 +1,275 @@
+{
+ "note": "descriptive, requested after the run; not part of the frozen pre-specified analysis",
+ "residual_under": {
+  "n": 9,
+  "changed_v1_to_v2": 0,
+  "datasets": [
+   [
+    "conv40",
+    "A-b-KT9-r0",
+    "8",
+    "8"
+   ],
+   [
+    "conv40",
+    "A-b-KT9-r1",
+    "8",
+    "8"
+   ],
+   [
+    "conv40",
+    "A-b-KT9-r3",
+    "8",
+    "8"
+   ],
+   [
+    "conv40",
+    "A-b-KT9-r5",
+    "7",
+    "7"
+   ],
+   [
+    "main10",
+    "A-b-KT9-r0",
+    "8",
+    "8"
+   ],
+   [
+    "main10",
+    "A-b-KT9-r1",
+    "8",
+    "8"
+   ],
+   [
+    "main10",
+    "A-b-KT9-r3",
+    "8",
+    "8"
+   ],
+   [
+    "main10",
+    "A-b-KT9-r5",
+    "7",
+    "7"
+   ],
+   [
+    "mixB",
+    "MX-KT9-r5",
+    "8",
+    "8"
+   ]
+  ]
+ },
+ "v1_ok_states_primary_vs_v1": {
+  "same_phi": 7555,
+  "v2_higher_phi": 155,
+  "v2_lower_phi": 27
+ },
+ "v1_ok_states_primary_vs_v1_k_minus_ktrue": {
+  "v2_higher_phi": {
+   "2": 9,
+   "3": 10,
+   "4": 8,
+   "5": 25,
+   "6": 19,
+   "7": 36,
+   "8": 21,
+   "9": 27
+  },
+  "v2_lower_phi": {
+   "1": 1,
+   "3": 3,
+   "4": 1,
+   "5": 1,
+   "6": 3,
+   "7": 4,
+   "8": 7,
+   "9": 7
+  }
+ },
+ "v1_ok_states_dC_when_phi_differs": {
+  "n_v2_lower_C": 112,
+  "n_v2_higher_C": 70,
+  "min": -20.167863798362305,
+  "max": 11.284804637840352
+ },
+ "between_start_modes": {
+  "relation": {
+   "SAME": 7691,
+   "DIFFERENT": 108,
+   "ONE_OK": 1
+  },
+  "DIFFERENT_k_minus_ktrue": {
+   "1": 3,
+   "2": 8,
+   "3": 5,
+   "4": 3,
+   "5": 15,
+   "6": 14,
+   "7": 22,
+   "8": 17,
+   "9": 21
+  },
+  "DIFFERENT_primary": {
+   "Z_mean": 67,
+   "Z_last": 41
+  },
+  "DIFFERENT_rank_disagree": {
+   "True": 60,
+   "False": 48
+  },
+  "DIFFERENT_rms_dZ_range": [
+   0.16905462934694981,
+   0.8087468639458965
+  ],
+  "DIFFERENT_abs_dphi_range": [
+   0.06468824721014244,
+   6.4229030362675985
+  ],
+  "DIFFERENT_abs_dC_between_modes_median_max": [
+   1.5045316685627768,
+   8.605751794126263
+  ],
+  "start_level_status": {
+   "OK": 15599,
+   "CERTIFICATE_FAIL": 1
+  }
+ },
+ "flags_k_gt_ktrue_vs_le": {
+  "flag_multimodal": {
+   "k>k_true": 108,
+   "k<=k_true": 0
+  },
+  "flag_weak_curvature": {
+   "k>k_true": 1758,
+   "k<=k_true": 0
+  },
+  "flag_nonquadratic": {
+   "k>k_true": 2267,
+   "k<=k_true": 2
+  },
+  "flag_saddle_encountered": {
+   "k>k_true": 3386,
+   "k<=k_true": 202
+  }
+ },
+ "nonquadratic_at_k_le_ktrue": [
+  [
+   "mixB",
+   "MX-KT9-r7-k09-t0"
+  ],
+  [
+   "mixB",
+   "MX-KT9-r7-k09-t1"
+  ]
+ ],
+ "start_choice_sensitivity_diagnostic": {
+  "v2_C_Lap": {
+   "outcomes": {
+    "under": 9,
+    "exact": 381
+   },
+   "n_datasets_K_hat_differs_from_primary": 0
+  },
+  "Z_last_C_Lap": {
+   "outcomes": {
+    "under": 9,
+    "exact": 381
+   },
+   "n_datasets_K_hat_differs_from_primary": 0
+  },
+  "Z_mean_C_Lap": {
+   "outcomes": {
+    "under": 9,
+    "exact": 381
+   },
+   "n_datasets_K_hat_differs_from_primary": 0
+  },
+  "C_Lap_logsumexp_diag": {
+   "outcomes": {
+    "under": 9,
+    "exact": 381
+   },
+   "n_datasets_K_hat_differs_from_primary": 0
+  },
+  "minC": {
+   "outcomes": {
+    "under": 9,
+    "exact": 381
+   },
+   "n_datasets_K_hat_differs_from_primary": 0
+  },
+  "maxC": {
+   "outcomes": {
+    "under": 9,
+    "exact": 381
+   },
+   "n_datasets_K_hat_differs_from_primary": 0
+  }
+ },
+ "v1_failed_k_margin": {
+  "n_dataset_k": 61,
+  "n_failed_k_equal_selected_K": 5,
+  "min_margin_other_k": 64.00185974620217,
+  "median_margin_other_k": 444.09736619143223
+ },
+ "smallest_gap_v2": [
+  [
+   0.48184733275775216,
+   "conv40",
+   "A-b-KT9-r8",
+   "exact"
+  ],
+  [
+   0.5971917199458403,
+   "main10",
+   "A-b-KT9-r8",
+   "exact"
+  ],
+  [
+   1.2979039267811459,
+   "main10",
+   "A-b-KT9-r1",
+   "under"
+  ],
+  [
+   1.7607273510511732,
+   "conv40",
+   "A-b-KT9-r1",
+   "under"
+  ],
+  [
+   4.482380697321787,
+   "main10",
+   "A-b-KT9-r0",
+   "under"
+  ],
+  [
+   4.738692725182773,
+   "main10",
+   "A-b-KT9-r5",
+   "under"
+  ]
+ ],
+ "gap_v2_in_F56": {
+  "min": 11.96246208739467,
+  "median": 80.16495934535487
+ },
+ "gap_v2_in_F35": {
+  "min": 30.595933610420616,
+  "median": 83.22388915095144
+ },
+ "gap_change_v1_complete_datasets": {
+  "min": -1.0537405614741147e-06,
+  "max": 1.2823693396057934e-07
+ },
+ "cpu_hours_unique": {
+  "n_unique": 7200,
+  "v1": 2.299356095137676,
+  "v2": 17.840150720636466
+ },
+ "max_seconds": {
+  "state_v1_plus_v2": 120.52525239996612,
+  "start": 71.48543070000596
+ }
+}

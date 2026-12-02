@@ -1,0 +1,22 @@
+{
+  "status": "READY_NOT_EXECUTED (Human Gate)",
+  "purpose": "technical pilot only: v1 consistency, determinism, time and memory; no selection",
+  "runner": "tools/research_audit/run_laplace_v2_pilot.py",
+  "sampling": {
+    "seed": 20261202,
+    "quota": {"main10": 76, "conv40": 8, "mixB": 8, "mixA": 8},
+    "rule": "per source: shuffle states within each K and the K order, take round-robin; v1 status not used",
+    "dry_run_manifest": "expfam/results/k_selection/laplace_v2_design_20261202/pilot_dryrun/pilot_manifest.csv"
+  },
+  "evaluator_settings": "as protocol_v2_draft.json r2 (eps_decrement 1e-16, eps_floor 1e-10, cert 1e-6, max_iter 1000, time 600 s)",
+  "gates": {
+    "R": "v1 recomputation equals official status and C_Lap bitwise (100/100) else STOP",
+    "G1": "v1-OK and same mode (rms dZ <= 1e-6) => |dC| <= max(1e-6, 2*v1_certificate) else STOP",
+    "G2": "record different-mode cases",
+    "G3": "first 10 states recomputed in one process, bitwise equal, else STOP",
+    "V": "v1 file sha256 unchanged before/after else STOP",
+    "T": "ERROR <= 1% else STOP"
+  },
+  "may_change_after_pilot": ["time_limit_s", "workers", "memory settings"],
+  "must_not": ["compute K selection", "tune thresholds on failed states", "write into existing result directories"]
+}

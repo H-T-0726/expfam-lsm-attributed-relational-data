@@ -1,0 +1,13 @@
+{
+ "status": "COMPLETE",
+ "stop_reason": null,
+ "n_unique": 7200,
+ "n_done": 7200,
+ "remaining": 0,
+ "new_this_call": 7200,
+ "protocol_sha256": "268f83dc432232e1f344c18d3abe65efae4034504c6003198e4489655c85a54b",
+ "git_head": "a39398d63360328537df21ce61769c5e79f66506",
+ "G3_bitwise": true,
+ "T_error_rate_ok": true,
+ "n_error": 0
+}
