@@ -147,3 +147,11 @@
 | `fig08_penalty.png` | 罰則 d_K ln n と増分 |
 | `fig09_timing.png` | 計算時間・メモリ |
 | `fig10_diagnostics.png` | v2 の数値診断の印 |
+
+## 追記（2026-12-03、前方訂正。上の本文は書き換えていない）
+
+§5 の解釈「n = 300 で C_Q が正解したことは、01 §3.2 の予想（9 番目の方向の事後精度 λ が 2πe に近づき、C_Q の事後エントロピー項の追加の罰則が小さくなる）と矛盾しない」は、その後の事後の分解（記録済みの v2 の ln|H| と C_Q・C_Lap だけを使用、新しい評価なし）で**支持されなかった**。
+
+- n = 300 の 9 番目の方向の λ の幾何平均は 約 8.8（2πe ≈ 17.1 に届かない）。2 × 事後エントロピーの増分 2ΔH_Lap は中央値 約 197 で、n = 150（約 212）とほぼ同じ。
+- C_Q が n = 300 で正解したのは、v2 の対数尤度の利得 −2Δℓ（中央値 −451）が、罰則の増分（39.9）と 2ΔH_Lap の和を上回ったためと記述できる。追加の罰則は消えていない。
+- 詳細：`reports/k_selection_synthesis_v2_20261203/01_K_selection_synthesis_v2.md` §11.3、`expfam/results/k_selection/k_selection_synthesis_v2_20261203/posthoc/`（スクリプト `tools/research_audit/k_selection_posthoc_logdet_20261203.py`）。数値（正解数・K̂）は変わらない。
