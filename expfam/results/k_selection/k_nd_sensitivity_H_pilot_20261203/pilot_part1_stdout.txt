@@ -1,0 +1,24 @@
+{
+ "status": "PARTIAL",
+ "stop_reason": null,
+ "n_manifest": 30,
+ "n_done": 8,
+ "remaining": 22,
+ "new_this_call": 8,
+ "protocol_sha256": "867bea48111f87e4d722f5abb759cb17186441f3efa53e05ec20090e23a01f88",
+ "git_head": "8f765fab3009dce69d156f6dc9f358bc3f6d6724",
+ "wall_s": 106.88117027282715,
+ "environment": {
+  "python": "3.13.14",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpus": 12,
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "scope": "technical pilot on pilot seeds; selections NOT computed"
+}

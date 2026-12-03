@@ -13,3 +13,6 @@ expfam/results/k_selection/k_confirmation_G_pilot_20261202/** -text
 expfam/results/k_selection/k_confirmation_G_main_20261202/** -text
 # K-selection synthesis tables/figures (2026-12-03): SHA256SUMS.txt must match on every platform.
 expfam/results/k_selection/k_selection_synthesis_20261203/** -text
+# Experiment H pilot / main (2026-12-03): SHA256SUMS.txt must match on every platform.
+expfam/results/k_selection/k_nd_sensitivity_H_pilot_20261203/** -text
+expfam/results/k_selection/k_nd_sensitivity_H_main_20261203/** -text

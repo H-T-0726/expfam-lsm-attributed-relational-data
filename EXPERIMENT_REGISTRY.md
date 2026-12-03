@@ -583,3 +583,11 @@ K-exp2 の registry 行（`k_exp2_generalization_20261125` から `k_exp2_mixedx
 | `mixedx_highk_20261126/analysis/fig_*.png` | `expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_highk_20261126/analysis/fig_*.png` | 2 件 |
 | `mixedx_regime_a_20261201/analysis/fig*.png` | `expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_regime_a_20261201/analysis/fig*.png` | 6 件 |
 | `main/states/` | `expfam/results/k_selection/k_exp2_generalization_20261125/main/states_sha256_manifest.csv` | 状態ファイル（.npz、132 MB）は元の行のとおり git の外にあり、repo にはない。訂正先は状態の SHA-256 manifest で、状態ファイルが存在するという意味ではない |
+
+## 追記：n・d 感度実験 H（2026-12-03、lineage E、探索的、append-only）
+
+探索的な感度分析（G の結果を見た後に計画）。仮説検定なし、条件をまとめた正解率なし、G との比較は確認的でない。C_Q は Schwarz BIC ではない。C_Lap は厳密な周辺尤度ではない。本文採用不可（Human Gate 未通過）。作業ブランチ `experiment/k-nd-sensitivity-H-20261203`（main 未統合）。
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| k_nd_sensitivity_H_main_20261203 | Series A（Poisson-X / Bernoulli-Y）、regime b（f_scale = √(0.5d/9)、w = √(3/9)、w0 は K-exp2 の b-K9 較正値）、K_TRUE 9、候補 K 1..10、2 初期値、新しい seed。(n, d) = (150,15) 基準・(75,15)・(300,15)・(150,12)・(150,30) × 10 データ = 1,000 fit（全 COMPLETE）。推定は G と同じ（L=10、10 反復）。C_Q と C_Lap v1・v2（r3）。protocol r1.1 SHA-256 `f2f45b1c…53531`、凍結 commit `86bdcdc`、実行 head `86bdcdc` | `tools/research_audit/run_k_nd_h.py`、`tools/research_audit/analyze_k_nd_h.py`、`tools/research_audit/audit_k_nd_h_independent.py` | `expfam/results/k_selection/k_nd_sensitivity_H_main_20261203/analysis/summary.csv` | `expfam/results/k_selection/k_nd_sensitivity_H_main_20261203/analysis/fig01_exact_by_n.png` ほか fig02〜fig10 | current_support（探索的） | ✗ | exact（C_Q / v2）：n75 0/0、基準 0/7、n300 10/10、d12 0/8、d30 0/6（各 /10）。過大選択 0。独立監査は 1 回目 C9 不合格（監査ツールの BLAS スレッド設定）→ 修正後 PASS。NPZ は git 外。報告 `reports/k_nd_sensitivity_H_20261203/02_results.md` |

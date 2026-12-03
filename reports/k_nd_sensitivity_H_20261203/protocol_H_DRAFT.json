@@ -1,0 +1,106 @@
+{
+ "experiment": "H",
+ "title": "Sensitivity of K selection (C_Q vs C_Lap v2) to the number of nodes n and the number of attributes d",
+ "version": "r1",
+ "status": "DRAFT",
+ "date": "2026-12-03",
+ "classification": "EXPLORATORY sensitivity analysis. The conditions were chosen after the K-exp2 and experiment-G results were known. No confirmatory hypothesis test; descriptive comparison only.",
+ "questions": [
+  "Q1: with d = 15 fixed, does the under-selection of K_TRUE = 9 by C_Q and by C_Lap v2 change when n is 75, 150, 300?",
+  "Q2: with n = 150 fixed, does it change when d is 12, 15, 30 (per-attribute signal fixed, see generator)?",
+  "Q3: does the C_Lap v2 versus C_Q difference observed in K-exp2 / G (A-b-9) remain at other (n, d)?"
+ ],
+ "design": {
+  "series": "A",
+  "family_x": "poisson",
+  "family_y": "bernoulli",
+  "regime": "b",
+  "k_true": 9,
+  "k_candidates": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "n_inits": 2,
+  "replicates_per_condition": 10,
+  "conditions": [
+   {"cond": "H-n150-d15", "n": 150, "d": 15, "index": 1, "role": "BASE (shared by the n-sweep and the d-sweep; counted once)"},
+   {"cond": "H-n75-d15", "n": 75, "d": 15, "index": 2, "role": "n-sweep"},
+   {"cond": "H-n300-d15", "n": 300, "d": 15, "index": 3, "role": "n-sweep"},
+   {"cond": "H-n150-d12", "n": 150, "d": 12, "index": 4, "role": "d-sweep"},
+   {"cond": "H-n150-d30", "n": 150, "d": 30, "index": 5, "role": "d-sweep"}
+  ],
+  "execution_order": ["H-n150-d15", "H-n75-d15", "H-n300-d15", "H-n150-d12", "H-n150-d30"],
+  "n_datasets": 50,
+  "n_fits": 1000
+ },
+ "generator": {
+  "function": "data_generator_canonical.generate_canonical_data (canonical-clean-v1), unchanged",
+  "Z": "iid N(0, I_K_TRUE), not normalised",
+  "F": "f_scale * Q, Q a d x K_TRUE column-orthonormal matrix (QR of a Gaussian matrix, sign fixed by diag(R)); hence the sum of squared rows = f_scale^2 K_TRUE",
+  "f_scale": "sqrt(0.5 d / K_TRUE): the K-exp2 regime-b rule with d as a parameter. Mean squared row norm of F (signal per attribute) = 0.5 for every d; squared column norm (X signal per latent direction) = 0.5 d / K_TRUE grows with d",
+  "w": "sqrt(3 / K_TRUE) (K-exp2 regime b, series A), independent of n and d",
+  "w0": "frozen K-exp2 Bernoulli calibration for (regime b, K_TRUE = 9): population mean edge probability 0.20; it depends only on (w, K_TRUE), so it is the same for every (n, d)",
+  "identity_at_base": "at (n, d) = (150, 15) the generator is bitwise identical to k_exp2_design.generate (unit test + preflight)",
+  "alternative_normalisation": "fixing the total X signal across d (f_scale = sqrt(0.5 * 15 / K_TRUE) for all d) is NOT run in H; recorded as a possible later experiment"
+ },
+ "estimator": {
+  "call": "em_runner.run_em_experimental exactly as in run_k_exp2_generalization.fit_one (lineage E, consistent numerics, fail_fast, compute_strict_Q, mstep_q_diagnostic)",
+  "L_MC": 10,
+  "num_iter": 10,
+  "init": "initialize_params(seed = init_seed)",
+  "identity_at_base": "preflight re-runs the recorded experiment-G fit G-A-b-KT9-r0-k01-t0 and requires bitwise equal C_Q and data hashes"
+ },
+ "criteria": {
+  "C_Q": "-2 Q_strict + p_K ln n, p_K = K d - K(K-1)/2 (Poisson-X / Bernoulli-Y has no K-independent variance parameter); NOT Schwarz BIC",
+  "C_Lap_v2": "frozen r3 evaluator (run_laplace_v2_main.evaluate_state, protocol r3 sha256 268f83dc...a54b) unchanged: v2 trust-region mode from Z_last and Z_mean, Phi-max OK mode, C_Lap = -2 l_Lap + d_K ln N, d_K = K d - K(K-1)/2, N = n. Not an exact marginal likelihood",
+  "C_Lap_v1": "secondary, recomputed by the same r3 function (Z_last start)"
+ },
+ "selection": {
+  "rule": "per dataset and criterion: mean of the two inits for every K, argmin over K = 1..10; ties within 1e-9 -> smaller K",
+  "incomplete": "INCOMPLETE if any of the 20 values (10 K x 2 inits) is not OK (fit FAILED, or evaluator status not OK for C_Lap); INCOMPLETE is never imputed and counts as not exact",
+  "outcomes": "exact (K_hat = 9), under (< 9), over (> 9), INCOMPLETE"
+ },
+ "seeds": {
+  "data_seed_base": 50261203000,
+  "phase_offset": {"main": 0, "pilot": 5000000},
+  "formula": "data_seed = base + phase_offset + 100000 * condition_index + rep; init_seed = 10 * data_seed + t; mc_seed = 10 * data_seed + 5 + t",
+  "rng": "numpy.random.default_rng(int) for every role (the full integer is the entropy)",
+  "disjointness": "no data/init/mc seed may occur in any CSV/JSON value of the scanned worktrees or in any blob of all git refs (seedscan); main and pilot disjoint"
+ },
+ "pilot": {
+  "reps": [0],
+  "k_candidates": [1, 9, 10],
+  "purpose": "technical only: fit and evaluator run, timing and memory per condition (especially n = 300), numerical exceptions, save / reload, SHA-256, serial = parallel. No selection and no accuracy is computed.",
+  "interrupt_resume": "run with --max-new-jobs, then --resume"
+ },
+ "analysis": {
+  "script": "tools/research_audit/analyze_k_nd_h.py (frozen with this protocol)",
+  "unit": "dataset; the 2 inits are averaged inside the selection rule and never counted as replicates; the base condition is one set of 10 datasets used by both sweeps",
+  "primary_descriptive": "per condition and criterion: counts exact / under / over / INCOMPLETE with the Clopper-Pearson 95 % interval of the exact rate; K_hat distribution; paired v2-vs-C_Q 2x2 table per condition (descriptive, no test)",
+  "secondary_descriptive": [
+   "per condition: median over datasets of C(K) - C(K_TRUE) for every K and criterion (2-init means)",
+   "K = 8 vs K = 9: C(9) - C(8) per dataset and criterion, and for C_Lap v2 its split into -2 (l_Lap(9) - l_Lap(8)) and the penalty step (d_9 - d_8) ln n",
+   "penalty per condition: d_K ln n and the step (d_9 - d_8) ln n = (d - 8) ln n",
+   "fit and Laplace evaluation time, v2 traced peak memory",
+   "numerical diagnostics by K - K_TRUE: v1 / v2 status, multimodal, rank disagreement, weak curvature, nonquadratic, saddle, certificate"
+  ],
+  "forbidden": "no hypothesis test, no pooling of conditions into one accuracy, no claim of a causal effect of the penalty alone, no comparison with G treated as confirmatory"
+ },
+ "stop_rules": {
+  "technical_gates": "programming exception in a fit or evaluation; data hash differs between fit and C_Lap evaluation; G1 failure; available memory below 1,500 MB twice in a row (no new jobs dispatched)",
+  "not_stops": "model FAILED fits and evaluator statuses other than OK are outcomes and are recorded",
+  "end_check": "v2 ERROR rate <= 1 %",
+  "unexecuted_condition": "if a condition cannot be executed for resource reasons (memory or time), it is recorded as NOT EXECUTED with the reason; the other conditions may continue (run --only-conditions); experiment H is then reported as incomplete, never COMPLETE. A condition is never dropped because of its results."
+ },
+ "resources": {
+  "workers": 6,
+  "threads_per_worker": 1,
+  "memory_requirement": "available memory >= 3,000 MB at preflight; dispatch stops below 1,500 MB",
+  "time_budget_note": "projected from the pilot; recorded in the pilot summary before the main run"
+ },
+ "preflight_reference_fit": {
+  "job": {"fit_id": "G-A-b-KT9-r0-k01-t0", "dataset_id": "G-A-b-KT9-r0", "series": "A", "regime": "b", "k_true": 9, "rep": 0, "k": 1, "t": 0,
+          "family_x": "poisson", "family_y": "bernoulli", "data_seed": 40261311000, "init_seed": 402613110000, "mc_seed": 402613110005},
+  "C_Q": "18338.71696800257",
+  "x_hash": "99dfa5931838295e",
+  "y_hash": "1e9153230d1d7384",
+  "source": "expfam/results/k_selection/k_confirmation_G_main_20261202/run/fits.jsonl (commit 4fc4480)"
+ }
+}
