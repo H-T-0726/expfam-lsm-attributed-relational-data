@@ -1,0 +1,61 @@
+{
+  "clap_seconds": {
+    "PILOT-MK-W1-A-a-KT3-r900-k03-t0": 4.931,
+    "PILOT-MK-W1-A-a-KT7-r900-k07-t0": 12.389,
+    "PILOT-MK-W1-A-a-KT7-r900-k10-t0": 22.805,
+    "PILOT-MK-W2-A-a-KT3-r900-k03-t0": 4.683,
+    "PILOT-MK-W2-A-a-KT7-r900-k07-t0": 12.757,
+    "PILOT-MK-W2-A-a-KT7-r900-k10-t0": 22.618,
+    "PILOT-MK-W4-O-a-KT3-r900-k03-t0": 4.84,
+    "PILOT-MK-W4-O-a-KT7-r900-k07-t0": 10.644,
+    "PILOT-MK-W4-O-a-KT7-r900-k10-t0": 25.992
+  },
+  "clap_status": {
+    "OK": 9
+  },
+  "fit_runtime_s": {
+    "PILOT-MK-W1-A-a-KT3-r900-k03-t0": 70.37,
+    "PILOT-MK-W1-A-a-KT7-r900-k07-t0": 76.96,
+    "PILOT-MK-W1-A-a-KT7-r900-k10-t0": 78.35,
+    "PILOT-MK-W2-A-a-KT3-r900-k03-t0": 71.69,
+    "PILOT-MK-W2-A-a-KT7-r900-k07-t0": 76.39,
+    "PILOT-MK-W2-A-a-KT7-r900-k10-t0": 78.22,
+    "PILOT-MK-W3-C-a-KT3-r900-k03-t0": 61.11,
+    "PILOT-MK-W3-C-a-KT7-r900-k07-t0": 66.8,
+    "PILOT-MK-W3-C-a-KT7-r900-k10-t0": 48.56,
+    "PILOT-MK-W4-O-a-KT3-r900-k03-t0": 46.02,
+    "PILOT-MK-W4-O-a-KT7-r900-k07-t0": 47.14,
+    "PILOT-MK-W4-O-a-KT7-r900-k10-t0": 47.2
+  },
+  "n_fits": 12,
+  "runinfo": {
+    "blas_threads_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "design_version": "misspec-k-design-v1",
+    "git_dirty": true,
+    "git_head": "038406c95280297a855cca9936de6066fa44d7d7",
+    "mode": "pilot",
+    "numpy": "2.3.5",
+    "own_code_sha256": {
+      "expfam/src/experimental/misspec_k_design.py": "57c620fbaa73dc1573a5859c2f18678da3ade0074ebf87224831c3214b5ac483",
+      "tools/research_audit/analyze_misspec_k.py": "3df7a6dd6c72914d74fb9085698e4f99b8a8587a62684aa57936917224f0b351",
+      "tools/research_audit/misspec_k_reuse.py": "b229c5e1f698295a27e589668ad95b3899eb01a5a9eb88b45c0de8ea194600b6",
+      "tools/research_audit/run_misspec_k.py": "08f51602043894a92772599a02bd780bb62b9b9310b6b74894c92ea974d1da74"
+    },
+    "pilot_rep": 900,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "reference_plan": "PR #180 r2 (712b2fa) priority_experiment_protocols.md section 2",
+    "scipy": "1.16.3",
+    "time": "2026-12-04T00:12:34+09:00",
+    "workers": 8
+  },
+  "status": {
+    "OK": 12
+  },
+  "wall_clap_s": 33.5,
+  "wall_fit_s": 121.7
+}
