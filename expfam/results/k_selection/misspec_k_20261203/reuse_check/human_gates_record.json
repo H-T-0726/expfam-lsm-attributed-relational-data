@@ -1,0 +1,18 @@
+{
+  "H-P2": {
+    "decision": "REUSE (see reuse_approval.json)"
+  },
+  "H-5": {
+    "decision": "use the git-untracked K-exp2 NPZ for the correct-arm RMSE(Z) only if every SHA-256 equals main/states_sha256_manifest.csv (secondary_protocol.json)"
+  },
+  "H-6": {
+    "decision": "compute: 1,600 wrong-arm fits, 8 workers, pilot estimate ~3.6 h wall; C_Lap v2 for 1,200 states ~0.5 h; no correct-arm rerun"
+  },
+  "basis": "Researcher's instruction in the Claude Code session of 2026-12-03/04 (task 'MISSPEC-K：実験実行フェーズへ進む'): 「既存のprotocolと承認条件に従い、必要な記録を確定してください」「設計・凍結・承認条件に問題がなく、既存の実行許可の範囲内であれば、MISSPEC-Kの本実験を実行してください」. Rule outcome REUSE_ELIGIBLE (S1/S3/S4 PASS) -> REUSE, as the frozen rule prescribes.",
+  "recorded_at": "2026-12-04T00:13:06+09:00",
+  "not_approved_here": [
+    "any change of the frozen protocol",
+    "manuscript adoption (lineage E prototype)",
+    "merge to main"
+  ]
+}
