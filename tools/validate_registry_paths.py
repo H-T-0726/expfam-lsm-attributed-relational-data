@@ -291,6 +291,99 @@ KNOWN_NOTATION_DEFECTS: dict[tuple[str, str], NotationDefect] = {
                 "'..._trials10{,_agg,_runinfo}.csv' notation"
             ),
         ),
+        NotationDefect(
+            source="EXPERIMENT_REGISTRY.md",
+            raw="analysis/fig_*.png",
+            correction="expfam/results/k_selection/k_exp2_generalization_20261125/analysis/fig_*.png",
+            reason=(
+                "Figure column of the historical registry row 'k_exp2_generalization_20261125' wrote the "
+                "figure path relative to the experiment directory, and that table "
+                "cell carries no base the validator can rebase onto. The figures "
+                "exist and are tracked under the recorded correction, which this "
+                "run resolved. The historical row is preserved as written."
+            ),
+            evidence=(
+                "EXPERIMENT_REGISTRY.md, appended forward-correction section dated 2026-12-03 (registry-links CI repair, append-only); the figures are tracked in Git at the corrected path"
+            ),
+        ),
+        NotationDefect(
+            source="EXPERIMENT_REGISTRY.md",
+            raw="convergence_sensitivity/analysis/fig_*.png",
+            correction="expfam/results/k_selection/k_exp2_generalization_20261125/convergence_sensitivity/analysis/fig_*.png",
+            reason=(
+                "Figure column of the historical registry row 'k_exp2_convergence_sensitivity_20261125' wrote the "
+                "figure path relative to the experiment directory, and that table "
+                "cell carries no base the validator can rebase onto. The figures "
+                "exist and are tracked under the recorded correction, which this "
+                "run resolved. The historical row is preserved as written."
+            ),
+            evidence=(
+                "EXPERIMENT_REGISTRY.md, appended forward-correction section dated 2026-12-03 (registry-links CI repair, append-only); the figures are tracked in Git at the corrected path"
+            ),
+        ),
+        NotationDefect(
+            source="EXPERIMENT_REGISTRY.md",
+            raw="clap_comparison/analysis/fig_*.png",
+            correction="expfam/results/k_selection/k_exp2_generalization_20261125/clap_comparison/analysis/fig_*.png",
+            reason=(
+                "Figure column of the historical registry row 'k_exp2_clap_comparison_20261126' wrote the "
+                "figure path relative to the experiment directory, and that table "
+                "cell carries no base the validator can rebase onto. The figures "
+                "exist and are tracked under the recorded correction, which this "
+                "run resolved. The historical row is preserved as written."
+            ),
+            evidence=(
+                "EXPERIMENT_REGISTRY.md, appended forward-correction section dated 2026-12-03 (registry-links CI repair, append-only); the figures are tracked in Git at the corrected path"
+            ),
+        ),
+        NotationDefect(
+            source="EXPERIMENT_REGISTRY.md",
+            raw="mixedx_highk_20261126/analysis/fig_*.png",
+            correction="expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_highk_20261126/analysis/fig_*.png",
+            reason=(
+                "Figure column of the historical registry row 'k_exp2_mixedx_highk_20261126' wrote the "
+                "figure path relative to the experiment directory, and that table "
+                "cell carries no base the validator can rebase onto. The figures "
+                "exist and are tracked under the recorded correction, which this "
+                "run resolved. The historical row is preserved as written."
+            ),
+            evidence=(
+                "EXPERIMENT_REGISTRY.md, appended forward-correction section dated 2026-12-03 (registry-links CI repair, append-only); the figures are tracked in Git at the corrected path"
+            ),
+        ),
+        NotationDefect(
+            source="EXPERIMENT_REGISTRY.md",
+            raw="mixedx_regime_a_20261201/analysis/fig*.png",
+            correction="expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_regime_a_20261201/analysis/fig*.png",
+            reason=(
+                "Figure column of the historical registry row 'k_exp2_mixedx_regime_a_20261201' wrote the "
+                "figure path relative to the experiment directory, and that table "
+                "cell carries no base the validator can rebase onto. The figures "
+                "exist and are tracked under the recorded correction, which this "
+                "run resolved. The historical row is preserved as written."
+            ),
+            evidence=(
+                "EXPERIMENT_REGISTRY.md, appended forward-correction section dated 2026-12-03 (registry-links CI repair, append-only); the figures are tracked in Git at the corrected path"
+            ),
+        ),
+        NotationDefect(
+            source="EXPERIMENT_REGISTRY.md",
+            raw="main/states/",
+            correction="expfam/results/k_selection/k_exp2_generalization_20261125/main/states_sha256_manifest.csv",
+            reason=(
+                "The historical row 'k_exp2_generalization_20261125' names the "
+                "fit-state directory 'main/states/' and states in the same cell "
+                "that it is kept outside Git (132 MB of .npz). The directory is "
+                "therefore legitimately absent from every checkout; a directory "
+                "cannot be registered as LOCAL_ONLY_ARTIFACT by design. The "
+                "correction is the tracked SHA-256 manifest of those states, "
+                "which is the in-repository record of them. This waiver does NOT "
+                "claim that the state files are present."
+            ),
+            evidence=(
+                "EXPERIMENT_REGISTRY.md, appended forward-correction section dated 2026-12-03 (registry-links CI repair, append-only); the figures are tracked in Git at the corrected path; the row itself says the states are outside Git"
+            ),
+        ),
     )
 }
 
@@ -2911,9 +3004,14 @@ def _real_tree_checks(root: Path) -> list[tuple[str, str, str, bool]]:
             "KNOWN_NOTATION_DEFECT",
             _classify_one(validator, defect.raw, source=defect.source),
         )
+        # A correction is either a pattern (glob / brace group) or one literal
+        # file; "resolves" means PATTERN_RESOLVED for the former and
+        # EXISTS_LITERAL for the latter, never anything weaker.
         record(
             "real tree: the recorded forward correction resolves",
-            "PATTERN_RESOLVED",
+            "PATTERN_RESOLVED"
+            if any(ch in defect.correction for ch in "*?{")
+            else "EXISTS_LITERAL",
             _classify_one(validator, defect.correction, source=defect.source),
         )
         record(
