@@ -571,6 +571,19 @@ lineage E の scalar 版（`DualExpFamLSMConsistent`、prototype）による追�
 
 注記（2026-12-03、追記のみ）：上の `k_confirmation_G_main_20261202` 行の「棄却」は、各セルの帰無仮説 H0（P(v2 だけ正解) = P(C_Q だけ正解)）を Holm 補正のもとで棄却したという意味であり、対立仮説（v2 の正解率 > C_Q の正解率）は G の条件で支持された。数値と判定は変わらない。統合と修論向けの表・図は `reports/k_selection_synthesis_20261203/`（新しい実験なし）。
 
+## 追記：registry-links の前方訂正（2026-12-03、append-only、既存行は変更しない）
+
+K-exp2 の registry 行（`k_exp2_generalization_20261125` から `k_exp2_mixedx_regime_a_20261201` まで）の「図」列などに、実験ディレクトリからの相対パスで書かれた参照が 6 件あり、CI の `registry-links` が TRUE_BROKEN と判定していた。既存行は書き換えず、正しい参照をここに記録する。`tools/validate_registry_paths.py` の `KNOWN_NOTATION_DEFECTS` に（文書, 元の表記）の完全一致で登録し、訂正先が実在する間だけ非ブロッキングにする。
+
+| 元の表記（既存行のまま） | 訂正後の参照 | 備考 |
+|---|---|---|
+| `analysis/fig_*.png` | `expfam/results/k_selection/k_exp2_generalization_20261125/analysis/fig_*.png` | git 管理下に 3 件 |
+| `convergence_sensitivity/analysis/fig_*.png` | `expfam/results/k_selection/k_exp2_generalization_20261125/convergence_sensitivity/analysis/fig_*.png` | 4 件 |
+| `clap_comparison/analysis/fig_*.png` | `expfam/results/k_selection/k_exp2_generalization_20261125/clap_comparison/analysis/fig_*.png` | 3 件 |
+| `mixedx_highk_20261126/analysis/fig_*.png` | `expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_highk_20261126/analysis/fig_*.png` | 2 件 |
+| `mixedx_regime_a_20261201/analysis/fig*.png` | `expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_regime_a_20261201/analysis/fig*.png` | 6 件 |
+| `main/states/` | `expfam/results/k_selection/k_exp2_generalization_20261125/main/states_sha256_manifest.csv` | 状態ファイル（.npz、132 MB）は元の行のとおり git の外にあり、repo にはない。訂正先は状態の SHA-256 manifest で、状態ファイルが存在するという意味ではない |
+
 ## 追記：n・d 感度実験 H（2026-12-03、lineage E、探索的、append-only）
 
 探索的な感度分析（G の結果を見た後に計画）。仮説検定なし、条件をまとめた正解率なし、G との比較は確認的でない。C_Q は Schwarz BIC ではない。C_Lap は厳密な周辺尤度ではない。本文採用不可（Human Gate 未通過）。作業ブランチ `experiment/k-nd-sensitivity-H-20261203`（main 未統合）。
