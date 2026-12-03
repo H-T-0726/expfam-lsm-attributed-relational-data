@@ -11,7 +11,8 @@
 | `02_C_vs_E_lineage_correspondence.md` | C 系列と E 系列の対応、PR #160〜#162 |
 | `03_family_selection_research_synthesis.md` | 分布の自動選択の研究としての整理 |
 | `04_thesis_positioning_ABC.md` | 修論の位置づけ 3 案の比較と推奨 |
-| `05_advisor_consultation_brief.md` | 指導教員との相談資料 |
+| `05_advisor_consultation_brief.md` | 指導教員との相談資料（案 C を推奨した版。06 で研究目的を変更） |
+| `06_research_purpose_and_next_experiment.md` | 研究者の方針（指導教員の了承前）に沿った 4 つの柱の整理、02 の訂正（テストの保証範囲）、次の実験 MISSPEC-K の選定 |
 
 ## 01 への訂正（forward、01 の本文は変更しない）
 
