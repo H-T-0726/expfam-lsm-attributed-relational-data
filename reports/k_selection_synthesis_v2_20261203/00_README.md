@@ -10,6 +10,7 @@
 | `06_advisor_talk_and_QA.md` | 指導教員への説明原稿（約 4 分）と想定質問 14 |
 | `07_evidence_map.md` | 数式・数値・図表と一次成果物の対応表 |
 | `08_reproducibility_and_audit_code_record.md` | 再現性の確定：H の監査コードの凍結版と修正版（凍結版でも 1 スレッドで C1〜C9 PASS を確認）、OS 間の改行と凍結ハッシュの復元手順、registry の重複トークン、PR ごとの状態と研究者の操作 |
+| `09_integration_pr_plan.md` | main への統合用 PR #191 の事前確認・CI・統合方法 A / B の比較（推奨 B）・手順 |
 
 - 新しい MCEM・fit・評価は実行していない。数値はすべて commit 済みの一次成果物から取った。
 - 生成物：`expfam/results/k_selection/k_selection_synthesis_v2_20261203/`（`g_h_figures/`・`posthoc/`・`signal_check/`、`SHA256SUMS`）。
