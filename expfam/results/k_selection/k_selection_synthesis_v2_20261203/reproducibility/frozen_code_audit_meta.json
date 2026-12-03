@@ -1,0 +1,24 @@
+{
+ "record": "post-freeze audit re-execution with the FROZEN audit code (not the corrected code)",
+ "worktree": "D:/tento/kennkyu-H86 (detached, git worktree of the repository)",
+ "head": "86bdcdcbb6f676d69df993cda0d725e4ab49af32",
+ "worktree_dirty_files": 0,
+ "audit_code": "tools/research_audit/audit_k_nd_h_independent.py",
+ "audit_code_sha256_worktree_raw_crlf": "b708f310a127d7a528484410c1f980b76cdcf3adc0d55e38e27ac7c6c399ad95",
+ "audit_code_sha256_lf_normalised": "38da131ffb2b513300e764758c12229cfa765b1fef0e088ecf1ba8b3a94a8034",
+ "protocol_r1_1_code_sha256_record": "38da131ffb2b513300e764758c12229cfa765b1fef0e088ecf1ba8b3a94a8034",
+ "matches_frozen_record": true,
+ "environment_set_in_shell_before_python": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "NUMEXPR_NUM_THREADS": "1",
+  "VECLIB_MAXIMUM_THREADS": "1"
+ },
+ "command": "python tools/research_audit/audit_k_nd_h_independent.py --run <copy of main_run without audit_repro> --analysis <H analysis> --protocol reports/k_nd_sensitivity_H_20261203/protocol_H_FROZEN_r1.1.json --out audit_frozen_code_env1.json --rehash --regen --repro 10",
+ "run_dir": "D:/tento/kennkyu_artifacts/k_nd_h_20261203/frozen_code_audit_20261203/run_copy (copy of fits.jsonl, per_fit.csv, run_summary.json, run_events.jsonl, states/; the original main_run was not written)",
+ "existing_records_untouched": [
+  "audit/audit.json",
+  "audit_r2/audit.json"
+ ]
+}

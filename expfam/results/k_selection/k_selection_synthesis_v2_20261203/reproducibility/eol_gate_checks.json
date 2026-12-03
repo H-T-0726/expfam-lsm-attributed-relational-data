@@ -1,0 +1,73 @@
+[
+ {
+  "worktree_commit": "86bdcdc",
+  "checkout_eol": "lf",
+  "runner": "H",
+  "before_restore": {
+   "check": "H.check_protocol",
+   "problems": [
+    "r3 frozen protocol file changed"
+   ],
+   "protocol_file_sha_matches_record": false
+  },
+  "after_restore": {
+   "check": "H.check_protocol",
+   "problems": [],
+   "protocol_file_sha_matches_record": true
+  }
+ },
+ {
+  "worktree_commit": "6d28475",
+  "checkout_eol": "lf",
+  "runner": "G",
+  "before_restore": {
+   "check": "G.check_protocol",
+   "problems": [
+    "code differs from the frozen hash: expfam/src/experimental/laplace_k_criterion.py",
+    "code differs from the frozen hash: expfam/src/experimental/eval_utils.py",
+    "code differs from the frozen hash: expfam/src/experimental/model_dual_expfam_consistent.py",
+    "code differs from the frozen hash: expfam/src/experimental/laplace_k_criterion_v2.py",
+    "code differs from the frozen hash: expfam/src/experimental/trust_region_mode.py",
+    "code differs from the frozen hash: tools/research_audit/run_laplace_v2_main.py",
+    "code differs from the frozen hash: tools/research_audit/run_k_exp2_clap_comparison.py",
+    "code differs from the frozen hash: expfam/src/experimental/k_exp2_design.py",
+    "code differs from the frozen hash: tools/research_audit/run_k_exp2_generalization.py",
+    "code differs from the frozen hash: expfam/src/experimental/data_generator_canonical.py",
+    "code differs from the frozen hash: expfam/src/experimental/matched_k_true_design.py",
+    "code differs from the frozen hash: expfam/src/experimental/em_runner.py",
+    "code differs from the frozen hash: expfam/src/experimental/model_dual_expfam_masked.py",
+    "code differs from the frozen hash: expfam/src/model_dual_expfam_fixed.py",
+    "code differs from the frozen hash: expfam/src/model_dual_expfam.py",
+    "code differs from the frozen hash: expfam/src/model_expfam.py",
+    "code differs from the frozen hash: reproduction/src/model.py",
+    "code differs from the frozen hash: tools/research_audit/run_k_confirm_g.py",
+    "code differs from the frozen hash: tools/research_audit/analyze_k_confirm_g.py",
+    "code differs from the frozen hash: tools/research_audit/audit_k_confirm_g_independent.py",
+    "r3 frozen protocol file changed"
+   ],
+   "protocol_file_sha_matches_record": false
+  },
+  "after_restore": {
+   "check": "G.check_protocol",
+   "problems": [],
+   "protocol_file_sha_matches_record": true
+  }
+ },
+ {
+  "worktree_commit": "86bdcdc",
+  "checkout_eol": "crlf",
+  "runner": "H",
+  "before_restore": {
+   "check": "H.check_protocol",
+   "problems": [
+    "Laplace evaluator code differs from r3: tools/research_audit/laplace_v2_main_core.py"
+   ],
+   "protocol_file_sha_matches_record": true
+  },
+  "after_restore": {
+   "check": "H.check_protocol",
+   "problems": [],
+   "protocol_file_sha_matches_record": true
+  }
+ }
+]
