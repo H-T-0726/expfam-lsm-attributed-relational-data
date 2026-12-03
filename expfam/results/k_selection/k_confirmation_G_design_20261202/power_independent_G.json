@@ -1,0 +1,83 @@
+{
+ "n": 30,
+ "method": "exact trinomial enumeration + Monte Carlo (stdlib)",
+ "single_test": {
+  "A-b-9 K-exp2 (0.6/0)": {
+   "p10": 0.6,
+   "p01": 0.0,
+   "exact_alpha_0.025": 1.0,
+   "exact_alpha_0.05": 1.0,
+   "mc_alpha_0.025": 1.0
+  },
+  "A-b-9 half (0.3/0)": {
+   "p10": 0.3,
+   "p01": 0.0,
+   "exact_alpha_0.025": 0.9234,
+   "exact_alpha_0.05": 0.9698,
+   "mc_alpha_0.025": 0.9229
+  },
+  "B-b-9 K-exp2 (0.5/0)": {
+   "p10": 0.5,
+   "p01": 0.0,
+   "exact_alpha_0.025": 0.9998,
+   "exact_alpha_0.05": 1.0,
+   "mc_alpha_0.025": 0.9999
+  },
+  "B-b-9 half (0.25/0)": {
+   "p10": 0.25,
+   "p01": 0.0,
+   "exact_alpha_0.025": 0.7974,
+   "exact_alpha_0.05": 0.9021,
+   "mc_alpha_0.025": 0.7992
+  },
+  "weak mixed (0.2/0.05)": {
+   "p10": 0.2,
+   "p01": 0.05,
+   "exact_alpha_0.025": 0.2354,
+   "exact_alpha_0.05": 0.3442,
+   "mc_alpha_0.025": 0.2333
+  }
+ },
+ "holm_joint": {
+  "both K-exp2": {
+   "A-b-9": [
+    0.6,
+    0.0
+   ],
+   "B-b-9": [
+    0.5,
+    0.0
+   ],
+   "P_reject_H1": 1.0,
+   "P_reject_H2": 0.9999
+  },
+  "both half": {
+   "A-b-9": [
+    0.3,
+    0.0
+   ],
+   "B-b-9": [
+    0.25,
+    0.0
+   ],
+   "P_reject_H1": 0.961,
+   "P_reject_H2": 0.895
+  },
+  "A half, B null-like (0.05/0.05)": {
+   "A-b-9": [
+    0.3,
+    0.0
+   ],
+   "B-b-9": [
+    0.05,
+    0.05
+   ],
+   "P_reject_H1": 0.9238,
+   "P_reject_H2": 0.0041
+  }
+ },
+ "min_b_rejecting_with_c0": {
+  "0.025": 6,
+  "0.05": 5
+ }
+}

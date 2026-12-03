@@ -1,0 +1,120 @@
+{
+ "time": "2026-12-02T14:39:29+0900",
+ "git_head": "6d2847564f65351676511417b93dabd1e974fa81",
+ "git_clean": true,
+ "protocol": {
+  "path": "reports/k_selection_confirmation_G_20261202/protocol_G_FROZEN.json",
+  "sha256": "48004e8c1e5cf881aae9b1fc487715e42e82ccfea991a9bb097d248ee4425f3a",
+  "status": "FROZEN",
+  "problems": []
+ },
+ "manifest": {
+  "n_main": 2400,
+  "sha256_main": "bfe22f0fdfe65185400339ecba233b246b0aef7db3918a232a96ec0612d71b95",
+  "problems_main": [],
+  "n_pilot": 64,
+  "problems_pilot": [],
+  "main_pilot_seed_overlap": 0
+ },
+ "laplace_binding_problems": [],
+ "kexp2_binding": {
+  "expfam/src/experimental/k_exp2_design.py": true,
+  "tools/research_audit/run_k_exp2_generalization.py": true,
+  "expfam/src/experimental/data_generator_canonical.py": true,
+  "expfam/src/experimental/matched_k_true_design.py": true,
+  "expfam/src/experimental/em_runner.py": true,
+  "expfam/src/experimental/model_dual_expfam_consistent.py": true,
+  "expfam/src/experimental/model_dual_expfam_masked.py": true,
+  "expfam/src/experimental/eval_utils.py": true,
+  "expfam/src/model_dual_expfam_fixed.py": true,
+  "expfam/src/model_dual_expfam.py": true,
+  "expfam/src/model_expfam.py": true,
+  "reproduction/src/model.py": true
+ },
+ "calibration": {
+  "b-K9": {
+   "w0_frozen": -2.022924128527151,
+   "w0_recomputed": -2.022924128527151,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  "b-K3": {
+   "w0_frozen": -1.9672705203239662,
+   "w0_recomputed": -1.9672705203239662,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  "a-K9": {
+   "w0_frozen": -2.8301537721098557,
+   "w0_recomputed": -2.8301537721098557,
+   "abs_diff": 0.0,
+   "ok": true
+  }
+ },
+ "seeds": {
+  "roots": [
+   "D:/tento/kennkyu",
+   "D:/tento/kennkyu-142-e2c",
+   "D:/tento/kennkyu-92-is",
+   "D:/tento/kennkyu-af9",
+   "D:/tento/kennkyu-ai-phase2",
+   "D:/tento/kennkyu-canonical-gy-k-20260907",
+   "D:/tento/kennkyu-clap-cp",
+   "D:/tento/kennkyu-critical-records",
+   "D:/tento/kennkyu-family-hardcase-audit",
+   "D:/tento/kennkyu-kaudit",
+   "D:/tento/kennkyu-kcausal",
+   "D:/tento/kennkyu-kexp2",
+   "D:/tento/kennkyu-kexp2-logs",
+   "D:/tento/kennkyu-kfair",
+   "D:/tento/kennkyu-khist",
+   "D:/tento/kennkyu-kint",
+   "D:/tento/kennkyu-kmcem",
+   "D:/tento/kennkyu-kmcnoise",
+   "D:/tento/kennkyu-kqz",
+   "D:/tento/kennkyu-misspec-k",
+   "D:/tento/kennkyu-mixedx-a",
+   "D:/tento/kennkyu-percolumn-mixed-20260907",
+   "D:/tento/kennkyu-phase9-progress",
+   "D:/tento/kennkyu-preserve-20261124",
+   "D:/tento/kennkyu-r12",
+   "D:/tento/kennkyu-records-audit",
+   "D:/tento/kennkyu-records-final",
+   "D:/tento/kennkyu-records-preserve",
+   "D:/tento/kennkyu-research-planning-20261130",
+   "D:/tento/kennkyu-results",
+   "D:/tento/kennkyu-results-update",
+   "D:/tento/kennkyu-twogaps"
+  ],
+  "n_files": 6149,
+  "n_existing": 6416,
+  "n_overlap_worktrees": 0,
+  "n_refs": 148,
+  "n_blobs": 5967,
+  "n_existing_git": 8065,
+  "n_overlap_git": 0,
+  "PASS": true
+ },
+ "run_output": {
+  "path": "D:\\tento\\kennkyu_artifacts\\k_confirm_g_20261202\\main_run",
+  "exists": false,
+  "inside_repo": false
+ },
+ "environment": {
+  "python": "3.13.14",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpus": 12,
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "resources": {
+  "available_MB": 7985.75,
+  "disk_free_GB": 832.8729972839355
+ },
+ "status": "PASS"
+}

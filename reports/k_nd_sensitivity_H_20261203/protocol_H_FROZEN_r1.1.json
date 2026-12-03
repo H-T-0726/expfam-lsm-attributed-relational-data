@@ -1,0 +1,262 @@
+{
+ "experiment": "H",
+ "title": "Sensitivity of K selection (C_Q vs C_Lap v2) to the number of nodes n and the number of attributes d",
+ "version": "r1.1",
+ "status": "FROZEN",
+ "date": "2026-12-03",
+ "classification": "EXPLORATORY sensitivity analysis. The conditions were chosen after the K-exp2 and experiment-G results were known. No confirmatory hypothesis test; descriptive comparison only.",
+ "questions": [
+  "Q1: with d = 15 fixed, does the under-selection of K_TRUE = 9 by C_Q and by C_Lap v2 change when n is 75, 150, 300?",
+  "Q2: with n = 150 fixed, does it change when d is 12, 15, 30 (per-attribute signal fixed, see generator)?",
+  "Q3: does the C_Lap v2 versus C_Q difference observed in K-exp2 / G (A-b-9) remain at other (n, d)?"
+ ],
+ "design": {
+  "series": "A",
+  "family_x": "poisson",
+  "family_y": "bernoulli",
+  "regime": "b",
+  "k_true": 9,
+  "k_candidates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "n_inits": 2,
+  "replicates_per_condition": 10,
+  "conditions": [
+   {
+    "cond": "H-n150-d15",
+    "n": 150,
+    "d": 15,
+    "index": 1,
+    "role": "BASE (shared by the n-sweep and the d-sweep; counted once)"
+   },
+   {
+    "cond": "H-n75-d15",
+    "n": 75,
+    "d": 15,
+    "index": 2,
+    "role": "n-sweep"
+   },
+   {
+    "cond": "H-n300-d15",
+    "n": 300,
+    "d": 15,
+    "index": 3,
+    "role": "n-sweep"
+   },
+   {
+    "cond": "H-n150-d12",
+    "n": 150,
+    "d": 12,
+    "index": 4,
+    "role": "d-sweep"
+   },
+   {
+    "cond": "H-n150-d30",
+    "n": 150,
+    "d": 30,
+    "index": 5,
+    "role": "d-sweep"
+   }
+  ],
+  "execution_order": [
+   "H-n150-d15",
+   "H-n75-d15",
+   "H-n300-d15",
+   "H-n150-d12",
+   "H-n150-d30"
+  ],
+  "n_datasets": 50,
+  "n_fits": 1000
+ },
+ "generator": {
+  "function": "data_generator_canonical.generate_canonical_data (canonical-clean-v1), unchanged",
+  "Z": "iid N(0, I_K_TRUE), not normalised",
+  "F": "f_scale * Q, Q a d x K_TRUE column-orthonormal matrix (QR of a Gaussian matrix, sign fixed by diag(R)); hence the sum of squared rows = f_scale^2 K_TRUE",
+  "f_scale": "sqrt(0.5 d / K_TRUE): the K-exp2 regime-b rule with d as a parameter. Mean squared row norm of F (signal per attribute) = 0.5 for every d; squared column norm (X signal per latent direction) = 0.5 d / K_TRUE grows with d",
+  "w": "sqrt(3 / K_TRUE) (K-exp2 regime b, series A), independent of n and d",
+  "w0": "frozen K-exp2 Bernoulli calibration for (regime b, K_TRUE = 9): population mean edge probability 0.20; it depends only on (w, K_TRUE), so it is the same for every (n, d)",
+  "identity_at_base": "at (n, d) = (150, 15) the generator is bitwise identical to k_exp2_design.generate (unit test + preflight)",
+  "alternative_normalisation": "fixing the total X signal across d (f_scale = sqrt(0.5 * 15 / K_TRUE) for all d) is NOT run in H; recorded as a possible later experiment"
+ },
+ "estimator": {
+  "call": "em_runner.run_em_experimental exactly as in run_k_exp2_generalization.fit_one (lineage E, consistent numerics, fail_fast, compute_strict_Q, mstep_q_diagnostic)",
+  "L_MC": 10,
+  "num_iter": 10,
+  "init": "initialize_params(seed = init_seed)",
+  "identity_at_base": "preflight re-runs the recorded experiment-G fit G-A-b-KT9-r0-k01-t0 and requires bitwise equal C_Q and data hashes"
+ },
+ "criteria": {
+  "C_Q": "-2 Q_strict + p_K ln n, p_K = K d - K(K-1)/2 (Poisson-X / Bernoulli-Y has no K-independent variance parameter); NOT Schwarz BIC",
+  "C_Lap_v2": "frozen r3 evaluator (run_laplace_v2_main.evaluate_state, protocol r3 sha256 268f83dc...a54b) unchanged: v2 trust-region mode from Z_last and Z_mean, Phi-max OK mode, C_Lap = -2 l_Lap + d_K ln N, d_K = K d - K(K-1)/2, N = n. Not an exact marginal likelihood",
+  "C_Lap_v1": "secondary, recomputed by the same r3 function (Z_last start)"
+ },
+ "selection": {
+  "rule": "per dataset and criterion: mean of the two inits for every K, argmin over K = 1..10; ties within 1e-9 -> smaller K",
+  "incomplete": "INCOMPLETE if any of the 20 values (10 K x 2 inits) is not OK (fit FAILED, or evaluator status not OK for C_Lap); INCOMPLETE is never imputed and counts as not exact",
+  "outcomes": "exact (K_hat = 9), under (< 9), over (> 9), INCOMPLETE"
+ },
+ "seeds": {
+  "data_seed_base": 50261203000,
+  "phase_offset": {
+   "main": 0,
+   "pilot": 5000000
+  },
+  "formula": "data_seed = base + phase_offset + 100000 * condition_index + rep; init_seed = 10 * data_seed + t; mc_seed = 10 * data_seed + 5 + t",
+  "rng": "numpy.random.default_rng(int) for every role (the full integer is the entropy)",
+  "disjointness": "MAIN seeds (data/init/mc) must not occur in any CSV/JSON value of the scanned worktrees or in any blob of all git refs. PILOT seeds may occur only in H's own committed pilot record (expfam/results/k_selection/k_nd_sensitivity_H_pilot_*/fits.jsonl); before the pilot they occurred nowhere (seedscan_draft.json). Main and pilot disjoint."
+ },
+ "pilot": {
+  "reps": [
+   0
+  ],
+  "k_candidates": [
+   1,
+   9,
+   10
+  ],
+  "purpose": "technical only: fit and evaluator run, timing and memory per condition (especially n = 300), numerical exceptions, save / reload, SHA-256, serial = parallel. No selection and no accuracy is computed.",
+  "interrupt_resume": "run with --max-new-jobs, then --resume"
+ },
+ "analysis": {
+  "script": "tools/research_audit/analyze_k_nd_h.py (frozen with this protocol)",
+  "unit": "dataset; the 2 inits are averaged inside the selection rule and never counted as replicates; the base condition is one set of 10 datasets used by both sweeps",
+  "primary_descriptive": "per condition and criterion: counts exact / under / over / INCOMPLETE with the Clopper-Pearson 95 % interval of the exact rate; K_hat distribution; paired v2-vs-C_Q 2x2 table per condition (descriptive, no test)",
+  "secondary_descriptive": [
+   "per condition: median over datasets of C(K) - C(K_TRUE) for every K and criterion (2-init means)",
+   "K = 8 vs K = 9: C(9) - C(8) per dataset and criterion, and for C_Lap v2 its split into -2 (l_Lap(9) - l_Lap(8)) and the penalty step (d_9 - d_8) ln n",
+   "penalty per condition: d_K ln n and the step (d_9 - d_8) ln n = (d - 8) ln n",
+   "fit and Laplace evaluation time, v2 traced peak memory",
+   "numerical diagnostics by K - K_TRUE: v1 / v2 status, multimodal, rank disagreement, weak curvature, nonquadratic, saddle, certificate"
+  ],
+  "forbidden": "no hypothesis test, no pooling of conditions into one accuracy, no claim of a causal effect of the penalty alone, no comparison with G treated as confirmatory"
+ },
+ "stop_rules": {
+  "technical_gates": "programming exception in a fit or evaluation; data hash differs between fit and C_Lap evaluation; G1 failure; available memory below 1,500 MB twice in a row (no new jobs dispatched)",
+  "not_stops": "model FAILED fits and evaluator statuses other than OK are outcomes and are recorded",
+  "end_check": "v2 ERROR rate <= 1 %",
+  "unexecuted_condition": "if a condition cannot be executed for resource reasons (memory or time), it is recorded as NOT EXECUTED with the reason; the other conditions may continue (run --only-conditions); experiment H is then reported as incomplete, never COMPLETE. A condition is never dropped because of its results."
+ },
+ "resources": {
+  "workers": 6,
+  "threads_per_worker": 1,
+  "memory_requirement": "available memory >= 3,000 MB at preflight; dispatch stops below 1,500 MB",
+  "time_budget_note": "projected from the pilot; recorded in the pilot summary before the main run"
+ },
+ "preflight_reference_fit": {
+  "job": {
+   "fit_id": "G-A-b-KT9-r0-k01-t0",
+   "dataset_id": "G-A-b-KT9-r0",
+   "series": "A",
+   "regime": "b",
+   "k_true": 9,
+   "rep": 0,
+   "k": 1,
+   "t": 0,
+   "family_x": "poisson",
+   "family_y": "bernoulli",
+   "data_seed": 40261311000,
+   "init_seed": 402613110000,
+   "mc_seed": 402613110005
+  },
+  "C_Q": "18338.71696800257",
+  "x_hash": "99dfa5931838295e",
+  "y_hash": "1e9153230d1d7384",
+  "source": "expfam/results/k_selection/k_confirmation_G_main_20261202/run/fits.jsonl (commit 4fc4480)"
+ },
+ "changelog": [
+  "r1 frozen 2026-12-03 (sha256 867bea48...1f88, commit 8f765fa); technical pilot run under r1.",
+  "r1.1 (before any main fit; no scientific setting, seed, condition, estimator, evaluator or analysis rule changed): the preflight seed scan of r1 counted the seeds of H's own committed pilot record as collisions (25 = all pilot seeds; main seeds 0 overlap). r1.1 keeps the main-seed check strict and allows pilot seeds only in H's own pilot record. Only run_k_nd_h.seed_disjointness changed."
+ ],
+ "frozen_from": {
+  "draft": "reports/k_nd_sensitivity_H_20261203/protocol_H_DRAFT_r1.1.json",
+  "draft_sha256": "a514964a1f7eac994bab2d0fd2c6de96fe7a03edce70ff08c6dcd9a5b2ae441d",
+  "git_head": "013c19ce92306c0f5964685817a86f4b71527c86"
+ },
+ "code_sha256": {
+  "expfam/src/experimental/laplace_k_criterion.py": "eb9e2e5a34b16ff1d81daed71de089cc3ed868ea07fe26fb00e9df2b3fcae27b",
+  "expfam/src/experimental/eval_utils.py": "169e3f2ea9e14df815df350c2a2badb2a5bb694b6fc59c7c446e6038ca2d485d",
+  "expfam/src/experimental/model_dual_expfam_consistent.py": "575c52f38c9ff28de2365c0827ee326e275e36e1f945aca71e1038aa9418af5e",
+  "expfam/src/experimental/laplace_k_criterion_v2.py": "d02185d65e1f638116eb528a4c6e5532c740376202db5187065271c448f98da3",
+  "expfam/src/experimental/trust_region_mode.py": "71c1f8f02f4493a467d8ceac6bda4fc80d47324c43fc9b39db7933d474ae80c2",
+  "tools/research_audit/run_laplace_v2_main.py": "786b7d71949d235290b6829a4d6ff6f65c4502431a00c82d3683ec1e2da01a84",
+  "tools/research_audit/laplace_v2_main_core.py": "680d5f1bcc3c9812549b1687b894eb5aece7239a4f2acf5ef93e2b6a6c0d0d15",
+  "tools/research_audit/run_k_exp2_clap_comparison.py": "126d139ee4e6084c306ece330dff9b79e3d0e0e9e8db5e23c5555e00fd7482e1",
+  "expfam/src/experimental/k_exp2_design.py": "9f9435a55eab09062378c69f982762478328f23e57408d02c0a7ffdd6a2124a5",
+  "tools/research_audit/run_k_exp2_generalization.py": "149a038957fdaadbbcc44828357d56635d3ca3773c04b6a9e71cda4c992b4638",
+  "expfam/src/experimental/data_generator_canonical.py": "b59ae2fac05c10f9e4ed46af49bffff6ebd164fcc9e689f6b8a651ed6f3a8e7a",
+  "expfam/src/experimental/matched_k_true_design.py": "f73de60b3b271986f0d9c8ca9c8b0d17580b732dbfd6879a6f4558d94d6171ec",
+  "expfam/src/experimental/em_runner.py": "5723c1131ceb8f424d21c1c35d5eda274c57d98a18b7178cd213e77d89433513",
+  "expfam/src/experimental/model_dual_expfam_masked.py": "9538bd29ffcc2d717fb7aa5501e3ee3a56b2c31bee97307a5a9da4c9f9671e7b",
+  "expfam/src/model_dual_expfam_fixed.py": "a610ad61bb31ae527ae039156306aedac56fa358801332d39c9ea89c5313cca3",
+  "expfam/src/model_dual_expfam.py": "f56e3843790948acc4c8a92b2640c06153730b1e9be7c68343ae99b36823d357",
+  "expfam/src/model_expfam.py": "e47bbc60b53bcd9ab9385918875b84158ca83c9c6f904c82a3da137681fd8bca",
+  "reproduction/src/model.py": "f95620f45695156bd8c0864d51625fced0719d2f7dcaa1ab3f466f01b16fc499",
+  "tools/research_audit/run_k_nd_h.py": "50921ef6495a858d9b479dd57c7c4615328bccd68d96c0b47b8ce30bd2b05731",
+  "tools/research_audit/analyze_k_nd_h.py": "7a80100f6170f86722f5c7878b8252f85d2b6c486752b5e410d5c3a21d71f561",
+  "tools/research_audit/audit_k_nd_h_independent.py": "38da131ffb2b513300e764758c12229cfa765b1fef0e088ecf1ba8b3a94a8034",
+  "tools/research_audit/run_k_confirm_g.py": "8bbe0d6be86c6e777cca7525b3f6ea5bd64eeae3922cb1d4701e100fff5917a7",
+  "tools/research_audit/design_check_G_20261202.py": "000ac531902fa1babe7fd7d09517da2225cfe7794cc1746410db382f77192974"
+ },
+ "code_sha256_note": "SHA-256 of the file content with CRLF normalised to LF (checkout-independent)",
+ "settings": {
+  "laplace": {
+   "v2_defaults": {
+    "eps_decrement": 1e-16,
+    "eps_floor": 1e-10,
+    "grad_inf_cap": 1e-05,
+    "cert_tol": 1e-06,
+    "max_iter": 1000,
+    "time_limit_s": 600.0,
+    "delta0_per_coord": null,
+    "weak_curvature": 0.1,
+    "nonquadratic_tol": 0.25,
+    "mode_rms_tol": 0.0001,
+    "mode_phi_tol": 1e-06,
+    "v1_grad_tol": 1e-08
+   },
+   "trust_region_settings": {
+    "eps_decrement": 1e-16,
+    "eps_floor": 1e-10,
+    "grad_inf_cap": 1e-05,
+    "max_iter": 1000,
+    "time_limit_s": 600.0,
+    "delta0": 1.0,
+    "delta0_per_coord": null,
+    "delta_max_factor": 10.0,
+    "eta_accept": 0.1,
+    "shrink_below": 0.25,
+    "expand_above": 0.75,
+    "precision_factor": 100.0,
+    "degenerate_rel": 1e-12
+   }
+  },
+  "generator": {
+   "L_MC": 10,
+   "NUM_ITER": 10,
+   "SIGMA_X_VAR": 0.1,
+   "SIGMA_Y_SD": 1.0,
+   "BERN_P_TARGET": 0.2,
+   "W_REL": {
+    "O": 1.0,
+    "A": 1.0,
+    "C": 1.0,
+    "B": 0.12
+   },
+   "K_REF": 3,
+   "DESIGN_VERSION": "k-exp2-generalization-design-v1",
+   "f_scale_rule": "sqrt(0.5*d/K_TRUE)",
+   "w0_b_K9_frozen": -2.022924128527151
+  }
+ },
+ "manifest_sha256_main": "82450484e20ef183ac98091d1bc74ff19862f48a235b1e5442787cd8d5bfd0af",
+ "manifest_sha256_pilot": "3282b87d076ddbb616b7070f8ce1749786f434fd48ae86bf5bb6c8ca59f6640e"
+}

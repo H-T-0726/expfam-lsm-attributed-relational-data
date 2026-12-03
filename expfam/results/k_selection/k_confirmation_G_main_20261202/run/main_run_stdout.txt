@@ -1,0 +1,27 @@
+{
+ "status": "COMPLETE",
+ "stop_reason": null,
+ "n_manifest": 2400,
+ "n_done": 2400,
+ "remaining": 0,
+ "new_this_call": 2400,
+ "protocol_sha256": "48004e8c1e5cf881aae9b1fc487715e42e82ccfea991a9bb097d248ee4425f3a",
+ "git_head": "6d2847564f65351676511417b93dabd1e974fa81",
+ "manifest_sha256": "bfe22f0fdfe65185400339ecba233b246b0aef7db3918a232a96ec0612d71b95",
+ "environment": {
+  "python": "3.13.14",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpus": 12,
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "n_fit_failed": 0,
+ "n_v2_error": 0,
+ "T_error_rate_ok": true,
+ "per_fit_sha256": "9f1314a07f2b1161edad07c371e9d4b1318f5f13317bae50e1edb4a12adbce1f"
+}

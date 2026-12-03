@@ -1,0 +1,61 @@
+family_X,family_Y,d,K,F_free_Kd_minus_K(K-1)/2,Sigma_X_count,sigma_Y2_count,p_K_CQ,d_K_CLap,CLap_supported,p_K_minus_d_K,original_paper_penalty_(K+1)d-K(K-1)/2
+Gaussian,Bernoulli,15,1,15,15,0,30,15,yes,15,30
+Gaussian,Bernoulli,15,2,29,15,0,44,29,yes,15,44
+Gaussian,Bernoulli,15,3,42,15,0,57,42,yes,15,57
+Gaussian,Bernoulli,15,4,54,15,0,69,54,yes,15,69
+Gaussian,Bernoulli,15,5,65,15,0,80,65,yes,15,80
+Gaussian,Bernoulli,15,6,75,15,0,90,75,yes,15,90
+Gaussian,Bernoulli,15,7,84,15,0,99,84,yes,15,99
+Gaussian,Bernoulli,15,8,92,15,0,107,92,yes,15,107
+Gaussian,Bernoulli,15,9,99,15,0,114,99,yes,15,114
+Gaussian,Bernoulli,15,10,105,15,0,120,105,yes,15,120
+Poisson,Bernoulli,15,1,15,0,0,15,15,yes,0,30
+Poisson,Bernoulli,15,2,29,0,0,29,29,yes,0,44
+Poisson,Bernoulli,15,3,42,0,0,42,42,yes,0,57
+Poisson,Bernoulli,15,4,54,0,0,54,54,yes,0,69
+Poisson,Bernoulli,15,5,65,0,0,65,65,yes,0,80
+Poisson,Bernoulli,15,6,75,0,0,75,75,yes,0,90
+Poisson,Bernoulli,15,7,84,0,0,84,84,yes,0,99
+Poisson,Bernoulli,15,8,92,0,0,92,92,yes,0,107
+Poisson,Bernoulli,15,9,99,0,0,99,99,yes,0,114
+Poisson,Bernoulli,15,10,105,0,0,105,105,yes,0,120
+Gaussian,Poisson,15,1,15,15,0,30,15,yes,15,30
+Gaussian,Poisson,15,2,29,15,0,44,29,yes,15,44
+Gaussian,Poisson,15,3,42,15,0,57,42,yes,15,57
+Gaussian,Poisson,15,4,54,15,0,69,54,yes,15,69
+Gaussian,Poisson,15,5,65,15,0,80,65,yes,15,80
+Gaussian,Poisson,15,6,75,15,0,90,75,yes,15,90
+Gaussian,Poisson,15,7,84,15,0,99,84,yes,15,99
+Gaussian,Poisson,15,8,92,15,0,107,92,yes,15,107
+Gaussian,Poisson,15,9,99,15,0,114,99,yes,15,114
+Gaussian,Poisson,15,10,105,15,0,120,105,yes,15,120
+Bernoulli,Gaussian,15,1,15,0,1,16,,no (Gaussian-Y),,30
+Bernoulli,Gaussian,15,2,29,0,1,30,,no (Gaussian-Y),,44
+Bernoulli,Gaussian,15,3,42,0,1,43,,no (Gaussian-Y),,57
+Bernoulli,Gaussian,15,4,54,0,1,55,,no (Gaussian-Y),,69
+Bernoulli,Gaussian,15,5,65,0,1,66,,no (Gaussian-Y),,80
+Bernoulli,Gaussian,15,6,75,0,1,76,,no (Gaussian-Y),,90
+Bernoulli,Gaussian,15,7,84,0,1,85,,no (Gaussian-Y),,99
+Bernoulli,Gaussian,15,8,92,0,1,93,,no (Gaussian-Y),,107
+Bernoulli,Gaussian,15,9,99,0,1,100,,no (Gaussian-Y),,114
+Bernoulli,Gaussian,15,10,105,0,1,106,,no (Gaussian-Y),,120
+Bernoulli,Bernoulli,15,1,15,0,0,15,15,yes,0,30
+Bernoulli,Bernoulli,15,2,29,0,0,29,29,yes,0,44
+Bernoulli,Bernoulli,15,3,42,0,0,42,42,yes,0,57
+Bernoulli,Bernoulli,15,4,54,0,0,54,54,yes,0,69
+Bernoulli,Bernoulli,15,5,65,0,0,65,65,yes,0,80
+Bernoulli,Bernoulli,15,6,75,0,0,75,75,yes,0,90
+Bernoulli,Bernoulli,15,7,84,0,0,84,84,yes,0,99
+Bernoulli,Bernoulli,15,8,92,0,0,92,92,yes,0,107
+Bernoulli,Bernoulli,15,9,99,0,0,99,99,yes,0,114
+Bernoulli,Bernoulli,15,10,105,0,0,105,105,yes,0,120
+混合 G5/B5/P5,Bernoulli,15,1,15,5,0,20,15,yes,5,30
+混合 G5/B5/P5,Bernoulli,15,2,29,5,0,34,29,yes,5,44
+混合 G5/B5/P5,Bernoulli,15,3,42,5,0,47,42,yes,5,57
+混合 G5/B5/P5,Bernoulli,15,4,54,5,0,59,54,yes,5,69
+混合 G5/B5/P5,Bernoulli,15,5,65,5,0,70,65,yes,5,80
+混合 G5/B5/P5,Bernoulli,15,6,75,5,0,80,75,yes,5,90
+混合 G5/B5/P5,Bernoulli,15,7,84,5,0,89,84,yes,5,99
+混合 G5/B5/P5,Bernoulli,15,8,92,5,0,97,92,yes,5,107
+混合 G5/B5/P5,Bernoulli,15,9,99,5,0,104,99,yes,5,114
+混合 G5/B5/P5,Bernoulli,15,10,105,5,0,110,105,yes,5,120

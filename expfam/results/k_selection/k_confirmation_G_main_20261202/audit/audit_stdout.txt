@@ -1,0 +1,23 @@
+{
+ "phase": "main",
+ "B1_fit_set_equals_manifest": true,
+ "B1_seeds_match": true,
+ "B2_roles_disjoint": true,
+ "B2_main_pilot_disjoint": true,
+ "B3_gate_violations": [],
+ "B2_only_designed_pairing": true,
+ "B3_each_fit_once": true,
+ "B3_failed_have_no_clap": true,
+ "B4_npz_rehash_mismatch": [],
+ "B5_CQ_max_rel_err": 0.0,
+ "B5_CLap_max_rel_err": 0.0,
+ "B5_ok": true,
+ "B6_same_data_within_dataset": true,
+ "B7_selection_mismatches": [],
+ "B7_n_datasets": 120,
+ "B8_stats_ok": true,
+ "B9_committed_before_run": true,
+ "B10_repro_bitwise": true,
+ "B10_n": 20,
+ "PASS": true
+}

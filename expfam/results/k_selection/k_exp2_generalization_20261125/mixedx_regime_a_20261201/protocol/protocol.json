@@ -1,0 +1,263 @@
+{
+  "experiment_id": "k_exp2_mixedx_regime_a_20261201",
+  "status": "FROZEN_NOT_EXECUTED",
+  "frozen_at": "2026-12-01T04:50:59+09:00",
+  "git_head_at_freeze": "79186ead10f1662540075b6b4b501d36f3657dd9",
+  "nature": "EXPLORATORY; planned after the mixed-X regime-b run (follow-up C) and the single-X K-exp2 runs were seen",
+  "research_question": "With G5/B5/P5 mixed X under regime a, does C_Q (and C_Lap) select the generating K_TRUE in 5/7/9, and how do selections differ from the paired regime-b datasets?",
+  "lineage": "E (DualExpFamLSMPerColumnConsistent via em_runner family_x_list); prototype",
+  "design": {
+    "n": 150,
+    "d": 15,
+    "family_x_list": [
+      "gaussian",
+      "gaussian",
+      "gaussian",
+      "gaussian",
+      "gaussian",
+      "bernoulli",
+      "bernoulli",
+      "bernoulli",
+      "bernoulli",
+      "bernoulli",
+      "poisson",
+      "poisson",
+      "poisson",
+      "poisson",
+      "poisson"
+    ],
+    "family_y": "bernoulli",
+    "generator": "canonical-clean-mixed-v1 (called directly; no wrapper needed: f_scale, w, w0 are arguments)",
+    "regime": "a (per-direction signal fixed): f_scale = sqrt(d/6), w = 1.0, w0 = K-exp2 protocol_v2 calibration ('a', K) (pop. edge prob 0.20)",
+    "per_k_true": {
+      "5": {
+        "f_scale": 1.5811388300841898,
+        "w": 1.0,
+        "w0": -2.28762942318427,
+        "sigma_x_var": 0.1
+      },
+      "7": {
+        "f_scale": 1.5811388300841898,
+        "w": 1.0,
+        "w0": -2.5721889532098587,
+        "sigma_x_var": 0.1
+      },
+      "9": {
+        "f_scale": 1.5811388300841898,
+        "w": 1.0,
+        "w0": -2.8301537721098557,
+        "sigma_x_var": 0.1
+      }
+    },
+    "regime_b_reference_per_k_true": {
+      "5": {
+        "f_scale": 1.224744871391589,
+        "w": 0.7745966692414834,
+        "w0": -1.999005791110501,
+        "sigma_x_var": 0.1
+      },
+      "7": {
+        "f_scale": 1.0350983390135313,
+        "w": 0.6546536707079771,
+        "w0": -2.014093864417409,
+        "sigma_x_var": 0.1
+      },
+      "9": {
+        "f_scale": 0.9128709291752769,
+        "w": 0.5773502691896257,
+        "w0": -2.022924128527151,
+        "sigma_x_var": 0.1
+      }
+    },
+    "k_true": [
+      5,
+      7,
+      9
+    ],
+    "candidates": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "datasets": 10,
+    "inits": [
+      0,
+      1
+    ],
+    "L": 10,
+    "num_iter": 10,
+    "numerics_mode": "consistent",
+    "failure_policy": "fail_fast",
+    "seeds": "data = 30,261,126,000 + 1000 K_TRUE + rep (rep 0..9; SAME as regime b); init = 10 data + t; mc = 10 data + 5 + t; pilot data seeds + 6,000,000 (K_TRUE 7/9, reps 100/101)",
+    "pairing_with_regime_b": "Z and Q bitwise identical (tech check); Gaussian-X noise identical; Bernoulli/Poisson-X and Y draws are NOT identical (parameter-dependent rng use)"
+  },
+  "n_fits": 600,
+  "manifest_sha256": "62d8b925a3fee31396cb6cbbb42e536f8d929ae9987a491ee740fbcc1545a5a3",
+  "code_sha256": {
+    "tools/research_audit/run_k_exp2_clap_comparison.py": "9ee6ff41c8db8d4097c3a02635d949c30adaa44a70cce024b239c00f7ff88d52",
+    "expfam/src/experimental/laplace_k_criterion.py": "d96009f97704262dfd390236eb4a026b5546156016a04229471161654d07fcf9",
+    "expfam/src/experimental/eval_utils.py": "29cf72cbbb4366db6e693b8f340fbb20295b08b75f7e1a3eb3f2f8bb0b209821",
+    "expfam/src/experimental/em_runner.py": "8eea7a9b6bcef80b9a9e9c778bf3022431e62f1dd2c94ff411eb0896d13232cd",
+    "expfam/src/experimental/k_exp2_design.py": "f9dd90063917cd87b942d5b1863721e631cdb86553d5ba64bc32aedab6e59a0b",
+    "expfam/src/experimental/data_generator_canonical.py": "fcd494849ea16fc576b24daf442a5f5490d5add9c2f2ce29c66bce1a2c2a6763",
+    "expfam/src/experimental/matched_k_true_design.py": "5d218bcf23304c7750820560c81e2d695db39f5c40f133e105a1b0772e249c64",
+    "expfam/src/experimental/model_dual_expfam_consistent.py": "c058bf87bae1f7890b9729e5106ad05df3ce04ef6e2ae3a3992a8106f97ba22c",
+    "expfam/src/experimental/model_dual_expfam_masked.py": "c75e55700d9837e1d285bdc75ac4bf3ea098c8e71e999e339fbdcc7817da59ae",
+    "expfam/src/model_dual_expfam_fixed.py": "8258e663da3689ec865bd2d9a17e8d9686052ac92d7724d10e77ed2ebe16f898",
+    "expfam/src/model_dual_expfam.py": "e7dda301ee5b606289dbf276575aa4cb8dc3fe4466554c71d295f59f10e74699",
+    "expfam/src/model_expfam.py": "9b7ff7edb3ae723404799adb2fc9303e223c8737ba26f21a4dfb3477df6d89b3",
+    "reproduction/src/model.py": "257704b23c310d598448e817f760c56a9e60cb845c383ae629a1160f3e0a4176",
+    "tools/research_audit/run_k_exp2_mixedx_highk.py": "681c993749c29649c3de6c01d10fb0ac51493c0e9f8155f1dade6020934978fb",
+    "expfam/src/experimental/data_generator_canonical_mixed.py": "0f31cceb46c10a73a159992ad8d8bbd1690c61a9095f52c0b8dc8e7ee7d54dc6",
+    "expfam/src/experimental/model_dual_expfam_percolumn.py": "ade325d2b1b1a01f7344cbd9d116a1974eadf12201f60f65daa6248390736059",
+    "tools/research_audit/run_k_exp2_mixedx_regime_a.py": "0ee9373d71b9b72661b69eb5346fd774014719a0967f574cd5d2301405beada1"
+  },
+  "calibration_source": {
+    "protocol_v2_sha256": "14757d4a161712859601d52aba0e86308903a723f29baee0a6b3d5118ec5a7ad",
+    "entries": {
+      "5": {
+        "abs_w0_diff": 4.711786516509164e-12,
+        "k": 5,
+        "p_adaptive": 0.2,
+        "p_chi2_hermite": 0.20000000000360815,
+        "target": 0.2,
+        "w": 1.0,
+        "w0": -2.28762942318427,
+        "w0_trapezoid": -2.287629423188982
+      },
+      "7": {
+        "abs_w0_diff": 5.263789404352792e-12,
+        "k": 7,
+        "p_adaptive": 0.2,
+        "p_chi2_hermite": 0.20000000002221255,
+        "target": 0.2,
+        "w": 1.0,
+        "w0": -2.5721889532098587,
+        "w0_trapezoid": -2.5721889532151225
+      },
+      "9": {
+        "abs_w0_diff": 5.7629456762242626e-12,
+        "k": 9,
+        "p_adaptive": 0.2,
+        "p_chi2_hermite": 0.20000000002707774,
+        "target": 0.2,
+        "w": 1.0,
+        "w0": -2.8301537721098557,
+        "w0_trapezoid": -2.8301537721156187
+      }
+    }
+  },
+  "regime_b_inputs_sha256": {
+    "b_protocol": "5ed0cc129c4e505e8ba98ace8ab4b6e58291c0cc1191f5ee4f9881cb5f29653e",
+    "b_per_fit": "0694952b0bb10613d6da794d388f5826f3af46261f2bd1a0d4a1dd3054b09fed",
+    "b_selection_by_dataset": "5fb78fbbd5463f32478bb8245d394a45df671dd668d6ebe9ff878580d620e23a",
+    "b_summary_by_cell": "c6cba9a6662166ab3ac6944fae323972f5bda3f6755dd6f567fa3ea094edd8c5",
+    "b_criterion_curves": "e4420dbc1a062c7370729a9e9b2258bd45a035f129fd4678076471a4f9644d2e"
+  },
+  "criteria": {
+    "C_Q": "-2 Q_strict + p ln n, p = Kd - K(K-1)/2 + 5 (calc_bic_exp)",
+    "C_Lap": "laplace_k_criterion v1 via rc.evaluate_state; Z0 = Z_last; grad_tol 1e-8; max_iter 200; d_K ln n",
+    "C_Lap_secondary": "NOT_STATIONARY evaluations once with max_iter 400 (pre-specified, reported separately)"
+  },
+  "selection_rule": "argmin_K of 2-init unweighted mean; ties <= 1e-9 -> smaller K (mx.analyze_rows, identical to regime b)",
+  "primary": "per K_TRUE, number of the 10 datasets whose C_Q selection equals K_TRUE (denominator 10; Clopper-Pearson 95 % CI)",
+  "secondary": [
+    "C_Lap exact / under / over / INCOMPLETE (denominator 10)",
+    "C_Lap secondary max_iter 400",
+    "full distribution of selected K",
+    "mean / median selected K and MAE over completed datasets (n stated)",
+    "init agreement",
+    "criterion curves",
+    "adjacent gaps",
+    "family-wise likelihood steps",
+    "convergence diagnostics",
+    "paired regime a vs b by (K_TRUE, rep)",
+    "C_Q vs C_Lap crosstab"
+  ],
+  "failure_rule": {
+    "fit": "fail_fast; exception / non-finite / retry>0 -> FAILED once, never re-run or re-seeded; any FAILED fit -> dataset INCOMPLETE for both criteria",
+    "clap": "any non-OK of the 20 evaluations -> C_Lap INCOMPLETE (no retry beyond the pre-specified max_iter-400 secondary)",
+    "generator": "GeneratorStop -> dataset INCOMPLETE (no reseed)",
+    "stop": [
+      "family-term closure failure",
+      "mode recomputation mismatch",
+      "code sha256 mismatch",
+      "dirty working tree"
+    ]
+  },
+  "execution": {
+    "workers": 6,
+    "blas_threads": 1,
+    "worker_invariance": "pilot: 4 fits re-run serially, bitwise identical",
+    "resume_rule": "a fit is done iff its fit_id is in per_fit.csv",
+    "memory_rule": "stop dispatching if available < 1500 MB twice",
+    "deadline_rule": "stop dispatching new fits at the deadline; running fits finish; resumable",
+    "states": "states/*.npz (gitignored; sha256 in per_fit.csv)",
+    "af9_guard": "main run starts only after the AF9 main run finished and its processes exited"
+  },
+  "outputs": {
+    "run": "mixedx_regime_a_20261201/run",
+    "analysis": "mixedx_regime_a_20261201/analysis",
+    "tally": "mixedx_regime_a_20261201/independent_tally"
+  },
+  "interpretation_rules": [
+    "match to the generating K_TRUE, not to a population minimal dimension K_0; identifiability of K for mixed X is unproven (UNRESOLVED)",
+    "regime a vs b: same data seeds, shared Z and Q, but X/Y noise and w, w0, f_scale differ -> paired-descriptive comparison, not a causal attribution to one factor",
+    "comparisons with single-X runs are descriptive only",
+    "pilot results were not used to change any setting",
+    "INCOMPLETE never imputed; denominator 10; completed-only figures labelled with n"
+  ],
+  "pilot": {
+    "dir": "expfam\\results\\k_selection\\k_exp2_generalization_20261125\\mixedx_regime_a_20261201\\pilot",
+    "checks": {
+      "all_80_recorded": true,
+      "no_failed_fit": true,
+      "C_Q_recomputed_exact": true,
+      "family_terms_closure": true,
+      "clap_evaluated_every_ok_fit": true,
+      "npz_reload_reproduces_C_Lap_bitwise": true,
+      "worker_count_invariance_bitwise": true,
+      "design_columns_regime_a": true
+    },
+    "projected_main_hours": 2.990139756944444
+  },
+  "tech_check": {
+    "dir": "expfam\\results\\k_selection\\k_exp2_generalization_20261125\\mixedx_regime_a_20261201\\tech_check",
+    "checks": {
+      "f_scale_is_sqrt_d_over_6": true,
+      "w_is_1": true,
+      "w0_frozen_equals_recomputed": true,
+      "population_edge_prob_0.20": true,
+      "w0_differs_from_regime_b": true,
+      "generator_version_mixed_v1": true,
+      "columns_G5_B5_P5_in_order": true,
+      "rank_F_equals_K_TRUE_all": true,
+      "Q_orthonormal_columns": true,
+      "mean_row_norm_sq_0.5K_over_3": true,
+      "metadata_records_regime_a_values": true,
+      "generation_reproducible_bitwise": true,
+      "Y_symmetric_zero_diag": true,
+      "poisson_lambda_below_1e3_no_clip": true,
+      "Z_shared_with_regime_b_bitwise": true,
+      "Q_shared_with_regime_b": true,
+      "gaussian_noise_shared_with_regime_b": true,
+      "Z_moments_close_to_N01": true,
+      "estimator_gets_no_truth": true,
+      "estimator_gets_candidate_K": true,
+      "strict_Q_equals_scipy_loglik": true,
+      "family_terms_equal_strict_Q": true,
+      "num_params_Kd_minus_rot_plus_5": true,
+      "estep_gradient_matches_fd": true,
+      "estep_precision_matches_fd_jacobian": true,
+      "laplace_gradient_hessian_match_fd": true,
+      "laplace_evaluator_runs_on_mixed_model": true
+    }
+  }
+}

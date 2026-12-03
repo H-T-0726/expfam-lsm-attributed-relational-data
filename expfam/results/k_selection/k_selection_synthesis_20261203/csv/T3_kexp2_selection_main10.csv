@@ -1,0 +1,41 @@
+series,families,regime,K_TRUE,n_datasets,CQ_exact,CQ_under,CQ_over,CQ_INCOMPLETE,v1_exact,v1_under,v1_over,v1_INCOMPLETE,v2_exact,v2_under,v2_over,v2_INCOMPLETE
+O,Gaussian-X / Bernoulli-Y,a,1,10,10,0,0,0,6,0,0,4,10,0,0,0
+O,Gaussian-X / Bernoulli-Y,a,3,10,10,0,0,0,5,0,0,5,10,0,0,0
+O,Gaussian-X / Bernoulli-Y,a,5,10,10,0,0,0,8,0,0,2,10,0,0,0
+O,Gaussian-X / Bernoulli-Y,a,7,10,10,0,0,0,10,0,0,0,10,0,0,0
+O,Gaussian-X / Bernoulli-Y,a,9,10,10,0,0,0,9,0,0,1,10,0,0,0
+O,Gaussian-X / Bernoulli-Y,b,1,10,10,0,0,0,8,0,0,2,10,0,0,0
+O,Gaussian-X / Bernoulli-Y,b,3,10,10,0,0,0,5,0,0,5,10,0,0,0
+O,Gaussian-X / Bernoulli-Y,b,5,10,10,0,0,0,10,0,0,0,10,0,0,0
+O,Gaussian-X / Bernoulli-Y,b,7,10,10,0,0,0,10,0,0,0,10,0,0,0
+O,Gaussian-X / Bernoulli-Y,b,9,10,10,0,0,0,9,0,0,1,10,0,0,0
+A,Poisson-X / Bernoulli-Y,a,1,10,10,0,0,0,9,0,0,1,10,0,0,0
+A,Poisson-X / Bernoulli-Y,a,3,10,10,0,0,0,9,0,0,1,10,0,0,0
+A,Poisson-X / Bernoulli-Y,a,5,10,10,0,0,0,8,0,0,2,10,0,0,0
+A,Poisson-X / Bernoulli-Y,a,7,10,10,0,0,0,9,0,0,1,10,0,0,0
+A,Poisson-X / Bernoulli-Y,a,9,10,10,0,0,0,10,0,0,0,10,0,0,0
+A,Poisson-X / Bernoulli-Y,b,1,10,10,0,0,0,7,0,0,3,10,0,0,0
+A,Poisson-X / Bernoulli-Y,b,3,10,10,0,0,0,9,0,0,1,10,0,0,0
+A,Poisson-X / Bernoulli-Y,b,5,10,10,0,0,0,10,0,0,0,10,0,0,0
+A,Poisson-X / Bernoulli-Y,b,7,10,1,9,0,0,10,0,0,0,10,0,0,0
+A,Poisson-X / Bernoulli-Y,b,9,10,0,10,0,0,6,4,0,0,6,4,0,0
+B,Gaussian-X / Poisson-Y,a,1,10,10,0,0,0,8,0,0,2,10,0,0,0
+B,Gaussian-X / Poisson-Y,a,3,10,10,0,0,0,8,0,0,2,10,0,0,0
+B,Gaussian-X / Poisson-Y,a,5,10,10,0,0,0,7,0,0,3,10,0,0,0
+B,Gaussian-X / Poisson-Y,a,7,10,10,0,0,0,8,0,0,2,10,0,0,0
+B,Gaussian-X / Poisson-Y,a,9,10,10,0,0,0,8,0,0,2,10,0,0,0
+B,Gaussian-X / Poisson-Y,b,1,10,10,0,0,0,8,0,0,2,10,0,0,0
+B,Gaussian-X / Poisson-Y,b,3,10,10,0,0,0,8,0,0,2,10,0,0,0
+B,Gaussian-X / Poisson-Y,b,5,10,10,0,0,0,8,0,0,2,10,0,0,0
+B,Gaussian-X / Poisson-Y,b,7,10,10,0,0,0,9,0,0,1,10,0,0,0
+B,Gaussian-X / Poisson-Y,b,9,10,5,5,0,0,10,0,0,0,10,0,0,0
+C,Bernoulli-X / Gaussian-Y,a,1,10,10,0,0,0,n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported)
+C,Bernoulli-X / Gaussian-Y,a,3,10,10,0,0,0,n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported)
+C,Bernoulli-X / Gaussian-Y,a,5,10,10,0,0,0,n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported)
+C,Bernoulli-X / Gaussian-Y,a,7,10,10,0,0,0,n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported)
+C,Bernoulli-X / Gaussian-Y,a,9,10,10,0,0,0,n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported)
+C,Bernoulli-X / Gaussian-Y,b,1,10,10,0,0,0,n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported)
+C,Bernoulli-X / Gaussian-Y,b,3,10,10,0,0,0,n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported)
+C,Bernoulli-X / Gaussian-Y,b,5,10,10,0,0,0,n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported)
+C,Bernoulli-X / Gaussian-Y,b,7,10,10,0,0,0,n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported)
+C,Bernoulli-X / Gaussian-Y,b,9,10,10,0,0,0,n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported),n/a (Gaussian-Y unsupported)

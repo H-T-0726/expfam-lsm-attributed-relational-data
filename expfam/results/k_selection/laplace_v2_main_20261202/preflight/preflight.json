@@ -1,0 +1,80 @@
+{
+ "time": "2026-12-02T03:07:35+0900",
+ "git_head": "a39398d63360328537df21ce61769c5e79f66506",
+ "git_clean": true,
+ "checks": {
+  "run_output_separation": {
+   "exists": false,
+   "inside_k_exp2_results": false,
+   "inside_repo": false
+  },
+  "targets": {
+   "n_rows": 7800,
+   "per_source": {
+    "conv40": 600,
+    "main10": 6000,
+    "mixB": 600,
+    "mixA": 600
+   },
+   "n_datasets": 390,
+   "n_unique_states": 7200,
+   "n_duplicate_groups": 600,
+   "problems": []
+  },
+  "focus_sets": {
+   "incomplete": 56,
+   "incomplete_unique": 48,
+   "negcurv": 35,
+   "negcurv_unique": 29,
+   "expected": {
+    "incomplete": 56,
+    "incomplete_unique": 48,
+    "negcurv": 35,
+    "negcurv_unique": 29
+   },
+   "ok": true
+  },
+  "npz": {
+   "problems": [],
+   "n_problems": 0,
+   "seconds": 2.8
+  },
+  "data_regeneration": {
+   "datasets": 390,
+   "mismatch": []
+  },
+  "v1_code": {
+   "expfam/src/experimental/laplace_k_criterion.py": true,
+   "expfam/src/experimental/eval_utils.py": true,
+   "expfam/src/experimental/model_dual_expfam_consistent.py": true
+  }
+ },
+ "protocol": {
+  "path": "reports/laplace_v2_design_20261202/protocol_v2_FROZEN.json",
+  "sha256": "268f83dc432232e1f344c18d3abe65efae4034504c6003198e4489655c85a54b",
+  "status": "FROZEN (r3, 2026-12-02)",
+  "problems": []
+ },
+ "v2_code_sha256": {
+  "expfam/src/experimental/laplace_k_criterion_v2.py": "1106ce7f52cadd8acd8476d679e6395eaa1344668814f9590cfc880a2868bce5",
+  "expfam/src/experimental/trust_region_mode.py": "f559425167bcc1e57208a817b65d7092651ede9b927057991f70190dadabdab6",
+  "tools/research_audit/laplace_v2_main_core.py": "680d5f1bcc3c9812549b1687b894eb5aece7239a4f2acf5ef93e2b6a6c0d0d15",
+  "tools/research_audit/run_laplace_v2_main.py": "9c556f05f0d61258212026af016093b4ed2d960964e947fd2d65c734b2336c95"
+ },
+ "resources": {
+  "cpu_count": 12,
+  "available_mb": 8399.3515625
+ },
+ "environment": {
+  "python": "3.13.14",
+  "numpy": "2.3.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "status": "PASS",
+ "targets_sha256": "884b9e3a7f8a139109f9354af9ef638f7593a4096e13f06736a03aa3e758cd30"
+}

@@ -1,0 +1,203 @@
+{
+ "checks": [
+  {
+   "claim": "G G-A-b-9 Q exact",
+   "computed": "0/30",
+   "quoted": "0/30",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "G G-A-b-9 v2 exact",
+   "computed": "26/30",
+   "quoted": "26/30",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "G G-B-b-9 Q exact",
+   "computed": "22/30",
+   "quoted": "22/30",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "G G-B-b-9 v2 exact",
+   "computed": "30/30",
+   "quoted": "30/30",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "G A-b-9 Holm p",
+   "computed": "3.0e-08",
+   "quoted": "3.0×10⁻⁸",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "G B-b-9 Holm p",
+   "computed": "0.0039",
+   "quoted": "0.0039",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "G A-b-9 Newcombe",
+   "computed": "0.867 [0.668, 0.947]",
+   "quoted": "0.867 [0.668, 0.947]",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "G B-b-9 Newcombe",
+   "computed": "0.267 [0.098, 0.444]",
+   "quoted": "0.267 [0.098, 0.444]",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "H H-n75-d15 C_Q / v2",
+   "computed": "0/10, 0/10",
+   "quoted": "| n = 75 | 0/10 | 0/10 |",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "H H-n150-d15 C_Q / v2",
+   "computed": "0/10, 7/10",
+   "quoted": "| n = 150（基準） | 0/10 | 7/10 |",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "H H-n300-d15 C_Q / v2",
+   "computed": "10/10, 10/10",
+   "quoted": "| n = 300 | 10/10 | 10/10 |",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "H H-n150-d12 C_Q / v2",
+   "computed": "0/10, 8/10",
+   "quoted": "| d = 12（n = 150） | 0/10 | 8/10 |",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "H H-n150-d30 C_Q / v2",
+   "computed": "0/10, 6/10",
+   "quoted": "| d = 30（n = 150） | 0/10 | 6/10 |",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "H over-selection total",
+   "computed": 0,
+   "quoted": "過大選択 0",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "posthoc H-n75-d15",
+   "computed": "pen 30.2, 2dH 163, -2dl +0.6",
+   "quoted": "| n = 75 | 30.2 | 163 | +0.6 |",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "posthoc H-n150-d15",
+   "computed": "pen 35.1, 2dH 212, -2dl -62.7",
+   "quoted": "| n = 150 | 35.1 | 212 | −62.7 |",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "posthoc H-n300-d15",
+   "computed": "pen 39.9, 2dH 197, -2dl -451.2",
+   "quoted": "| n = 300 | 39.9 | 197 | −451.2 |",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "signal SD d=12/15/30",
+   "computed": [
+    0.11,
+    0.14,
+    0.19
+   ],
+   "quoted": "SD 0.11・0.14・0.19",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "signal mean 0.5",
+   "computed": true,
+   "quoted": "全属性列で平均した信号",
+   "doc": "05_thesis_materials.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "CP lower bound 10/10",
+   "computed": 0.69,
+   "quoted": "下限は 0.69",
+   "doc": "06_advisor_talk_and_QA.md",
+   "quoted_found_in_doc": true
+  },
+  {
+   "claim": "penalty step d=30",
+   "computed": 110.2,
+   "quoted": "110",
+   "doc": "06_advisor_talk_and_QA.md",
+   "quoted_found_in_doc": true
+  }
+ ],
+ "statements": [
+  {
+   "doc": "05_thesis_materials.md",
+   "text": "〔確認的〕",
+   "found": true
+  },
+  {
+   "doc": "05_thesis_materials.md",
+   "text": "〔探索的〕",
+   "found": true
+  },
+  {
+   "doc": "05_thesis_materials.md",
+   "text": "単調性や一般的な優位性は主張しない",
+   "found": true
+  },
+  {
+   "doc": "05_thesis_materials.md",
+   "text": "エントロピーの罰則が小さくなったことだけでは説明できない",
+   "found": true
+  },
+  {
+   "doc": "05_thesis_materials.md",
+   "text": "Laplace 近似の精度は**未検証**",
+   "found": true
+  },
+  {
+   "doc": "05_thesis_materials.md",
+   "text": "大域最大ではない",
+   "found": true
+  },
+  {
+   "doc": "05_thesis_materials.md",
+   "text": "K_TRUE = 9 の識別は未証明",
+   "found": true
+  },
+  {
+   "doc": "01_K_selection_synthesis_v2.md",
+   "text": "### 13.4 K_TRUE と K_0",
+   "found": true
+  },
+  {
+   "doc": "06_advisor_talk_and_QA.md",
+   "text": "精度は未検証です",
+   "found": true
+  }
+ ],
+ "PASS": true
+}

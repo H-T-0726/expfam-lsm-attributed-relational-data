@@ -1,0 +1,277 @@
+{
+ "protocol_id": "k-selection-confirmation-G",
+ "version": "r2.1",
+ "status": "DRAFT (NOT frozen; NOT executed). r2.1 = r2 + the pre-freeze statistical audit of 2026-12-02 (method-11 sensitivity interval added; no scientific setting, hypothesis, test, R or decision rule changed). r2 = 0eb3215, r1 = 6e2c714.",
+ "date": "2026-12-02",
+ "purpose": "Pre-specified evaluation on NEW, independently generated data of the hypothesis, formed from the exploratory K-exp2 results (10 datasets per cell, cells chosen after seeing them), that in regime b at K_TRUE = 9 C_Lap v2 selects the generating K more often than C_Q on the SAME fitted states.",
+ "exploratory_origin": "The cells, the one-sided direction and the effect sizes used for planning come from K-exp2 / Laplace v2 (exploratory, same data used to design v2). G is not a test of those data; it evaluates the pre-specified hypotheses on new data. Hypotheses, tests and R are NOT changed after G data exist.",
+ "lineage": "E (DualExpFamLSMConsistent). Experimental prototype; not manuscript evidence without a Human Gate (AGENTS.md sections 3 and 6).",
+ "criterion_names": "C_Q = -2 Q_strict + p_K ln n (Q-based complete-data / ICL-type criterion; NOT Schwarz BIC). C_Lap = single-mode Laplace criterion around the Phi-maximal of two local maxima (NOT the exact marginal likelihood).",
+ "generator": {
+  "module": "expfam/src/experimental/k_exp2_design.py (unchanged; content equal to the K-exp2 freeze 14757d4a..., LF-normalised)",
+  "n": 150,
+  "d": 15,
+  "rules": "identical to K-exp2 protocol_v2: regime a F = sqrt(d/6) Q, w = 1.0 (A); regime b F = sqrt(0.5 d / K) Q, w = sqrt(3/K) (A), 0.12 sqrt(3/K) (B); Bernoulli-Y w0 from the frozen K-exp2 calibration table (mean edge probability 0.20); Poisson-Y w0 = (K/2) log(1 - w^2); Gaussian-X noise variance 0.1; Q = QR of a Gaussian d x K matrix with sign-fixed diag(R)",
+  "rng": "numpy default_rng(data_seed) consumed in the frozen order Z, Q, X, Y",
+  "bernoulli_w0_used": {
+   "a-K9": -2.8301537721098557,
+   "b-K9": -2.022924128527151,
+   "b-K3": -1.9672705203239662
+  },
+  "bernoulli_w0_check": "recomputed at preflight with k_exp2_design.calibrate_bernoulli_w0; |diff| <= 1e-8 (frozen calibration tolerance), else STOP",
+  "truth_never_passed_to_estimator": true
+ },
+ "estimator": {
+  "entry": "tools/research_audit/run_k_exp2_generalization.py::fit_one (unchanged) -> em_runner.run_em_experimental",
+  "L": 10,
+  "num_iter": 10,
+  "numerics_mode": "consistent",
+  "failure_policy": "fail_fast",
+  "compute_strict_Q": true,
+  "mstep_q_diagnostic": true,
+  "initialisation": "model.initialize_params(true_params=None, seed=init_seed): Z, F ~ N(0,1), w0 ~ N(0,1), w = 3 N(0,1), var_f = 10, var_z = 1",
+  "mc_rng": "default_rng(mc_seed)",
+  "n_inits": 2,
+  "no_retry_reseed_replacement_extra_iterations": true,
+  "state_saved": "NPZ (F, sigma, w0, w, var_z, sigma_y, Z_last, Z_mean), full sha256 in the record; NPZ stay outside git"
+ },
+ "design": {
+  "option": "core (researcher decision 2026-12-02)",
+  "k_candidates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "n_inits": 2,
+  "replicates_per_cell": 30,
+  "cells": [
+   {
+    "cell": "G-A-b-9",
+    "series": "A",
+    "regime": "b",
+    "k_true": 9,
+    "family_x": "poisson",
+    "family_y": "bernoulli",
+    "role": "PRIMARY-1"
+   },
+   {
+    "cell": "G-B-b-9",
+    "series": "B",
+    "regime": "b",
+    "k_true": 9,
+    "family_x": "gaussian",
+    "family_y": "poisson",
+    "role": "PRIMARY-2"
+   },
+   {
+    "cell": "G-A-b-3",
+    "series": "A",
+    "regime": "b",
+    "k_true": 3,
+    "family_x": "poisson",
+    "family_y": "bernoulli",
+    "role": "CONTROL-overselection"
+   },
+   {
+    "cell": "G-A-a-9",
+    "series": "A",
+    "regime": "a",
+    "k_true": 9,
+    "family_x": "poisson",
+    "family_y": "bernoulli",
+    "role": "CONTROL-regime"
+   }
+  ],
+  "n_fits": 2400,
+  "n_datasets": 120,
+  "n_independent_data_draws": 90,
+  "pairing": "G-A-a-9 rep r and G-A-b-9 rep r use the SAME data_seed, init_seed and mc_seed: Z (n x 9) and the orthonormal Q are identical; F differs only by the regime scale; w, w0 differ; X (Poisson) and Y (Bernoulli) are different draws because the rates differ. They are 30 PAIRED datasets, not 60 independent ones; any comparison or pooling across these two cells is paired. G-A-b-9, G-B-b-9 and G-A-b-3 have distinct seeds (different series index or K_TRUE).",
+  "unit_of_analysis": "dataset; the 2 inits are averaged inside the selection rule and are never replicates"
+ },
+ "seeds": {
+  "data_seed_base": 40261202000,
+  "series_index": {
+   "A": 1,
+   "B": 2
+  },
+  "phase_offset": {
+   "main": 0,
+   "pilot": 5000000
+  },
+  "pilot_reps": [
+   100,
+   101
+  ],
+  "data_seed": "data_seed_base + phase_offset + 100000 * series_index + 1000 * K_TRUE + rep (rep 0..29)",
+  "init_seed": "10 * data_seed + t",
+  "mc_seed": "10 * data_seed + 5 + t",
+  "independence_argument": "each role uses its own numpy SeedSequence-seeded PCG64 stream (default_rng(int)); the full integer (no modulo 2^32) is the entropy. Distinct integers -> distinct, practically independent streams (not a proof). Seed values are checked to be disjoint from all recorded seeds (worktrees and all git refs) and data / init / mc roles are disjoint.",
+  "shared_with_existing": "generator rules, calibration table, estimator code and settings are shared with K-exp2 by design (same scientific condition); only the random draws are new"
+ },
+ "pilot": {
+  "purpose": "technical only: runtime, memory, NPZ save/reload, resume, determinism (4 serial re-runs), v2 runs on every state; selections NOT computed and NOT used to predict G outcomes",
+  "k_candidates": [
+   1,
+   5,
+   9,
+   10
+  ],
+  "n_inits": 2,
+  "reps": [
+   100,
+   101
+  ],
+  "n_fits": 64,
+  "if_a_scientific_setting_must_change": "STOP; new protocol version with a change log; the pilot record is kept"
+ },
+ "criteria": {
+  "C_Q": "bic from run_em_experimental (= -2 Q_strict + num_params ln n), computed inside the fit",
+  "C_Lap_v2": {
+   "function": "tools/research_audit/run_laplace_v2_main.py::evaluate_state (unchanged; r3)",
+   "code_must_equal_r3": [
+    "expfam/src/experimental/laplace_k_criterion.py",
+    "expfam/src/experimental/eval_utils.py",
+    "expfam/src/experimental/model_dual_expfam_consistent.py",
+    "expfam/src/experimental/laplace_k_criterion_v2.py",
+    "expfam/src/experimental/trust_region_mode.py",
+    "tools/research_audit/run_laplace_v2_main.py",
+    "tools/research_audit/laplace_v2_main_core.py",
+    "tools/research_audit/run_k_exp2_clap_comparison.py"
+   ],
+   "r3_protocol_sha256": "268f83dc432232e1f344c18d3abe65efae4034504c6003198e4489655c85a54b",
+   "settings": "identical to r3 'settings' (checked by the runner)",
+   "starts": [
+    "Z_last",
+    "Z_mean"
+   ],
+   "state_value": "C_Lap of the Phi-maximal OK mode; N = n = 150; d_K = Kd - K(K-1)/2",
+   "same_fitted_state_as_C_Q": true
+  },
+  "C_Lap_v1": "same function, Z_last start; SECONDARY record only"
+ },
+ "selection_rule": "per dataset and criterion: mean over the 2 inits per K, argmin over K = 1..10, ties <= 1e-9 -> smaller K; INCOMPLETE if any of the 20 values is missing or its status is not OK. Outcome exact / under / over / INCOMPLETE.",
+ "failure_handling": {
+  "MCEM_FAILED_fit": "recorded once, never retried; the dataset is INCOMPLETE for every criterion",
+  "C_Lap_not_OK": "dataset INCOMPLETE for that C_Lap version only",
+  "primary_analysis": "INCOMPLETE = NOT correct (denominator fixed at 30 per cell)",
+  "sensitivity": "complete-case (datasets complete for both C_Q and C_Lap v2) reported alongside, never replaces the primary",
+  "generator_DesignStop": "STOP the run (design failure, not an outcome)",
+  "no_dataset_is_dropped_added_or_replaced": true
+ },
+ "analysis": {
+  "script": "tools/research_audit/analyze_k_confirm_g.py (committed before the run)",
+  "primary": {
+   "family": [
+    "G-A-b-9",
+    "G-B-b-9"
+   ],
+   "hypothesis_per_cell": "H1: P(C_Lap v2 correct and C_Q not) > P(C_Q correct and C_Lap v2 not)  (one-sided; direction fixed from K-exp2)",
+   "table": "a = both correct, b = v2 only, c = C_Q only, d = neither (unit = dataset, n = 30)",
+   "test": "exact one-sided McNemar: p = P(Binomial(b + c, 1/2) >= b); b + c = 0 -> p = 1",
+   "multiplicity": "Holm over exactly the two primary cells, familywise alpha 0.05 (step 1: min p <= 0.025; step 2: other p <= 0.05)",
+   "effect": "paired difference of correct rates (b - c)/30. PRIMARY DESCRIPTIVE interval: Newcombe (1998) method 10 (95%). Its exact coverage at n = 30 is 0.90-0.98 over the planning scenarios but can fall to 0.79 elsewhere (stats_final_check_G.json). Pre-specified CONSERVATIVE SENSITIVITY interval: Newcombe method 11 (continuity corrected; exact coverage >= 0.96 over the planning scenarios, >= 0.93 on the whole grid). Both are reported; neither is used for the decision, which is the Holm-adjusted exact McNemar test.",
+   "decision_wording": "'supported in G' if Holm rejects; otherwise 'not supported in G at this size' (a valid result; a small true effect may not be detected)"
+  },
+  "secondary": [
+   "per cell and criterion (C_Q, C_Lap v2, C_Lap v1): exact / under / over / INCOMPLETE counts, each reported separately, exact rate with Clopper-Pearson 95% CI",
+   "complete-case version of the primary table",
+   "selected-K distribution; K_hat - K_TRUE; margin between the best and second-best mean criterion value",
+   "per-init selections (t = 0, t = 1) and their agreement",
+   "C_Lap v1 vs v2 (status, INCOMPLETE, selection changes)",
+   "G-A-b-3: C_Lap v2 over-selection count with one-sided 95% upper bound; every dataset where C_Lap v2 over-selects while C_Q is exact is listed",
+   "G-A-a-9: exact / under / over per criterion",
+   "regime contrast G-A-a-9 vs G-A-b-9: paired by rep (shared Z, Q, seeds); 2x2 of correct(a) vs correct(b) per criterion, descriptive",
+   "C_Lap v2 diagnostics: status, convergence type, certificate, mode relation, RANK_DISAGREE, flags (multimodal, weak curvature, nonquadratic, saddle) by K - K_TRUE",
+   "MCEM state: status, M-step Q decreases, last relative Q change",
+   "computing time per fit and per C_Lap evaluation"
+  ],
+  "power_planning": {
+   "assumed_discordant_probabilities": "p10 = P(v2 correct, C_Q not), p01 = P(C_Q correct, v2 not) per dataset",
+   "note": "K-exp2 values are from 10 datasets per cell chosen after inspection; regression to the mean is expected",
+   "scenarios": "see analysis.power_scenarios"
+  },
+  "alpha_per_test_worst_case": 0.025,
+  "power_scenarios": [
+   {
+    "name": "A-b-9 K-exp2 (0.6 / 0)",
+    "p10": 0.6,
+    "p01": 0.0
+   },
+   {
+    "name": "A-b-9 half (0.3 / 0)",
+    "p10": 0.3,
+    "p01": 0.0
+   },
+   {
+    "name": "B-b-9 K-exp2 (0.5 / 0)",
+    "p10": 0.5,
+    "p01": 0.0
+   },
+   {
+    "name": "B-b-9 half (0.25 / 0)",
+    "p10": 0.25,
+    "p01": 0.0
+   },
+   {
+    "name": "weak mixed (0.2 / 0.05)",
+    "p10": 0.2,
+    "p01": 0.05
+   }
+  ],
+  "forbidden": [
+   "changing hypotheses, tests, R or cells after G data exist",
+   "interim selections",
+   "dropping, adding or replacing datasets",
+   "changing thresholds, starts, mode rule, evaluator, L, iterations after freeze",
+   "re-tuning v2 on G data",
+   "using pilot values to predict G outcomes"
+  ],
+  "statistical_audit_pre_freeze": {
+   "file": "expfam/results/k_selection/k_confirmation_G_design_20261202/stats_final_check_G.json",
+   "script": "tools/research_audit/stats_final_check_G_20261202.py",
+   "rejection_rule": "cell rejected at Holm step with threshold alpha_s if P(Binomial(b + c, 1/2) >= b) <= alpha_s; step 1 alpha_s = 0.025 for the smaller p, step 2 alpha_s = 0.05 for the other (only if step 1 rejected). With c = 0: b >= 6 (0.025), b >= 5 (0.05).",
+   "power_reported": "per hypothesis, at 0.025 (Bonferroni = lower bound of Holm power) and exact joint Holm probabilities (reject H1, H2, both, any) for independent cells",
+   "interpretation_if_not_significant": "'not supported in G at this size'; no claim of no effect; effect estimate and both intervals reported"
+  }
+ },
+ "stop_gates": {
+  "preflight": [
+   "protocol FROZEN, bound to code sha256 and settings",
+   "clean tree; run at the preflight head",
+   "Laplace code and settings equal r3",
+   "generator / estimator content equal the K-exp2 freeze",
+   "manifest structure (2,400 fits, 120 datasets, seed roles disjoint, main / pilot disjoint)",
+   "seed disjointness vs worktrees and all git refs",
+   "Bernoulli w0 recomputation",
+   "disk >= 2 GB, available memory >= 3,000 MB",
+   "run output outside the repo and new"
+  ],
+  "pilot": [
+   "all 64 fits recorded",
+   "NPZ reload reproduces the C_Lap digest",
+   "4 serial re-runs bitwise identical (C_Q, C_Lap digest, NPZ sha256)",
+   "projected time recorded"
+  ],
+  "run_time": [
+   "programming exception in a fit or evaluation -> STOP",
+   "data hash differs between fit and C_Lap evaluation -> STOP",
+   "G1 failure -> STOP",
+   "available memory < 1,500 MB twice -> STOP",
+   "resume only at the same git head, frozen seeds, recorded fits never re-run"
+  ],
+  "post_run": [
+   "per_fit.csv only if COMPLETE",
+   "v2 ERROR rate <= 1% (else technical failure reported)",
+   "independent audit PASS before any result is reported as final"
+  ]
+ },
+ "independent_audit": "tools/research_audit/audit_k_confirm_g_independent.py: stdlib only, does not import runner / analysis / stats module (except optional re-execution): manifest regenerated from this protocol; seed roles; each fit once; NPZ re-hash; data pairing; C_Q and C_Lap v2 formulas; selections; 2x2 tables, McNemar, Holm, Newcombe and Clopper-Pearson re-implemented; git order (analysis and audit committed before the run started); N fits re-executed bitwise.",
+ "resources_estimate": "see reports/k_selection_confirmation_G_20261202/04_final_design_and_implementation.md section 9"
+}

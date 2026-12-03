@@ -1,0 +1,23 @@
+{
+ "worktree": "throwaway git worktree at cfc01e9 (D:/tento/kennkyu-regtest), deleted afterwards",
+ "appended_line": "| future_row | `analysis/fig_*.png` | `expfam/results/k_selection/does_not_exist_x/fig.png` |",
+ "before": {
+  "KNOWN_NOTATION_DEFECT": 14,
+  "TRUE_BROKEN": 0
+ },
+ "after": {
+  "KNOWN_NOTATION_DEFECT": 15,
+  "TRUE_BROKEN": 1
+ },
+ "appended_line_classification": [
+  {
+   "raw": "analysis/fig_*.png",
+   "classification": "KNOWN_NOTATION_DEFECT"
+  },
+  {
+   "raw": "expfam/results/k_selection/does_not_exist_x/fig.png",
+   "classification": "TRUE_BROKEN"
+  }
+ ],
+ "conclusion": "a re-added waived token is classified KNOWN_NOTATION_DEFECT (not detected); a new missing path is TRUE_BROKEN"
+}
