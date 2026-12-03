@@ -26,10 +26,19 @@ import csv
 import hashlib
 import json
 import math
+import os
 import random
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+# The main run executes every job with single-threaded BLAS (run_k_nd_h / run_k_confirm_g set these with
+# setdefault at import). numpy is imported below (--regen) before run_k_nd_h, so the variables must be set
+# here, before any numpy import; otherwise C9 re-executes with multithreaded BLAS and the C_Lap digest
+# differs at the 1e-12 level (observed in the first audit, audit/audit.json, 2026-12-03).
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+           "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_v, "1")
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent

@@ -1,0 +1,2 @@
+{"event": "start_or_resume", "time": 1796236051.4170992, "git_head": "86bdcdcbb6f676d69df993cda0d725e4ab49af32", "already_done": 0, "to_do": 1000, "notes": []}
+{"status": "COMPLETE", "stop_reason": null, "n_manifest": 1000, "n_done": 1000, "remaining": 0, "new_this_call": 1000, "event": "end", "time": 1796254619.791498}

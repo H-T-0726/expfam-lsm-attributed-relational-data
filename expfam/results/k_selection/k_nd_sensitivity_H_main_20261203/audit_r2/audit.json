@@ -1,0 +1,175 @@
+{
+ "C1": {
+  "records": 1000,
+  "manifest": 1000,
+  "duplicates": [],
+  "extra": [],
+  "condition_status": {
+   "H-n150-d15": "COMPLETE",
+   "H-n75-d15": "COMPLETE",
+   "H-n300-d15": "COMPLETE",
+   "H-n150-d12": "COMPLETE",
+   "H-n150-d30": "COMPLETE"
+  }
+ },
+ "C2": {
+  "seed_or_condition_mismatch": [],
+  "roles_disjoint": true,
+  "n_dataset_ids": 50
+ },
+ "C3": {
+  "datasets_checked": 50,
+  "mismatch": []
+ },
+ "C4": {
+  "checked": 1000,
+  "mismatch": []
+ },
+ "C5": {
+  "num_params_mismatch": [],
+  "CQ_max_rel_err": 0.0
+ },
+ "C6": {
+  "CLap_v2_max_rel_err": 0.0
+ },
+ "C7": {
+  "datasets": 50,
+  "selection_mismatch": [],
+  "tally_mismatch": [],
+  "tallies": {
+   "H-n150-d15": {
+    "Q": {
+     "under": 10
+    },
+    "v1": {
+     "exact": 7,
+     "under": 3
+    },
+    "v2": {
+     "exact": 7,
+     "under": 3
+    }
+   },
+   "H-n75-d15": {
+    "Q": {
+     "under": 10
+    },
+    "v1": {
+     "under": 10
+    },
+    "v2": {
+     "under": 10
+    }
+   },
+   "H-n300-d15": {
+    "Q": {
+     "exact": 10
+    },
+    "v1": {
+     "exact": 8,
+     "INCOMPLETE": 2
+    },
+    "v2": {
+     "exact": 10
+    }
+   },
+   "H-n150-d12": {
+    "Q": {
+     "under": 10
+    },
+    "v1": {
+     "exact": 8,
+     "under": 2
+    },
+    "v2": {
+     "exact": 8,
+     "under": 2
+    }
+   },
+   "H-n150-d30": {
+    "Q": {
+     "under": 10
+    },
+    "v1": {
+     "exact": 6,
+     "under": 4
+    },
+    "v2": {
+     "exact": 6,
+     "under": 4
+    }
+   }
+  }
+ },
+ "C8": {
+  "gate_violations": []
+ },
+ "C9": {
+  "n": 10,
+  "all_bitwise": true,
+  "fits": [
+   {
+    "fit_id": "H-n75-d15-KT9-r5-k01-t1",
+    "C_Q": true,
+    "digest": true,
+    "npz": true
+   },
+   {
+    "fit_id": "H-n150-d12-KT9-r6-k05-t0",
+    "C_Q": true,
+    "digest": true,
+    "npz": true
+   },
+   {
+    "fit_id": "H-n150-d12-KT9-r2-k03-t1",
+    "C_Q": true,
+    "digest": true,
+    "npz": true
+   },
+   {
+    "fit_id": "H-n75-d15-KT9-r5-k09-t1",
+    "C_Q": true,
+    "digest": true,
+    "npz": true
+   },
+   {
+    "fit_id": "H-n150-d12-KT9-r8-k10-t1",
+    "C_Q": true,
+    "digest": true,
+    "npz": true
+   },
+   {
+    "fit_id": "H-n150-d15-KT9-r5-k09-t1",
+    "C_Q": true,
+    "digest": true,
+    "npz": true
+   },
+   {
+    "fit_id": "H-n150-d15-KT9-r3-k09-t1",
+    "C_Q": true,
+    "digest": true,
+    "npz": true
+   },
+   {
+    "fit_id": "H-n150-d15-KT9-r5-k09-t0",
+    "C_Q": true,
+    "digest": true,
+    "npz": true
+   },
+   {
+    "fit_id": "H-n150-d12-KT9-r4-k04-t1",
+    "C_Q": true,
+    "digest": true,
+    "npz": true
+   },
+   {
+    "fit_id": "H-n150-d30-KT9-r7-k09-t0",
+    "C_Q": true,
+    "digest": true,
+    "npz": true
+   }
+  ]
+ },
+ "failed": [],
+ "PASS": true
+}

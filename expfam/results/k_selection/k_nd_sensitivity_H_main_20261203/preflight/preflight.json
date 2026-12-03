@@ -1,0 +1,129 @@
+{
+ "time": "2026-12-03T03:25:57+0900",
+ "git_head": "86bdcdcbb6f676d69df993cda0d725e4ab49af32",
+ "git_clean": true,
+ "protocol": {
+  "path": "reports/k_nd_sensitivity_H_20261203/protocol_H_FROZEN_r1.1.json",
+  "sha256": "f2f45b1cb115b8b54de0dac50fa6c880b34703483688714f75d70f696bf53531",
+  "status": "FROZEN",
+  "problems": []
+ },
+ "manifest": {
+  "n_main": 1000,
+  "sha256_main": "82450484e20ef183ac98091d1bc74ff19862f48a235b1e5442787cd8d5bfd0af",
+  "problems_main": [],
+  "n_pilot": 30,
+  "problems_pilot": [],
+  "main_pilot_seed_overlap": 0
+ },
+ "laplace_binding_problems": [],
+ "kexp2_binding": {
+  "expfam/src/experimental/k_exp2_design.py": true,
+  "tools/research_audit/run_k_exp2_generalization.py": true,
+  "expfam/src/experimental/data_generator_canonical.py": true,
+  "expfam/src/experimental/matched_k_true_design.py": true,
+  "expfam/src/experimental/em_runner.py": true,
+  "expfam/src/experimental/model_dual_expfam_consistent.py": true,
+  "expfam/src/experimental/model_dual_expfam_masked.py": true,
+  "expfam/src/experimental/eval_utils.py": true,
+  "expfam/src/model_dual_expfam_fixed.py": true,
+  "expfam/src/model_dual_expfam.py": true,
+  "expfam/src/model_expfam.py": true,
+  "reproduction/src/model.py": true
+ },
+ "calibration": {
+  "b-K9": {
+   "w0_frozen": -2.022924128527151,
+   "w0_recomputed": -2.022924128527151,
+   "abs_diff": 0.0,
+   "ok": true
+  }
+ },
+ "identity": {
+  "generator_equals_kexp2_at_150_15": true,
+  "reference_fit": {
+   "fit_id": "G-A-b-KT9-r0-k01-t0",
+   "C_Q_recorded": "18338.71696800257",
+   "C_Q_now": "18338.71696800257",
+   "x_hash_equal": true,
+   "y_hash_equal": true,
+   "seconds": 36.60438199993223
+  },
+  "fit_reproduces_G_bitwise": true
+ },
+ "seeds": {
+  "roots": [
+   "D:/tento/kennkyu",
+   "D:/tento/kennkyu/.worktrees/misspecification_extended",
+   "D:/tento/kennkyu-142-e2c",
+   "D:/tento/kennkyu-92-is",
+   "D:/tento/kennkyu-af9",
+   "D:/tento/kennkyu-ai-phase2",
+   "D:/tento/kennkyu-canonical-gy-k-20260907",
+   "D:/tento/kennkyu-cifix",
+   "D:/tento/kennkyu-clap-cp",
+   "D:/tento/kennkyu-critical-records",
+   "D:/tento/kennkyu-family-hardcase-audit",
+   "D:/tento/kennkyu-H",
+   "D:/tento/kennkyu-kaudit",
+   "D:/tento/kennkyu-kcausal",
+   "D:/tento/kennkyu-kexp2",
+   "D:/tento/kennkyu-kfair",
+   "D:/tento/kennkyu-khist",
+   "D:/tento/kennkyu-kint",
+   "D:/tento/kennkyu-kmcem",
+   "D:/tento/kennkyu-kmcnoise",
+   "D:/tento/kennkyu-kqz",
+   "D:/tento/kennkyu-misspec-k",
+   "D:/tento/kennkyu-mixedx-a",
+   "D:/tento/kennkyu-percolumn-mixed-20260907",
+   "D:/tento/kennkyu-phase9-progress",
+   "D:/tento/kennkyu-preserve-20261124",
+   "D:/tento/kennkyu-r12",
+   "D:/tento/kennkyu-records-audit",
+   "D:/tento/kennkyu-records-final",
+   "D:/tento/kennkyu-records-preserve",
+   "D:/tento/kennkyu-research-planning-20261130",
+   "D:/tento/kennkyu-results",
+   "D:/tento/kennkyu-results-update",
+   "D:/tento/kennkyu-twogaps"
+  ],
+  "n_files": 6737,
+  "n_existing": 6441,
+  "n_main_seeds": 250,
+  "n_pilot_seeds": 25,
+  "n_own_pilot_record_seeds": 25,
+  "main_overlap_worktrees": 0,
+  "pilot_overlap_worktrees": 25,
+  "pilot_overlap_not_own_worktrees": 0,
+  "n_refs": 152,
+  "n_blobs": 5985,
+  "n_existing_git": 8095,
+  "main_overlap_git": 0,
+  "pilot_overlap_git": 25,
+  "pilot_overlap_not_own_git": 0,
+  "PASS": true
+ },
+ "run_output": {
+  "path": "D:\\tento\\kennkyu_artifacts\\k_nd_h_20261203\\main_run",
+  "exists": false,
+  "inside_repo": false
+ },
+ "environment": {
+  "python": "3.13.14",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpus": 12,
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "resources": {
+  "available_MB": 7830.81640625,
+  "disk_free_GB": 832.4597434997559
+ },
+ "status": "PASS"
+}
