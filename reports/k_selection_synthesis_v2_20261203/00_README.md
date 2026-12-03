@@ -5,6 +5,10 @@
 | `01_K_selection_synthesis_v2.md` | 統合レポート改訂版（15 節＋付録 A〜C）。初版 `reports/k_selection_synthesis_20261203/` に実験 H・事後の分解・H の最終監査を加えたもの。初版は変更していない |
 | `02_advisor_explanation_v2.md` | 指導教員への説明（12 の問いに、事実・仮説・未検証を区別して答える） |
 | `03_thesis_positioning_and_next_steps.md` | 位置づけ A / B の比較、Laplace 近似の精度の最小限の確認案（実行しない）、次の判断 |
+| `04_integration_audit.md` | GitHub 統合の最終監査：PR スタック・CI・マージ計画、凍結ファイルのハッシュと改行コード、registry-links の監査 |
+| `05_thesis_materials.md` | 修論向け資料（案 B）：数式・パラメータ数・C_Q と C_Lap・v2・G・H・限界・元論文との比較・新規性・図表の構成案 |
+| `06_advisor_talk_and_QA.md` | 指導教員への説明原稿（約 4 分）と想定質問 14 |
+| `07_evidence_map.md` | 数式・数値・図表と一次成果物の対応表 |
 
 - 新しい MCEM・fit・評価は実行していない。数値はすべて commit 済みの一次成果物から取った。
 - 生成物：`expfam/results/k_selection/k_selection_synthesis_v2_20261203/`（`g_h_figures/`・`posthoc/`・`signal_check/`、`SHA256SUMS`）。
@@ -20,7 +24,7 @@ python tools/research_audit/k_selection_posthoc_logdet_20261203.py --out expfam/
 
 `signal_check/h_signal_summary.json` の `protocol_sha256` は、読み込んだ protocol ファイルのバイト列の SHA-256（Windows の CRLF の作業ツリーでは `f2f45b1c…`、LF の checkout では `b5d2c551…`。`01` 付録 C.1）。
 
-## 2. GitHub の PR とスタック（2026-12-03 時点）
+## 2. GitHub の PR とスタック（2026-12-03 01:00 UTC 時点。最新の監査と下位からのマージ計画は `04_integration_audit.md`）
 
 ```
 main ← #184 (K-exp2) ← #183 (混合 X) ← #185 (監査・v2) ← #186 (G) ← #187 (統合) ← #188 (registry 修正) ← #189 (H) ← 本 PR (統合改訂版)
