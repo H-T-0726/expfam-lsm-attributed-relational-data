@@ -65,3 +65,9 @@
 - githubstatus.com の incident `121bhnw0ptrb` は 19:24 UTC 時点で monitoring（復旧の監視中）。障害中に失われた `pull_request` イベントは、GitHub 側で再送されていない。
 - workflow に `workflow_dispatch` はなく、run のない PR は Actions 画面から再実行できない。**再起動の方法**（研究者が実行）：PR を一度 close して reopen する（`reopened` イベント）、または各 branch に新しい commit を push する。agent は PR の close と、内容を変える push を行っていない。
 - #183〜#187 は、再起動しても registry-links は既存の 6 件で失敗する見込み（INTERPRETATION）。#188 を下へ順にマージした後で、各 PR の CI が通る。
+
+## 5. 追記：障害の解消後（2026-12-03 00:10 UTC 時点、FACT）
+
+- incident `121bhnw0ptrb` は 2026-12-02 20:51 UTC に resolved。
+- 障害の解消後に作成した Draft PR #189（実験 H、base #187）では、作成時に run 47000263163 が通常どおり起動した：syntax・validator-self-test は success、registry-links は**既存の 6 件だけ**で failure（#188 を含まないため、予想どおり）。**CI が起動しなかった原因が GitHub 側の障害だったことと整合する。**
+- #184〜#187 には、障害の解消後も run・check が作られていない。失われたイベントは再送されない。再起動の方法は §4 のとおり（研究者が実行）。
