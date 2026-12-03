@@ -1,0 +1,175 @@
+{
+ "R1_original_tokens": {
+  "analysis/fig_*.png": {
+   "still_written": true,
+   "resolves_as_written": false
+  },
+  "convergence_sensitivity/analysis/fig_*.png": {
+   "still_written": true,
+   "resolves_as_written": false
+  },
+  "clap_comparison/analysis/fig_*.png": {
+   "still_written": true,
+   "resolves_as_written": false
+  },
+  "mixedx_highk_20261126/analysis/fig_*.png": {
+   "still_written": true,
+   "resolves_as_written": false
+  },
+  "mixedx_regime_a_20261201/analysis/fig*.png": {
+   "still_written": true,
+   "resolves_as_written": false
+  },
+  "main/states/": {
+   "still_written": true,
+   "resolves_as_written": false
+  }
+ },
+ "R2_corrections": {
+  "analysis/fig_*.png": {
+   "correction": "expfam/results/k_selection/k_exp2_generalization_20261125/analysis/fig_*.png",
+   "n_files": 3,
+   "n_tracked": 3,
+   "all_under_row_directory": true,
+   "files": [
+    "expfam/results/k_selection/k_exp2_generalization_20261125/analysis/fig_confusion.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/analysis/fig_criterion_curves.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/analysis/fig_exact_under_over.png"
+   ]
+  },
+  "convergence_sensitivity/analysis/fig_*.png": {
+   "correction": "expfam/results/k_selection/k_exp2_generalization_20261125/convergence_sensitivity/analysis/fig_*.png",
+   "n_files": 4,
+   "n_tracked": 4,
+   "all_under_row_directory": true,
+   "files": [
+    "expfam/results/k_selection/k_exp2_generalization_20261125/convergence_sensitivity/analysis/fig_cq_trajectories.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/convergence_sensitivity/analysis/fig_exact_by_checkpoint.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/convergence_sensitivity/analysis/fig_gap_trajectories.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/convergence_sensitivity/analysis/fig_init_dependence.png"
+   ]
+  },
+  "clap_comparison/analysis/fig_*.png": {
+   "correction": "expfam/results/k_selection/k_exp2_generalization_20261125/clap_comparison/analysis/fig_*.png",
+   "n_files": 3,
+   "n_tracked": 3,
+   "all_under_row_directory": true,
+   "files": [
+    "expfam/results/k_selection/k_exp2_generalization_20261125/clap_comparison/analysis/fig_criterion_curves_focus.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/clap_comparison/analysis/fig_exact_by_criterion.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/clap_comparison/analysis/fig_term_steps_focus.png"
+   ]
+  },
+  "mixedx_highk_20261126/analysis/fig_*.png": {
+   "correction": "expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_highk_20261126/analysis/fig_*.png",
+   "n_files": 2,
+   "n_tracked": 2,
+   "all_under_row_directory": true,
+   "files": [
+    "expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_highk_20261126/analysis/fig_criterion_curves.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_highk_20261126/analysis/fig_exact.png"
+   ]
+  },
+  "mixedx_regime_a_20261201/analysis/fig*.png": {
+   "correction": "expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_regime_a_20261201/analysis/fig*.png",
+   "n_files": 6,
+   "n_tracked": 6,
+   "all_under_row_directory": true,
+   "files": [
+    "expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_regime_a_20261201/analysis/figA_regime_a_CQ_vs_CLap.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_regime_a_20261201/analysis/figB_regime_a_vs_b_C_Q.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_regime_a_20261201/analysis/figC_regime_a_vs_b_C_Lap.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_regime_a_20261201/analysis/figD_selected_k_distribution.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_regime_a_20261201/analysis/figE_criterion_curves.png",
+    "expfam/results/k_selection/k_exp2_generalization_20261125/mixedx_regime_a_20261201/analysis/figF_outcome_breakdown.png"
+   ]
+  },
+  "main/states/": {
+   "correction": "expfam/results/k_selection/k_exp2_generalization_20261125/main/states_sha256_manifest.csv",
+   "n_files": 1,
+   "n_tracked": 1,
+   "all_under_row_directory": true,
+   "files": [
+    "expfam/results/k_selection/k_exp2_generalization_20261125/main/states_sha256_manifest.csv"
+   ],
+   "manifest_head": [
+    "state_file,bytes,sha256,prefix_matches_per_fit",
+    "A-a-KT1-r0-k01-t0.npz,4066,914966f5e205b82b270f2c94a458dc3710551cc362a1f651abeb974d6ebcabde,True"
+   ]
+  }
+ },
+ "R3_validator": {
+  "waiver_lines_added": [
+   "raw=\"analysis/fig_*.png\",",
+   "raw=\"clap_comparison/analysis/fig_*.png\",",
+   "raw=\"convergence_sensitivity/analysis/fig_*.png\",",
+   "raw=\"main/states/\",",
+   "raw=\"mixedx_highk_20261126/analysis/fig_*.png\",",
+   "raw=\"mixedx_regime_a_20261201/analysis/fig*.png\","
+  ],
+  "waiver_lines_removed": [],
+  "summary": {
+   "candidates": 842,
+   "EXISTS_LITERAL": 266,
+   "PATTERN_RESOLVED": 157,
+   "LOCAL_ONLY_ARTIFACT": 7,
+   "KNOWN_NOTATION_DEFECT": 14,
+   "INTENTIONAL_HISTORICAL": 0,
+   "NON_PATH": 312,
+   "UNRESOLVED": 86,
+   "TRUE_BROKEN": 0,
+   "local_only_present": 0,
+   "local_only_absent": 7,
+   "non_blocking_by_policy": 21,
+   "resolved_via_inferred_context": 67,
+   "not_covered_by_exit_status": 419,
+   "verdict_depends_on_gitignored_artifacts": 9
+  },
+  "known_notation_defect_from_188": [
+   "analysis/fig_*.png",
+   "analysis/fig_*.png",
+   "clap_comparison/analysis/fig_*.png",
+   "clap_comparison/analysis/fig_*.png",
+   "convergence_sensitivity/analysis/fig_*.png",
+   "convergence_sensitivity/analysis/fig_*.png",
+   "main/states/",
+   "main/states/",
+   "mixedx_highk_20261126/analysis/fig_*.png",
+   "mixedx_highk_20261126/analysis/fig_*.png",
+   "mixedx_regime_a_20261201/analysis/fig*.png",
+   "mixedx_regime_a_20261201/analysis/fig*.png"
+  ],
+  "known_notation_defect_other": [
+   "expfam/results/story_diagnostics/y_sparsity_stress_20260713_{,agg,runinfo}.csv",
+   "expfam/results/story_diagnostics/y_sparsity_stress_20260713_{,agg,runinfo}.csv"
+  ]
+ },
+ "R4_negative_controls": {
+  "new_missing_path": "TRUE_BROKEN",
+  "waived_token_in_other_document": "TRUE_BROKEN",
+  "temporary_file_removed": true
+ },
+ "R5_scope": {
+  "files": [
+   "EXPERIMENT_REGISTRY.md",
+   "reports/ci_stabilization_20261203/01_ci_not_triggering_and_registry_links.md",
+   "tools/validate_registry_paths.py"
+  ],
+  "numstat": {
+   "EXPERIMENT_REGISTRY.md": [
+    "13",
+    "0"
+   ],
+   "reports/ci_stabilization_20261203/01_ci_not_triggering_and_registry_links.md": [
+    "73",
+    "0"
+   ],
+   "tools/validate_registry_paths.py": [
+    "99",
+    "1"
+   ]
+  }
+ },
+ "failed": [],
+ "PASS": true
+}

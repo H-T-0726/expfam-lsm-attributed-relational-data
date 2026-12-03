@@ -56,7 +56,9 @@ def make_world(tmp: Path):
                     shared = f"{name}-a-k{k:02d}-t{t}"           # twin uses regime-a file
                     p = states / f"{shared}.npz"
                     if not p.exists():
-                        np.savez(p, Z_last=np.full((2, 2), k + 0.1 * t), tag=np.array([hash(shared) % 997]))
+                        # tag = the state name itself: unique per file by construction and independent of
+                        # PYTHONHASHSEED (hash(str) % 997 collided across datasets in some processes)
+                        np.savez(p, Z_last=np.full((2, 2), k + 0.1 * t), tag=np.array([shared]))
                     sha = hashlib.sha256(p.read_bytes()).hexdigest()
                     v1s, v1me = des.get("v1_fail", {}).get((k, t), ("OK", 1.0))
                     v1c = curve(des["v1_best"], k) if v1s == "OK" else float("nan")

@@ -1,0 +1,8 @@
+{
+ "expfam/results/k_selection/k_confirmation_G_main_20261202/run/per_fit.csv": "9f1314a07f2b1161edad07c371e9d4b1318f5f13317bae50e1edb4a12adbce1f",
+ "expfam/results/k_selection/k_confirmation_G_main_20261202/analysis/selection_by_dataset.csv": "876e743733643f51d34ccecdf956d476b6d6e8d5915a6f462ed95d7df663ef3e",
+ "expfam/results/k_selection/k_confirmation_G_main_20261202/analysis/primary.json": "46eca1d42a7fa87d4afe8c4900437e50ec80ef5335f71fd83070f2a2b10eaae0",
+ "expfam/results/k_selection/k_nd_sensitivity_H_main_20261203/run/per_fit.csv": "4040eb4a8cdab543d9e5a0205a145ff1ee4a49eac949c6468ef98323b1df8b82",
+ "expfam/results/k_selection/k_nd_sensitivity_H_main_20261203/analysis/summary.csv": "6eb224e99ffdbc94ba95fe97d5e017fd925ed9f284bcda20c8ccf8fa694df9d3",
+ "expfam/results/k_selection/k_nd_sensitivity_H_main_20261203/analysis/selection.csv": "d4696845ba298eaf89dcdaae1a83d2245f9df66edd0ee023af7642b4fa9ceb64"
+}
