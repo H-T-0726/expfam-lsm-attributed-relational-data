@@ -1,0 +1,26 @@
+{
+  "all_ok": true,
+  "environment": {
+    "executable": "D:\\tento\\kennkyu\\.venv\\Scripts\\python.exe",
+    "numpy": "2.3.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "scipy": "1.16.3"
+  },
+  "git_head": "e5a8d4c8b3b7cfb15edf22dac48373606b3ce15a",
+  "kexp2_reference": {
+    "Q_strict": "-7793.233523427499",
+    "fit_id": "A-a-KT3-r0-k03-t0",
+    "w_hat": "0.9636970685942268"
+  },
+  "passed": true,
+  "pb_cor_Q_equals_kexp2": true,
+  "pb_cor_w_equals_kexp2": true,
+  "proto_sha256": "8c89df0ff62163e5ce1e0d66ddb056443f169077b6d9f0312d392782add04eac",
+  "runtime_s": {
+    "FXM-BB-KT3-r0-COR-t0-it10": "51.43",
+    "FXM-BB-KT3-r0-GS-t0-it10": "45.66",
+    "FXM-PB-KT3-r0-COR-t0-it10": "52.56",
+    "FXM-PB-KT3-r0-GS-t0-it10": "45.71"
+  }
+}
