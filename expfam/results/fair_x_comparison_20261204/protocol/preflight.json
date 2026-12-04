@@ -1,0 +1,446 @@
+{
+  "calibration": {
+    "3": {
+      "abs_w0_diff": 4.0882852658796764e-12,
+      "k": 3,
+      "p_adaptive": 0.2,
+      "p_chi2_hermite": 0.19999999999922186,
+      "target": 0.2,
+      "w": 1.0,
+      "w0": -1.9672705203239662,
+      "w0_trapezoid": -1.9672705203280545
+    },
+    "7": {
+      "abs_w0_diff": 5.263789404352792e-12,
+      "k": 7,
+      "p_adaptive": 0.2,
+      "p_chi2_hermite": 0.20000000002221255,
+      "target": 0.2,
+      "w": 1.0,
+      "w0": -2.5721889532098587,
+      "w0_trapezoid": -2.5721889532151225
+    }
+  },
+  "datasets": [
+    {
+      "dataset_id": "FX-PB-KT3-r0",
+      "kexp2_dataset_id": "A-a-KT3-r0",
+      "test_mask_hash": "9a2e3e4b08fd5c6f",
+      "x_hash": "39eca0a78fef1b0a",
+      "x_mean": 1.3337777777777777,
+      "x_min_col_sd": 1.0739128870112737,
+      "y_density": 0.203668903803132,
+      "y_hash": "802607cabcba4a2b",
+      "z_hash": "4ec1c122d9e7364a"
+    },
+    {
+      "dataset_id": "FX-PB-KT3-r1",
+      "kexp2_dataset_id": "A-a-KT3-r1",
+      "test_mask_hash": "05a3760bb8653f60",
+      "x_hash": "923a23e372c58a8d",
+      "x_mean": 1.332,
+      "x_min_col_sd": 1.054619467970425,
+      "y_density": 0.19248322147651006,
+      "y_hash": "6c3df74be8b96e4d",
+      "z_hash": "10c85020ddf3f170"
+    },
+    {
+      "dataset_id": "FX-PB-KT3-r2",
+      "kexp2_dataset_id": "A-a-KT3-r2",
+      "test_mask_hash": "556f8bd5c978b23f",
+      "x_hash": "cc58205954ed79c9",
+      "x_mean": 1.304888888888889,
+      "x_min_col_sd": 0.9783432708183545,
+      "y_density": 0.2033109619686801,
+      "y_hash": "d73eae1b2bca752e",
+      "z_hash": "99ddb0e994460bfc"
+    },
+    {
+      "dataset_id": "FX-PB-KT3-r3",
+      "kexp2_dataset_id": "A-a-KT3-r3",
+      "test_mask_hash": "d4ab3db3671e94a6",
+      "x_hash": "183f58f847850b78",
+      "x_mean": 1.324,
+      "x_min_col_sd": 1.032709489105667,
+      "y_density": 0.20671140939597316,
+      "y_hash": "8146f0f2812f5ee9",
+      "z_hash": "3d4343aa1d1bb280"
+    },
+    {
+      "dataset_id": "FX-PB-KT3-r4",
+      "kexp2_dataset_id": "A-a-KT3-r4",
+      "test_mask_hash": "92d302e9ca97097a",
+      "x_hash": "3764076960316727",
+      "x_mean": 1.3502222222222222,
+      "x_min_col_sd": 0.9410396142328726,
+      "y_density": 0.20563758389261744,
+      "y_hash": "91c027ef2ded5569",
+      "z_hash": "3677640966b334a0"
+    },
+    {
+      "dataset_id": "FX-PB-KT3-r5",
+      "kexp2_dataset_id": "A-a-KT3-r5",
+      "test_mask_hash": "ab7d6d212cc636d0",
+      "x_hash": "548f43913c8f9c5f",
+      "x_mean": 1.2293333333333334,
+      "x_min_col_sd": 0.9728766051709172,
+      "y_density": 0.2003579418344519,
+      "y_hash": "6522adc07ef5216e",
+      "z_hash": "e152cb74cc369826"
+    },
+    {
+      "dataset_id": "FX-PB-KT3-r6",
+      "kexp2_dataset_id": "A-a-KT3-r6",
+      "test_mask_hash": "57e3369d1461e8cd",
+      "x_hash": "5434333fab757599",
+      "x_mean": 1.3124444444444445,
+      "x_min_col_sd": 1.0788677192110052,
+      "y_density": 0.19221476510067115,
+      "y_hash": "ef15cabd700ece42",
+      "z_hash": "5c2cc42abc20a6b8"
+    },
+    {
+      "dataset_id": "FX-PB-KT3-r7",
+      "kexp2_dataset_id": "A-a-KT3-r7",
+      "test_mask_hash": "5695446f8ee82619",
+      "x_hash": "a8aef25b3cbdaacd",
+      "x_mean": 1.2982222222222222,
+      "x_min_col_sd": 0.9513499180988381,
+      "y_density": 0.2003579418344519,
+      "y_hash": "9f6d1974f83151ab",
+      "z_hash": "505719f225f04440"
+    },
+    {
+      "dataset_id": "FX-PB-KT3-r8",
+      "kexp2_dataset_id": "A-a-KT3-r8",
+      "test_mask_hash": "90cd55277a396297",
+      "x_hash": "6f4adcf9e154570c",
+      "x_mean": 1.2817777777777777,
+      "x_min_col_sd": 0.956846672960487,
+      "y_density": 0.18612975391498882,
+      "y_hash": "3c0dfbc7bbb853c4",
+      "z_hash": "33b56dee31b92d89"
+    },
+    {
+      "dataset_id": "FX-PB-KT3-r9",
+      "kexp2_dataset_id": "A-a-KT3-r9",
+      "test_mask_hash": "c7a526ffd456567c",
+      "x_hash": "9ebe52018315d9d0",
+      "x_mean": 1.2644444444444445,
+      "x_min_col_sd": 0.9615034523541175,
+      "y_density": 0.19659955257270695,
+      "y_hash": "324a4f00c824abbc",
+      "z_hash": "626828b13117f5c2"
+    },
+    {
+      "dataset_id": "FX-PB-KT7-r0",
+      "kexp2_dataset_id": "A-a-KT7-r0",
+      "test_mask_hash": "fc7af5eddd21f5d3",
+      "x_hash": "802db5f4e71a9284",
+      "x_mean": 1.808888888888889,
+      "x_min_col_sd": 1.438146955866007,
+      "y_density": 0.1992841163310962,
+      "y_hash": "02abcd2b383fbf24",
+      "z_hash": "06ede948738ee117"
+    },
+    {
+      "dataset_id": "FX-PB-KT7-r1",
+      "kexp2_dataset_id": "A-a-KT7-r1",
+      "test_mask_hash": "8be6a4519628349e",
+      "x_hash": "e6773d4682fa4ba0",
+      "x_mean": 1.7435555555555555,
+      "x_min_col_sd": 1.6296693597850531,
+      "y_density": 0.19749440715883668,
+      "y_hash": "36e26ca15dee9f2d",
+      "z_hash": "bed6cfa08ea7d057"
+    },
+    {
+      "dataset_id": "FX-PB-KT7-r2",
+      "kexp2_dataset_id": "A-a-KT7-r2",
+      "test_mask_hash": "6f7d8e37fc94c24f",
+      "x_hash": "5f83487f2528c5b3",
+      "x_mean": 1.9613333333333334,
+      "x_min_col_sd": 1.5136269905979691,
+      "y_density": 0.20384787472035795,
+      "y_hash": "4e818b56cb99ed28",
+      "z_hash": "5d0dd81b989a6aee"
+    },
+    {
+      "dataset_id": "FX-PB-KT7-r3",
+      "kexp2_dataset_id": "A-a-KT7-r3",
+      "test_mask_hash": "efa4824cdfe3e41d",
+      "x_hash": "1ddc19380a041ee8",
+      "x_mean": 1.9773333333333334,
+      "x_min_col_sd": 1.0347087620302748,
+      "y_density": 0.20429530201342283,
+      "y_hash": "e66c24f16c2caa6a",
+      "z_hash": "c6525336e3f72781"
+    },
+    {
+      "dataset_id": "FX-PB-KT7-r4",
+      "kexp2_dataset_id": "A-a-KT7-r4",
+      "test_mask_hash": "8c5b0cf1da1e44e9",
+      "x_hash": "18a62b162a28c16b",
+      "x_mean": 1.7853333333333334,
+      "x_min_col_sd": 1.5540770751656932,
+      "y_density": 0.19364653243847874,
+      "y_hash": "f6463a626ad4386d",
+      "z_hash": "452cb8680c0a3bf0"
+    },
+    {
+      "dataset_id": "FX-PB-KT7-r5",
+      "kexp2_dataset_id": "A-a-KT7-r5",
+      "test_mask_hash": "7bae3434afced43c",
+      "x_hash": "2c13fa284c3cca34",
+      "x_mean": 1.8675555555555556,
+      "x_min_col_sd": 1.4928570669096966,
+      "y_density": 0.189082774049217,
+      "y_hash": "a5a7599c42c87719",
+      "z_hash": "bab2bcebd3ea5d17"
+    },
+    {
+      "dataset_id": "FX-PB-KT7-r6",
+      "kexp2_dataset_id": "A-a-KT7-r6",
+      "test_mask_hash": "6150434adf381b88",
+      "x_hash": "da1b21ddc9591c79",
+      "x_mean": 1.6977777777777778,
+      "x_min_col_sd": 1.364632632697249,
+      "y_density": 0.18201342281879196,
+      "y_hash": "aad3076701fb84ad",
+      "z_hash": "bc22da7db8e8fbe3"
+    },
+    {
+      "dataset_id": "FX-PB-KT7-r7",
+      "kexp2_dataset_id": "A-a-KT7-r7",
+      "test_mask_hash": "bd4b667be2c59696",
+      "x_hash": "15f1ad56a1a806e1",
+      "x_mean": 1.836,
+      "x_min_col_sd": 1.374708049813568,
+      "y_density": 0.20062639821029082,
+      "y_hash": "7b768fbf9760547a",
+      "z_hash": "fd251c82acaae5a2"
+    },
+    {
+      "dataset_id": "FX-PB-KT7-r8",
+      "kexp2_dataset_id": "A-a-KT7-r8",
+      "test_mask_hash": "08982931286f9617",
+      "x_hash": "ba01d62d844ca889",
+      "x_mean": 1.9133333333333333,
+      "x_min_col_sd": 1.3032608675506563,
+      "y_density": 0.196331096196868,
+      "y_hash": "2233726c4c2a1cd6",
+      "z_hash": "4b05450966b03877"
+    },
+    {
+      "dataset_id": "FX-PB-KT7-r9",
+      "kexp2_dataset_id": "A-a-KT7-r9",
+      "test_mask_hash": "d5c023c3e78af3e2",
+      "x_hash": "35de9442bd15919c",
+      "x_mean": 1.9742222222222223,
+      "x_min_col_sd": 1.468241578669305,
+      "y_density": 0.20715883668903803,
+      "y_hash": "080fe354eae23287",
+      "z_hash": "957eaf90cb2ba7cb"
+    },
+    {
+      "dataset_id": "FX-BB-KT3-r0",
+      "test_mask_hash": "de39818c5e662a0d",
+      "x_hash": "60dee5c2208613f9",
+      "x_mean": 0.5115555555555555,
+      "x_min_col_sd": 0.4800000000000003,
+      "y_density": 0.2010738255033557,
+      "y_hash": "563c12b90a8caf61",
+      "z_hash": "5e5e2a09331a7667"
+    },
+    {
+      "dataset_id": "FX-BB-KT3-r1",
+      "test_mask_hash": "0cab76dafedbf1e4",
+      "x_hash": "84fa2954468bc95f",
+      "x_mean": 0.5106666666666667,
+      "x_min_col_sd": 0.48698619647332414,
+      "y_density": 0.21100671140939598,
+      "y_hash": "27e4c7a6891ac4f0",
+      "z_hash": "838bf5da7a509d4f"
+    },
+    {
+      "dataset_id": "FX-BB-KT3-r2",
+      "test_mask_hash": "502fbaeedb302f3a",
+      "x_hash": "06cd45a0c9ab0b6a",
+      "x_mean": 0.4866666666666667,
+      "x_min_col_sd": 0.49243160833651684,
+      "y_density": 0.1894407158836689,
+      "y_hash": "6edb004d78471c92",
+      "z_hash": "99d95a7a24c5bec0"
+    },
+    {
+      "dataset_id": "FX-BB-KT3-r3",
+      "test_mask_hash": "19dbeedb89752de0",
+      "x_hash": "ea20ae7edcfb35af",
+      "x_mean": 0.48533333333333334,
+      "x_min_col_sd": 0.49553562491061665,
+      "y_density": 0.19543624161073825,
+      "y_hash": "cbab579b3c411981",
+      "z_hash": "d4301a54f7d0e685"
+    },
+    {
+      "dataset_id": "FX-BB-KT3-r4",
+      "test_mask_hash": "0a9f664ebb4ab795",
+      "x_hash": "fa4233d11a2428e4",
+      "x_mean": 0.4991111111111111,
+      "x_min_col_sd": 0.4963869458396342,
+      "y_density": 0.19776286353467562,
+      "y_hash": "4a1070b15f326cc3",
+      "z_hash": "65f12b58cdf52d60"
+    },
+    {
+      "dataset_id": "FX-BB-KT3-r5",
+      "test_mask_hash": "81d09635705277ec",
+      "x_hash": "083072fe1d2ea49c",
+      "x_mean": 0.49822222222222223,
+      "x_min_col_sd": 0.49355850717012295,
+      "y_density": 0.19427293064876958,
+      "y_hash": "ffc41ff3ef6ac182",
+      "z_hash": "14ee337beb65ba2c"
+    },
+    {
+      "dataset_id": "FX-BB-KT3-r6",
+      "test_mask_hash": "5299302d6d1d4d49",
+      "x_hash": "f667bcf508952cfb",
+      "x_mean": 0.5186666666666667,
+      "x_min_col_sd": 0.48698619647332414,
+      "y_density": 0.19946308724832215,
+      "y_hash": "970a3f3a3d8704b1",
+      "z_hash": "7408cdf9d2a17630"
+    },
+    {
+      "dataset_id": "FX-BB-KT3-r7",
+      "test_mask_hash": "f41aa92636945d50",
+      "x_hash": "2b6226fe368de7db",
+      "x_mean": 0.496,
+      "x_min_col_sd": 0.4971474183333906,
+      "y_density": 0.20456375838926175,
+      "y_hash": "1779c239dc5a2af9",
+      "z_hash": "eeb54510e4a33b9e"
+    },
+    {
+      "dataset_id": "FX-BB-KT3-r8",
+      "test_mask_hash": "6401fb1349a1bffb",
+      "x_hash": "7ce2eb29f4104482",
+      "x_mean": 0.5133333333333333,
+      "x_min_col_sd": 0.4945929864264374,
+      "y_density": 0.21637583892617449,
+      "y_hash": "22b998feaf38bf7e",
+      "z_hash": "f07c05c93dae8f7f"
+    },
+    {
+      "dataset_id": "FX-BB-KT3-r9",
+      "test_mask_hash": "673cb7ad16928db4",
+      "x_hash": "0a05927df7b447e9",
+      "x_mean": 0.49733333333333335,
+      "x_min_col_sd": 0.4955356249106167,
+      "y_density": 0.1934675615212528,
+      "y_hash": "afb76e402a79f128",
+      "z_hash": "ff8a6256872b0db5"
+    },
+    {
+      "dataset_id": "FX-BB-KT7-r0",
+      "test_mask_hash": "abf7f021b4e985ae",
+      "x_hash": "8a350c27d8980fed",
+      "x_mean": 0.5102222222222222,
+      "x_min_col_sd": 0.4924316083365167,
+      "y_density": 0.19829977628635348,
+      "y_hash": "c75b0faddcc8275d",
+      "z_hash": "164eeaf2b026ed7c"
+    },
+    {
+      "dataset_id": "FX-BB-KT7-r1",
+      "test_mask_hash": "7bba3b97ab64f938",
+      "x_hash": "c07d252f02850e58",
+      "x_mean": 0.49422222222222223,
+      "x_min_col_sd": 0.4869861964733242,
+      "y_density": 0.20456375838926175,
+      "y_hash": "dc0eaf5574dfee36",
+      "z_hash": "7b9d7a3edbf0b2ad"
+    },
+    {
+      "dataset_id": "FX-BB-KT7-r2",
+      "test_mask_hash": "71131f75d7b5d73d",
+      "x_hash": "ad60167b75483635",
+      "x_mean": 0.5071111111111111,
+      "x_min_col_sd": 0.4935585071701229,
+      "y_density": 0.20340044742729307,
+      "y_hash": "99106e47774570aa",
+      "z_hash": "643c4f296ad993db"
+    },
+    {
+      "dataset_id": "FX-BB-KT7-r3",
+      "test_mask_hash": "93835ae5dbee0543",
+      "x_hash": "359e7c036b4f3d0d",
+      "x_mean": 0.4746666666666667,
+      "x_min_col_sd": 0.48000000000000026,
+      "y_density": 0.2040268456375839,
+      "y_hash": "d93f08453268841f",
+      "z_hash": "bc1899b36101a226"
+    },
+    {
+      "dataset_id": "FX-BB-KT7-r4",
+      "test_mask_hash": "edeaccf5d3843c02",
+      "x_hash": "64550ee0d2ab3361",
+      "x_mean": 0.5128888888888888,
+      "x_min_col_sd": 0.4955356249106167,
+      "y_density": 0.2029530201342282,
+      "y_hash": "ba0fe84e8b4a4546",
+      "z_hash": "b835764225738448"
+    },
+    {
+      "dataset_id": "FX-BB-KT7-r5",
+      "test_mask_hash": "ee298beba384691f",
+      "x_hash": "7f35ab627b1d3bd5",
+      "x_mean": 0.48933333333333334,
+      "x_min_col_sd": 0.48848973604592977,
+      "y_density": 0.1872035794183445,
+      "y_hash": "e211db57cb7c6787",
+      "z_hash": "87913dc8a441a19f"
+    },
+    {
+      "dataset_id": "FX-BB-KT7-r6",
+      "test_mask_hash": "6cc157c2cbd61a4e",
+      "x_hash": "54ca9b9346b917a1",
+      "x_mean": 0.4955555555555556,
+      "x_min_col_sd": 0.4945929864264375,
+      "y_density": 0.20268456375838925,
+      "y_hash": "c897304c20c5ab41",
+      "z_hash": "23f913a3fb1249f2"
+    },
+    {
+      "dataset_id": "FX-BB-KT7-r7",
+      "test_mask_hash": "41b8b12deea18350",
+      "x_hash": "915f32eddbc47772",
+      "x_mean": 0.5057777777777778,
+      "x_min_col_sd": 0.4924316083365166,
+      "y_density": 0.2058165548098434,
+      "y_hash": "5fbce24d3ddb725c",
+      "z_hash": "15f11f02a4c5a170"
+    },
+    {
+      "dataset_id": "FX-BB-KT7-r8",
+      "test_mask_hash": "65760690541ff01e",
+      "x_hash": "424183274976c27d",
+      "x_mean": 0.524,
+      "x_min_col_sd": 0.48848973604593,
+      "y_density": 0.20662192393736017,
+      "y_hash": "92971ed51ced1c45",
+      "z_hash": "5a9e86c3a7eb281f"
+    },
+    {
+      "dataset_id": "FX-BB-KT7-r9",
+      "test_mask_hash": "92d18090027f9286",
+      "x_hash": "49ab1ea9bb016ba0",
+      "x_mean": 0.4915555555555556,
+      "x_min_col_sd": 0.4935585071701229,
+      "y_density": 0.19740492170022372,
+      "y_hash": "e8388fcc5a960650",
+      "z_hash": "b3b62e14f8d25a4f"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+FAIR-X execution approval (Human Gate)
+protocol.json sha256: 8c89df0ff62163e5ce1e0d66ddb056443f169077b6d9f0312d392782add04eac
+approved: 2026-12-04, researcher message '公平な比較実験：実行前の最終確認と実験開始' (pilot 4 fits; main 720 fits conditional on: no serious issue in checks A-C, pilot PASS, data hashes match, protocol frozen, no change to conditions or fit counts)
+pre-run checks by the agent: informed init uses no true Z / true parameters (initialize_params(true_params=None)); Y-side init uses train pairs only; E-step score/precision, w0/w M-step and Q are multiplied by the train mask; flipping all 2235 test-pair Y values left Z_samples, w and Q bitwise identical (PB COR and PB GS, 2 iterations, scratch run, not a result)
