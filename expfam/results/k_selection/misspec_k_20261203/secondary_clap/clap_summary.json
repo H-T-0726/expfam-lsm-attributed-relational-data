@@ -1,0 +1,11 @@
+{
+  "evaluated": 1200,
+  "expected": 1200,
+  "fit_not_ok": 0,
+  "recorded": 1200,
+  "status_counts": {
+    "OK": 1200
+  },
+  "wall_s": 1975.3,
+  "workers": 8
+}

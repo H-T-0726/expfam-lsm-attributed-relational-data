@@ -1,0 +1,7 @@
+{
+  "approval_reference": "Researcher's instruction in the Claude Code session of 2026-12-03/04 (task 'MISSPEC-K：実験実行フェーズへ進む'): 「既存のprotocolと承認条件に従い、必要な記録を確定してください」「設計・凍結・承認条件に問題がなく、既存の実行許可の範囲内であれば、MISSPEC-Kの本実験を実行してください」. Rule outcome REUSE_ELIGIBLE (S1/S3/S4 PASS) -> REUSE, as the frozen rule prescribes.",
+  "approved_at": "2026-12-04T00:13:06+09:00",
+  "approved_by": "researcher (repository owner, git user ohisamashu-3285); file written by Claude Code on that instruction",
+  "approved_outcome": "REUSE",
+  "decision_sha256": "039ac1f10b167f46b4653f1fb0537b8b50df0c39eb1a24055cb7a457b379be5b"
+}
