@@ -19,10 +19,27 @@ import mu_x_design_r2 as mx2  # noqa: E402
 rm.mx = mx2
 rm.OWN_CODE = rm.OWN_CODE + ["expfam/src/experimental/mu_x_design_r2.py", "tools/research_audit/run_mux_r2.py"]
 
+
+def cmd_freeze_r2(out: Path) -> None:
+    """rm.cmd_freeze writes preflight dataset ids with a hard-coded 'MX-' prefix; R2 jobs use 'MR-'.  The ids
+    are rewritten here, inside the freeze step and before protocol.json is hashed for approval, after checking
+    that every preflight data seed is the R2 seed of that dataset (so the data themselves are R2 data)."""
+    import json
+    rm.cmd_freeze(out)
+    pf = out / "protocol" / "preflight.json"
+    pre = json.loads(pf.read_text())
+    for d in pre["datasets"]:
+        _, s, kt, r = d["dataset_id"].split("-")
+        assert d["data_seed"] == mx2.data_seed(s, int(kt[2:]), int(r[1:])), d
+        d["dataset_id"] = "MR-" + d["dataset_id"][3:]
+    ids = {j["dataset_id"] for j in mx2.build_main_manifest() + mx2.build_heldout_manifest()}
+    assert ids == {d["dataset_id"] for d in pre["datasets"]}
+    pf.write_text(json.dumps(pre, indent=2))
+
 if __name__ == "__main__":
     mode, out = sys.argv[1], Path(sys.argv[2])
     if mode == "freeze":
-        rm.cmd_freeze(out)
+        cmd_freeze_r2(out)
     elif mode == "execute":
         rm.cmd_execute(out, "--resume" in sys.argv)
     elif mode == "analyze":
