@@ -597,3 +597,14 @@ K-exp2 の registry 行（`k_exp2_generalization_20261125` から `k_exp2_mixedx
 | 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
 |---|---|---|---|---|---|---|---|
 | fair_x_comparison_20261204 | 系列 E（masked + consistent、prototype）。真の X が Poisson（PB、K-exp2 series A と同じデータ）または Bernoulli（BB、新 seed）、Y は Bernoulli。正しい X family（COR）と Gaussian-X（GS：標準化 X が主比較、GC：中心化 X・GR：生 X は参考）を同じデータ・初期値・MC seed で対比較。K_TRUE 3・7 × 10 データ × 2 初期値 × 10/40 反復 = 640 fit、held-out Y（20% ペア、COR・GS、40 反復）80 fit。全 720 fit OK、NaN・retry・M-step の Q 減少 0。protocol SHA-256 `8c89df0f…eac`、凍結 commit `2b4c20d`、実行 head `4f4614a` | `expfam/src/experimental/fair_x_design.py`、`tools/research_audit/run_fair_x_comparison.py` | `expfam/results/fair_x_comparison_20261204/analysis/paired_summary.csv`、`heldout_summary.csv`（一次は `run/per_fit.csv`・`run/heldout.csv`） | なし | current_support（synthetic・prototype） | ✗ | 主指標 中心化 Procrustes RMSE(Z)（2 初期値平均、40 反復）。COR − GS：PB は K3・K7 とも全 10 データで COR が良い（比 1.09・1.20、CI が 0 を含まない）、BB は差なし（比 1.00・1.00）。10/40 反復で結論は同じ。40 反復でも収束は保証しない。`analysis/paired_per_dataset.csv` の一部の列は `np.float64(...)` 表記（値は正確） |
+
+注記（2026-12-04、追記のみ、`fair_x_comparison_20261204`）：
+- 派生 CSV `expfam/results/fair_x_comparison_20261204/analysis/paired_per_dataset_float.csv` を追加した。生成スクリプトは `tools/research_audit/derive_fair_x_per_dataset_float.py`。
+  - 凍結済みの `analysis/paired_per_dataset.csv` は変更していない。その列 D・comp・cor が `np.float64(...)` 表記になっているため、通常の浮動小数点数として読み込めるように作った。
+  - 行と順序は元の CSV と同じ 1,440 行。`source_row`（元の行番号）と `cell_scope`（K_TRUE 別のセルか pooled か）の 2 列を加えた。
+  - 全行が一次の `run/per_fit.csv` からの再計算とビット単位で一致した（許容誤差 0）。
+- 比較している Gaussian-X は、標準化 X（GS）・中心化 X（GC）・生の X（GR）。元論文の μ_x（X の切片）を同時推定するモデルとは直接比較していない。
+- held-out Y の log score（COR − GS、40 反復）：
+  - PB K7 は +0.011（10/10 データで正）で、小さな改善。
+  - BB K7 は +0.004 で正だったが、データセット単位では不確実性が残る（t 区間が 0 を含む、Wilcoxon p = 0.08、D>0 は 7/10）。明確な改善とはしない。
+  - K3 は PB・BB とも明確な差なし。
