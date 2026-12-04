@@ -1,0 +1,12 @@
+{
+  "failed": 0,
+  "failed_fraction": 0.0,
+  "git_head": "4f4614a84094fec5e75275d07e7e974ff362dd6c",
+  "heldout_rows": 80,
+  "main_rows": 640,
+  "mstep_q_decreases_total": 0,
+  "q_rel_change_last_max_by_budget": {
+    "10": 0.005558554861596783,
+    "40": 0.006108647205266198
+  }
+}
