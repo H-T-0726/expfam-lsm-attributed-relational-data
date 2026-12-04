@@ -1,0 +1,10 @@
+Human Gate approval record (written by Claude Code on the researcher's instruction)
+
+Source: researcher's prompt of 2026-12-05 「修士研究：μ_x付きモデルの小規模比較・再現性検証・異種複数属性実験を一連で完了する」,
+which approves the frozen MUX Phase 3 experiment plus the additional experiments defined in that prompt, limited to the
+stated conditions and scale: total experiment fits at most 580, at most 600 including the technical pilot.
+
+Approved scope of this protocol: Phase 3 (MUX-HET heterogeneous B/P/G attributes + mu_x pilot, 100 fits = M1-M4 80 main + M1/M3 20 held-out).
+protocol.json sha256: 27a2db15babb13e07b3b5c82f30fb4f6f9b6daad54da435103eff865ecdbd709
+Recorded at: 2026-12-05T01:06:38+0900
+Not approved: any change of conditions, seeds, arms or metrics; any additional experiment; adoption of mu_x; merge to main.

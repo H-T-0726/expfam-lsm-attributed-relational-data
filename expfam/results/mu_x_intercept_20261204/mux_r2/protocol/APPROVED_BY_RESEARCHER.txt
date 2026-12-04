@@ -1,0 +1,10 @@
+Human Gate approval record (written by Claude Code on the researcher's instruction)
+
+Source: researcher's prompt of 2026-12-05 「修士研究：μ_x付きモデルの小規模比較・再現性検証・異種複数属性実験を一連で完了する」,
+which approves the frozen MUX Phase 3 experiment plus the additional experiments defined in that prompt, limited to the
+stated conditions and scale: total experiment fits at most 580, at most 600 including the technical pilot.
+
+Approved scope of this protocol: Phase 2 (MUX-R2 replication, new data seeds, 240 fits = 200 main + 40 held-out). Conditional: run only if Phase 1 has no protocol violation, its fits completed normally, no serious implementation defect, data generation follows the frozen rules and its primary results are intact. The direction or size of the Phase 1 result is NOT a condition.
+protocol.json sha256: aa04884fbb46d5d1b228a01f78c92c9d4ad450dd5076c19cbcf1079e72df07c5
+Recorded at: 2026-12-05T01:06:38+0900
+Not approved: any change of conditions, seeds, arms or metrics; any additional experiment; adoption of mu_x; merge to main.
