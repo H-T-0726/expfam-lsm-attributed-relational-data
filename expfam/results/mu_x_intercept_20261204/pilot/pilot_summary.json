@@ -1,0 +1,77 @@
+{
+  "fits": 12,
+  "elapsed_s": 80.6,
+  "leakage_check_identical": {
+    "Z_samples": true,
+    "F": true,
+    "sigma": true,
+    "mu": true,
+    "w0": true,
+    "w": true
+  },
+  "no_leakage": true,
+  "status": {
+    "MXM-PB-KT3-r0-A-t0-pilot5": [
+      "OK",
+      "",
+      0,
+      42.6
+    ],
+    "MXM-PB-KT3-r0-B-t0-pilot5": [
+      "OK",
+      "",
+      0,
+      42.71
+    ],
+    "MXM-PB-KT3-r0-C-t0-pilot5": [
+      "OK",
+      "",
+      0,
+      36.53
+    ],
+    "MXM-PB-KT3-r0-D-t0-pilot5": [
+      "OK",
+      "",
+      0,
+      36.56
+    ],
+    "MXM-PB-KT3-r0-R-t0-pilot5": [
+      "OK",
+      "",
+      0,
+      35.82
+    ],
+    "MXM-BB-KT7-r0-B-t0-pilot5": [
+      "OK",
+      "",
+      0,
+      44.47
+    ],
+    "MHM-KT7-r0-M1-t0-pilot5": [
+      "OK",
+      "",
+      0,
+      57.74
+    ],
+    "MHM-KT7-r0-M2-t0-pilot5": [
+      "OK",
+      "",
+      0,
+      56.63
+    ],
+    "MHM-KT7-r0-M3-t0-pilot5": [
+      "OK",
+      "",
+      0,
+      29.87
+    ],
+    "MHM-KT7-r0-M4-t0-pilot5": [
+      "OK",
+      "",
+      0,
+      41.14
+    ]
+  },
+  "same_data_across_arms": true,
+  "git_head": "fdf53afffdd9605d2ac018591bb3149432c78716"
+}
