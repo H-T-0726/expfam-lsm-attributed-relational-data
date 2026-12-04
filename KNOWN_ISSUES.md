@@ -580,3 +580,8 @@ Claim ledger は `RESEARCH_MASTER.md` §19。Phase 9 の Candidate B とその�
 - 「まだ主張してはいけないこと」への追加：
   - 「誤指定によって RMSE(Z) が最大 28〜41 倍悪化した」（支持集合外の arm の値）
   - 「Exp4 の全 arm は分布族の誤指定の比較である」
+
+**KI-022 の追記（2026-12-04）**：
+- Claim Ledger への反映は `RESEARCH_MASTER.md` §23。§14 L.747 の倍率は support-invalid の arm の値であることを照合した。support の中の比較を QUALIFIED ONLY として追加し、NOT ALLOWED を追加した。
+- 誤指定の 3 分類（support-compatible / representation mismatch / support-invalid）は、`reports/advisor_feedback/distribution_misspecification_synthesis_20261013.md` §4 と同じ。
+- 上の L.142（KI-003 の forward update）の誤指定最悪比 A 4.3414×・B 9.0405×・C 40.3706× も、この読み方に従う。
