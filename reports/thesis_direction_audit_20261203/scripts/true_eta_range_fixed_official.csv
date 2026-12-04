@@ -1,0 +1,13 @@
+exp,scenario,true_x,true_y,n_datasets,eta_x_min,eta_x_max,eta_y_min,eta_y_max,x_poisson_outside_m20_10,x_bern_abs_gt_18_42,x_bern_abs_gt_23_03,y_poisson_outside_m20_10,y_bern_abs_gt_18_42,y_bern_abs_gt_23_03
+Exp1,A,poisson,bernoulli,10,-3.8472,3.9937,-16.3267,16.0963,0,0,0,0,0,0
+Exp2,A,poisson,bernoulli,60,-3.9843,3.9193,-21.9807,19.6534,0,0,0,0,18,0
+Exp3,A,poisson,bernoulli,60,-4.5621,3.97,-24.0262,17.8087,0,0,0,0,9,1
+Exp4,A,poisson,bernoulli,10,-3.1516,2.99,-18.3291,14.5583,0,0,0,0,0,0
+Exp1,B,gaussian,poisson,10,-3.8514,3.7642,-5.3775,6.3433,0,0,0,0,0,0
+Exp2,B,gaussian,poisson,60,-3.9843,3.9193,-6.9936,6.8845,0,0,0,0,0,0
+Exp3,B,gaussian,poisson,60,-4.5621,3.97,-7.6754,6.2696,0,0,0,0,0,0
+Exp4,B,gaussian,poisson,10,-3.7712,3.915,-5.5849,5.5369,0,0,0,0,0,0
+Exp1,C,bernoulli,gaussian,10,-3.1516,2.99,-5.7764,5.1861,0,0,0,0,0,0
+Exp2,C,bernoulli,gaussian,60,-3.9243,3.9193,-6.9936,6.8845,0,0,0,0,0,0
+Exp3,C,bernoulli,gaussian,60,-4.5621,3.97,-7.6754,6.2696,0,0,0,0,0,0
+Exp4,C,bernoulli,gaussian,30,-4.1634,4.1785,-6.5542,6.3884,0,0,0,0,0,0

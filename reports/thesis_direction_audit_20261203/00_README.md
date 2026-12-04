@@ -13,9 +13,22 @@
 | `04_thesis_positioning_ABC.md` | 修論の位置づけ 3 案の比較と推奨 |
 | `05_advisor_consultation_brief.md` | 指導教員との相談資料（案 C を推奨した版。06 で研究目的を変更） |
 | `06_research_purpose_and_next_experiment.md` | 研究者の方針（指導教員の了承前）に沿った 4 つの柱の整理、02 の訂正（テストの保証範囲）、次の実験 MISSPEC-K の選定 |
+| `07_C_vs_E_clip_recheck.md` | C と E の clip の作用の再確認（符号付きの真の η の範囲、clip の正確な条件、Exp4 の ŵ の張り付き）。02 §2・06 §1 への訂正（2026-12-04） |
+| `08_advisor_consultation_brief_v2.md` | 指導教員との相談資料の改訂版（05 の後継。MISSPEC-K と 07 を反映、2026-12-04） |
+| `scripts/true_eta_range_fixed_official.py`・`.csv` | 07 §3 の計算（生成器だけ。fit なし） |
 
 ## 01 への訂正（forward、01 の本文は変更しない）
 
 1. 01 §4 の P0-B は「PR #160〜#162 で代替できるか確認」と書いたが、#160〜#162 が比べたのは旧 0.5 推定器（`reproduction/src/model.py`）と E 系列で、C 系列は含まない。C と E の対応は 02 で別に確認し、**橋渡し実験は不要**と判断した（02 §5）。P0-B は取り下げる。
 2. 01 §3 で「F・w0・w・X・Y の RMSE を系統的にまとめた canonical 表は確認できず（未確認）」と書いた。0.5 系列のシナリオ実験（`expfam/src/exp_scenario_lib.py` の `METRICS`：rmse_Z・rmse_F・rmse_sigma・rmse_Y・rmse_X・w0_err・w_err）で記録されている。fixed_official は rmse_z・rmse_x・rmse_y・w_est を記録している。
 3. 01 §2 ① の「実装：系列が 3 つ」について、C と E は同じ推定量（E は Bernoulli・Poisson の裾の数値処理だけが違う）である（02 §1）。
+
+## 02・06 への訂正（2026-12-04、forward、02・06 の本文は変更しない）
+
+詳細は 07 §7。
+
+1. 02 §2 の真の η の表は、スクリプトが保存されておらず再現できない。07 §3（スクリプト・CSV 付き）で置き換える。
+2. Exp2・Exp3 の Scenario A では、Bernoulli の曲率の下限が真の η_Y の 27 セルで作用する（影響は無視できる）。
+3. Exp4 の Bernoulli-Y の誤指定 arm（B・C）では、全試行で ŵ が M-step の予算の上限（約 4.5）にある。7.87 倍・28.4 倍は予算に依存する値。
+4. 橋渡し実験の判断は「不要」から「任意」に改める。
+
