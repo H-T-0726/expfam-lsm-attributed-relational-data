@@ -1,0 +1,5 @@
+Q_strict_equal,all_equal,fit_id,npz_F_equal,npz_Z_est_equal,npz_Z_samples_equal,npz_sigma_equal,npz_w0_equal,npz_w_equal,rmse_c_mean_equal,w0_equal,w_equal
+True,True,FXM-PB-KT3-r0-COR-t0-it10,True,True,True,True,True,True,True,True,True
+True,True,FXM-PB-KT3-r0-GS-t0-it10,True,True,True,True,True,True,True,True,True
+True,True,FXM-BB-KT3-r0-COR-t0-it10,True,True,True,True,True,True,True,True,True
+True,True,FXM-BB-KT3-r0-GS-t0-it10,True,True,True,True,True,True,True,True,True
