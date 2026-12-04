@@ -1,0 +1,67 @@
+lineage,scenario,arm,est_x,est_y,ablation,support_violation,ratio_vs_oracle,source
+fixed (C),A,XGauss_YGauss,gaussian,gaussian,False,,1.664,expfam/results/fixed_official/exp4/fixed_exp4_scen_a_ratios.csv
+fixed (C),A,XGauss_YBern,gaussian,bernoulli,False,,2.093,expfam/results/fixed_official/exp4/fixed_exp4_scen_a_ratios.csv
+fixed (C),A,XGauss_YPois,gaussian,poisson,False,,2.981,expfam/results/fixed_official/exp4/fixed_exp4_scen_a_ratios.csv
+fixed (C),A,XBern_YGauss,bernoulli,gaussian,False,X:bernoulli on non-binary,2.628,expfam/results/fixed_official/exp4/fixed_exp4_scen_a_ratios.csv
+fixed (C),A,XBern_YBern,bernoulli,bernoulli,False,X:bernoulli on non-binary,4.341,expfam/results/fixed_official/exp4/fixed_exp4_scen_a_ratios.csv
+fixed (C),A,XBern_YPois,bernoulli,poisson,False,X:bernoulli on non-binary,2.872,expfam/results/fixed_official/exp4/fixed_exp4_scen_a_ratios.csv
+fixed (C),A,XPois_YGauss,poisson,gaussian,False,,1.149,expfam/results/fixed_official/exp4/fixed_exp4_scen_a_ratios.csv
+fixed (C),A,oracle_A,poisson,bernoulli,False,,1.0,expfam/results/fixed_official/exp4/fixed_exp4_scen_a_ratios.csv
+fixed (C),A,XPois_YPois,poisson,poisson,False,,1.359,expfam/results/fixed_official/exp4/fixed_exp4_scen_a_ratios.csv
+fixed (C),A,Y_only,poisson,bernoulli,True,,1.195,expfam/results/fixed_official/exp4/fixed_exp4_scen_a_ratios.csv
+fixed (C),A,X_only,poisson,bernoulli,True,,2.578,expfam/results/fixed_official/exp4/fixed_exp4_scen_a_ratios.csv
+fixed (C),B,XGauss_YGauss,gaussian,gaussian,False,,4.542,expfam/results/fixed_official/exp4/fixed_exp4_scen_b_ratios.csv
+fixed (C),B,XGauss_YBern,gaussian,bernoulli,False,Y:bernoulli on non-binary,7.866,expfam/results/fixed_official/exp4/fixed_exp4_scen_b_ratios.csv
+fixed (C),B,oracle_B,gaussian,poisson,False,,1.0,expfam/results/fixed_official/exp4/fixed_exp4_scen_b_ratios.csv
+fixed (C),B,XBern_YGauss,bernoulli,gaussian,False,X:bernoulli on non-binary,5.064,expfam/results/fixed_official/exp4/fixed_exp4_scen_b_ratios.csv
+fixed (C),B,XBern_YBern,bernoulli,bernoulli,False,X:bernoulli on non-binary; Y:bernoulli on non-binary,7.836,expfam/results/fixed_official/exp4/fixed_exp4_scen_b_ratios.csv
+fixed (C),B,XBern_YPois,bernoulli,poisson,False,X:bernoulli on non-binary,1.258,expfam/results/fixed_official/exp4/fixed_exp4_scen_b_ratios.csv
+fixed (C),B,XPois_YGauss,poisson,gaussian,False,X:poisson on real-valued,6.445,expfam/results/fixed_official/exp4/fixed_exp4_scen_b_ratios.csv
+fixed (C),B,XPois_YBern,poisson,bernoulli,False,X:poisson on real-valued; Y:bernoulli on non-binary,9.041,expfam/results/fixed_official/exp4/fixed_exp4_scen_b_ratios.csv
+fixed (C),B,XPois_YPois,poisson,poisson,False,X:poisson on real-valued,1.396,expfam/results/fixed_official/exp4/fixed_exp4_scen_b_ratios.csv
+fixed (C),B,Y_only,gaussian,poisson,True,,1.357,expfam/results/fixed_official/exp4/fixed_exp4_scen_b_ratios.csv
+fixed (C),B,X_only,gaussian,poisson,True,,1.805,expfam/results/fixed_official/exp4/fixed_exp4_scen_b_ratios.csv
+fixed (C),C,XGauss_YGauss,gaussian,gaussian,False,,1.0,expfam/results/fixed_official/exp4/fixed_exp4_scen_c_ratios.csv
+fixed (C),C,C_23_6x_like,gaussian,bernoulli,False,Y:bernoulli on non-binary,28.426,expfam/results/fixed_official/exp4/fixed_exp4_scen_c_ratios.csv
+fixed (C),C,C_41_5x_like,gaussian,poisson,False,Y:poisson on real-valued,19.178,expfam/results/fixed_official/exp4/fixed_exp4_scen_c_ratios.csv
+fixed (C),C,oracle_C,bernoulli,gaussian,False,,1.0,expfam/results/fixed_official/exp4/fixed_exp4_scen_c_ratios.csv
+fixed (C),C,XBern_YBern,bernoulli,bernoulli,False,Y:bernoulli on non-binary,19.59,expfam/results/fixed_official/exp4/fixed_exp4_scen_c_ratios.csv
+fixed (C),C,XBern_YPois,bernoulli,poisson,False,Y:poisson on real-valued,13.433,expfam/results/fixed_official/exp4/fixed_exp4_scen_c_ratios.csv
+fixed (C),C,XPois_YGauss,poisson,gaussian,False,,1.0,expfam/results/fixed_official/exp4/fixed_exp4_scen_c_ratios.csv
+fixed (C),C,XPois_YBern,poisson,bernoulli,False,Y:bernoulli on non-binary,40.371,expfam/results/fixed_official/exp4/fixed_exp4_scen_c_ratios.csv
+fixed (C),C,XPois_YPois,poisson,poisson,False,Y:poisson on real-valued,13.434,expfam/results/fixed_official/exp4/fixed_exp4_scen_c_ratios.csv
+fixed (C),C,Y_only,bernoulli,gaussian,True,,1.0,expfam/results/fixed_official/exp4/fixed_exp4_scen_c_ratios.csv
+fixed (C),C,X_only,bernoulli,gaussian,True,,46.864,expfam/results/fixed_official/exp4/fixed_exp4_scen_c_ratios.csv
+old 0.5,A,"X=Gaussian, Y=Gaussian",gaussian,gaussian,False,,2.562,expfam/results/exp_scenario_A_exp4_mismatch.csv
+old 0.5,A,"X=Gaussian, Y=Bernoulli",gaussian,bernoulli,False,,2.52,expfam/results/exp_scenario_A_exp4_mismatch.csv
+old 0.5,A,"X=Gaussian, Y=Poisson",gaussian,poisson,False,,2.784,expfam/results/exp_scenario_A_exp4_mismatch.csv
+old 0.5,A,"X=Bernoulli, Y=Gaussian",bernoulli,gaussian,False,X:bernoulli on non-binary,2.834,expfam/results/exp_scenario_A_exp4_mismatch.csv
+old 0.5,A,"X=Bernoulli, Y=Bernoulli",bernoulli,bernoulli,False,X:bernoulli on non-binary,3.406,expfam/results/exp_scenario_A_exp4_mismatch.csv
+old 0.5,A,"X=Bernoulli, Y=Poisson",bernoulli,poisson,False,X:bernoulli on non-binary,2.808,expfam/results/exp_scenario_A_exp4_mismatch.csv
+old 0.5,A,"X=Poisson, Y=Gaussian",poisson,gaussian,False,,1.061,expfam/results/exp_scenario_A_exp4_mismatch.csv
+old 0.5,A,"X=Poisson, Y=Bernoulli",poisson,bernoulli,False,,1.0,expfam/results/exp_scenario_A_exp4_mismatch.csv
+old 0.5,A,"X=Poisson, Y=Poisson",poisson,poisson,False,,1.34,expfam/results/exp_scenario_A_exp4_mismatch.csv
+old 0.5,A,Y-only (fix_x),poisson,bernoulli,True,,1.248,expfam/results/exp_scenario_A_exp4_mismatch.csv
+old 0.5,A,X-only (fix_w),poisson,bernoulli,True,,2.146,expfam/results/exp_scenario_A_exp4_mismatch.csv
+old 0.5,B,"X=Gaussian, Y=Gaussian",gaussian,gaussian,False,,2.396,expfam/results/exp_scenario_B_exp4_mismatch.csv
+old 0.5,B,"X=Gaussian, Y=Bernoulli",gaussian,bernoulli,False,Y:bernoulli on non-binary,6.47,expfam/results/exp_scenario_B_exp4_mismatch.csv
+old 0.5,B,"X=Gaussian, Y=Poisson",gaussian,poisson,False,,1.0,expfam/results/exp_scenario_B_exp4_mismatch.csv
+old 0.5,B,"X=Bernoulli, Y=Gaussian",bernoulli,gaussian,False,X:bernoulli on non-binary,3.675,expfam/results/exp_scenario_B_exp4_mismatch.csv
+old 0.5,B,"X=Bernoulli, Y=Bernoulli",bernoulli,bernoulli,False,X:bernoulli on non-binary; Y:bernoulli on non-binary,6.15,expfam/results/exp_scenario_B_exp4_mismatch.csv
+old 0.5,B,"X=Bernoulli, Y=Poisson",bernoulli,poisson,False,X:bernoulli on non-binary,1.201,expfam/results/exp_scenario_B_exp4_mismatch.csv
+old 0.5,B,"X=Poisson, Y=Gaussian",poisson,gaussian,False,X:poisson on real-valued,4.956,expfam/results/exp_scenario_B_exp4_mismatch.csv
+old 0.5,B,"X=Poisson, Y=Bernoulli",poisson,bernoulli,False,X:poisson on real-valued; Y:bernoulli on non-binary,7.345,expfam/results/exp_scenario_B_exp4_mismatch.csv
+old 0.5,B,"X=Poisson, Y=Poisson",poisson,poisson,False,X:poisson on real-valued,3.029,expfam/results/exp_scenario_B_exp4_mismatch.csv
+old 0.5,B,Y-only (fix_x),gaussian,poisson,True,,1.311,expfam/results/exp_scenario_B_exp4_mismatch.csv
+old 0.5,B,X-only (fix_w),gaussian,poisson,True,,1.422,expfam/results/exp_scenario_B_exp4_mismatch.csv
+old 0.5,C,"X=Gaussian, Y=Gaussian",gaussian,gaussian,False,,3.674,expfam/results/exp_scenario_C_exp4_mismatch.csv
+old 0.5,C,"X=Gaussian, Y=Bernoulli",gaussian,bernoulli,False,Y:bernoulli on non-binary,23.553,expfam/results/exp_scenario_C_exp4_mismatch.csv
+old 0.5,C,"X=Gaussian, Y=Poisson",gaussian,poisson,False,Y:poisson on real-valued,41.45,expfam/results/exp_scenario_C_exp4_mismatch.csv
+old 0.5,C,"X=Bernoulli, Y=Gaussian",bernoulli,gaussian,False,,1.0,expfam/results/exp_scenario_C_exp4_mismatch.csv
+old 0.5,C,"X=Bernoulli, Y=Bernoulli",bernoulli,bernoulli,False,Y:bernoulli on non-binary,15.748,expfam/results/exp_scenario_C_exp4_mismatch.csv
+old 0.5,C,"X=Bernoulli, Y=Poisson",bernoulli,poisson,False,Y:poisson on real-valued,11.156,expfam/results/exp_scenario_C_exp4_mismatch.csv
+old 0.5,C,"X=Poisson, Y=Gaussian",poisson,gaussian,False,,0.99,expfam/results/exp_scenario_C_exp4_mismatch.csv
+old 0.5,C,"X=Poisson, Y=Bernoulli",poisson,bernoulli,False,Y:bernoulli on non-binary,33.998,expfam/results/exp_scenario_C_exp4_mismatch.csv
+old 0.5,C,"X=Poisson, Y=Poisson",poisson,poisson,False,Y:poisson on real-valued,11.169,expfam/results/exp_scenario_C_exp4_mismatch.csv
+old 0.5,C,Y-only (fix_x),bernoulli,gaussian,True,,0.996,expfam/results/exp_scenario_C_exp4_mismatch.csv
+old 0.5,C,X-only (fix_w),bernoulli,gaussian,True,,38.38,expfam/results/exp_scenario_C_exp4_mismatch.csv

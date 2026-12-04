@@ -14,7 +14,9 @@
 | `05_advisor_consultation_brief.md` | 指導教員との相談資料（案 C を推奨した版。06 で研究目的を変更） |
 | `06_research_purpose_and_next_experiment.md` | 研究者の方針（指導教員の了承前）に沿った 4 つの柱の整理、02 の訂正（テストの保証範囲）、次の実験 MISSPEC-K の選定 |
 | `07_C_vs_E_clip_recheck.md` | C と E の clip の作用の再確認（符号付きの真の η の範囲、clip の正確な条件、Exp4 の ŵ の張り付き）。02 §2・06 §1 への訂正（2026-12-04） |
-| `08_advisor_consultation_brief_v2.md` | 指導教員との相談資料の改訂版（05 の後継。MISSPEC-K と 07 を反映、2026-12-04） |
+| `08_advisor_consultation_brief_v2.md` | 指導教員との相談資料（05 の後継、2026-12-04。研究目的と 4 テーマで構成し、09 の Exp4 の問題を反映） |
+| `09_exp4_support_and_budget.md` | fixed Exp4 の支持集合外の観測値と M-step の更新予算。07 への訂正（2026-12-04） |
+| `scripts/exp4_support_check.py`・`.csv`、`scripts/exp4_ratio_by_support.py`・`.csv` | 09 の計算（生成器と一次 CSV だけ。fit なし） |
 | `scripts/true_eta_range_fixed_official.py`・`.csv` | 07 §3 の計算（生成器だけ。fit なし） |
 
 ## 01 への訂正（forward、01 の本文は変更しない）
@@ -31,4 +33,11 @@
 2. Exp2・Exp3 の Scenario A では、Bernoulli の曲率の下限が真の η_Y の 27 セルで作用する（影響は無視できる）。
 3. Exp4 の Bernoulli-Y の誤指定 arm（B・C）では、全試行で ŵ が M-step の予算の上限（約 4.5）にある。7.87 倍・28.4 倍は予算に依存する値。
 4. 橋渡し実験の判断は「不要」から「任意」に改める。
+
+## 07 への訂正（2026-12-04、forward、07 の本文は変更しない）
+
+詳細は 09 §7。
+
+1. 07 §4 の「w の最尤推定値は有限にならない」は、証明なしの断定だった。09 §3 の、真の Z の下での条件付きの証明で置き換える。
+2. 7.87 倍・28.4 倍の根本の問題は、支持集合外の観測値（09 §2）である。予算の上限はその症状。KNOWN_ISSUES に KI-022 として記録した。
 
