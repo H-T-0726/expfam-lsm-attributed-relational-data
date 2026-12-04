@@ -1210,3 +1210,71 @@ K*  = min { K : P0 ∈ M_K }
 | 「C_Lap は C_Q より常に良い」 | n=50 では両方とも 0/8 だった。d=60・n=75 では差は 1 件だった |
 | 「過小選択の統計的原因を解明した」 | 解明したのは選択規則の恒等的な分解である。当てはまり改善が小さい理由（情報量・推定誤差・MC 誤差）は分離していない |
 | 「K0 の一意性が示された」 | 証明案は検証中で、未確認。`KNOWN_ISSUES.md` の Human Gate は維持する |
+
+## 23. 2026-12-04 Claim Ledger 訂正（fixed_official Exp4 の支持集合、KI-022）
+
+根拠: `KNOWN_ISSUES.md` KI-022、`reports/thesis_direction_audit_20261203/09_exp4_support_and_budget.md`（計算は同じディレクトリの `scripts/exp4_support_check.py`・`exp4_ratio_by_support.py` と CSV）。新しい fit はしていない。**§14・§15 の行、一次 CSV、学会予稿は変更しない。** 本節がそれらの読み方を forward に訂正する。
+
+誤指定の種類は `reports/advisor_feedback/distribution_misspecification_synthesis_20261013.md` §4 の分類に従う。
+- **A. support-compatible**：観測値が、推定の分布でも起こりうる値（例：0/1 に Poisson）。
+- **B. representation mismatch**：離散値を Gaussian で扱う。
+- **C. support-invalid**：観測値が推定の分布の支持集合の外にある（例：0/1 以外に Bernoulli、負の値や実数に Poisson）。
+
+A・B は通常の誤指定の比較である。C は「尤度が定義されない値を入力した計算」であり、確率モデルとしても擬似尤度としても解釈できない（KI-022）。
+
+### 23.1 照合（FACT：一次 CSV と 09 §2・§5）
+
+| 引用されている値 | 系列 | 出典 | 推定の X / Y | 支持集合外の観測値 | 分類 |
+|---|---|---|---|---|---|
+| **A 4.3414×**（§14 L.747、§15） | C（fixed） | `fixed_exp4_scen_a_ratios.csv` の XBern_YBern | Bernoulli / Bernoulli | X の 35.6%（2 以上の count） | **C** |
+| **B 9.0405×**（同上） | C（fixed） | `fixed_exp4_scen_b_ratios.csv` の XPois_YBern | Poisson / Bernoulli | X の 100%（実数、50.1% が負）、Y の 33.2%（2 以上の count） | **C** |
+| **C 40.3706×**（同上） | C（fixed） | `fixed_exp4_scen_c_ratios.csv` の XPois_YBern | Poisson / Bernoulli | Y の 100%（実数、60.7% が [0,1] の外） | **C** |
+| 7.87×（B、従来モデル） | C（fixed） | `fixed_exp4_scen_b_ratios.csv` の XGauss_YBern | Gaussian / Bernoulli | Y の 33.2% | **C** |
+| 28.43×（C、従来モデル） | C（fixed） | `fixed_exp4_scen_c_ratios.csv` の C_23_6x_like | Gaussian / Bernoulli | Y の 100% | **C** |
+| 38.97×（§15） | C（fixed） | `distribution_mismatch_fixed/mismatch_fixed_summary.csv`（true B/G、est P/B） | Poisson / Bernoulli | Y は Gaussian の実数（構成上、0/1 にならない） | **C** |
+| 3.41×・7.35×・41.45×・23.6×（§15、学会予稿） | B（旧 0.5） | `exp_scenario_{A,B,C}_exp4_mismatch.csv` | A：B/B、B：P/B、C：G/P、C：G/B | 同じ生成器・同じ設計（09 §6） | **C** |
+
+- **結論（FACT）**：§14 の ALLOWED 行（L.747）の誤指定最悪比 A 4.34×・B 9.04×・C 40.37× は、**3 つとも support-invalid（C）の arm** の値である。§15 の旧 0.5 系列の最悪比も同様。
+- 加えて、Scenario B・C の Bernoulli-Y の arm では、ŵ が全試行で M-step の更新予算の上限付近（4.43〜4.50）にある（09 §3）。
+  - 真の Z を代入すると、(w0, w) の対数尤度は上に有界でない（DERIVED ＋ OBSERVED）。
+  - 実際の fit で使った Z の標本では未確認。
+
+### 23.2 §14 L.747 の行への forward correction
+
+- §14 の ALLOWED 行「fixed 系列の人工データで、分布族の誤指定が RMSE(Z) を悪化させた」は、**記録としてそのまま残す。** ただし、その行に書かれた倍率（A 4.3414×・B 9.0405×・C 40.3706×）は、**指数型分布族への拡張の有効性を示す主要な証拠として使わない。**
+- これらの値（と 7.87×・28.43×・38.97×、旧 0.5 系列の 3.41×・7.35×・41.45×・23.6×）を引用するときは、次の 2 点を必ず併記する。
+  - 「支持集合外の観測値に尤度を当てた計算の値で、誤指定の大きさではない」
+  - 「M-step の更新予算に依存しうる」
+- この行の主張自体（誤指定で悪化した）は、下の 23.3 の support の中の比較で、条件付きで置き換える。
+
+### 23.3 QUALIFIED ONLY（追加）
+
+| claim | 必須の限定 | evidence | lineage | evidence type |
+|---|---|---|---|---|
+| **Scenario A**（真の Poisson-X / Bernoulli-Y）：support の中で誤指定した 5 つの arm（A・B 類）のすべてで、正しい分布の fit のほうが RMSE(Z) が小さかった。<br>・比：1.15×（P/G）、1.36×（P/P）、1.66×（G/G）、**2.09×（G/B、従来モデル型）**、2.98×（G/P）<br>・各 10 試行のすべてで、正しい分布のほうが小さかった | ① fixed 系列・人工データ・10 試行 ② historical generator（KI-021）③ MCEM 8 反復の固定終了で、収束判定はない ④ Gaussian-X には元論文の平均項 μ_x がない（**「元論文のモデルとの比較」ではない**）⑤ G/B の試行ごとの比は 2 群に分かれ（1.09〜1.20 が 4 試行、2.05〜3.13 が 6 試行）、理由は分からない ⑥一般的な優位ではない | `fixed_exp4_scen_a_{ratios,summary}.csv`、09 §4・§5 | C（fixed） | synthetic |
+| **Scenario B**（真の Gaussian-X / Poisson-Y）：support の中の誤指定は、Y を Gaussian とした arm（X は正しい Gaussian）の 1 つだけ。その比は 4.54× で、10 試行すべてで正しい分布のほうが RMSE(Z) が小さかった | ①上と同じ ①②③⑥ ② support の中で比べられるのは 1 arm だけ ③ B の他の arm（7.87× など）は support-invalid で、この主張の根拠にしない | `fixed_exp4_scen_b_{ratios,summary}.csv`、09 §5 | C（fixed） | synthetic |
+| **Scenario C**（真の Bernoulli-X / Gaussian-Y、σ_Y = 0.1）：support の中の誤指定（G/G、P/G）では、正しい分布との差がほぼなかった（どちらも 1.00×。正しい分布のほうが小さかったのは 16/30・15/30 試行） | ① Y がほぼノイズのない Gaussian で、Y が Z をほぼ決める条件 ② support の中で誤指定したのは X 側だけ ③「X の分布は重要でない」と一般化しない | `fixed_exp4_scen_c_{ratios,summary}.csv`、09 §5 | C（fixed） | synthetic |
+
+### 23.4 NOT ALLOWED（追加）
+
+| 書いてはいけない claim | 理由 |
+|---|---|
+| 「分布族の誤指定によって RMSE(Z) が最大 28〜41 倍（または 9 倍、4.3 倍）悪化した」を、誤指定の大きさとして書く | 値が support-invalid の arm から来ている（23.1） |
+| 「提案手法（拡張モデル）は従来モデルより優れている」（限定なし） | support の中の比較は A の 5 arm と B の 1 arm だけ。C では差がない。従来モデル型の arm には μ_x がない |
+| 「Exp4 の 3 × 3 の全条件は、分布族の誤指定の比較である」 | 多くの arm が support-invalid（09 §5） |
+| 「ŵ が 4.5 付近にあるので、最尤推定値は存在しない」 | 最尤推定値が有限でも、4.5 より大きければ同じ値になりうる。非存在は、真の Z の下でだけ示した（09 §3） |
+
+### 23.5 影響を受ける既存資料（本文は変更しない。読むときは本節を優先する）
+
+- **学会予稿** `conference_submission_final_draft.md` L.83：最大悪化倍率 A 3.41・B 7.35・C 41.5。提出済み・凍結。
+- **ほかの資料**：
+  - `expfam/README.md` L.202（同じ 3 値）
+  - `reports/claims_and_evidence.md` L.38〜39
+  - `reports/slide_materials.md` L.157〜181（23.6×）
+  - `reports/experiment_summary_table.md` L.24〜26
+- **2026-10-13 の誤指定の統合レポート**
+  - 該当箇所：`reports/advisor_feedback/distribution_misspecification_synthesis_20261013.md` L.224「Exp4 の大きな悪化倍率（数倍〜40 倍）は、主に Y 側の誤指定による」
+  - 訂正：その Y 側の誤指定は、Scenario B・C では support-invalid（Y が 0/1 以外で Bernoulli、Y が実数で Poisson）である。
+  - 同書 §4 の分類は、X 側については既にこの区別をしていた。
+- **KNOWN_ISSUES**：KI-003 の forward update（L.142）の誤指定最悪比も、KI-022 によって同じ読み方に訂正される。
+- **監査資料**：`reports/thesis_direction_audit_20261203/05`（§4-1）・`06`（§2、§6 の「2〜28 倍」）は、同じディレクトリの 08・09 で訂正される。
