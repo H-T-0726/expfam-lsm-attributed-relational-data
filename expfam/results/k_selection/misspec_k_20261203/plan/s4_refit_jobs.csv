@@ -1,0 +1,7 @@
+fit_id,arm,dataset_id,series,regime,k_true,rep,k,t,fit_family_x,fit_family_y,true_family_x,true_family_y,preprocess,data_seed,init_seed,mc_seed,kexp2_fit_id
+S4-A-a-KT3-r0-k03-t0,S4,A-a-KT3-r0,A,a,3,0,3,0,poisson,bernoulli,poisson,bernoulli,none,20261228000,202612280000,202612280005,A-a-KT3-r0-k03-t0
+S4-A-a-KT7-r0-k07-t0,S4,A-a-KT7-r0,A,a,7,0,7,0,poisson,bernoulli,poisson,bernoulli,none,20261232000,202612320000,202612320005,A-a-KT7-r0-k07-t0
+S4-C-a-KT3-r0-k03-t0,S4,C-a-KT3-r0,C,a,3,0,3,0,bernoulli,gaussian,bernoulli,gaussian,none,20261428000,202614280000,202614280005,C-a-KT3-r0-k03-t0
+S4-C-a-KT7-r0-k07-t0,S4,C-a-KT7-r0,C,a,7,0,7,0,bernoulli,gaussian,bernoulli,gaussian,none,20261432000,202614320000,202614320005,C-a-KT7-r0-k07-t0
+S4-O-a-KT3-r0-k03-t0,S4,O-a-KT3-r0,O,a,3,0,3,0,gaussian,bernoulli,gaussian,bernoulli,none,20261128000,202611280000,202611280005,O-a-KT3-r0-k03-t0
+S4-O-a-KT7-r0-k07-t0,S4,O-a-KT7-r0,O,a,7,0,7,0,gaussian,bernoulli,gaussian,bernoulli,none,20261132000,202611320000,202611320005,O-a-KT7-r0-k07-t0

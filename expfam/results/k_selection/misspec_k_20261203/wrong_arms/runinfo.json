@@ -1,0 +1,26 @@
+{
+  "blas_threads_env": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "design_version": "misspec-k-design-v1",
+  "git_dirty": true,
+  "git_head": "793dc73a77d37c349fa03487f239b8867034af37",
+  "mode": "wrong_arms",
+  "n_fits_planned": 1600,
+  "numpy": "2.3.5",
+  "own_code_sha256": {
+    "expfam/src/experimental/misspec_k_design.py": "57c620fbaa73dc1573a5859c2f18678da3ade0074ebf87224831c3214b5ac483",
+    "tools/research_audit/analyze_misspec_k.py": "3df7a6dd6c72914d74fb9085698e4f99b8a8587a62684aa57936917224f0b351",
+    "tools/research_audit/misspec_k_reuse.py": "b229c5e1f698295a27e589668ad95b3899eb01a5a9eb88b45c0de8ea194600b6",
+    "tools/research_audit/run_misspec_k.py": "08f51602043894a92772599a02bd780bb62b9b9310b6b74894c92ea974d1da74"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "protocol_sha256": "a71cefacebd509094436aa75f34de9194d9f72c79496afaa48d4d3e80bfae501",
+  "python": "3.13.14",
+  "reference_plan": "PR #180 r2 (712b2fa) priority_experiment_protocols.md section 2",
+  "scipy": "1.16.3",
+  "time": "2026-12-04T00:13:25+09:00",
+  "workers": 8
+}

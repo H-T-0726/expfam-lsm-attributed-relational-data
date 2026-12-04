@@ -1,0 +1,142 @@
+{
+  "L": 10,
+  "analysis_plan": {
+    "ci": "exact Clopper-Pearson 95% on counts / 10",
+    "estimand": "Delta K = K_hat(arm) - K_hat(correct fit, same dataset); agreement with K_TRUE is descriptive only",
+    "incomplete": "any needed fit FAILED or missing -> INCOMPLETE (listed); no imputation; denominator 10",
+    "interpretation_limits": [
+      "W2 is read only against W1 (centring within the misspecified Gaussian); not a causal claim about the intercept alone",
+      "a misspecified fit has no correct K",
+      "C_Q is not Schwarz BIC",
+      "lineage E scalar prototype"
+    ],
+    "secondary": [
+      "per-init selections (separate table)",
+      "G, G+, M",
+      "2 Delta l per step from the exact C_Q identity",
+      "Procrustes RMSE(Z) at K_TRUE (only if K-exp2 NPZ SHA-256 match; decided before freeze)",
+      "C_Lap for W1, W2, W4 (separate pre-registered step; not in this runner)"
+    ],
+    "selection": "C_Q_bar(K) = mean over 2 inits; global argmin over K=1..10; ties within 1e-9 -> smallest K; all 20 fits required",
+    "unit": "independent generated dataset (series x K_TRUE x rep), 10 per arm x K_TRUE; inits are not replicates"
+  },
+  "arms": {
+    "W1": {
+      "changes": "X observation model Poisson->Gaussian (no intercept); +d variances; init/E-step path",
+      "data_series": "A",
+      "fit_family_x": "gaussian",
+      "fit_family_y": "bernoulli",
+      "preprocess": "none"
+    },
+    "W2": {
+      "changes": "W1 + column centring of X (read only against W1)",
+      "data_series": "A",
+      "fit_family_x": "gaussian",
+      "fit_family_y": "bernoulli",
+      "preprocess": "center_columns"
+    },
+    "W3": {
+      "changes": "X observation model Bernoulli->Poisson (support-compatible); init/E-step path",
+      "data_series": "C",
+      "fit_family_x": "poisson",
+      "fit_family_y": "gaussian",
+      "preprocess": "none"
+    },
+    "W4": {
+      "changes": "Y observation model Bernoulli->Poisson (support-compatible); init/E-step path",
+      "data_series": "O",
+      "fit_family_x": "gaussian",
+      "fit_family_y": "poisson",
+      "preprocess": "none"
+    }
+  },
+  "correct_series": [
+    "A",
+    "C",
+    "O"
+  ],
+  "criterion": "C_Q = -2 Q_strict + p ln n (Q-based complete-data / ICL-type; NOT Schwarz BIC)",
+  "data": "K-exp2 regime a datasets regenerated from frozen seeds; S3 hash identity required",
+  "design_version": "misspec-k-design-v1",
+  "experiment_id": "misspec_k_p0_2",
+  "failure_policy": "fail_fast; no retry / seed change / replacement / extra iterations; failures recorded once",
+  "frozen_at": "2026-12-03T23:57:56+09:00",
+  "inits": 2,
+  "k_candidates": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "k_trues": [
+    3,
+    7
+  ],
+  "lineage": "E scalar (DualExpFamLSMConsistent, numerics_mode=consistent); prototype, not manuscript evidence",
+  "manifest_correct_rerun_sha256": "ad3a50beb5db7883c5881ee702b0290520991e7e15e69be2facb93bacb81b682",
+  "manifest_wrong_sha256": "74bcad319530f64a3e5aee2f0bf4613667a642fbd414f8a11fe2d5c14dae0e2c",
+  "n_correct_rerun_fits": 1200,
+  "n_wrong_arm_fits": 1600,
+  "num_iter": 10,
+  "own_code_sha256": {
+    "expfam/src/experimental/misspec_k_design.py": "57c620fbaa73dc1573a5859c2f18678da3ade0074ebf87224831c3214b5ac483",
+    "tools/research_audit/analyze_misspec_k.py": "3df7a6dd6c72914d74fb9085698e4f99b8a8587a62684aa57936917224f0b351",
+    "tools/research_audit/misspec_k_reuse.py": "b229c5e1f698295a27e589668ad95b3899eb01a5a9eb88b45c0de8ea194600b6",
+    "tools/research_audit/run_misspec_k.py": "08f51602043894a92772599a02bd780bb62b9b9310b6b74894c92ea974d1da74"
+  },
+  "reference_plan": "PR #180 r2 (712b2fa) priority_experiment_protocols.md section 2",
+  "regime": "a",
+  "reps": 10,
+  "reuse_rule": {
+    "auto_start": false,
+    "decision_requires": [
+      "S1",
+      "S3",
+      "S4"
+    ],
+    "human_gate": "H-P2",
+    "import_search_dirs": [
+      "expfam/src/experimental",
+      "expfam/src",
+      "reproduction/src",
+      "tools/research_audit"
+    ],
+    "kexp2_per_fit": "expfam/results/k_selection/k_exp2_generalization_20261125/main/per_fit.csv",
+    "kexp2_protocol": "expfam/results/k_selection/k_exp2_generalization_20261125/protocol_v2/protocol.json",
+    "kexp2_runinfo": "expfam/results/k_selection/k_exp2_generalization_20261125/main/runinfo.json",
+    "outcomes": {
+      "all_pass": "REUSE_ELIGIBLE",
+      "otherwise": "RERUN_REQUIRED"
+    },
+    "reference_commit": "d4e5eb91c264ba8f52f9488d6b0d73897b88aef4",
+    "reference_plan": "PR #180 r2 (712b2fa) section 2.8",
+    "rerun_fit_count": 1200,
+    "rule_version": "misspec-k-reuse-rule-v1",
+    "s1": "for the 13 listed files plus their transitive repository imports: git blob content at run HEAD equals reference_commit, working-tree file unmodified, and (listed files) frozen sha256 equals sha256 of the working-tree bytes or of the blob bytes; line-ending independent (core.autocrlf)",
+    "s2": "python version, numpy version, blas_threads compared with kexp2_runinfo; scipy and platform recorded; scipy UNCHECKABLE (not recorded in reference)",
+    "s3": "x_hash and y_hash of all 60 regenerated datasets equal the unique values in kexp2_per_fit; any mismatch or ambiguity -> STOP",
+    "s4": "6 pre-specified refits; float.hex(Q_strict) and float.hex(C_Q) bit-identical to kexp2_per_fit; tolerance agreement is diagnostic only"
+  },
+  "reuse_rule_sha256": "279947370b1b7911996e25ed44db221f793079eb891f3e987cab874de26ec38c",
+  "seeds": "data/init/mc seeds = K-exp2 rules (k_exp2_design.data_seed / init_seed / mc_seed); identical across arms (paired)",
+  "status": "FROZEN_WHEN_COMMITTED",
+  "stop_rules": [
+    "S3 data hash mismatch",
+    "own code hash mismatch",
+    "dirty git tree incl. untracked (on --resume, untracked files inside the run's own output dir are allowed)",
+    "output exists without --resume",
+    "reuse rule sha mismatch",
+    "missing or inconsistent human approval",
+    "fit code (decision S1 file set) changed since the reuse decision",
+    "STOP_GENERATOR / STOP_DATA_HASH row (data not produced, or differ from S3)",
+    "per_fit.csv integrity (header, truncated / extra fields, duplicated / unknown fit_id, manifest fields, status)",
+    "NPZ integrity on resume (temporary leftovers, orphans, missing file, SHA-256 mismatch)",
+    "resume under another protocol or mode"
+  ]
+}

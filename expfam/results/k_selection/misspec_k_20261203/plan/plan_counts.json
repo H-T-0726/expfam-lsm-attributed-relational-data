@@ -1,0 +1,14 @@
+{
+  "correct_rerun_fits": 1200,
+  "datasets": 60,
+  "manifest_correct_rerun_sha256": "ad3a50beb5db7883c5881ee702b0290520991e7e15e69be2facb93bacb81b682",
+  "manifest_wrong_sha256": "74bcad319530f64a3e5aee2f0bf4613667a642fbd414f8a11fe2d5c14dae0e2c",
+  "per_arm": {
+    "W1": 400,
+    "W2": 400,
+    "W3": 400,
+    "W4": 400
+  },
+  "s4_refits": 6,
+  "wrong_arm_fits": 1600
+}

@@ -1,0 +1,10 @@
+fit_id,arm,dataset_id,series,k_true,rep,k,t,preprocess,fit_family_x,fit_family_y,state_sha256_ok,data_hash_ok,v2_status,v2_C_Lap,v2_primary,n_modes,flag_multimodal,flag_rank_disagree,Z_last_status,Z_mean_status,seconds,error
+PILOT-MK-W1-A-a-KT3-r900-k03-t0,W1,A-a-KT3-r900,A,3,900,3,0,none,gaussian,bernoulli,True,True,OK,18381.44161260836,Z_last,1,False,False,OK,OK,4.931,
+PILOT-MK-W1-A-a-KT7-r900-k07-t0,W1,A-a-KT7-r900,A,7,900,7,0,none,gaussian,bernoulli,True,True,OK,20454.40734605337,Z_last,1,False,False,OK,OK,12.389,
+PILOT-MK-W1-A-a-KT7-r900-k10-t0,W1,A-a-KT7-r900,A,7,900,10,0,none,gaussian,bernoulli,True,True,OK,20251.524951135238,Z_last,1,False,False,OK,OK,22.805,
+PILOT-MK-W2-A-a-KT3-r900-k03-t0,W2,A-a-KT3-r900,A,3,900,3,0,center_columns,gaussian,bernoulli,True,True,OK,17210.152611539175,Z_last,1,False,False,OK,OK,4.683,
+PILOT-MK-W2-A-a-KT7-r900-k07-t0,W2,A-a-KT7-r900,A,7,900,7,0,center_columns,gaussian,bernoulli,True,True,OK,19686.22911281227,Z_mean,1,False,False,OK,OK,12.757,
+PILOT-MK-W2-A-a-KT7-r900-k10-t0,W2,A-a-KT7-r900,A,7,900,10,0,center_columns,gaussian,bernoulli,True,True,OK,19872.346803888362,Z_last,1,False,False,OK,OK,22.618,
+PILOT-MK-W4-O-a-KT3-r900-k03-t0,W4,O-a-KT3-r900,O,3,900,3,0,none,gaussian,poisson,True,True,OK,13139.240332558167,Z_last,1,False,False,OK,OK,4.84,
+PILOT-MK-W4-O-a-KT7-r900-k07-t0,W4,O-a-KT7-r900,O,7,900,7,0,none,gaussian,poisson,True,True,OK,13935.329242416898,Z_last,1,False,False,OK,OK,10.644,
+PILOT-MK-W4-O-a-KT7-r900-k10-t0,W4,O-a-KT7-r900,O,7,900,10,0,none,gaussian,poisson,True,True,OK,14224.688210167844,Z_mean,1,False,False,OK,OK,25.992,

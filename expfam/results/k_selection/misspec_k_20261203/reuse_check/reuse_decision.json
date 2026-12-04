@@ -1,0 +1,983 @@
+{
+  "auto_start": false,
+  "created_at": "2026-12-04T00:09:29+09:00",
+  "git_head": "0d06a9d53c4e54799d798461e4bc3087141de267",
+  "human_gate": {
+    "id": "H-P2",
+    "required_action": "a human writes reuse_approval.json; nothing starts automatically",
+    "status": "PENDING"
+  },
+  "notes": [
+    "rule outcome is not an approval",
+    "no fit of W1-W4 may exist before this file is committed"
+  ],
+  "protocol_sha256": "a71cefacebd509094436aa75f34de9194d9f72c79496afaa48d4d3e80bfae501",
+  "reference_files": {
+    "kexp2_per_fit": "549b0be0f005555de6d2a2b8fc4a7226569085dd6523cb6879b466d92bcf9af2",
+    "kexp2_protocol": "14757d4a161712859601d52aba0e86308903a723f29baee0a6b3d5118ec5a7ad",
+    "kexp2_runinfo": "c4dbba9ebc31e9bdf1664b731ae347ffecc3c83b4313a9b485a7eff361ddda62"
+  },
+  "rerun_fit_count_if_rerun": 1200,
+  "rule": {
+    "auto_start": false,
+    "decision_requires": [
+      "S1",
+      "S3",
+      "S4"
+    ],
+    "human_gate": "H-P2",
+    "import_search_dirs": [
+      "expfam/src/experimental",
+      "expfam/src",
+      "reproduction/src",
+      "tools/research_audit"
+    ],
+    "kexp2_per_fit": "expfam/results/k_selection/k_exp2_generalization_20261125/main/per_fit.csv",
+    "kexp2_protocol": "expfam/results/k_selection/k_exp2_generalization_20261125/protocol_v2/protocol.json",
+    "kexp2_runinfo": "expfam/results/k_selection/k_exp2_generalization_20261125/main/runinfo.json",
+    "outcomes": {
+      "all_pass": "REUSE_ELIGIBLE",
+      "otherwise": "RERUN_REQUIRED"
+    },
+    "reference_commit": "d4e5eb91c264ba8f52f9488d6b0d73897b88aef4",
+    "reference_plan": "PR #180 r2 (712b2fa) section 2.8",
+    "rerun_fit_count": 1200,
+    "rule_version": "misspec-k-reuse-rule-v1",
+    "s1": "for the 13 listed files plus their transitive repository imports: git blob content at run HEAD equals reference_commit, working-tree file unmodified, and (listed files) frozen sha256 equals sha256 of the working-tree bytes or of the blob bytes; line-ending independent (core.autocrlf)",
+    "s2": "python version, numpy version, blas_threads compared with kexp2_runinfo; scipy and platform recorded; scipy UNCHECKABLE (not recorded in reference)",
+    "s3": "x_hash and y_hash of all 60 regenerated datasets equal the unique values in kexp2_per_fit; any mismatch or ambiguity -> STOP",
+    "s4": "6 pre-specified refits; float.hex(Q_strict) and float.hex(C_Q) bit-identical to kexp2_per_fit; tolerance agreement is diagnostic only"
+  },
+  "rule_outcome": "REUSE_ELIGIBLE",
+  "rule_sha256": "279947370b1b7911996e25ed44db221f793079eb891f3e987cab874de26ec38c",
+  "schema": "misspec-k-reuse-decision-v1",
+  "steps": {
+    "S1": {
+      "closure_issues": [],
+      "files": [
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/data_generator_canonical.py",
+          "frozen_matches": "WORKTREE_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "fcd494849ea16fc576b24daf442a5f5490d5add9c2f2ce29c66bce1a2c2a6763",
+          "sha256_head_blob": "b59ae2fac05c10f9e4ed46af49bffff6ebd164fcc9e689f6b8a651ed6f3a8e7a",
+          "sha256_reference_blob": "b59ae2fac05c10f9e4ed46af49bffff6ebd164fcc9e689f6b8a651ed6f3a8e7a",
+          "sha256_worktree": "fcd494849ea16fc576b24daf442a5f5490d5add9c2f2ce29c66bce1a2c2a6763",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/data_generator_canonical_mixed.py",
+          "frozen_matches": "NOT_LISTED",
+          "in_kexp2_code_sha256": false,
+          "match": true,
+          "sha256_frozen": null,
+          "sha256_head_blob": "1d25aa77e4ca408e6ee6281e42608fa83a48b15d29953a216feda6ecaf842c41",
+          "sha256_reference_blob": "1d25aa77e4ca408e6ee6281e42608fa83a48b15d29953a216feda6ecaf842c41",
+          "sha256_worktree": "0f31cceb46c10a73a159992ad8d8bbd1690c61a9095f52c0b8dc8e7ee7d54dc6",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/diagnostics.py",
+          "frozen_matches": "NOT_LISTED",
+          "in_kexp2_code_sha256": false,
+          "match": true,
+          "sha256_frozen": null,
+          "sha256_head_blob": "65e00ef37a8f8f242f16f0a087fc548c6e5b3de085f8ecf9c3e63dda3bc825d0",
+          "sha256_reference_blob": "65e00ef37a8f8f242f16f0a087fc548c6e5b3de085f8ecf9c3e63dda3bc825d0",
+          "sha256_worktree": "222aa1410ce9a625b7b4439cba8d32a5f54346d2c798580bd91a678e4594332f",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/em_runner.py",
+          "frozen_matches": "WORKTREE_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "8eea7a9b6bcef80b9a9e9c778bf3022431e62f1dd2c94ff411eb0896d13232cd",
+          "sha256_head_blob": "5723c1131ceb8f424d21c1c35d5eda274c57d98a18b7178cd213e77d89433513",
+          "sha256_reference_blob": "5723c1131ceb8f424d21c1c35d5eda274c57d98a18b7178cd213e77d89433513",
+          "sha256_worktree": "8eea7a9b6bcef80b9a9e9c778bf3022431e62f1dd2c94ff411eb0896d13232cd",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/eval_utils.py",
+          "frozen_matches": "WORKTREE_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "29cf72cbbb4366db6e693b8f340fbb20295b08b75f7e1a3eb3f2f8bb0b209821",
+          "sha256_head_blob": "169e3f2ea9e14df815df350c2a2badb2a5bb694b6fc59c7c446e6038ca2d485d",
+          "sha256_reference_blob": "169e3f2ea9e14df815df350c2a2badb2a5bb694b6fc59c7c446e6038ca2d485d",
+          "sha256_worktree": "29cf72cbbb4366db6e693b8f340fbb20295b08b75f7e1a3eb3f2f8bb0b209821",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/family_selection.py",
+          "frozen_matches": "NOT_LISTED",
+          "in_kexp2_code_sha256": false,
+          "match": true,
+          "sha256_frozen": null,
+          "sha256_head_blob": "7b5d5a91d5b80aa41f5ae01b62137962863157734d0b6aeba8a851c1294bdf8d",
+          "sha256_reference_blob": "7b5d5a91d5b80aa41f5ae01b62137962863157734d0b6aeba8a851c1294bdf8d",
+          "sha256_worktree": "d41686784442e7fa18abfc6568cf8ede6ffee38d1d7284e4da0270cf08e4b315",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/k_exp2_design.py",
+          "frozen_matches": "BLOB_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "9f9435a55eab09062378c69f982762478328f23e57408d02c0a7ffdd6a2124a5",
+          "sha256_head_blob": "9f9435a55eab09062378c69f982762478328f23e57408d02c0a7ffdd6a2124a5",
+          "sha256_reference_blob": "9f9435a55eab09062378c69f982762478328f23e57408d02c0a7ffdd6a2124a5",
+          "sha256_worktree": "f9dd90063917cd87b942d5b1863721e631cdb86553d5ba64bc32aedab6e59a0b",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/laplace_k_criterion.py",
+          "frozen_matches": "NOT_LISTED",
+          "in_kexp2_code_sha256": false,
+          "match": true,
+          "sha256_frozen": null,
+          "sha256_head_blob": "eb9e2e5a34b16ff1d81daed71de089cc3ed868ea07fe26fb00e9df2b3fcae27b",
+          "sha256_reference_blob": "eb9e2e5a34b16ff1d81daed71de089cc3ed868ea07fe26fb00e9df2b3fcae27b",
+          "sha256_worktree": "d96009f97704262dfd390236eb4a026b5546156016a04229471161654d07fcf9",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/matched_k_true_design.py",
+          "frozen_matches": "WORKTREE_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "5d218bcf23304c7750820560c81e2d695db39f5c40f133e105a1b0772e249c64",
+          "sha256_head_blob": "f73de60b3b271986f0d9c8ca9c8b0d17580b732dbfd6879a6f4558d94d6171ec",
+          "sha256_reference_blob": "f73de60b3b271986f0d9c8ca9c8b0d17580b732dbfd6879a6f4558d94d6171ec",
+          "sha256_worktree": "5d218bcf23304c7750820560c81e2d695db39f5c40f133e105a1b0772e249c64",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/model_dual_expfam_consistent.py",
+          "frozen_matches": "WORKTREE_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "c058bf87bae1f7890b9729e5106ad05df3ce04ef6e2ae3a3992a8106f97ba22c",
+          "sha256_head_blob": "575c52f38c9ff28de2365c0827ee326e275e36e1f945aca71e1038aa9418af5e",
+          "sha256_reference_blob": "575c52f38c9ff28de2365c0827ee326e275e36e1f945aca71e1038aa9418af5e",
+          "sha256_worktree": "c058bf87bae1f7890b9729e5106ad05df3ce04ef6e2ae3a3992a8106f97ba22c",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/model_dual_expfam_masked.py",
+          "frozen_matches": "WORKTREE_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "c75e55700d9837e1d285bdc75ac4bf3ea098c8e71e999e339fbdcc7817da59ae",
+          "sha256_head_blob": "9538bd29ffcc2d717fb7aa5501e3ee3a56b2c31bee97307a5a9da4c9f9671e7b",
+          "sha256_reference_blob": "9538bd29ffcc2d717fb7aa5501e3ee3a56b2c31bee97307a5a9da4c9f9671e7b",
+          "sha256_worktree": "c75e55700d9837e1d285bdc75ac4bf3ea098c8e71e999e339fbdcc7817da59ae",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/model_dual_expfam_nb.py",
+          "frozen_matches": "NOT_LISTED",
+          "in_kexp2_code_sha256": false,
+          "match": true,
+          "sha256_frozen": null,
+          "sha256_head_blob": "042cd4ae3f738a284779697aef16cf00b190168dc4ef6fcd817ad021fdc8b40b",
+          "sha256_reference_blob": "042cd4ae3f738a284779697aef16cf00b190168dc4ef6fcd817ad021fdc8b40b",
+          "sha256_worktree": "4b522d05929d3e7c4debb03d706c7c41cda8e0bd952fd19457edb5b959f3b23c",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/model_dual_expfam_percolumn.py",
+          "frozen_matches": "NOT_LISTED",
+          "in_kexp2_code_sha256": false,
+          "match": true,
+          "sha256_frozen": null,
+          "sha256_head_blob": "b4cf8db30c3de198e02757169936ced74b17f15e03a5be5cd75f332b945d8817",
+          "sha256_reference_blob": "b4cf8db30c3de198e02757169936ced74b17f15e03a5be5cd75f332b945d8817",
+          "sha256_worktree": "ade325d2b1b1a01f7344cbd9d116a1974eadf12201f60f65daa6248390736059",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/objective_consistent_numerics.py",
+          "frozen_matches": "NOT_LISTED",
+          "in_kexp2_code_sha256": false,
+          "match": true,
+          "sha256_frozen": null,
+          "sha256_head_blob": "8022e250329e67337d75aa7ae47c218500371506c19ad83c5d2ca0c7c866e9c5",
+          "sha256_reference_blob": "8022e250329e67337d75aa7ae47c218500371506c19ad83c5d2ca0c7c866e9c5",
+          "sha256_worktree": "63f89ebb1b9206c975f4e671ff987e1924a07adb375f6467b0f345a46dcc12ff",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/run_family_selection_pilot.py",
+          "frozen_matches": "NOT_LISTED",
+          "in_kexp2_code_sha256": false,
+          "match": true,
+          "sha256_frozen": null,
+          "sha256_head_blob": "81f601b8519793f77df661323fea70f395f76e9ca14127d03444c57dad5ac58e",
+          "sha256_reference_blob": "81f601b8519793f77df661323fea70f395f76e9ca14127d03444c57dad5ac58e",
+          "sha256_worktree": "b937916ce17b06f42c44bcfbac61d6149a346a061ef58e5a03aafa658b8fcf2c",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/run_joint_family_k_selection.py",
+          "frozen_matches": "NOT_LISTED",
+          "in_kexp2_code_sha256": false,
+          "match": true,
+          "sha256_frozen": null,
+          "sha256_head_blob": "00e29016de16722bc04d15082dd34028fe13296dc572ae91f88fc58218684fff",
+          "sha256_reference_blob": "00e29016de16722bc04d15082dd34028fe13296dc572ae91f88fc58218684fff",
+          "sha256_worktree": "fa07c4e7bf53309ccacb71b73e2d09b5a773c2e05cdc523419dc7602691cc599",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/run_lap_vs_cq_20.py",
+          "frozen_matches": "NOT_LISTED",
+          "in_kexp2_code_sha256": false,
+          "match": true,
+          "sha256_frozen": null,
+          "sha256_head_blob": "60a4f9ea4f3abbbb2f0c08ac863b6aac5e4b3e7fba7d101e8d5c26f8202b5201",
+          "sha256_reference_blob": "60a4f9ea4f3abbbb2f0c08ac863b6aac5e4b3e7fba7d101e8d5c26f8202b5201",
+          "sha256_worktree": "d4b4e814d639cc46f63df27259ac2cee1ab39bcf72921ace45a9562fe5d32d4e",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/experimental/run_laplace_pilot.py",
+          "frozen_matches": "NOT_LISTED",
+          "in_kexp2_code_sha256": false,
+          "match": true,
+          "sha256_frozen": null,
+          "sha256_head_blob": "dbcdd9d5d0d77fb7e586b0f6a697c43819dac4637f1f5c88f3ffee9cfbf2b18c",
+          "sha256_reference_blob": "dbcdd9d5d0d77fb7e586b0f6a697c43819dac4637f1f5c88f3ffee9cfbf2b18c",
+          "sha256_worktree": "c65b9a991d449bc0bfeb91fa05f3e21ab67e1c8cebf91b9f815fe86d8c9c5ec9",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/model_dual_expfam.py",
+          "frozen_matches": "WORKTREE_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "e7dda301ee5b606289dbf276575aa4cb8dc3fe4466554c71d295f59f10e74699",
+          "sha256_head_blob": "f56e3843790948acc4c8a92b2640c06153730b1e9be7c68343ae99b36823d357",
+          "sha256_reference_blob": "f56e3843790948acc4c8a92b2640c06153730b1e9be7c68343ae99b36823d357",
+          "sha256_worktree": "e7dda301ee5b606289dbf276575aa4cb8dc3fe4466554c71d295f59f10e74699",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/model_dual_expfam_fixed.py",
+          "frozen_matches": "WORKTREE_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "8258e663da3689ec865bd2d9a17e8d9686052ac92d7724d10e77ed2ebe16f898",
+          "sha256_head_blob": "a610ad61bb31ae527ae039156306aedac56fa358801332d39c9ea89c5313cca3",
+          "sha256_reference_blob": "a610ad61bb31ae527ae039156306aedac56fa358801332d39c9ea89c5313cca3",
+          "sha256_worktree": "8258e663da3689ec865bd2d9a17e8d9686052ac92d7724d10e77ed2ebe16f898",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "expfam/src/model_expfam.py",
+          "frozen_matches": "WORKTREE_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "9b7ff7edb3ae723404799adb2fc9303e223c8737ba26f21a4dfb3477df6d89b3",
+          "sha256_head_blob": "e47bbc60b53bcd9ab9385918875b84158ca83c9c6f904c82a3da137681fd8bca",
+          "sha256_reference_blob": "e47bbc60b53bcd9ab9385918875b84158ca83c9c6f904c82a3da137681fd8bca",
+          "sha256_worktree": "9b7ff7edb3ae723404799adb2fc9303e223c8737ba26f21a4dfb3477df6d89b3",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "reproduction/src/data_generator.py",
+          "frozen_matches": "NOT_LISTED",
+          "in_kexp2_code_sha256": false,
+          "match": true,
+          "sha256_frozen": null,
+          "sha256_head_blob": "001360872949b135b701fa098bec53ab74d27deb9211f2e9f909ec62a04777f1",
+          "sha256_reference_blob": "001360872949b135b701fa098bec53ab74d27deb9211f2e9f909ec62a04777f1",
+          "sha256_worktree": "09e23ec8fb331462473f5226478c366eb1686d50f9d37dfa9e1a2ca401e9396e",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "reproduction/src/model.py",
+          "frozen_matches": "WORKTREE_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "257704b23c310d598448e817f760c56a9e60cb845c383ae629a1160f3e0a4176",
+          "sha256_head_blob": "f95620f45695156bd8c0864d51625fced0719d2f7dcaa1ab3f466f01b16fc499",
+          "sha256_reference_blob": "f95620f45695156bd8c0864d51625fced0719d2f7dcaa1ab3f466f01b16fc499",
+          "sha256_worktree": "257704b23c310d598448e817f760c56a9e60cb845c383ae629a1160f3e0a4176",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "tools/research_audit/analyze_k_exp2_generalization.py",
+          "frozen_matches": "WORKTREE_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "5214416812636596cd0804d32d9633e2ab5967dc840554bbb76b86d28fff9971",
+          "sha256_head_blob": "01a7f8a04a7de45e63930c762b3439e488941b7bf044df2c30a67aa218e73b7c",
+          "sha256_reference_blob": "01a7f8a04a7de45e63930c762b3439e488941b7bf044df2c30a67aa218e73b7c",
+          "sha256_worktree": "5214416812636596cd0804d32d9633e2ab5967dc840554bbb76b86d28fff9971",
+          "worktree_clean": true
+        },
+        {
+          "blob_equal": true,
+          "file": "tools/research_audit/run_k_exp2_generalization.py",
+          "frozen_matches": "WORKTREE_BYTES",
+          "in_kexp2_code_sha256": true,
+          "match": true,
+          "sha256_frozen": "580ccf99a286e46dcbc557a9bad0163d842236408442a66236f4540cc8869d73",
+          "sha256_head_blob": "149a038957fdaadbbcc44828357d56635d3ca3773c04b6a9e71cda4c992b4638",
+          "sha256_reference_blob": "149a038957fdaadbbcc44828357d56635d3ca3773c04b6a9e71cda4c992b4638",
+          "sha256_worktree": "580ccf99a286e46dcbc557a9bad0163d842236408442a66236f4540cc8869d73",
+          "worktree_clean": true
+        }
+      ],
+      "n_files": 25,
+      "n_not_in_kexp2_list": 12,
+      "status": "PASS"
+    },
+    "S2": {
+      "checks": {
+        "blas_threads": {
+          "current": {
+            "MKL_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1"
+          },
+          "match": true,
+          "reference": 1
+        },
+        "numpy": {
+          "current": "2.3.5",
+          "match": true,
+          "reference": "2.3.5"
+        },
+        "platform": {
+          "current": "Windows-11-10.0.26300-SP0",
+          "match": "RECORDED_ONLY",
+          "reference": "Windows-11-10.0.26300-SP0"
+        },
+        "python": {
+          "current": "3.13.14",
+          "match": true,
+          "reference": "3.13.14"
+        },
+        "scipy": {
+          "current": "1.16.3",
+          "match": "UNCHECKABLE_NOT_RECORDED_IN_REFERENCE",
+          "reference": null
+        }
+      },
+      "note": "per r2 the decision uses S1, S3, S4; S2 is recorded (see RULE['s2'])",
+      "recorded_items_match": true,
+      "status": "RECORDED"
+    },
+    "S3": {
+      "datasets": [
+        {
+          "dataset_id": "A-a-KT3-r0",
+          "match": true,
+          "ref_x_hash": "39eca0a78fef1b0a",
+          "ref_y_hash": "802607cabcba4a2b",
+          "x_hash": "39eca0a78fef1b0a",
+          "y_hash": "802607cabcba4a2b"
+        },
+        {
+          "dataset_id": "A-a-KT3-r1",
+          "match": true,
+          "ref_x_hash": "923a23e372c58a8d",
+          "ref_y_hash": "6c3df74be8b96e4d",
+          "x_hash": "923a23e372c58a8d",
+          "y_hash": "6c3df74be8b96e4d"
+        },
+        {
+          "dataset_id": "A-a-KT3-r2",
+          "match": true,
+          "ref_x_hash": "cc58205954ed79c9",
+          "ref_y_hash": "d73eae1b2bca752e",
+          "x_hash": "cc58205954ed79c9",
+          "y_hash": "d73eae1b2bca752e"
+        },
+        {
+          "dataset_id": "A-a-KT3-r3",
+          "match": true,
+          "ref_x_hash": "183f58f847850b78",
+          "ref_y_hash": "8146f0f2812f5ee9",
+          "x_hash": "183f58f847850b78",
+          "y_hash": "8146f0f2812f5ee9"
+        },
+        {
+          "dataset_id": "A-a-KT3-r4",
+          "match": true,
+          "ref_x_hash": "3764076960316727",
+          "ref_y_hash": "91c027ef2ded5569",
+          "x_hash": "3764076960316727",
+          "y_hash": "91c027ef2ded5569"
+        },
+        {
+          "dataset_id": "A-a-KT3-r5",
+          "match": true,
+          "ref_x_hash": "548f43913c8f9c5f",
+          "ref_y_hash": "6522adc07ef5216e",
+          "x_hash": "548f43913c8f9c5f",
+          "y_hash": "6522adc07ef5216e"
+        },
+        {
+          "dataset_id": "A-a-KT3-r6",
+          "match": true,
+          "ref_x_hash": "5434333fab757599",
+          "ref_y_hash": "ef15cabd700ece42",
+          "x_hash": "5434333fab757599",
+          "y_hash": "ef15cabd700ece42"
+        },
+        {
+          "dataset_id": "A-a-KT3-r7",
+          "match": true,
+          "ref_x_hash": "a8aef25b3cbdaacd",
+          "ref_y_hash": "9f6d1974f83151ab",
+          "x_hash": "a8aef25b3cbdaacd",
+          "y_hash": "9f6d1974f83151ab"
+        },
+        {
+          "dataset_id": "A-a-KT3-r8",
+          "match": true,
+          "ref_x_hash": "6f4adcf9e154570c",
+          "ref_y_hash": "3c0dfbc7bbb853c4",
+          "x_hash": "6f4adcf9e154570c",
+          "y_hash": "3c0dfbc7bbb853c4"
+        },
+        {
+          "dataset_id": "A-a-KT3-r9",
+          "match": true,
+          "ref_x_hash": "9ebe52018315d9d0",
+          "ref_y_hash": "324a4f00c824abbc",
+          "x_hash": "9ebe52018315d9d0",
+          "y_hash": "324a4f00c824abbc"
+        },
+        {
+          "dataset_id": "A-a-KT7-r0",
+          "match": true,
+          "ref_x_hash": "802db5f4e71a9284",
+          "ref_y_hash": "02abcd2b383fbf24",
+          "x_hash": "802db5f4e71a9284",
+          "y_hash": "02abcd2b383fbf24"
+        },
+        {
+          "dataset_id": "A-a-KT7-r1",
+          "match": true,
+          "ref_x_hash": "e6773d4682fa4ba0",
+          "ref_y_hash": "36e26ca15dee9f2d",
+          "x_hash": "e6773d4682fa4ba0",
+          "y_hash": "36e26ca15dee9f2d"
+        },
+        {
+          "dataset_id": "A-a-KT7-r2",
+          "match": true,
+          "ref_x_hash": "5f83487f2528c5b3",
+          "ref_y_hash": "4e818b56cb99ed28",
+          "x_hash": "5f83487f2528c5b3",
+          "y_hash": "4e818b56cb99ed28"
+        },
+        {
+          "dataset_id": "A-a-KT7-r3",
+          "match": true,
+          "ref_x_hash": "1ddc19380a041ee8",
+          "ref_y_hash": "e66c24f16c2caa6a",
+          "x_hash": "1ddc19380a041ee8",
+          "y_hash": "e66c24f16c2caa6a"
+        },
+        {
+          "dataset_id": "A-a-KT7-r4",
+          "match": true,
+          "ref_x_hash": "18a62b162a28c16b",
+          "ref_y_hash": "f6463a626ad4386d",
+          "x_hash": "18a62b162a28c16b",
+          "y_hash": "f6463a626ad4386d"
+        },
+        {
+          "dataset_id": "A-a-KT7-r5",
+          "match": true,
+          "ref_x_hash": "2c13fa284c3cca34",
+          "ref_y_hash": "a5a7599c42c87719",
+          "x_hash": "2c13fa284c3cca34",
+          "y_hash": "a5a7599c42c87719"
+        },
+        {
+          "dataset_id": "A-a-KT7-r6",
+          "match": true,
+          "ref_x_hash": "da1b21ddc9591c79",
+          "ref_y_hash": "aad3076701fb84ad",
+          "x_hash": "da1b21ddc9591c79",
+          "y_hash": "aad3076701fb84ad"
+        },
+        {
+          "dataset_id": "A-a-KT7-r7",
+          "match": true,
+          "ref_x_hash": "15f1ad56a1a806e1",
+          "ref_y_hash": "7b768fbf9760547a",
+          "x_hash": "15f1ad56a1a806e1",
+          "y_hash": "7b768fbf9760547a"
+        },
+        {
+          "dataset_id": "A-a-KT7-r8",
+          "match": true,
+          "ref_x_hash": "ba01d62d844ca889",
+          "ref_y_hash": "2233726c4c2a1cd6",
+          "x_hash": "ba01d62d844ca889",
+          "y_hash": "2233726c4c2a1cd6"
+        },
+        {
+          "dataset_id": "A-a-KT7-r9",
+          "match": true,
+          "ref_x_hash": "35de9442bd15919c",
+          "ref_y_hash": "080fe354eae23287",
+          "x_hash": "35de9442bd15919c",
+          "y_hash": "080fe354eae23287"
+        },
+        {
+          "dataset_id": "C-a-KT3-r0",
+          "match": true,
+          "ref_x_hash": "3f70baccf409421f",
+          "ref_y_hash": "943d20961e5f6d91",
+          "x_hash": "3f70baccf409421f",
+          "y_hash": "943d20961e5f6d91"
+        },
+        {
+          "dataset_id": "C-a-KT3-r1",
+          "match": true,
+          "ref_x_hash": "ebd96784e5f1ad32",
+          "ref_y_hash": "fc2e9e0452845adf",
+          "x_hash": "ebd96784e5f1ad32",
+          "y_hash": "fc2e9e0452845adf"
+        },
+        {
+          "dataset_id": "C-a-KT3-r2",
+          "match": true,
+          "ref_x_hash": "d9c6d81da78b4d58",
+          "ref_y_hash": "ff54d86ac2ee7a20",
+          "x_hash": "d9c6d81da78b4d58",
+          "y_hash": "ff54d86ac2ee7a20"
+        },
+        {
+          "dataset_id": "C-a-KT3-r3",
+          "match": true,
+          "ref_x_hash": "9ae7d5b7caffb0ff",
+          "ref_y_hash": "52cd8b16cbe3008d",
+          "x_hash": "9ae7d5b7caffb0ff",
+          "y_hash": "52cd8b16cbe3008d"
+        },
+        {
+          "dataset_id": "C-a-KT3-r4",
+          "match": true,
+          "ref_x_hash": "3452e369f4b73074",
+          "ref_y_hash": "658c6f1b07ce167f",
+          "x_hash": "3452e369f4b73074",
+          "y_hash": "658c6f1b07ce167f"
+        },
+        {
+          "dataset_id": "C-a-KT3-r5",
+          "match": true,
+          "ref_x_hash": "cede244d07953d14",
+          "ref_y_hash": "cbafdd8322de5ec7",
+          "x_hash": "cede244d07953d14",
+          "y_hash": "cbafdd8322de5ec7"
+        },
+        {
+          "dataset_id": "C-a-KT3-r6",
+          "match": true,
+          "ref_x_hash": "e0acf5da07b58388",
+          "ref_y_hash": "a4b051ecf947cc06",
+          "x_hash": "e0acf5da07b58388",
+          "y_hash": "a4b051ecf947cc06"
+        },
+        {
+          "dataset_id": "C-a-KT3-r7",
+          "match": true,
+          "ref_x_hash": "acc9370fbf7b5626",
+          "ref_y_hash": "9af3d58b236b9820",
+          "x_hash": "acc9370fbf7b5626",
+          "y_hash": "9af3d58b236b9820"
+        },
+        {
+          "dataset_id": "C-a-KT3-r8",
+          "match": true,
+          "ref_x_hash": "be369e9db3e1be5d",
+          "ref_y_hash": "372d2ae4ba1bae1d",
+          "x_hash": "be369e9db3e1be5d",
+          "y_hash": "372d2ae4ba1bae1d"
+        },
+        {
+          "dataset_id": "C-a-KT3-r9",
+          "match": true,
+          "ref_x_hash": "ac7975ef25552a2f",
+          "ref_y_hash": "180d8ae29b35db27",
+          "x_hash": "ac7975ef25552a2f",
+          "y_hash": "180d8ae29b35db27"
+        },
+        {
+          "dataset_id": "C-a-KT7-r0",
+          "match": true,
+          "ref_x_hash": "9d7f4df10627dbf8",
+          "ref_y_hash": "6339eb8445382f04",
+          "x_hash": "9d7f4df10627dbf8",
+          "y_hash": "6339eb8445382f04"
+        },
+        {
+          "dataset_id": "C-a-KT7-r1",
+          "match": true,
+          "ref_x_hash": "6ed6a50ead48193b",
+          "ref_y_hash": "c01827a51986c9de",
+          "x_hash": "6ed6a50ead48193b",
+          "y_hash": "c01827a51986c9de"
+        },
+        {
+          "dataset_id": "C-a-KT7-r2",
+          "match": true,
+          "ref_x_hash": "5f461200ef23b8c1",
+          "ref_y_hash": "c02f5046facc065b",
+          "x_hash": "5f461200ef23b8c1",
+          "y_hash": "c02f5046facc065b"
+        },
+        {
+          "dataset_id": "C-a-KT7-r3",
+          "match": true,
+          "ref_x_hash": "d7ece86ba6e84971",
+          "ref_y_hash": "586fca4077943fca",
+          "x_hash": "d7ece86ba6e84971",
+          "y_hash": "586fca4077943fca"
+        },
+        {
+          "dataset_id": "C-a-KT7-r4",
+          "match": true,
+          "ref_x_hash": "7ae518fd2f0f0c37",
+          "ref_y_hash": "1f3876f3897795a6",
+          "x_hash": "7ae518fd2f0f0c37",
+          "y_hash": "1f3876f3897795a6"
+        },
+        {
+          "dataset_id": "C-a-KT7-r5",
+          "match": true,
+          "ref_x_hash": "63ef956f8a952081",
+          "ref_y_hash": "4b1912a84d2a09aa",
+          "x_hash": "63ef956f8a952081",
+          "y_hash": "4b1912a84d2a09aa"
+        },
+        {
+          "dataset_id": "C-a-KT7-r6",
+          "match": true,
+          "ref_x_hash": "8c630a3bc0f815ff",
+          "ref_y_hash": "f1270e6d18d2a627",
+          "x_hash": "8c630a3bc0f815ff",
+          "y_hash": "f1270e6d18d2a627"
+        },
+        {
+          "dataset_id": "C-a-KT7-r7",
+          "match": true,
+          "ref_x_hash": "eca12108116b6b45",
+          "ref_y_hash": "610d171f2e8b44c0",
+          "x_hash": "eca12108116b6b45",
+          "y_hash": "610d171f2e8b44c0"
+        },
+        {
+          "dataset_id": "C-a-KT7-r8",
+          "match": true,
+          "ref_x_hash": "4e8e559030a904a4",
+          "ref_y_hash": "8db66f18b077fa7a",
+          "x_hash": "4e8e559030a904a4",
+          "y_hash": "8db66f18b077fa7a"
+        },
+        {
+          "dataset_id": "C-a-KT7-r9",
+          "match": true,
+          "ref_x_hash": "cb7e760ab7e8cfc2",
+          "ref_y_hash": "3bf1a26bbd0e6e30",
+          "x_hash": "cb7e760ab7e8cfc2",
+          "y_hash": "3bf1a26bbd0e6e30"
+        },
+        {
+          "dataset_id": "O-a-KT3-r0",
+          "match": true,
+          "ref_x_hash": "5c7dfd8e87d16476",
+          "ref_y_hash": "e6c1db62205983f7",
+          "x_hash": "5c7dfd8e87d16476",
+          "y_hash": "e6c1db62205983f7"
+        },
+        {
+          "dataset_id": "O-a-KT3-r1",
+          "match": true,
+          "ref_x_hash": "727ec77c2cc12be5",
+          "ref_y_hash": "cf76ac11a48ae681",
+          "x_hash": "727ec77c2cc12be5",
+          "y_hash": "cf76ac11a48ae681"
+        },
+        {
+          "dataset_id": "O-a-KT3-r2",
+          "match": true,
+          "ref_x_hash": "a433fabeb973b27a",
+          "ref_y_hash": "467013e3858fcc2f",
+          "x_hash": "a433fabeb973b27a",
+          "y_hash": "467013e3858fcc2f"
+        },
+        {
+          "dataset_id": "O-a-KT3-r3",
+          "match": true,
+          "ref_x_hash": "e2174ace9e124ace",
+          "ref_y_hash": "e3fe1be9cf30e6d0",
+          "x_hash": "e2174ace9e124ace",
+          "y_hash": "e3fe1be9cf30e6d0"
+        },
+        {
+          "dataset_id": "O-a-KT3-r4",
+          "match": true,
+          "ref_x_hash": "2feb38808c0dd17d",
+          "ref_y_hash": "7a4ec103fb6878fe",
+          "x_hash": "2feb38808c0dd17d",
+          "y_hash": "7a4ec103fb6878fe"
+        },
+        {
+          "dataset_id": "O-a-KT3-r5",
+          "match": true,
+          "ref_x_hash": "b01a23ebc726cc49",
+          "ref_y_hash": "1e71c5c7099226b2",
+          "x_hash": "b01a23ebc726cc49",
+          "y_hash": "1e71c5c7099226b2"
+        },
+        {
+          "dataset_id": "O-a-KT3-r6",
+          "match": true,
+          "ref_x_hash": "b43da5edb4280fef",
+          "ref_y_hash": "46e881bd0bb63d86",
+          "x_hash": "b43da5edb4280fef",
+          "y_hash": "46e881bd0bb63d86"
+        },
+        {
+          "dataset_id": "O-a-KT3-r7",
+          "match": true,
+          "ref_x_hash": "3367f895d1369d35",
+          "ref_y_hash": "91d22816fcf44ceb",
+          "x_hash": "3367f895d1369d35",
+          "y_hash": "91d22816fcf44ceb"
+        },
+        {
+          "dataset_id": "O-a-KT3-r8",
+          "match": true,
+          "ref_x_hash": "f77c6306313a042c",
+          "ref_y_hash": "2958723e287a9547",
+          "x_hash": "f77c6306313a042c",
+          "y_hash": "2958723e287a9547"
+        },
+        {
+          "dataset_id": "O-a-KT3-r9",
+          "match": true,
+          "ref_x_hash": "8a2beb203eecef49",
+          "ref_y_hash": "8ed9c80ec26e9752",
+          "x_hash": "8a2beb203eecef49",
+          "y_hash": "8ed9c80ec26e9752"
+        },
+        {
+          "dataset_id": "O-a-KT7-r0",
+          "match": true,
+          "ref_x_hash": "b76bcd7845adad31",
+          "ref_y_hash": "036148627cb7b027",
+          "x_hash": "b76bcd7845adad31",
+          "y_hash": "036148627cb7b027"
+        },
+        {
+          "dataset_id": "O-a-KT7-r1",
+          "match": true,
+          "ref_x_hash": "8656b5337f111809",
+          "ref_y_hash": "393fd67d7cf02b88",
+          "x_hash": "8656b5337f111809",
+          "y_hash": "393fd67d7cf02b88"
+        },
+        {
+          "dataset_id": "O-a-KT7-r2",
+          "match": true,
+          "ref_x_hash": "15cc4ecea6886c8b",
+          "ref_y_hash": "e48f31b9e9bf61aa",
+          "x_hash": "15cc4ecea6886c8b",
+          "y_hash": "e48f31b9e9bf61aa"
+        },
+        {
+          "dataset_id": "O-a-KT7-r3",
+          "match": true,
+          "ref_x_hash": "f78f781033575923",
+          "ref_y_hash": "49c78ba7fc75403a",
+          "x_hash": "f78f781033575923",
+          "y_hash": "49c78ba7fc75403a"
+        },
+        {
+          "dataset_id": "O-a-KT7-r4",
+          "match": true,
+          "ref_x_hash": "57dd18893664000d",
+          "ref_y_hash": "33002424994eba3e",
+          "x_hash": "57dd18893664000d",
+          "y_hash": "33002424994eba3e"
+        },
+        {
+          "dataset_id": "O-a-KT7-r5",
+          "match": true,
+          "ref_x_hash": "c5cd6cc02ff8d4d5",
+          "ref_y_hash": "97d794179551fae5",
+          "x_hash": "c5cd6cc02ff8d4d5",
+          "y_hash": "97d794179551fae5"
+        },
+        {
+          "dataset_id": "O-a-KT7-r6",
+          "match": true,
+          "ref_x_hash": "6390f6023e0ca649",
+          "ref_y_hash": "c2af2620ddae22f5",
+          "x_hash": "6390f6023e0ca649",
+          "y_hash": "c2af2620ddae22f5"
+        },
+        {
+          "dataset_id": "O-a-KT7-r7",
+          "match": true,
+          "ref_x_hash": "f09e018ab47e3f5a",
+          "ref_y_hash": "6d99fbc77ac82522",
+          "x_hash": "f09e018ab47e3f5a",
+          "y_hash": "6d99fbc77ac82522"
+        },
+        {
+          "dataset_id": "O-a-KT7-r8",
+          "match": true,
+          "ref_x_hash": "c2c9001fe00d5fcf",
+          "ref_y_hash": "8dbd79b786ae315d",
+          "x_hash": "c2c9001fe00d5fcf",
+          "y_hash": "8dbd79b786ae315d"
+        },
+        {
+          "dataset_id": "O-a-KT7-r9",
+          "match": true,
+          "ref_x_hash": "a25532743c90bb50",
+          "ref_y_hash": "5a7122250a27d905",
+          "x_hash": "a25532743c90bb50",
+          "y_hash": "5a7122250a27d905"
+        }
+      ],
+      "n_datasets": 60,
+      "status": "PASS"
+    },
+    "S4": {
+      "fits": [
+        {
+          "C_Q_hex_new": "0x1.eda74f51422d2p+13",
+          "C_Q_hex_ref": "0x1.eda74f51422d2p+13",
+          "Q_strict_hex_new": "-0x1.e713bc830fbf5p+12",
+          "Q_strict_hex_ref": "-0x1.e713bc830fbf5p+12",
+          "bitwise_equal": true,
+          "fit_id": "S4-A-a-KT3-r0-k03-t0",
+          "kexp2_fit_id": "A-a-KT3-r0-k03-t0",
+          "status_new": "OK",
+          "status_ref": "OK",
+          "tolerance_diagnostic_not_used_for_decision": {
+            "abs_diff_C_Q": 0.0,
+            "rel_diff_C_Q": 0.0
+          }
+        },
+        {
+          "C_Q_hex_new": "0x1.edb456b9a34cap+13",
+          "C_Q_hex_ref": "0x1.edb456b9a34cap+13",
+          "Q_strict_hex_new": "-0x1.e08d311d3e711p+12",
+          "Q_strict_hex_ref": "-0x1.e08d311d3e711p+12",
+          "bitwise_equal": true,
+          "fit_id": "S4-A-a-KT7-r0-k07-t0",
+          "kexp2_fit_id": "A-a-KT7-r0-k07-t0",
+          "status_new": "OK",
+          "status_ref": "OK",
+          "tolerance_diagnostic_not_used_for_decision": {
+            "abs_diff_C_Q": 0.0,
+            "rel_diff_C_Q": 0.0
+          }
+        },
+        {
+          "C_Q_hex_new": "0x1.19458aa1fa2ecp+15",
+          "C_Q_hex_ref": "0x1.19458aa1fa2ecp+15",
+          "Q_strict_hex_new": "-0x1.1796a07c7052ap+14",
+          "Q_strict_hex_ref": "-0x1.1796a07c7052ap+14",
+          "bitwise_equal": true,
+          "fit_id": "S4-C-a-KT3-r0-k03-t0",
+          "kexp2_fit_id": "C-a-KT3-r0-k03-t0",
+          "status_new": "OK",
+          "status_ref": "OK",
+          "tolerance_diagnostic_not_used_for_decision": {
+            "abs_diff_C_Q": 0.0,
+            "rel_diff_C_Q": 0.0
+          }
+        },
+        {
+          "C_Q_hex_new": "0x1.2630cf24b89c3p+15",
+          "C_Q_hex_ref": "0x1.2630cf24b89c3p+15",
+          "Q_strict_hex_new": "-0x1.22dd004ba224ap+14",
+          "Q_strict_hex_ref": "-0x1.22dd004ba224ap+14",
+          "bitwise_equal": true,
+          "fit_id": "S4-C-a-KT7-r0-k07-t0",
+          "kexp2_fit_id": "C-a-KT7-r0-k07-t0",
+          "status_new": "OK",
+          "status_ref": "OK",
+          "tolerance_diagnostic_not_used_for_decision": {
+            "abs_diff_C_Q": 0.0,
+            "rel_diff_C_Q": 0.0
+          }
+        },
+        {
+          "C_Q_hex_new": "0x1.4f12a142e5412p+13",
+          "C_Q_hex_ref": "0x1.4f12a142e5412p+13",
+          "Q_strict_hex_new": "-0x1.4625c7bd57ac2p+12",
+          "Q_strict_hex_ref": "-0x1.4625c7bd57ac2p+12",
+          "bitwise_equal": true,
+          "fit_id": "S4-O-a-KT3-r0-k03-t0",
+          "kexp2_fit_id": "O-a-KT3-r0-k03-t0",
+          "status_new": "OK",
+          "status_ref": "OK",
+          "tolerance_diagnostic_not_used_for_decision": {
+            "abs_diff_C_Q": 0.0,
+            "rel_diff_C_Q": 0.0
+          }
+        },
+        {
+          "C_Q_hex_new": "0x1.5959e56598eeep+13",
+          "C_Q_hex_ref": "0x1.5959e56598eeep+13",
+          "Q_strict_hex_new": "-0x1.49d97911d8ec1p+12",
+          "Q_strict_hex_ref": "-0x1.49d97911d8ec1p+12",
+          "bitwise_equal": true,
+          "fit_id": "S4-O-a-KT7-r0-k07-t0",
+          "kexp2_fit_id": "O-a-KT7-r0-k07-t0",
+          "status_new": "OK",
+          "status_ref": "OK",
+          "tolerance_diagnostic_not_used_for_decision": {
+            "abs_diff_C_Q": 0.0,
+            "rel_diff_C_Q": 0.0
+          }
+        }
+      ],
+      "n_fits": 6,
+      "rule": "bitwise only; tolerance agreement never makes S4 pass",
+      "status": "PASS"
+    }
+  }
+}

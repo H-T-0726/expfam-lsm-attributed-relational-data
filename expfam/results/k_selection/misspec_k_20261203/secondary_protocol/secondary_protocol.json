@@ -1,0 +1,41 @@
+{
+  "approved_outcome_dependency": "PENDING at freeze; REUSE and RERUN branches both pre-specified",
+  "clap": {
+    "N": 150,
+    "arms": [
+      "W1",
+      "W2",
+      "W4"
+    ],
+    "correct_arm": "REUSE: laplace_v2_main_20261202 per_state.csv (main10, A/O, regime a); RERUN: rerun states evaluated here",
+    "d_K": "K d - K(K-1)/2",
+    "evaluator": "laplace_k_criterion_v2 DEFAULTS, starts {Z_last, Z_mean}, primary = OK point with largest Phi",
+    "excluded": "W3 (fitted Gaussian Y): outside the verified evaluator",
+    "failure": "recorded once; no retry / other start / tolerance change; fit not OK -> FIT_NOT_OK",
+    "selection": "mean over 2 inits, argmin K=1..10, ties 1e-9 -> smallest, INCOMPLETE if any of 20 not OK"
+  },
+  "experiment_id": "misspec_k_p0_2_secondary",
+  "inputs_sha256": {
+    "expfam/results/k_selection/k_exp2_generalization_20261125/main/states_sha256_manifest.csv": "1b58f5d48e6edb60534ba1e64fc8c4e53b9782a653746ea374ff570a4e968473",
+    "expfam/results/k_selection/laplace_v2_main_20261202/run/per_state.csv": "d238c4f9a81ccc2c268467578eb18ee79a8f0d6e19acbf15ade58edb0be1dd2e"
+  },
+  "interpretation_limits": [
+    "C_Lap is an approximation; Laplace accuracy unverified",
+    "a misspecified fit has no correct K",
+    "C_Q is not Schwarz BIC",
+    "lineage E scalar prototype"
+  ],
+  "own_code_sha256_head_blob": {
+    "tools/research_audit/secondary_misspec_k.py": "ed892aa8f986179e4697c7035b9ddb3d9ad45519846d04f8cf0562f8167aff46"
+  },
+  "rmse": {
+    "contrast": "arm - correct, paired",
+    "correct_npz": "K-exp2 main/states, used only if every SHA-256 equals states_sha256_manifest.csv",
+    "dataset_value": "mean over 2 inits",
+    "k": "K = K_TRUE only",
+    "rotation": "orthogonal Procrustes, no scaling, no centring",
+    "z": "Z_mean primary, Z_last recorded"
+  },
+  "status": "FROZEN_WHEN_COMMITTED",
+  "version": "misspec-k-secondary-v1"
+}
