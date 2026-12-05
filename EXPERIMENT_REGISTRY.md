@@ -646,3 +646,5 @@ K-exp2 の registry 行（`k_exp2_generalization_20261125` から `k_exp2_mixedx
 | mux_ext_iter_20261205 | MUX P1・P2 の PB・BB × K_TRUE 3/7 の rep 0・初期値 0・arm B/D を同じ seed で 80 反復 = 16 fit（全 OK） | 同上 | `expfam/results/mu_x_extended_20261205/iter/analysis/iteration_check.csv`、`paired_summary.csv` | なし | current_support（探索的） | ✗ | 40 反復目の状態は凍結記録とビット単位で一致（Q 診断値 2 件だけ相対 4e-16 の差）。D−B は PB で 40・80 反復とも比 1.4（4/4）、BB は差なし〜D がわずかに良い（−0.003）。収束は示さない |
 
 注記（2026-12-05、追記のみ）：報告は `reports/mu_x_extended_20261205/`（01 結果、02 テーマ別統合、03 分布自動選択の整理、04・05 指導教員向け資料）。NPZ は git 管理外で、`C:/Users/tento/research_backups/npz_mux_ext_20261205/` に複製した（SHA-256 は各 per_fit.csv）。
+
+注記（2026-12-06、追記のみ）：MUX-EXT 報告の正誤表 `reports/mu_x_extended_20261205/00_errata_20261206.md` を追加した（w0・w の M-step は Newton ではなく Adam。Y のみのモデルの Q 減少の原因と、未解明の最大事例 1 件）。報告の本文・数値・CSV は変更していない。
