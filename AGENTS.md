@@ -11,13 +11,20 @@ Claude Code と Codex に共通する研究指示の唯一の正本。Codex は�
 ```
 z_i  ~ N(0, I_k)
 y_ij ~ ExpFam_Y( η_ij^Y = w_0^Y + w^Y z_i^T z_j )   i < j
-x_il ~ ExpFam_X( η_il^X = f_l^T z_i )               バイアスなし
+x_il ~ ExpFam_X( η_il^X = μ_l + f_l^T z_i )         属性の切片 μ_l あり（2026-12-07 から正式モデル）
 ```
+
+- **正式モデル（2026-12-07、研究者の指示で採用）**：属性側に切片 μ_X ∈ ℝ^d を持つ。元論文（Mikawa et al. 2024）の平均項 μ_x を、
+  正準リンクの切片として指数型分布族に一般化したもので、**μ_x の導入自体は新規性として主張しない**。
+  仕様は `reports/mu_x_formal_transition_20261206/01_formal_model_spec.md`。入口は `expfam/src/experimental/formal_model.py`
+  （推定器は lineage E の intercept 推定器そのもので、M-step は固定回数の Adam。Q の単調増加は保証されない：KI-024）。
+- **制限モデル**：μ ≡ 0 に固定したもの（2026-12 以前の「バイアスなし」モデル）。削除せず `estimate_mu=False` で残す。
+  **2026-12 以前の実験はすべて制限モデル（ほぼすべて真の μ = 0 のデータ）による。正式モデルの結果として書き換えない・引用しない**（KI-023）。
 
 - `w_0^Y, w^Y ∈ R` は **スカラー**（行列 W_Y ではない）。
 - X の尤度は列 `l` ごとに因子分解する。ただし標準の `DualExpFamLSM` では **`family_x` は全 X 列で共通の 1 種類**。
   列ごとの family（`family_x_list`）は `experimental/model_dual_expfam_percolumn.py` だけにあり、**prototype・本文採用不可**。
-- θ = { F, w_0^Y, w^Y } ＋ Gaussian-X のとき Σ_X（対角）／＋ Gaussian-Y のとき σ_Y²（M-step で MLE、`calc_sigma_y`）。
+- θ = { μ_X, F, w_0^Y, w^Y } ＋ Gaussian-X のとき Σ_X（対角）／＋ Gaussian-Y のとき σ_Y²（M-step で MLE、`calc_sigma_y`）。
   数理上は `σ_Y²` を dispersion として扱うが、実装は標準偏差を `self.sigma_y` に保持し使用時に二乗する（`self.sigma_y ** 2`）。
 - E-step では分散パラメータ φ を落とさない：`V_Y(η) = A_Y''(η) / φ_Y`（φ_Y = 1：Bernoulli/Poisson、σ_Y²：Gaussian）。
   勾配・精度行列 `A_i`・`V_X` の確定式は `RESEARCH_MASTER.md` §6。数式とコードの対応は §7 実装対応表と実コードで確認する。
@@ -47,6 +54,10 @@ reproduction/src/model.py                       LatentStructuralModel（先行�
       └ expfam/src/experimental/model_dual_expfam_masked.py
         ├ _nb.py    └ _percolumn.py             prototype・本文採用不可
 ```
+
+- **2026-12-07 追記**：μ_x 付き正式モデルの実験は、lineage E の intercept 推定器（`experimental/model_dual_expfam_intercept.py`、
+  `em_runner_intercept.py`、入口 `formal_model.py`）で行う。列ごとの family もこの正式モデルの一部（全列同一はその特殊ケース）。
+  ただし実装は `experimental/` にあり、コードの正式な昇格（配置・レビュー）は未完了。正式モデルの結果と制限モデル（μ=0）の結果を同じ表に混ぜない。
 
 - 数値には必ず系列を付け、異なる系列の結果を同じ表・図に混在させない（KI-002）。
 - prototype を正式手法・manuscript evidence として扱わない（昇格は §6 の Human Gate）。
