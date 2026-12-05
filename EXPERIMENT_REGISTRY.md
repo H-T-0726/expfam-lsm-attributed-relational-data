@@ -647,6 +647,8 @@ K-exp2 の registry 行（`k_exp2_generalization_20261125` から `k_exp2_mixedx
 
 注記（2026-12-05、追記のみ）：報告は `reports/mu_x_extended_20261205/`（01 結果、02 テーマ別統合、03 分布自動選択の整理、04・05 指導教員向け資料）。NPZ は git 管理外で、`C:/Users/tento/research_backups/npz_mux_ext_20261205/` に複製した（SHA-256 は各 per_fit.csv）。
 
+注記（2026-12-06、追記のみ）：MUX-EXT 報告の正誤表 `reports/mu_x_extended_20261205/00_errata_20261206.md` を追加した（w0・w の M-step は Newton ではなく Adam。Y のみのモデルの Q 減少の原因と、未解明の最大事例 1 件）。報告の本文・数値・CSV は変更していない。
+
 ## 追記：KSEL-C（2026-12-06、lineage E、事前登録の確認実験、append-only）
 
 MUX-EXT KSEL（探索的、8 データ）の「μ なしで K を過大選択」を、新 seed の 40 データで確認した。研究者の 2026-12-06 の承認（本番 480 fit、pilot ≤ 8、上限 488）の範囲で実行。prototype で本文採用不可（Human Gate 未通過）。作業ブランチ `experiment/mu-x-ksel-confirm-20261206`（main 未統合、PR #196 の上）。protocol は fit 前に凍結（`fff8936`、SHA-256 `7cfc8bb8…cb2f9`）。

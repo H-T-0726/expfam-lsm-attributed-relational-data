@@ -1,5 +1,7 @@
 # MUX-EXT 結果報告：ブロック除外・Y 分布・K 選択・反復数（2026-12-05）
 
+> **正誤表あり（2026-12-06 追記）**：Y 側の w0・w の M-step は Newton ではなく Adam である。Y のみのモデルで Q が減る原因の記述も訂正した。本文と数値は 2026-12-05 のまま変えていない。訂正は `00_errata_20261206.md` を参照。
+
 - 種類：事前に protocol を凍結した**探索的**な人工データ実験。lineage E（`DualExpFamLSM...InterceptConsistent`、consistent numerics、fail_fast、L=10）。prototype で本文採用は Human Gate 未通過。
 - branch `experiment/mu-x-extended-20261205`（PR #195 の head `4fa53bd` から分岐、main 未統合）。
 - 承認：研究者の 2026-12-05 の指示（新規 fit 最大 240）。各 protocol の SHA-256 は `protocol/APPROVED_BY_RESEARCHER.txt` に記録。
