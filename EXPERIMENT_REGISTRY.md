@@ -633,3 +633,16 @@ K-exp2 の registry 行（`k_exp2_generalization_20261125` から `k_exp2_mixedx
 - 判定ラベルの修正：`mux/analysis_derived/`・`mux_r2/analysis_derived/` に `paired_summary_reading_corrected.csv` を置いた（凍結 runner の `reading()` が RMSE で逆向きになる問題を、ラベルだけ修正）。数値は一次 CSV から独立に再計算し、元の値と差 0。生成は `tools/research_audit/derive_mux_reading_corrected.py`。
 - 区間：K 別（n=5）の t 区間を `combined_analysis_derived/contrasts_with_t_intervals.csv` に置いた。bootstrap と t 区間で判定が分かれる 6 行は、t 区間ではすべて差なし。
 - Bernoulli の μ̂ の偏り：方向を訂正した（まれな列で真値より極端側にずれる。0 側には縮まない）。真の Z を使うロジスティック回帰でも近い誤差になった（相関 0.959）。`posthoc_bernoulli_mu_oracle/`、`tools/research_audit/oracle_bernoulli_mu_check.py`（事後・探索的）。
+
+## 追記：MUX-EXT（2026-12-05、lineage E、事前登録、append-only）
+
+μ_x 付きモデル（MUX）の追加検証。研究者の 2026-12-05 の承認（新規 fit 最大 240）の範囲で実行した。prototype で本文採用不可（Human Gate 未通過）。作業ブランチ `experiment/mu-x-extended-20261205`（main 未統合）。protocol は 4 つとも結果を見る前に凍結した（freeze commit `d1cca25`、承認記録は各 `protocol/APPROVED_BY_RESEARCHER.txt`）。C_Q は Schwarz BIC ではない。再計算は同じ作成者による別経路で、独立した第三者レビューではない。合計 236 fit（本実験 226 ＋ pilot 10）、失敗 0。
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| mux_ext_abl_20261205 | MUX-HET と同じ 10 データ・seed・mask で、ブロック除外 M5（P のみ）・M6（B+G）・M7（P+G）・M8（B+P）× 2 初期値 ＋ M5 held-out = 90 fit（全 OK、Q 減少 0）。M1〜M4 は凍結済みの mux_het を読み取りだけで使用 | `expfam/src/experimental/mu_x_ext_design.py`、`tools/research_audit/run_mux_ext.py`、`recompute_mux_ext.py` | `expfam/results/mu_x_extended_20261205/abl/analysis/paired_summary.csv`、`block_summary.csv` | `expfam/results/mu_x_extended_20261205/figures/fig1_block_ablation.png` | current_support（探索的） | ✗ | M1 0.262 に対し M7 0.264（差は不明確）、M5・M8 0.272（M1 が良い）、M6 0.285（10/10）。情報の割合は寄与ではない。分布の多様性と情報量・属性数は分離していない |
+| mux_ext_yd_20261205 | Gaussian-Y（K-exp2 系列 C の規則）・Poisson-Y（系列 B の規則）× K_TRUE 3/7 × 3 データ × Y1（列ごと＋μ）・Y2（全列 Gaussian＋μ）・Y3（Y のみ）× 2 初期値 = 72 fit、全 fit を 80% 学習ペアで推定（全 OK） | 同上 | `expfam/results/mu_x_extended_20261205/yd/analysis/paired_summary.csv` | `expfam/results/mu_x_extended_20261205/figures/fig2_y_distribution.png` | current_support（探索的） | ✗ | Poisson-Y：Y2/Y1 比 1.11（6/6）、Y3/Y1 比 1.64。Gaussian-Y：差はほぼなし。Y3 で M-step の Q 減少 50 回（相対 ≤ 1.6e-5、DIAGNOSTIC）。log score は Y 分布の間で比べない |
+| mux_ext_ksel_20261205 | PB・BB（真の μ ≠ 0、新 seed）× K_TRUE 3（候補 2/3/4）・7（5/7/9）× 2 データ × μ なし・あり × 初期値 1 = 48 fit。C_Q と C_Lap v2 を同じ fit で評価（C_Lap 48/48 OK） | 同上 | `expfam/results/mu_x_extended_20261205/ksel/analysis/selection.csv`、`selection_tally.csv` | `expfam/results/mu_x_extended_20261205/figures/fig3_k_selection.png` | current_support（探索的） | ✗ | μ なしで過大選択（C_Q 6/8、C_Lap 7/8）、μ ありで正解（C_Q 7/8・過小 1、C_Lap 8/8）。1 条件 2 データで検定なし |
+| mux_ext_iter_20261205 | MUX P1・P2 の PB・BB × K_TRUE 3/7 の rep 0・初期値 0・arm B/D を同じ seed で 80 反復 = 16 fit（全 OK） | 同上 | `expfam/results/mu_x_extended_20261205/iter/analysis/iteration_check.csv`、`paired_summary.csv` | なし | current_support（探索的） | ✗ | 40 反復目の状態は凍結記録とビット単位で一致（Q 診断値 2 件だけ相対 4e-16 の差）。D−B は PB で 40・80 反復とも比 1.4（4/4）、BB は差なし〜D がわずかに良い（−0.003）。収束は示さない |
+
+注記（2026-12-05、追記のみ）：報告は `reports/mu_x_extended_20261205/`（01 結果、02 テーマ別統合、03 分布自動選択の整理、04・05 指導教員向け資料）。NPZ は git 管理外で、`C:/Users/tento/research_backups/npz_mux_ext_20261205/` に複製した（SHA-256 は各 per_fit.csv）。
