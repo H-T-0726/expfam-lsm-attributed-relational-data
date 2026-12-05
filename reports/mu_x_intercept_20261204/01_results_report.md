@@ -5,6 +5,11 @@
 - 一次データ：`expfam/results/mu_x_intercept_20261204/{mux,mux_r2,mux_het}/run/{per_fit,heldout}.csv`、state NPZ、runinfo。
   独立解析：`expfam/results/mu_x_intercept_20261204/combined_analysis/`（`tools/research_audit/analyze_mux_all.py`）。
 - ラベル：FACT（一次資料で確認）/ DERIVED（数式的導出）/ OBSERVED（実験結果）/ INTERPRETATION / HYPOTHESIS。
+- **訂正履歴（2026-12-05、レビュー後）**：
+  - §3.3：Bernoulli の μ̂ の偏りの向きを訂正した（0 側ではなく、極端な側）。
+  - §3.1：K 別の t 区間を追記した。
+  - §2：判定ラベルを正した派生 CSV を追記した。
+  - 他の数値は変更していない。
 
 ## 0. 目的と位置づけ
 
@@ -75,6 +80,12 @@ y_ij ~ Bernoulli( sigmoid(w_0 + w z_i^T z_j) )      i < j
 - 凍結 runner `run_mux_comparison.py` の `reading()` 列には欠陥がある（FACT）：
   - RMSE 系の比較で「どちらが良いか」のラベルが逆になる。数値と CI は正しい。
   - code hash を凍結しているため修正していない。本報告の判定は `analyze_mux_all.py` と `run_mux_het.py` の正しいラベルを使う。
+  - **〔追記 2026-12-05〕** 凍結 CSV は変更せず、ラベルだけを正した派生 CSV を作った：
+    - 派生 CSV：`mux/analysis_derived/paired_summary_reading_corrected.csv`、`mux_r2/analysis_derived/paired_summary_reading_corrected.csv`
+    - 生成スクリプト：`tools/research_audit/derive_mux_reading_corrected.py`（凍結 runner を import しない）
+    - 対応：派生 CSV の各行は、元 CSV の行に 1 対 1 で対応する。追加した列は `frozen_reading`、`corrected_reading`、`label_changed`、`t_lo`、`t_hi`、`reading_t`。
+    - 数値：一次 CSV から独立に再計算し、元 CSV の全数値列（bootstrap CI を含む）と差 0 で一致した（`verification.json`）。
+    - 変更されたラベル：P1 は 114 行中 74 行、P2 は 114 行中 67 行。すべて RMSE 系の行で、held-out の log score の行（高いほど良い）は変更 0。
 
 ## 3. 単一属性 family の比較（Phase 1・2）
 
@@ -108,6 +119,21 @@ arm：
   - PB pooled：+0.0132（0.0094, 0.0172）で、20/20 データで B が良い。K3 は +0.0052、K7 は +0.0213。
   - BB pooled：−0.0000（−0.0014, 0.0014）。
 - BB の D − B（平均 0.0006）は、同じ arm の初期値間のばらつき（|t0 − t1| の平均 ≈ 0.005）より小さい。
+- **〔追記 2026-12-05〕K 別（n = 5）の区間について**
+  - 5 データの percentile bootstrap は区間が狭く出やすい。そこで、データセット単位の 95% t 区間を併記した派生 CSV を作った
+    （`combined_analysis_derived/contrasts_with_t_intervals.csv`）。
+  - bootstrap と t 区間で判定が分かれたのは 6 行。t 区間ではいずれも「明確な差なし」になる：
+    - P1 BB K3 D − B：bootstrap（0.0001, 0.0046）、t（−0.0014, 0.0061）
+    - P1 BB K3 A − B：t（−0.042, 0.102）
+    - P1 PB K7 R − D
+    - P2 PB pooled C − A
+    - P1+P2 PB K7 R − D
+    - P1+P2 BB K3 A − B：t（−0.012, 0.047）
+  - 上の表の P1 BB K3「4/5」は、t 区間では差なしと読む。
+  - 統合 20 データ（K pooled）の判定は、t 区間でもすべて変わらない：
+    - PB D − B：t（0.064, 0.107）
+    - BB D − B：t（−0.002, 0.003）
+  - K 別の判定と統合 20 データでの判定は区別して読むこと。
 
 ### 3.2 μ_x の効果（A − B、C − D）と副比較（OBSERVED、P1+P2）
 
@@ -132,9 +158,19 @@ arm：
 | PB | 0.084 / 0.096 | 0.996 / 0.995 | 1.10 |
 | BB | 0.346 / 0.262 | 0.974 / 0.978 | 1.32 |
 
-- BB（P1）の誤差は、平均バイアスが −0.126、corr(誤差, μ) が +0.38、中心化して調整した RMSE が 0.34。
-  Z の中心のずれでは説明できず、極端な logit ほど 0 側に縮む傾向がある。
-  - HYPOTHESIS：低い有病率の列で、有限サンプルによる logit の推定誤差と、事前分布 N(0, I) による Z の縮小が組み合わさっている。未検証。
+- BB（P1）の誤差は、平均バイアスが −0.126、corr(誤差, μ) が +0.38、中心化して調整した RMSE が 0.34。Z の中心のずれでは説明できない。
+- **〔訂正 2026-12-05〕** 初版で「極端な logit ほど 0 側に縮む」と書いたのは誤りで、向きが逆だった。
+  - OBSERVED：まれな属性の列で、推定値が真値より極端な方向（0 から遠ざかる方向）にずれる。
+    - 真の μ = −2.5 の列（1 の数は 150 件中平均約 14）の平均誤差は P1 −0.57、P2 −0.20。
+    - μ = 1.0 の列の平均誤差はほぼ 0（+0.003）。
+  - OBSERVED（事後の軽い計算、MCEM ではない）：真の Z を説明変数に入れたロジスティック回帰でも、近い誤差パターンが出た。
+    - P1+P2 の BB arm B 全列で、誤差の相関は 0.959。
+    - RMSE は、真の Z を使った場合 0.284、MCEM の μ̂ は 0.32。
+    - 出力：`expfam/results/mu_x_intercept_20261204/posthoc_bernoulli_mu_oracle/`
+    - スクリプト：`tools/research_audit/oracle_bernoulli_mu_check.py`
+  - INTERPRETATION：まれな列でのロジスティック最尤推定の有限標本誤差が有力な説明である。ただし、原因が完全に確定したわけではない。
+    MCEM 側（Z の不確実性、Adam の M-step）の寄与は小さいと見られるが、分離はしていない。
+  - 初版の HYPOTHESIS「事前分布 N(0, I) による Z の縮小」は、上の観測と合わず、支持されない。
 
 ## 4. 異種複数属性（Phase 3、MUX-HET）
 

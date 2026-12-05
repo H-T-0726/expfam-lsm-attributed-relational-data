@@ -1,0 +1,99 @@
+{
+  "n_cells": 300,
+  "corr_mcem_oracle": 0.9586959770748852,
+  "rmse_mcem": 0.3204366503126913,
+  "rmse_oracle": 0.28404519904756365,
+  "by_true_mu": {
+    "-2.500": {
+      "n": 20,
+      "mean_n_ones": 14.45,
+      "mean_mcem_err": -0.38525630405371897,
+      "mean_oracle_err": -0.30765496293713906
+    },
+    "-2.250": {
+      "n": 20,
+      "mean_n_ones": 19.1,
+      "mean_mcem_err": -0.3039438667620932,
+      "mean_oracle_err": -0.2551349825098592
+    },
+    "-2.000": {
+      "n": 20,
+      "mean_n_ones": 23.85,
+      "mean_mcem_err": -0.08097931273618506,
+      "mean_oracle_err": -0.08220345056358329
+    },
+    "-1.750": {
+      "n": 20,
+      "mean_n_ones": 27.8,
+      "mean_mcem_err": -0.0933242238093713,
+      "mean_oracle_err": -0.07138370554133701
+    },
+    "-1.500": {
+      "n": 20,
+      "mean_n_ones": 31.3,
+      "mean_mcem_err": -0.15578254707799405,
+      "mean_oracle_err": -0.11726646448154696
+    },
+    "-1.250": {
+      "n": 20,
+      "mean_n_ones": 36.55,
+      "mean_mcem_err": -0.10952243675783022,
+      "mean_oracle_err": -0.11494724159862932
+    },
+    "-1.000": {
+      "n": 20,
+      "mean_n_ones": 42.1,
+      "mean_mcem_err": -0.1232941544263781,
+      "mean_oracle_err": -0.11051939361720256
+    },
+    "-0.750": {
+      "n": 20,
+      "mean_n_ones": 52.5,
+      "mean_mcem_err": -0.018760173893192452,
+      "mean_oracle_err": -0.022927838165176802
+    },
+    "-0.500": {
+      "n": 20,
+      "mean_n_ones": 60.65,
+      "mean_mcem_err": -0.004037288157351188,
+      "mean_oracle_err": 0.006250907385947935
+    },
+    "-0.250": {
+      "n": 20,
+      "mean_n_ones": 65.7,
+      "mean_mcem_err": -0.06364625272469401,
+      "mean_oracle_err": -0.06928959759107063
+    },
+    "0.000": {
+      "n": 20,
+      "mean_n_ones": 75.15,
+      "mean_mcem_err": -0.015292643741855788,
+      "mean_oracle_err": -0.0017469669034016922
+    },
+    "0.250": {
+      "n": 20,
+      "mean_n_ones": 79.9,
+      "mean_mcem_err": -0.08700954999923358,
+      "mean_oracle_err": -0.087575001463551
+    },
+    "0.500": {
+      "n": 20,
+      "mean_n_ones": 86.75,
+      "mean_mcem_err": -0.11767197846411163,
+      "mean_oracle_err": -0.10818839944681573
+    },
+    "0.750": {
+      "n": 20,
+      "mean_n_ones": 98.95,
+      "mean_mcem_err": 0.07499311667194655,
+      "mean_oracle_err": 0.060340177024296185
+    },
+    "1.000": {
+      "n": 20,
+      "mean_n_ones": 104.4,
+      "mean_mcem_err": 0.033959715146697225,
+      "mean_oracle_err": 0.043390492630196405
+    }
+  },
+  "note": "post-hoc, exploratory; the oracle uses the true Z, so it isolates finite-sample logistic MLE error from the MCEM / Z-uncertainty part only approximately"
+}
