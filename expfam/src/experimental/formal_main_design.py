@@ -16,6 +16,8 @@ A1  X families and the intercept.  n=150, d=15, Y Bernoulli (density 0.2 calibra
 C2  Formal MISSPEC-K: K-exp2 regime a, K_TRUE 3/7 x 10, series A (P-X / B-Y) and C (B-X / G-Y), true mu = 0.
     Arms A-COR (Poisson+mu), A-W1 (Gaussian+mu), C-COR (Bernoulli+mu), C-W3 (Poisson+mu).  K 1..10, 2 inits,
     10 iterations (as MISSPEC-K / K-exp2), C_Q primary, C_Lap v2 secondary.  4*20*10*2 = 1600 fits.
+    C_Lap v2 does not support Gaussian Y (UnsupportedLaplacePath, found in the pilot before freezing): series C
+    (Gaussian Y) is evaluated with C_Q only.
     No-mu arms = frozen K-exp2 main (correct) and MISSPEC-K W1 / W3 (wrong) records (read only).
 C1  Bridge to G: G cells A-b-9 (P-X / B-Y) and B-b-9 (G-X / P-Y), regime b, K_TRUE 9, reps 0..9 (mu = 0, G data)
     + A-b-9 with mu != 0 (same Z, F, Y; X redrawn, MUX Poisson grid).  Arm F1 only.  Candidates K 5..10, 2 inits,
@@ -271,7 +273,8 @@ def manifest(exp: str) -> list[dict]:
                             out.append(_job("C2", f"{did}-{arm}-k{k:02d}-t{t}", did, ds, t, series=s, k_true=kt,
                                             rep=rep, k=k, arm=arm, mu_on=False, num_iter=10,
                                             family_y=kd.SERIES[s][1], fit_family_x=fx, estimate_mu=True, columns="",
-                                            fix_x=False, masked=False, clap=True))
+                                            fix_x=False, masked=False,
+                                            clap=kd.SERIES[s][1] != "gaussian"))
     elif exp == "C1":
         for cell, mu_on in (("A-b-9", False), ("B-b-9", False), ("A-b-9", True)):
             s = cell[0]
