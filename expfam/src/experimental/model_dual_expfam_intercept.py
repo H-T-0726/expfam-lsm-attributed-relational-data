@@ -1,6 +1,14 @@
-"""Attribute intercept mu_x for the objective-consistent lineage-E models (trial implementation).
+"""Attribute intercept mu_x for the objective-consistent lineage-E models.
 
-Status: EXPERIMENTAL TRIAL.  Not adopted; the formal models and every frozen experiment are unchanged.
+Status (2026-12-07): ESTIMATOR OF THE FORMAL MODEL.  The researcher adopted the mu_x model with per-column
+families (Gaussian / Bernoulli / Poisson) as the formal model (AGENTS.md section 1, RESEARCH_MASTER section 24);
+this module is its estimator (entry point: formal_model.fit_formal).  Introduced as a trial in PR #195; the
+computation is unchanged since then (only this docstring was updated).  The file stays in experimental/
+(promotion of the code location is pending).
+Verified: unit tests (test_model_dual_expfam_intercept.py, test_formal_model.py); mu fixed at 0 reproduces
+the frozen lineage-E records bit for bit; synthetic experiments only (n = 150, families G/B/P, FORMAL-MAIN).
+NOT verified: real data; convergence (fixed iteration counts; the Adam M-step does not guarantee a monotone
+Q, KNOWN_ISSUES KI-024); families other than G/B/P; automatic family selection (not part of the model).
 
 Model
 -----
@@ -233,7 +241,7 @@ class DualExpFamLSMInterceptConsistent(_InterceptXMixin, DualExpFamLSMConsistent
 
 
 class DualExpFamLSMPerColumnInterceptConsistent(_InterceptXMixin, DualExpFamLSMPerColumnConsistent):
-    """Per-column X families + intercept mu_x (prototype; objective-consistent numerics)."""
+    """Per-column X families + intercept mu_x (formal model, verified on synthetic data only; objective-consistent numerics)."""
 
     def __init__(self, n, d, k, L=10, family_x_list=None, family_y="bernoulli", sigma_y=1.0,
                  train_mask=None, estimate_mu=False, mu_init=None):
