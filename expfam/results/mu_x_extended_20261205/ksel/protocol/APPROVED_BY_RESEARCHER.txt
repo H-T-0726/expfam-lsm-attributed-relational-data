@@ -1,0 +1,12 @@
+Human Gate approval record (written by Claude Code on the researcher's instruction)
+
+Source: researcher's prompt of 2026-12-05 「修士研究：μ_x付きモデルの追加検証・実験実行・統合分析を完了する」.
+That prompt approves the execution of the new experiments it defines (Phase 1 block ablation <= 90 fits, Phase 2
+Gaussian/Poisson Y 72 fits, Phase 3 K-selection pilot 48 fits, Phase 4 80-iteration check 16 fits; pilot <= 12;
+reserve <= 2 for failure diagnosis only; absolute cap 240 new fits).  It does not approve specification changes,
+exceeding the cap, changes to the formal model, merging, or external data.
+
+Experiment: MUX-EXT KSEL
+Protocol SHA-256: 58324bca41d10768ff0a728cf1ecfd859231363ef9908f052cd973f4a6f15d3f
+Expected fits: 48
+Recorded: 2026-12-05T00:52:34Z

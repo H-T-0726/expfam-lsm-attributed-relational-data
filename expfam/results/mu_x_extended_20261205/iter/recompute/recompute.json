@@ -1,0 +1,9 @@
+{
+  "fits_recomputed": 16,
+  "max_abs_diff": {
+    "rmse_c_mean": 0.0,
+    "rmse_c_last": 0.0,
+    "at40_rmse": 0.0
+  },
+  "at40_matches_frozen_all": false
+}

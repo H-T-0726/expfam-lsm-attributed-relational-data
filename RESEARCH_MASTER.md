@@ -1278,3 +1278,46 @@ A・B は通常の誤指定の比較である。C は「尤度が定義されな
   - 同書 §4 の分類は、X 側については既にこの区別をしていた。
 - **KNOWN_ISSUES**：KI-003 の forward update（L.142）の誤指定最悪比も、KI-022 によって同じ読み方に訂正される。
 - **監査資料**：`reports/thesis_direction_audit_20261203/05`（§4-1）・`06`（§2、§6 の「2〜28 倍」）は、同じディレクトリの 08・09 で訂正される。
+
+## 24. 2026-12-07 正式モデルの変更：属性の切片 μ_x を含むモデルを正式仕様とする（forward update）
+
+- **決定（研究者の指示、2026-12-07）**：今後の正式モデルは `x_ic ~ ExpFam_c(μ_c + f_cᵀ z_i)`（列ごとの family：Gaussian・Bernoulli・Poisson）、
+  `y_ij ~ ExpFam_Y(w0 + w z_iᵀ z_j)`（Gaussian・Bernoulli・Poisson）、`z_i ~ N(0, I_K)`。修士論文では最初からこのモデルを提案モデルとして定義する。
+- **元論文との関係（FACT）**：元論文は x_i ~ N(F z_i + μ_x, Σ) で μ_x を Eq.(11) で推定する（`reports/k_selection_theory/k_selection_theory_audit_20260822.md` §7.5）。
+  したがって μ_x の導入自体は新規性ではない。研究の中心は指数型分布族への拡張と、異種の属性・関係データへの対応。
+- **完全な仕様**：`reports/mu_x_formal_transition_20261206/01_formal_model_spec.md`（完全データ対数尤度、E-step・Laplace 近似、M-step、初期化、パラメータ数、対応範囲）。
+  §6 の確定式は μ を含めても形が同じで、X 側の自然パラメータが η_ic = μ_c + f_cᵀ z_i に変わるだけ：
+  - 勾配：`g_i = −z_i + Σ_c f_c (T_c(x_ic) − A_c'(μ_c + f_cᵀ z_i))/φ_c + w Σ_{j≠i} (T_Y(y_ij) − A_Y'(η_ij))/φ_Y · z_j`（extra 1/2 なし）
+  - 精度：`A_i = I + Σ_c A_c''(μ_c + f_cᵀ z_i)/φ_c f_c f_cᵀ + w² Σ_{j≠i} A_Y''(η_ij)/φ_Y z_j z_jᵀ`
+  - M-step：[μ | F] は全列 Gaussian なら [1, Z] への回帰の閉じた形、それ以外は Adam（lr 0.01、≤ 50 回）。Σ_X は残差 x − μ − Fz から。w0・w は Adam。
+- **§7 実装対応表への追記**：
+
+| 項目 | 実装 |
+|---|---|
+| 正式モデルの入口 | `expfam/src/experimental/formal_model.py`（`fit_formal`、`parameter_counts`）。計算は変えない（`test_formal_model.py` でビット単位の一致を確認） |
+| 推定器 | `em_runner_intercept.run_em_intercept` → `em_runner.run_em_experimental` ＋ `model_dual_expfam_intercept` の intercept クラス |
+| μ の初期値 | 列平均の正準リンク（`link_of_column_means`） |
+| μ を含む X の対数尤度 | `DualExpFam*InterceptConsistent.calc_log_likelihood_X`（Q_strict・C_Lap もこれを使う） |
+| 制限モデル（μ = 0） | `estimate_mu=False`。親の lineage E 推定器とビット単位で一致 |
+
+- **パラメータ数**：K に依存するのは p_K = Kd − K(K−1)/2 だけ。μ（d）、Gaussian-X の分散、w0・w、σ_Y² は K に依存せず、同じモデルの中での K の argmin を変えない。
+  C_Q は Schwarz BIC ではなく（KI-010）、C_Lap v2 は厳密な周辺尤度ではない。
+- **推定器の固定と限界**：正式実験の推定器は既存の Adam の M-step に固定する。固定回数の Adam は M-step の最適点まで解かないので、Q の単調増加は保証されない（KI-024）。
+  MCEM は固定回数（40 反復、K 選択の旧実験との橋渡しは 10 反復）で打ち切り、収束は主張しない。
+- **過去の結果の扱い（KI-023）**：2026-12 以前の実験は制限モデル（μ = 0 に固定）で行われ、MUX 以前の人工データはすべて真の μ = 0 で生成された。
+  それらを正式モデルの結果として書き換えない。正式モデル（μ 推定）の結果は MUX・MUX-R2・MUX-HET・MUX-EXT・KSEL-C と 2026-12-07 以降の実験だけ。
+- 未完了：コードの `experimental/` からの昇格、CI での pytest。
+
+
+### 24.1 補足（2026-12-07、レビュー指摘 H-2・M-3 への対応、forward update）
+
+- **正式仕様の範囲**：X の family は列ごとに Gaussian・Bernoulli・Poisson から分析者が指定する（全列同一は特殊ケース）。検証した family はこの 3 つだけ。
+  分布族の自動選択は正式仕様に含まない（未完成。{0,1} の列では Bernoulli の尤度が Poisson を常に上回り、尤度では選べない：`reports/formal_main_20261207/00` §3、KI-022・KI-025）。
+- **検証の段階**：数理モデルとしての正式採用（2026-12-07）と、有効性の検証は別。正式モデルの検証は人工データ（n = 150、G/B/P）だけで、実データでは未検証（KI-025）。
+- **元論文との差（FACT、`paper/A_study_on_latent_structural_models_for_binary_rel.pdf` で直接確認）**：
+  - 元論文は z_i ~ N(0, σ_z² I) で、σ_z² を Eq.(14) で推定する。本研究の推定器は σ_z² = 1 に固定し、E-step の後に `scale_Z`（Z の平均二乗ノルムを K にそろえる、MATLAB 由来）を行う。
+    上の「`z_i ~ N(0, I_K)`」はこの固定を指す。
+  - 元論文の BIC（Eq.(26)）のパラメータ数 (k+1)d − k(k−1)/2 は、μ_x の d 個を含む（F の kd − k(k−1)/2 と合わせて (k+1)d − k(k−1)/2）。本研究の C_Q も μ の d 個を K に依存しない項として数える（argmin K は変わらない）。
+  - 元論文の人工データは μ*_x = 0 で生成されている（§4.1 Step 3）。
+- **μ なしの旧実装との関係**：`experimental/model_dual_expfam_percolumn.py` を単体で使った過去の結果は制限モデルの prototype 結果のまま。
+  正式モデルの列ごと family は `DualExpFamLSMPerColumnInterceptConsistent`（intercept 推定器）で扱う（`AGENTS.md` §1・§3）。
