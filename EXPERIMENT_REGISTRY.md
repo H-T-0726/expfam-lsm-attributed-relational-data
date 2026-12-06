@@ -648,3 +648,13 @@ K-exp2 の registry 行（`k_exp2_generalization_20261125` から `k_exp2_mixedx
 注記（2026-12-05、追記のみ）：報告は `reports/mu_x_extended_20261205/`（01 結果、02 テーマ別統合、03 分布自動選択の整理、04・05 指導教員向け資料）。NPZ は git 管理外で、`C:/Users/tento/research_backups/npz_mux_ext_20261205/` に複製した（SHA-256 は各 per_fit.csv）。
 
 注記（2026-12-06、追記のみ）：MUX-EXT 報告の正誤表 `reports/mu_x_extended_20261205/00_errata_20261206.md` を追加した（w0・w の M-step は Newton ではなく Adam。Y のみのモデルの Q 減少の原因と、未解明の最大事例 1 件）。報告の本文・数値・CSV は変更していない。
+
+## 追記：KSEL-C（2026-12-06、lineage E、事前登録の確認実験、append-only）
+
+MUX-EXT KSEL（探索的、8 データ）の「μ なしで K を過大選択」を、新 seed の 40 データで確認した。研究者の 2026-12-06 の承認（本番 480 fit、pilot ≤ 8、上限 488）の範囲で実行。prototype で本文採用不可（Human Gate 未通過）。作業ブランチ `experiment/mu-x-ksel-confirm-20261206`（main 未統合、PR #196 の上）。protocol は fit 前に凍結（`fff8936`、SHA-256 `7cfc8bb8…cb2f9`）。
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| ksel_confirm_20261206 | PB・BB（真の μ ≠ 0、新 seed 基点 20_261_213_000）× K_TRUE 3（候補 2/3/4）・7（5/7/9）× 10 データ × μ なし A・あり B × 初期値 2 = 480 fit（全 OK、C_Lap 480/480 OK、Q 減少 0）＋ pilot 4 fit。選択は初期値平均の argmin、確認検定は片側正確 McNemar ＋ Holm | `expfam/src/experimental/mu_x_ksel_confirm_design.py`、`tools/research_audit/run_ksel_confirm.py`、`recompute_ksel_confirm.py`、`test_ksel_confirm.py`、`posthoc_ksel_offset_direction.py`（事後・記述） | `expfam/results/mu_x_ksel_confirm_20261206/analysis/selection.csv`、`selection_tally.csv`、`k_hat_A_vs_B.csv`、`summary.json`、`mechanism_probe_summary.csv` | なし | current_support（確認、この生成条件のみ） | ✗ | 過大選択：C_Q A 27/40・B 0/40（B 過小 1）、C_Lap A 38/40・B 0/40。McNemar b/c = 27/0・38/0、Holm 後 p 7.5e-9・7.3e-12。初期値規則の感度で不変。過大は常に候補の最大値（格子の上限で大きさは測れない）。機構の probe は記述で因果ではない |
+
+注記（2026-12-06、追記のみ）：報告は `reports/mu_x_ksel_confirm_20261206/`（01 結果、02 探索的との比較、03 機構と Y のみの Q 減少の診断、04 Lazega 事前仕様案、05 テーマ別影響と μ_x 採用の判断材料、06 指導教員向け）。03 §5 で、MUX-EXT 報告の「w0・w の Newton」を「Adam」に前向き訂正した（PR #196 の文書は書き換えていない）。NPZ は git 管理外で、`C:/Users/tento/research_backups/npz_ksel_confirm_20261206/` に複製した（SHA-256 は `run/per_fit.csv`）。

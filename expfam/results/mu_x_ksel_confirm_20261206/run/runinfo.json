@@ -1,0 +1,32 @@
+{
+  "protocol_sha256": "7cfc8bb8c5a4d5674b0628c9b93b88d989c1ddd8fb7c652dc44ac78dd24cb2f9",
+  "git_head": "fff893649d5e08ae18351e61bb64c9c59c1a66f0",
+  "git_dirty": "",
+  "code_sha256": {
+    "expfam/src/experimental/data_generator_canonical.py": "fcd494849ea16fc576b24daf442a5f5490d5add9c2f2ce29c66bce1a2c2a6763",
+    "expfam/src/experimental/em_runner.py": "8eea7a9b6bcef80b9a9e9c778bf3022431e62f1dd2c94ff411eb0896d13232cd",
+    "expfam/src/experimental/em_runner_intercept.py": "095543876c1085672c0f2b99b823ad1eabb40ba1833392a303ff079c2eb6a6a8",
+    "expfam/src/experimental/eval_utils.py": "29cf72cbbb4366db6e693b8f340fbb20295b08b75f7e1a3eb3f2f8bb0b209821",
+    "expfam/src/experimental/fair_x_design.py": "a9e598babc27b690e209ae60857b4558bb70ab4018538798ca0597d14d36c340",
+    "expfam/src/experimental/k_exp2_design.py": "f9dd90063917cd87b942d5b1863721e631cdb86553d5ba64bc32aedab6e59a0b",
+    "expfam/src/experimental/laplace_k_criterion.py": "d96009f97704262dfd390236eb4a026b5546156016a04229471161654d07fcf9",
+    "expfam/src/experimental/laplace_k_criterion_v2.py": "1106ce7f52cadd8acd8476d679e6395eaa1344668814f9590cfc880a2868bce5",
+    "expfam/src/experimental/model_dual_expfam_consistent.py": "c058bf87bae1f7890b9729e5106ad05df3ce04ef6e2ae3a3992a8106f97ba22c",
+    "expfam/src/experimental/model_dual_expfam_intercept.py": "8b02d4cda9a1e98b6024c65ea3ed926eb711e918f3c1d7e95e4c66a01d65f7c2",
+    "expfam/src/experimental/model_dual_expfam_masked.py": "c75e55700d9837e1d285bdc75ac4bf3ea098c8e71e999e339fbdcc7817da59ae",
+    "expfam/src/experimental/model_dual_expfam_percolumn.py": "ade325d2b1b1a01f7344cbd9d116a1974eadf12201f60f65daa6248390736059",
+    "expfam/src/experimental/mu_x_design.py": "d042d76ed5c46e4b87541fe4aacddc11ad8d0a51ad66ccc746bb0566a7e3d247",
+    "expfam/src/experimental/mu_x_design_r2.py": "c8ed4951f9385a172abfb48fc5bd7e24ca1a0e2b52c22674a1754c88fb4cf932",
+    "expfam/src/experimental/mu_x_ext_design.py": "c15dec620fdf5d54bdddfd04ed2c89827487a1263f66537de22bd0f8da0c2f17",
+    "expfam/src/experimental/mu_x_hetero_design.py": "921a6930990eeeebf216492495c2e1b421d6ace98a03a530a0c3d42a5c1c12ac",
+    "expfam/src/experimental/mu_x_ksel_confirm_design.py": "ef246315176b075a6aaf652c888b1bf47b5c49450a7f52ed3fb0a0eb9f567246",
+    "expfam/src/experimental/objective_consistent_numerics.py": "63f89ebb1b9206c975f4e671ff987e1924a07adb375f6467b0f345a46dcc12ff",
+    "tools/research_audit/run_ksel_confirm.py": "464f22e96660e6b8d61d5ac6c5bb7cec90f92388ea8268227137ce6b24a64ef2",
+    "tools/research_audit/run_mux_comparison.py": "62e2051321b06b356df0dc5aa161ef043774c47f9569323a222965259add9f78",
+    "tools/research_audit/run_mux_ext.py": "fbf07ed1ea62c811e2b871d79b61899721fd0d3973dbcab4f9318ac7572dd081"
+  },
+  "started": "2026-12-05T19:52:25+0900",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "workers": 8
+}
