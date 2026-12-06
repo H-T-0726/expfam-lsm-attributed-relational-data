@@ -1,0 +1,15 @@
+{
+  "kind": "post-hoc descriptive analysis (no MCEM, true parameters, frozen data)",
+  "script": "tools/research_audit/formal_main_info_predictor.py",
+  "started": "2026-12-06T23:45:12+0900",
+  "finished": "2026-12-06T23:45:18+0900",
+  "git_head": "79bbaed5c268cfbdca97517bffb1173f55ef5336",
+  "git_dirty": false,
+  "python": "3.13.14",
+  "numpy": "2.3.5",
+  "inputs": [
+    "b1/run/per_fit.csv",
+    "a2/run/per_fit.csv",
+    "formal_main_design.b1_data / a2_data"
+  ]
+}

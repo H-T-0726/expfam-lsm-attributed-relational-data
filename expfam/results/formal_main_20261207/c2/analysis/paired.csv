@@ -1,0 +1,9 @@
+series,k_true,criterion,contrast,n,mean,n_pos,n_neg,n_zero,t_lo,t_hi,boot_lo,boot_hi,sign_p
+A,3,C_Q,K_sel(A-W1) - K_sel(A-COR),10,0.0,0,0,10,0.0,0.0,0.0,0.0,nan
+A,7,C_Q,K_sel(A-W1) - K_sel(A-COR),10,0.1,1,0,9,-0.1262157162854099,0.3262157162854099,0.0,0.3,1.0
+A,3,C_Lap,K_sel(A-W1) - K_sel(A-COR),10,0.0,0,0,10,0.0,0.0,0.0,0.0,nan
+A,7,C_Lap,K_sel(A-W1) - K_sel(A-COR),10,0.0,0,0,10,0.0,0.0,0.0,0.0,nan
+C,3,C_Q,K_sel(C-W3) - K_sel(C-COR),10,0.0,0,0,10,0.0,0.0,0.0,0.0,nan
+C,7,C_Q,K_sel(C-W3) - K_sel(C-COR),10,0.0,0,0,10,0.0,0.0,0.0,0.0,nan
+C,3,C_Lap,K_sel(C-W3) - K_sel(C-COR),0,nan,0,0,0,,,,,
+C,7,C_Lap,K_sel(C-W3) - K_sel(C-COR),0,nan,0,0,0,,,,,
