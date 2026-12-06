@@ -1,0 +1,37 @@
+{
+  "exp": "B2",
+  "rows": 320,
+  "planned": 320,
+  "missing": [],
+  "duplicates": [],
+  "extra": [],
+  "status": {
+    "OK": 320
+  },
+  "failures": [],
+  "nonfinite_cells_in_ok_rows": 0,
+  "npz_checked": 320,
+  "npz_hash_mismatch": [],
+  "recompute_rmse_n": 320,
+  "recompute_rmse_max_abs_diff": 8.326672684688674e-17,
+  "mstep_q_decreases_total": 6,
+  "fits_with_q_decrease": 5,
+  "analysis": {
+    "K3": {
+      "mixed_better_than_every_single_family_arm": {
+        "MA-COR": false,
+        "MB-COR": false
+      },
+      "diversity_effect_claimed": false
+    },
+    "K7": {
+      "mixed_better_than_every_single_family_arm": {
+        "MA-COR": false,
+        "MB-COR": false
+      },
+      "diversity_effect_claimed": false
+    }
+  },
+  "per_fit_sha256": "624edcd05771f7190b362a4925d3f1682967a2953120762603dbcb7824de43ce",
+  "protocol_sha256": "f12d926eaef1e2e877bef8495dd610fbc215954c567834337c06b45f44a8f568"
+}
