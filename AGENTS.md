@@ -11,19 +11,27 @@ Claude Code と Codex に共通する研究指示の唯一の正本。Codex は�
 ```
 z_i  ~ N(0, I_k)
 y_ij ~ ExpFam_Y( η_ij^Y = w_0^Y + w^Y z_i^T z_j )   i < j
-x_il ~ ExpFam_X( η_il^X = μ_l + f_l^T z_i )         属性の切片 μ_l あり（2026-12-07 から正式モデル）
+x_il ~ ExpFam_l( η_il^X = μ_l + f_l^T z_i )         列 l ごとの family、属性の切片 μ_l あり（2026-12-07 から正式モデル）
 ```
 
 - **正式モデル（2026-12-07、研究者の指示で採用）**：属性側に切片 μ_X ∈ ℝ^d を持つ。元論文（Mikawa et al. 2024）の平均項 μ_x を、
   正準リンクの切片として指数型分布族に一般化したもので、**μ_x の導入自体は新規性として主張しない**。
   仕様は `reports/mu_x_formal_transition_20261206/01_formal_model_spec.md`。入口は `expfam/src/experimental/formal_model.py`
   （推定器は lineage E の intercept 推定器そのもので、M-step は固定回数の Adam。Q の単調増加は保証されない：KI-024）。
-- **制限モデル**：μ ≡ 0 に固定したもの（2026-12 以前の「バイアスなし」モデル）。削除せず `estimate_mu=False` で残す。
+- **列ごとの family は正式仕様に含む**：family_l ∈ {Gaussian, Bernoulli, Poisson} を列ごとに**分析者が指定**する。全列同一の family はその特殊ケース。
+  検証したのはこの 3 つの family だけで、それ以外の family は正式仕様の外。
+- **分布族の自動選択は正式仕様に含まない（未完成）**。family は観測値の支持集合とデータの由来から指定する（KI-022・KI-025）。
+- **検証の段階を区別する**：数理モデルとして正式に採用したことと、有効性の検証が済んだことは別。2026-12-07 時点の正式モデルの検証は
+  人工データ（n = 150、G/B/P）だけで、**実データでの検証は未実施**。人工データの結果から実データでの有効性を主張しない。
+- **制限モデル**：μ ≡ 0 に固定したもの（2026-12 以前の「バイアスなし」モデル）。削除せず `estimate_mu=False` で残し、過去の結果の再現に使う。
   **2026-12 以前の実験はすべて制限モデル（ほぼすべて真の μ = 0 のデータ）による。正式モデルの結果として書き換えない・引用しない**（KI-023）。
+- **元論文との差（FACT、原論文 PDF で確認）**：元論文は z_i ~ N(0, σ_z² I) で σ_z² を推定する（Eq.(14)）。本研究の推定器は σ_z² = 1 に固定し、
+  各 E-step 後に `scale_Z`（平均二乗ノルムを K にそろえる）を行う。元論文の BIC（Eq.(26)）のパラメータ数 (k+1)d − k(k−1)/2 は μ_x の d 個を含む。
 
 - `w_0^Y, w^Y ∈ R` は **スカラー**（行列 W_Y ではない）。
-- X の尤度は列 `l` ごとに因子分解する。ただし標準の `DualExpFamLSM` では **`family_x` は全 X 列で共通の 1 種類**。
-  列ごとの family（`family_x_list`）は `experimental/model_dual_expfam_percolumn.py` だけにあり、**prototype・本文採用不可**。
+- X の尤度は列 `l` ごとに因子分解する。標準の `DualExpFamLSM`（fixed 系列、μ なし）では **`family_x` は全 X 列で共通の 1 種類**。
+  μ なしの列ごと family の旧実装 `experimental/model_dual_expfam_percolumn.py` を**単体で**使った過去の結果は、制限モデルの prototype 結果のまま
+  （本文採用不可）。正式モデルの列ごと family は intercept 推定器（`DualExpFamLSMPerColumnInterceptConsistent`）で扱う（§3）。
 - θ = { μ_X, F, w_0^Y, w^Y } ＋ Gaussian-X のとき Σ_X（対角）／＋ Gaussian-Y のとき σ_Y²（M-step で MLE、`calc_sigma_y`）。
   数理上は `σ_Y²` を dispersion として扱うが、実装は標準偏差を `self.sigma_y` に保持し使用時に二乗する（`self.sigma_y ** 2`）。
 - E-step では分散パラメータ φ を落とさない：`V_Y(η) = A_Y''(η) / φ_Y`（φ_Y = 1：Bernoulli/Poisson、σ_Y²：Gaussian）。
@@ -56,8 +64,10 @@ reproduction/src/model.py                       LatentStructuralModel（先行�
 ```
 
 - **2026-12-07 追記**：μ_x 付き正式モデルの実験は、lineage E の intercept 推定器（`experimental/model_dual_expfam_intercept.py`、
-  `em_runner_intercept.py`、入口 `formal_model.py`）で行う。列ごとの family もこの正式モデルの一部（全列同一はその特殊ケース）。
-  ただし実装は `experimental/` にあり、コードの正式な昇格（配置・レビュー）は未完了。正式モデルの結果と制限モデル（μ=0）の結果を同じ表に混ぜない。
+  `em_runner_intercept.py`、入口 `formal_model.py`）で行う。列ごとの family（G/B/P）もこの正式モデルの一部（全列同一はその特殊ケース、§1）。
+  この推定器による正式モデルの結果は、下の「prototype を正式手法・manuscript evidence として扱わない」の対象外（研究者の採用判断による）。
+  ただし実装は `experimental/` にあり、コードの配置の昇格は未完了。上の木の `_percolumn.py` の prototype 表記は、μ なしの旧実装を単体で使った場合を指す。
+  正式モデルの結果と制限モデル（μ=0）の結果を同じ表に混ぜない。
 
 - 数値には必ず系列を付け、異なる系列の結果を同じ表・図に混在させない（KI-002）。
 - prototype を正式手法・manuscript evidence として扱わない（昇格は §6 の Human Gate）。

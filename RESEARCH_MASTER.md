@@ -1308,3 +1308,16 @@ A・B は通常の誤指定の比較である。C は「尤度が定義されな
   それらを正式モデルの結果として書き換えない。正式モデル（μ 推定）の結果は MUX・MUX-R2・MUX-HET・MUX-EXT・KSEL-C と 2026-12-07 以降の実験だけ。
 - 未完了：コードの `experimental/` からの昇格、CI での pytest。
 
+
+### 24.1 補足（2026-12-07、レビュー指摘 H-2・M-3 への対応、forward update）
+
+- **正式仕様の範囲**：X の family は列ごとに Gaussian・Bernoulli・Poisson から分析者が指定する（全列同一は特殊ケース）。検証した family はこの 3 つだけ。
+  分布族の自動選択は正式仕様に含まない（未完成。{0,1} の列では Bernoulli の尤度が Poisson を常に上回り、尤度では選べない：`reports/formal_main_20261207/00` §3、KI-022・KI-025）。
+- **検証の段階**：数理モデルとしての正式採用（2026-12-07）と、有効性の検証は別。正式モデルの検証は人工データ（n = 150、G/B/P）だけで、実データでは未検証（KI-025）。
+- **元論文との差（FACT、`paper/A_study_on_latent_structural_models_for_binary_rel.pdf` で直接確認）**：
+  - 元論文は z_i ~ N(0, σ_z² I) で、σ_z² を Eq.(14) で推定する。本研究の推定器は σ_z² = 1 に固定し、E-step の後に `scale_Z`（Z の平均二乗ノルムを K にそろえる、MATLAB 由来）を行う。
+    上の「`z_i ~ N(0, I_K)`」はこの固定を指す。
+  - 元論文の BIC（Eq.(26)）のパラメータ数 (k+1)d − k(k−1)/2 は、μ_x の d 個を含む（F の kd − k(k−1)/2 と合わせて (k+1)d − k(k−1)/2）。本研究の C_Q も μ の d 個を K に依存しない項として数える（argmin K は変わらない）。
+  - 元論文の人工データは μ*_x = 0 で生成されている（§4.1 Step 3）。
+- **μ なしの旧実装との関係**：`experimental/model_dual_expfam_percolumn.py` を単体で使った過去の結果は制限モデルの prototype 結果のまま。
+  正式モデルの列ごと family は `DualExpFamLSMPerColumnInterceptConsistent`（intercept 推定器）で扱う（`AGENTS.md` §1・§3）。
