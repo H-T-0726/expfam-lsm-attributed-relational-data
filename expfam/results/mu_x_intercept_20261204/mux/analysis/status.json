@@ -1,0 +1,16 @@
+{
+  "failed": 0,
+  "failed_by_arm": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "R": 0
+  },
+  "git_head": "f6fa6e3b02ed8baeb24ec9d6833afb7ae7f73532",
+  "heldout_rows": 40,
+  "main_rows": 200,
+  "mstep_q_decreases_total": 0,
+  "q_rel_change_last_max": 0.00627085429901913,
+  "q_rel_change_last_median": 0.000741990011107462
+}

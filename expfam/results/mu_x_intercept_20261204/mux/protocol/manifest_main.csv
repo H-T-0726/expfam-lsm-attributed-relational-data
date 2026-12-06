@@ -1,0 +1,201 @@
+fit_id,kind,dataset_id,series,k_true,rep,k,arm,role,fit_family_x,fit_family_y,estimate_mu,preprocess,t,num_iter,data_seed,init_seed,mc_seed,mask_seed
+MXM-PB-KT3-r0-A-t0,main,MX-PB-KT3-r0,PB,3,0,3,A,no-intercept correct,poisson,bernoulli,False,none,0,40,20261206030,202612060300,202612060305,202612060309
+MXM-PB-KT3-r0-A-t1,main,MX-PB-KT3-r0,PB,3,0,3,A,no-intercept correct,poisson,bernoulli,False,none,1,40,20261206030,202612060301,202612060306,202612060309
+MXM-PB-KT3-r0-B-t0,main,MX-PB-KT3-r0,PB,3,0,3,B,proposed,poisson,bernoulli,True,none,0,40,20261206030,202612060300,202612060305,202612060309
+MXM-PB-KT3-r0-B-t1,main,MX-PB-KT3-r0,PB,3,0,3,B,proposed,poisson,bernoulli,True,none,1,40,20261206030,202612060301,202612060306,202612060309
+MXM-PB-KT3-r0-C-t0,main,MX-PB-KT3-r0,PB,3,0,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206030,202612060300,202612060305,202612060309
+MXM-PB-KT3-r0-C-t1,main,MX-PB-KT3-r0,PB,3,0,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206030,202612060301,202612060306,202612060309
+MXM-PB-KT3-r0-D-t0,main,MX-PB-KT3-r0,PB,3,0,3,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206030,202612060300,202612060305,202612060309
+MXM-PB-KT3-r0-D-t1,main,MX-PB-KT3-r0,PB,3,0,3,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206030,202612060301,202612060306,202612060309
+MXM-PB-KT3-r0-R-t0,main,MX-PB-KT3-r0,PB,3,0,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206030,202612060300,202612060305,202612060309
+MXM-PB-KT3-r0-R-t1,main,MX-PB-KT3-r0,PB,3,0,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206030,202612060301,202612060306,202612060309
+MXM-PB-KT3-r1-A-t0,main,MX-PB-KT3-r1,PB,3,1,3,A,no-intercept correct,poisson,bernoulli,False,none,0,40,20261206031,202612060310,202612060315,202612060319
+MXM-PB-KT3-r1-A-t1,main,MX-PB-KT3-r1,PB,3,1,3,A,no-intercept correct,poisson,bernoulli,False,none,1,40,20261206031,202612060311,202612060316,202612060319
+MXM-PB-KT3-r1-B-t0,main,MX-PB-KT3-r1,PB,3,1,3,B,proposed,poisson,bernoulli,True,none,0,40,20261206031,202612060310,202612060315,202612060319
+MXM-PB-KT3-r1-B-t1,main,MX-PB-KT3-r1,PB,3,1,3,B,proposed,poisson,bernoulli,True,none,1,40,20261206031,202612060311,202612060316,202612060319
+MXM-PB-KT3-r1-C-t0,main,MX-PB-KT3-r1,PB,3,1,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206031,202612060310,202612060315,202612060319
+MXM-PB-KT3-r1-C-t1,main,MX-PB-KT3-r1,PB,3,1,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206031,202612060311,202612060316,202612060319
+MXM-PB-KT3-r1-D-t0,main,MX-PB-KT3-r1,PB,3,1,3,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206031,202612060310,202612060315,202612060319
+MXM-PB-KT3-r1-D-t1,main,MX-PB-KT3-r1,PB,3,1,3,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206031,202612060311,202612060316,202612060319
+MXM-PB-KT3-r1-R-t0,main,MX-PB-KT3-r1,PB,3,1,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206031,202612060310,202612060315,202612060319
+MXM-PB-KT3-r1-R-t1,main,MX-PB-KT3-r1,PB,3,1,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206031,202612060311,202612060316,202612060319
+MXM-PB-KT3-r2-A-t0,main,MX-PB-KT3-r2,PB,3,2,3,A,no-intercept correct,poisson,bernoulli,False,none,0,40,20261206032,202612060320,202612060325,202612060329
+MXM-PB-KT3-r2-A-t1,main,MX-PB-KT3-r2,PB,3,2,3,A,no-intercept correct,poisson,bernoulli,False,none,1,40,20261206032,202612060321,202612060326,202612060329
+MXM-PB-KT3-r2-B-t0,main,MX-PB-KT3-r2,PB,3,2,3,B,proposed,poisson,bernoulli,True,none,0,40,20261206032,202612060320,202612060325,202612060329
+MXM-PB-KT3-r2-B-t1,main,MX-PB-KT3-r2,PB,3,2,3,B,proposed,poisson,bernoulli,True,none,1,40,20261206032,202612060321,202612060326,202612060329
+MXM-PB-KT3-r2-C-t0,main,MX-PB-KT3-r2,PB,3,2,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206032,202612060320,202612060325,202612060329
+MXM-PB-KT3-r2-C-t1,main,MX-PB-KT3-r2,PB,3,2,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206032,202612060321,202612060326,202612060329
+MXM-PB-KT3-r2-D-t0,main,MX-PB-KT3-r2,PB,3,2,3,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206032,202612060320,202612060325,202612060329
+MXM-PB-KT3-r2-D-t1,main,MX-PB-KT3-r2,PB,3,2,3,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206032,202612060321,202612060326,202612060329
+MXM-PB-KT3-r2-R-t0,main,MX-PB-KT3-r2,PB,3,2,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206032,202612060320,202612060325,202612060329
+MXM-PB-KT3-r2-R-t1,main,MX-PB-KT3-r2,PB,3,2,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206032,202612060321,202612060326,202612060329
+MXM-PB-KT3-r3-A-t0,main,MX-PB-KT3-r3,PB,3,3,3,A,no-intercept correct,poisson,bernoulli,False,none,0,40,20261206033,202612060330,202612060335,202612060339
+MXM-PB-KT3-r3-A-t1,main,MX-PB-KT3-r3,PB,3,3,3,A,no-intercept correct,poisson,bernoulli,False,none,1,40,20261206033,202612060331,202612060336,202612060339
+MXM-PB-KT3-r3-B-t0,main,MX-PB-KT3-r3,PB,3,3,3,B,proposed,poisson,bernoulli,True,none,0,40,20261206033,202612060330,202612060335,202612060339
+MXM-PB-KT3-r3-B-t1,main,MX-PB-KT3-r3,PB,3,3,3,B,proposed,poisson,bernoulli,True,none,1,40,20261206033,202612060331,202612060336,202612060339
+MXM-PB-KT3-r3-C-t0,main,MX-PB-KT3-r3,PB,3,3,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206033,202612060330,202612060335,202612060339
+MXM-PB-KT3-r3-C-t1,main,MX-PB-KT3-r3,PB,3,3,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206033,202612060331,202612060336,202612060339
+MXM-PB-KT3-r3-D-t0,main,MX-PB-KT3-r3,PB,3,3,3,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206033,202612060330,202612060335,202612060339
+MXM-PB-KT3-r3-D-t1,main,MX-PB-KT3-r3,PB,3,3,3,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206033,202612060331,202612060336,202612060339
+MXM-PB-KT3-r3-R-t0,main,MX-PB-KT3-r3,PB,3,3,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206033,202612060330,202612060335,202612060339
+MXM-PB-KT3-r3-R-t1,main,MX-PB-KT3-r3,PB,3,3,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206033,202612060331,202612060336,202612060339
+MXM-PB-KT3-r4-A-t0,main,MX-PB-KT3-r4,PB,3,4,3,A,no-intercept correct,poisson,bernoulli,False,none,0,40,20261206034,202612060340,202612060345,202612060349
+MXM-PB-KT3-r4-A-t1,main,MX-PB-KT3-r4,PB,3,4,3,A,no-intercept correct,poisson,bernoulli,False,none,1,40,20261206034,202612060341,202612060346,202612060349
+MXM-PB-KT3-r4-B-t0,main,MX-PB-KT3-r4,PB,3,4,3,B,proposed,poisson,bernoulli,True,none,0,40,20261206034,202612060340,202612060345,202612060349
+MXM-PB-KT3-r4-B-t1,main,MX-PB-KT3-r4,PB,3,4,3,B,proposed,poisson,bernoulli,True,none,1,40,20261206034,202612060341,202612060346,202612060349
+MXM-PB-KT3-r4-C-t0,main,MX-PB-KT3-r4,PB,3,4,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206034,202612060340,202612060345,202612060349
+MXM-PB-KT3-r4-C-t1,main,MX-PB-KT3-r4,PB,3,4,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206034,202612060341,202612060346,202612060349
+MXM-PB-KT3-r4-D-t0,main,MX-PB-KT3-r4,PB,3,4,3,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206034,202612060340,202612060345,202612060349
+MXM-PB-KT3-r4-D-t1,main,MX-PB-KT3-r4,PB,3,4,3,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206034,202612060341,202612060346,202612060349
+MXM-PB-KT3-r4-R-t0,main,MX-PB-KT3-r4,PB,3,4,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206034,202612060340,202612060345,202612060349
+MXM-PB-KT3-r4-R-t1,main,MX-PB-KT3-r4,PB,3,4,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206034,202612060341,202612060346,202612060349
+MXM-PB-KT7-r0-A-t0,main,MX-PB-KT7-r0,PB,7,0,7,A,no-intercept correct,poisson,bernoulli,False,none,0,40,20261206070,202612060700,202612060705,202612060709
+MXM-PB-KT7-r0-A-t1,main,MX-PB-KT7-r0,PB,7,0,7,A,no-intercept correct,poisson,bernoulli,False,none,1,40,20261206070,202612060701,202612060706,202612060709
+MXM-PB-KT7-r0-B-t0,main,MX-PB-KT7-r0,PB,7,0,7,B,proposed,poisson,bernoulli,True,none,0,40,20261206070,202612060700,202612060705,202612060709
+MXM-PB-KT7-r0-B-t1,main,MX-PB-KT7-r0,PB,7,0,7,B,proposed,poisson,bernoulli,True,none,1,40,20261206070,202612060701,202612060706,202612060709
+MXM-PB-KT7-r0-C-t0,main,MX-PB-KT7-r0,PB,7,0,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206070,202612060700,202612060705,202612060709
+MXM-PB-KT7-r0-C-t1,main,MX-PB-KT7-r0,PB,7,0,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206070,202612060701,202612060706,202612060709
+MXM-PB-KT7-r0-D-t0,main,MX-PB-KT7-r0,PB,7,0,7,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206070,202612060700,202612060705,202612060709
+MXM-PB-KT7-r0-D-t1,main,MX-PB-KT7-r0,PB,7,0,7,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206070,202612060701,202612060706,202612060709
+MXM-PB-KT7-r0-R-t0,main,MX-PB-KT7-r0,PB,7,0,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206070,202612060700,202612060705,202612060709
+MXM-PB-KT7-r0-R-t1,main,MX-PB-KT7-r0,PB,7,0,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206070,202612060701,202612060706,202612060709
+MXM-PB-KT7-r1-A-t0,main,MX-PB-KT7-r1,PB,7,1,7,A,no-intercept correct,poisson,bernoulli,False,none,0,40,20261206071,202612060710,202612060715,202612060719
+MXM-PB-KT7-r1-A-t1,main,MX-PB-KT7-r1,PB,7,1,7,A,no-intercept correct,poisson,bernoulli,False,none,1,40,20261206071,202612060711,202612060716,202612060719
+MXM-PB-KT7-r1-B-t0,main,MX-PB-KT7-r1,PB,7,1,7,B,proposed,poisson,bernoulli,True,none,0,40,20261206071,202612060710,202612060715,202612060719
+MXM-PB-KT7-r1-B-t1,main,MX-PB-KT7-r1,PB,7,1,7,B,proposed,poisson,bernoulli,True,none,1,40,20261206071,202612060711,202612060716,202612060719
+MXM-PB-KT7-r1-C-t0,main,MX-PB-KT7-r1,PB,7,1,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206071,202612060710,202612060715,202612060719
+MXM-PB-KT7-r1-C-t1,main,MX-PB-KT7-r1,PB,7,1,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206071,202612060711,202612060716,202612060719
+MXM-PB-KT7-r1-D-t0,main,MX-PB-KT7-r1,PB,7,1,7,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206071,202612060710,202612060715,202612060719
+MXM-PB-KT7-r1-D-t1,main,MX-PB-KT7-r1,PB,7,1,7,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206071,202612060711,202612060716,202612060719
+MXM-PB-KT7-r1-R-t0,main,MX-PB-KT7-r1,PB,7,1,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206071,202612060710,202612060715,202612060719
+MXM-PB-KT7-r1-R-t1,main,MX-PB-KT7-r1,PB,7,1,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206071,202612060711,202612060716,202612060719
+MXM-PB-KT7-r2-A-t0,main,MX-PB-KT7-r2,PB,7,2,7,A,no-intercept correct,poisson,bernoulli,False,none,0,40,20261206072,202612060720,202612060725,202612060729
+MXM-PB-KT7-r2-A-t1,main,MX-PB-KT7-r2,PB,7,2,7,A,no-intercept correct,poisson,bernoulli,False,none,1,40,20261206072,202612060721,202612060726,202612060729
+MXM-PB-KT7-r2-B-t0,main,MX-PB-KT7-r2,PB,7,2,7,B,proposed,poisson,bernoulli,True,none,0,40,20261206072,202612060720,202612060725,202612060729
+MXM-PB-KT7-r2-B-t1,main,MX-PB-KT7-r2,PB,7,2,7,B,proposed,poisson,bernoulli,True,none,1,40,20261206072,202612060721,202612060726,202612060729
+MXM-PB-KT7-r2-C-t0,main,MX-PB-KT7-r2,PB,7,2,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206072,202612060720,202612060725,202612060729
+MXM-PB-KT7-r2-C-t1,main,MX-PB-KT7-r2,PB,7,2,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206072,202612060721,202612060726,202612060729
+MXM-PB-KT7-r2-D-t0,main,MX-PB-KT7-r2,PB,7,2,7,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206072,202612060720,202612060725,202612060729
+MXM-PB-KT7-r2-D-t1,main,MX-PB-KT7-r2,PB,7,2,7,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206072,202612060721,202612060726,202612060729
+MXM-PB-KT7-r2-R-t0,main,MX-PB-KT7-r2,PB,7,2,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206072,202612060720,202612060725,202612060729
+MXM-PB-KT7-r2-R-t1,main,MX-PB-KT7-r2,PB,7,2,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206072,202612060721,202612060726,202612060729
+MXM-PB-KT7-r3-A-t0,main,MX-PB-KT7-r3,PB,7,3,7,A,no-intercept correct,poisson,bernoulli,False,none,0,40,20261206073,202612060730,202612060735,202612060739
+MXM-PB-KT7-r3-A-t1,main,MX-PB-KT7-r3,PB,7,3,7,A,no-intercept correct,poisson,bernoulli,False,none,1,40,20261206073,202612060731,202612060736,202612060739
+MXM-PB-KT7-r3-B-t0,main,MX-PB-KT7-r3,PB,7,3,7,B,proposed,poisson,bernoulli,True,none,0,40,20261206073,202612060730,202612060735,202612060739
+MXM-PB-KT7-r3-B-t1,main,MX-PB-KT7-r3,PB,7,3,7,B,proposed,poisson,bernoulli,True,none,1,40,20261206073,202612060731,202612060736,202612060739
+MXM-PB-KT7-r3-C-t0,main,MX-PB-KT7-r3,PB,7,3,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206073,202612060730,202612060735,202612060739
+MXM-PB-KT7-r3-C-t1,main,MX-PB-KT7-r3,PB,7,3,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206073,202612060731,202612060736,202612060739
+MXM-PB-KT7-r3-D-t0,main,MX-PB-KT7-r3,PB,7,3,7,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206073,202612060730,202612060735,202612060739
+MXM-PB-KT7-r3-D-t1,main,MX-PB-KT7-r3,PB,7,3,7,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206073,202612060731,202612060736,202612060739
+MXM-PB-KT7-r3-R-t0,main,MX-PB-KT7-r3,PB,7,3,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206073,202612060730,202612060735,202612060739
+MXM-PB-KT7-r3-R-t1,main,MX-PB-KT7-r3,PB,7,3,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206073,202612060731,202612060736,202612060739
+MXM-PB-KT7-r4-A-t0,main,MX-PB-KT7-r4,PB,7,4,7,A,no-intercept correct,poisson,bernoulli,False,none,0,40,20261206074,202612060740,202612060745,202612060749
+MXM-PB-KT7-r4-A-t1,main,MX-PB-KT7-r4,PB,7,4,7,A,no-intercept correct,poisson,bernoulli,False,none,1,40,20261206074,202612060741,202612060746,202612060749
+MXM-PB-KT7-r4-B-t0,main,MX-PB-KT7-r4,PB,7,4,7,B,proposed,poisson,bernoulli,True,none,0,40,20261206074,202612060740,202612060745,202612060749
+MXM-PB-KT7-r4-B-t1,main,MX-PB-KT7-r4,PB,7,4,7,B,proposed,poisson,bernoulli,True,none,1,40,20261206074,202612060741,202612060746,202612060749
+MXM-PB-KT7-r4-C-t0,main,MX-PB-KT7-r4,PB,7,4,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206074,202612060740,202612060745,202612060749
+MXM-PB-KT7-r4-C-t1,main,MX-PB-KT7-r4,PB,7,4,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206074,202612060741,202612060746,202612060749
+MXM-PB-KT7-r4-D-t0,main,MX-PB-KT7-r4,PB,7,4,7,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206074,202612060740,202612060745,202612060749
+MXM-PB-KT7-r4-D-t1,main,MX-PB-KT7-r4,PB,7,4,7,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206074,202612060741,202612060746,202612060749
+MXM-PB-KT7-r4-R-t0,main,MX-PB-KT7-r4,PB,7,4,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206074,202612060740,202612060745,202612060749
+MXM-PB-KT7-r4-R-t1,main,MX-PB-KT7-r4,PB,7,4,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206074,202612060741,202612060746,202612060749
+MXM-BB-KT3-r0-A-t0,main,MX-BB-KT3-r0,BB,3,0,3,A,no-intercept correct,bernoulli,bernoulli,False,none,0,40,20261206130,202612061300,202612061305,202612061309
+MXM-BB-KT3-r0-A-t1,main,MX-BB-KT3-r0,BB,3,0,3,A,no-intercept correct,bernoulli,bernoulli,False,none,1,40,20261206130,202612061301,202612061306,202612061309
+MXM-BB-KT3-r0-B-t0,main,MX-BB-KT3-r0,BB,3,0,3,B,proposed,bernoulli,bernoulli,True,none,0,40,20261206130,202612061300,202612061305,202612061309
+MXM-BB-KT3-r0-B-t1,main,MX-BB-KT3-r0,BB,3,0,3,B,proposed,bernoulli,bernoulli,True,none,1,40,20261206130,202612061301,202612061306,202612061309
+MXM-BB-KT3-r0-C-t0,main,MX-BB-KT3-r0,BB,3,0,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206130,202612061300,202612061305,202612061309
+MXM-BB-KT3-r0-C-t1,main,MX-BB-KT3-r0,BB,3,0,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206130,202612061301,202612061306,202612061309
+MXM-BB-KT3-r0-D-t0,main,MX-BB-KT3-r0,BB,3,0,3,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206130,202612061300,202612061305,202612061309
+MXM-BB-KT3-r0-D-t1,main,MX-BB-KT3-r0,BB,3,0,3,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206130,202612061301,202612061306,202612061309
+MXM-BB-KT3-r0-R-t0,main,MX-BB-KT3-r0,BB,3,0,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206130,202612061300,202612061305,202612061309
+MXM-BB-KT3-r0-R-t1,main,MX-BB-KT3-r0,BB,3,0,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206130,202612061301,202612061306,202612061309
+MXM-BB-KT3-r1-A-t0,main,MX-BB-KT3-r1,BB,3,1,3,A,no-intercept correct,bernoulli,bernoulli,False,none,0,40,20261206131,202612061310,202612061315,202612061319
+MXM-BB-KT3-r1-A-t1,main,MX-BB-KT3-r1,BB,3,1,3,A,no-intercept correct,bernoulli,bernoulli,False,none,1,40,20261206131,202612061311,202612061316,202612061319
+MXM-BB-KT3-r1-B-t0,main,MX-BB-KT3-r1,BB,3,1,3,B,proposed,bernoulli,bernoulli,True,none,0,40,20261206131,202612061310,202612061315,202612061319
+MXM-BB-KT3-r1-B-t1,main,MX-BB-KT3-r1,BB,3,1,3,B,proposed,bernoulli,bernoulli,True,none,1,40,20261206131,202612061311,202612061316,202612061319
+MXM-BB-KT3-r1-C-t0,main,MX-BB-KT3-r1,BB,3,1,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206131,202612061310,202612061315,202612061319
+MXM-BB-KT3-r1-C-t1,main,MX-BB-KT3-r1,BB,3,1,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206131,202612061311,202612061316,202612061319
+MXM-BB-KT3-r1-D-t0,main,MX-BB-KT3-r1,BB,3,1,3,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206131,202612061310,202612061315,202612061319
+MXM-BB-KT3-r1-D-t1,main,MX-BB-KT3-r1,BB,3,1,3,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206131,202612061311,202612061316,202612061319
+MXM-BB-KT3-r1-R-t0,main,MX-BB-KT3-r1,BB,3,1,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206131,202612061310,202612061315,202612061319
+MXM-BB-KT3-r1-R-t1,main,MX-BB-KT3-r1,BB,3,1,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206131,202612061311,202612061316,202612061319
+MXM-BB-KT3-r2-A-t0,main,MX-BB-KT3-r2,BB,3,2,3,A,no-intercept correct,bernoulli,bernoulli,False,none,0,40,20261206132,202612061320,202612061325,202612061329
+MXM-BB-KT3-r2-A-t1,main,MX-BB-KT3-r2,BB,3,2,3,A,no-intercept correct,bernoulli,bernoulli,False,none,1,40,20261206132,202612061321,202612061326,202612061329
+MXM-BB-KT3-r2-B-t0,main,MX-BB-KT3-r2,BB,3,2,3,B,proposed,bernoulli,bernoulli,True,none,0,40,20261206132,202612061320,202612061325,202612061329
+MXM-BB-KT3-r2-B-t1,main,MX-BB-KT3-r2,BB,3,2,3,B,proposed,bernoulli,bernoulli,True,none,1,40,20261206132,202612061321,202612061326,202612061329
+MXM-BB-KT3-r2-C-t0,main,MX-BB-KT3-r2,BB,3,2,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206132,202612061320,202612061325,202612061329
+MXM-BB-KT3-r2-C-t1,main,MX-BB-KT3-r2,BB,3,2,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206132,202612061321,202612061326,202612061329
+MXM-BB-KT3-r2-D-t0,main,MX-BB-KT3-r2,BB,3,2,3,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206132,202612061320,202612061325,202612061329
+MXM-BB-KT3-r2-D-t1,main,MX-BB-KT3-r2,BB,3,2,3,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206132,202612061321,202612061326,202612061329
+MXM-BB-KT3-r2-R-t0,main,MX-BB-KT3-r2,BB,3,2,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206132,202612061320,202612061325,202612061329
+MXM-BB-KT3-r2-R-t1,main,MX-BB-KT3-r2,BB,3,2,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206132,202612061321,202612061326,202612061329
+MXM-BB-KT3-r3-A-t0,main,MX-BB-KT3-r3,BB,3,3,3,A,no-intercept correct,bernoulli,bernoulli,False,none,0,40,20261206133,202612061330,202612061335,202612061339
+MXM-BB-KT3-r3-A-t1,main,MX-BB-KT3-r3,BB,3,3,3,A,no-intercept correct,bernoulli,bernoulli,False,none,1,40,20261206133,202612061331,202612061336,202612061339
+MXM-BB-KT3-r3-B-t0,main,MX-BB-KT3-r3,BB,3,3,3,B,proposed,bernoulli,bernoulli,True,none,0,40,20261206133,202612061330,202612061335,202612061339
+MXM-BB-KT3-r3-B-t1,main,MX-BB-KT3-r3,BB,3,3,3,B,proposed,bernoulli,bernoulli,True,none,1,40,20261206133,202612061331,202612061336,202612061339
+MXM-BB-KT3-r3-C-t0,main,MX-BB-KT3-r3,BB,3,3,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206133,202612061330,202612061335,202612061339
+MXM-BB-KT3-r3-C-t1,main,MX-BB-KT3-r3,BB,3,3,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206133,202612061331,202612061336,202612061339
+MXM-BB-KT3-r3-D-t0,main,MX-BB-KT3-r3,BB,3,3,3,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206133,202612061330,202612061335,202612061339
+MXM-BB-KT3-r3-D-t1,main,MX-BB-KT3-r3,BB,3,3,3,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206133,202612061331,202612061336,202612061339
+MXM-BB-KT3-r3-R-t0,main,MX-BB-KT3-r3,BB,3,3,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206133,202612061330,202612061335,202612061339
+MXM-BB-KT3-r3-R-t1,main,MX-BB-KT3-r3,BB,3,3,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206133,202612061331,202612061336,202612061339
+MXM-BB-KT3-r4-A-t0,main,MX-BB-KT3-r4,BB,3,4,3,A,no-intercept correct,bernoulli,bernoulli,False,none,0,40,20261206134,202612061340,202612061345,202612061349
+MXM-BB-KT3-r4-A-t1,main,MX-BB-KT3-r4,BB,3,4,3,A,no-intercept correct,bernoulli,bernoulli,False,none,1,40,20261206134,202612061341,202612061346,202612061349
+MXM-BB-KT3-r4-B-t0,main,MX-BB-KT3-r4,BB,3,4,3,B,proposed,bernoulli,bernoulli,True,none,0,40,20261206134,202612061340,202612061345,202612061349
+MXM-BB-KT3-r4-B-t1,main,MX-BB-KT3-r4,BB,3,4,3,B,proposed,bernoulli,bernoulli,True,none,1,40,20261206134,202612061341,202612061346,202612061349
+MXM-BB-KT3-r4-C-t0,main,MX-BB-KT3-r4,BB,3,4,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206134,202612061340,202612061345,202612061349
+MXM-BB-KT3-r4-C-t1,main,MX-BB-KT3-r4,BB,3,4,3,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206134,202612061341,202612061346,202612061349
+MXM-BB-KT3-r4-D-t0,main,MX-BB-KT3-r4,BB,3,4,3,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206134,202612061340,202612061345,202612061349
+MXM-BB-KT3-r4-D-t1,main,MX-BB-KT3-r4,BB,3,4,3,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206134,202612061341,202612061346,202612061349
+MXM-BB-KT3-r4-R-t0,main,MX-BB-KT3-r4,BB,3,4,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206134,202612061340,202612061345,202612061349
+MXM-BB-KT3-r4-R-t1,main,MX-BB-KT3-r4,BB,3,4,3,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206134,202612061341,202612061346,202612061349
+MXM-BB-KT7-r0-A-t0,main,MX-BB-KT7-r0,BB,7,0,7,A,no-intercept correct,bernoulli,bernoulli,False,none,0,40,20261206170,202612061700,202612061705,202612061709
+MXM-BB-KT7-r0-A-t1,main,MX-BB-KT7-r0,BB,7,0,7,A,no-intercept correct,bernoulli,bernoulli,False,none,1,40,20261206170,202612061701,202612061706,202612061709
+MXM-BB-KT7-r0-B-t0,main,MX-BB-KT7-r0,BB,7,0,7,B,proposed,bernoulli,bernoulli,True,none,0,40,20261206170,202612061700,202612061705,202612061709
+MXM-BB-KT7-r0-B-t1,main,MX-BB-KT7-r0,BB,7,0,7,B,proposed,bernoulli,bernoulli,True,none,1,40,20261206170,202612061701,202612061706,202612061709
+MXM-BB-KT7-r0-C-t0,main,MX-BB-KT7-r0,BB,7,0,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206170,202612061700,202612061705,202612061709
+MXM-BB-KT7-r0-C-t1,main,MX-BB-KT7-r0,BB,7,0,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206170,202612061701,202612061706,202612061709
+MXM-BB-KT7-r0-D-t0,main,MX-BB-KT7-r0,BB,7,0,7,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206170,202612061700,202612061705,202612061709
+MXM-BB-KT7-r0-D-t1,main,MX-BB-KT7-r0,BB,7,0,7,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206170,202612061701,202612061706,202612061709
+MXM-BB-KT7-r0-R-t0,main,MX-BB-KT7-r0,BB,7,0,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206170,202612061700,202612061705,202612061709
+MXM-BB-KT7-r0-R-t1,main,MX-BB-KT7-r0,BB,7,0,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206170,202612061701,202612061706,202612061709
+MXM-BB-KT7-r1-A-t0,main,MX-BB-KT7-r1,BB,7,1,7,A,no-intercept correct,bernoulli,bernoulli,False,none,0,40,20261206171,202612061710,202612061715,202612061719
+MXM-BB-KT7-r1-A-t1,main,MX-BB-KT7-r1,BB,7,1,7,A,no-intercept correct,bernoulli,bernoulli,False,none,1,40,20261206171,202612061711,202612061716,202612061719
+MXM-BB-KT7-r1-B-t0,main,MX-BB-KT7-r1,BB,7,1,7,B,proposed,bernoulli,bernoulli,True,none,0,40,20261206171,202612061710,202612061715,202612061719
+MXM-BB-KT7-r1-B-t1,main,MX-BB-KT7-r1,BB,7,1,7,B,proposed,bernoulli,bernoulli,True,none,1,40,20261206171,202612061711,202612061716,202612061719
+MXM-BB-KT7-r1-C-t0,main,MX-BB-KT7-r1,BB,7,1,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206171,202612061710,202612061715,202612061719
+MXM-BB-KT7-r1-C-t1,main,MX-BB-KT7-r1,BB,7,1,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206171,202612061711,202612061716,202612061719
+MXM-BB-KT7-r1-D-t0,main,MX-BB-KT7-r1,BB,7,1,7,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206171,202612061710,202612061715,202612061719
+MXM-BB-KT7-r1-D-t1,main,MX-BB-KT7-r1,BB,7,1,7,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206171,202612061711,202612061716,202612061719
+MXM-BB-KT7-r1-R-t0,main,MX-BB-KT7-r1,BB,7,1,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206171,202612061710,202612061715,202612061719
+MXM-BB-KT7-r1-R-t1,main,MX-BB-KT7-r1,BB,7,1,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206171,202612061711,202612061716,202612061719
+MXM-BB-KT7-r2-A-t0,main,MX-BB-KT7-r2,BB,7,2,7,A,no-intercept correct,bernoulli,bernoulli,False,none,0,40,20261206172,202612061720,202612061725,202612061729
+MXM-BB-KT7-r2-A-t1,main,MX-BB-KT7-r2,BB,7,2,7,A,no-intercept correct,bernoulli,bernoulli,False,none,1,40,20261206172,202612061721,202612061726,202612061729
+MXM-BB-KT7-r2-B-t0,main,MX-BB-KT7-r2,BB,7,2,7,B,proposed,bernoulli,bernoulli,True,none,0,40,20261206172,202612061720,202612061725,202612061729
+MXM-BB-KT7-r2-B-t1,main,MX-BB-KT7-r2,BB,7,2,7,B,proposed,bernoulli,bernoulli,True,none,1,40,20261206172,202612061721,202612061726,202612061729
+MXM-BB-KT7-r2-C-t0,main,MX-BB-KT7-r2,BB,7,2,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206172,202612061720,202612061725,202612061729
+MXM-BB-KT7-r2-C-t1,main,MX-BB-KT7-r2,BB,7,2,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206172,202612061721,202612061726,202612061729
+MXM-BB-KT7-r2-D-t0,main,MX-BB-KT7-r2,BB,7,2,7,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206172,202612061720,202612061725,202612061729
+MXM-BB-KT7-r2-D-t1,main,MX-BB-KT7-r2,BB,7,2,7,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206172,202612061721,202612061726,202612061729
+MXM-BB-KT7-r2-R-t0,main,MX-BB-KT7-r2,BB,7,2,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206172,202612061720,202612061725,202612061729
+MXM-BB-KT7-r2-R-t1,main,MX-BB-KT7-r2,BB,7,2,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206172,202612061721,202612061726,202612061729
+MXM-BB-KT7-r3-A-t0,main,MX-BB-KT7-r3,BB,7,3,7,A,no-intercept correct,bernoulli,bernoulli,False,none,0,40,20261206173,202612061730,202612061735,202612061739
+MXM-BB-KT7-r3-A-t1,main,MX-BB-KT7-r3,BB,7,3,7,A,no-intercept correct,bernoulli,bernoulli,False,none,1,40,20261206173,202612061731,202612061736,202612061739
+MXM-BB-KT7-r3-B-t0,main,MX-BB-KT7-r3,BB,7,3,7,B,proposed,bernoulli,bernoulli,True,none,0,40,20261206173,202612061730,202612061735,202612061739
+MXM-BB-KT7-r3-B-t1,main,MX-BB-KT7-r3,BB,7,3,7,B,proposed,bernoulli,bernoulli,True,none,1,40,20261206173,202612061731,202612061736,202612061739
+MXM-BB-KT7-r3-C-t0,main,MX-BB-KT7-r3,BB,7,3,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206173,202612061730,202612061735,202612061739
+MXM-BB-KT7-r3-C-t1,main,MX-BB-KT7-r3,BB,7,3,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206173,202612061731,202612061736,202612061739
+MXM-BB-KT7-r3-D-t0,main,MX-BB-KT7-r3,BB,7,3,7,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206173,202612061730,202612061735,202612061739
+MXM-BB-KT7-r3-D-t1,main,MX-BB-KT7-r3,BB,7,3,7,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206173,202612061731,202612061736,202612061739
+MXM-BB-KT7-r3-R-t0,main,MX-BB-KT7-r3,BB,7,3,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206173,202612061730,202612061735,202612061739
+MXM-BB-KT7-r3-R-t1,main,MX-BB-KT7-r3,BB,7,3,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206173,202612061731,202612061736,202612061739
+MXM-BB-KT7-r4-A-t0,main,MX-BB-KT7-r4,BB,7,4,7,A,no-intercept correct,bernoulli,bernoulli,False,none,0,40,20261206174,202612061740,202612061745,202612061749
+MXM-BB-KT7-r4-A-t1,main,MX-BB-KT7-r4,BB,7,4,7,A,no-intercept correct,bernoulli,bernoulli,False,none,1,40,20261206174,202612061741,202612061746,202612061749
+MXM-BB-KT7-r4-B-t0,main,MX-BB-KT7-r4,BB,7,4,7,B,proposed,bernoulli,bernoulli,True,none,0,40,20261206174,202612061740,202612061745,202612061749
+MXM-BB-KT7-r4-B-t1,main,MX-BB-KT7-r4,BB,7,4,7,B,proposed,bernoulli,bernoulli,True,none,1,40,20261206174,202612061741,202612061746,202612061749
+MXM-BB-KT7-r4-C-t0,main,MX-BB-KT7-r4,BB,7,4,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,0,40,20261206174,202612061740,202612061745,202612061749
+MXM-BB-KT7-r4-C-t1,main,MX-BB-KT7-r4,BB,7,4,7,C,no-intercept Gaussian,gaussian,bernoulli,False,none,1,40,20261206174,202612061741,202612061746,202612061749
+MXM-BB-KT7-r4-D-t0,main,MX-BB-KT7-r4,BB,7,4,7,D,primary comparator,gaussian,bernoulli,True,none,0,40,20261206174,202612061740,202612061745,202612061749
+MXM-BB-KT7-r4-D-t1,main,MX-BB-KT7-r4,BB,7,4,7,D,primary comparator,gaussian,bernoulli,True,none,1,40,20261206174,202612061741,202612061746,202612061749
+MXM-BB-KT7-r4-R-t0,main,MX-BB-KT7-r4,BB,7,4,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,0,40,20261206174,202612061740,202612061745,202612061749
+MXM-BB-KT7-r4-R-t1,main,MX-BB-KT7-r4,BB,7,4,7,R,reference (FAIR-X GS),gaussian,bernoulli,False,standardize,1,40,20261206174,202612061741,202612061746,202612061749

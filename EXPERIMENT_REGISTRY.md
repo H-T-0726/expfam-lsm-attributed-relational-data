@@ -616,3 +616,20 @@ K-exp2 の registry 行（`k_exp2_generalization_20261125` から `k_exp2_mixedx
   - PB K7 は +0.011（10/10 データで正）で、小さな改善。
   - BB K7 は +0.004 で正だったが、データセット単位では不確実性が残る（t 区間が 0 を含む、Wilcoxon p = 0.08、D>0 は 7/10）。明確な改善とはしない。
   - K3 は PB・BB とも明確な差なし。
+
+## 追記：MUX・MUX-R2・MUX-HET（2026-12-05、lineage E、事前登録、append-only）
+
+属性切片 μ_x（原論文の X 側の平均項）を試験実装し、真の μ ≠ 0 の synthetic データで、μ の有無と X family の指定を分けて比較した。prototype で本文採用不可（Human Gate 未通過）。作業ブランチ `experiment/mu-x-intercept-20261204`（main 未統合）。報告書 `reports/mu_x_intercept_20261204/`。
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| mux_20261204 | 系列 E ＋ μ_x 試験実装。PB・BB × K_TRUE 3/7 × 5 データ × arm A（正しい family、μ=0）・B（正しい family＋μ）・C（Gaussian 生 X、μ=0）・D（Gaussian 生 X＋μ）・R（標準化 Gaussian）× 2 初期値、40 反復 = 200 fit、held-out B/D 40 fit。全 240 OK。protocol SHA-256 `1c8831f4…48a9` | `expfam/src/experimental/{model_dual_expfam_intercept,em_runner_intercept,mu_x_design}.py`、`tools/research_audit/run_mux_comparison.py` | `expfam/results/mu_x_intercept_20261204/mux/run/per_fit.csv`・`heldout.csv`、`combined_analysis/paired_summary.csv` | `combined_analysis/fig_B_vs_D_scatter.png`、`fig_single_contrasts.png` | current_support（synthetic・prototype・exploratory） | ✗ | 主指標 中心化 Procrustes RMSE(Z)（初期値平均）。D − B：PB pooled +0.065（10/10 で B が良い）、BB 差なし。凍結 runner の `reading()` 列は RMSE で向きが逆（数値は正しい）。40 反復は収束ではない |
+| mux_r2_20261204 | mux と同一設計・新 seed（`20_261_208_000` 系列、Phase 1 解析前に凍結）。240 fit 全 OK。protocol SHA-256 `aa04884f…07c5` | `expfam/src/experimental/mu_x_design_r2.py`、`tools/research_audit/run_mux_r2.py` | `expfam/results/mu_x_intercept_20261204/mux_r2/run/per_fit.csv`・`heldout.csv`、`combined_analysis/paired_summary.csv` | 同上 | current_support（同上） | ✗ | P1 と全セルで方向が一致。P1+P2：PB D − B +0.086（CI 0.067–0.106、比 1.38、20/20）、BB +0.001（差なし）。A − B は PB +0.225・BB +0.059 |
+| mux_het_20261204 | X = B×5・P×5・G×5（μ ≠ 0）、K_TRUE 3/7 × 5 データ、M1（列ごと正しい family＋μ）・M2（μ=0）・M3（全列 Gaussian＋μ）・M4（Y のみ）× 2 初期値 = 80 fit、held-out M1/M3 20 fit。全 100 OK、M-step の Q 減少 1（M4、相対 1.6e-8）。protocol SHA-256 `27a2db15…d709` | `expfam/src/experimental/mu_x_hetero_design.py`、`tools/research_audit/run_mux_het.py` | `expfam/results/mu_x_intercept_20261204/mux_het/run/per_fit.csv`・`heldout.csv`、`mux_het/analysis/block_summary.csv`、`combined_analysis/paired_summary.csv` | `combined_analysis/fig_het_contrasts.png` | current_support（synthetic・prototype・exploratory） | ✗ | M3 − M1 +0.032（CI 0.020–0.043、10/10）、M2 − M1 +0.195、M4 − M1 +0.034。ブロック ablation なし（family 別の Z への寄与は未測定） |
+
+注記（2026-12-05、追記のみ）：独立解析 `tools/research_audit/analyze_mux_all.py` → `expfam/results/mu_x_intercept_20261204/combined_analysis/`。整合性の問題 0 件、580 fit の再計算差 ≤ 3.3e-16。技術 pilot 12 fit は `pilot/`（結果ではない）。合計 592 fit。
+
+注記（2026-12-05、追記のみ、`mux_20261204`・`mux_r2_20261204`）：レビュー指摘への対応。凍結 CSV は変更していない。
+- 判定ラベルの修正：`mux/analysis_derived/`・`mux_r2/analysis_derived/` に `paired_summary_reading_corrected.csv` を置いた（凍結 runner の `reading()` が RMSE で逆向きになる問題を、ラベルだけ修正）。数値は一次 CSV から独立に再計算し、元の値と差 0。生成は `tools/research_audit/derive_mux_reading_corrected.py`。
+- 区間：K 別（n=5）の t 区間を `combined_analysis_derived/contrasts_with_t_intervals.csv` に置いた。bootstrap と t 区間で判定が分かれる 6 行は、t 区間ではすべて差なし。
+- Bernoulli の μ̂ の偏り：方向を訂正した（まれな列で真値より極端側にずれる。0 側には縮まない）。真の Z を使うロジスティック回帰でも近い誤差になった（相関 0.959）。`posthoc_bernoulli_mu_oracle/`、`tools/research_audit/oracle_bernoulli_mu_check.py`（事後・探索的）。

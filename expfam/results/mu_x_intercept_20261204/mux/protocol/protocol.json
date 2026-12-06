@@ -1,0 +1,145 @@
+{
+  "analysis_plan": {
+    "cells": "series {PB, BB} x K_TRUE {3, 7}, plus pooled per series",
+    "failures": "a (dataset, init) pair enters only if both arms are OK; every FAILED fit is listed",
+    "metrics": [
+      "rmse_c_mean (primary)",
+      "rmse_u_mean",
+      "rmse_c_last",
+      "mu_rmse of B (and A with mu=0)",
+      "held-out Y log score B - D (init 0)"
+    ],
+    "not_claimed": [
+      "convergence at 40 iterations",
+      "adoption of mu_x",
+      "real-data effectiveness",
+      "generality beyond n=150, d=15, regime a, the fixed mu grid"
+    ],
+    "per_cell_report": [
+      "n complete",
+      "incomplete",
+      "mean D",
+      "median D",
+      "count D>0",
+      "ratio of means",
+      "95% percentile bootstrap CI over datasets (B=10000, seed 20261206)"
+    ],
+    "primary_contrast": "D_RMSE = rmse_c_mean(D) - rmse_c_mean(B) per dataset, inits averaged (positive = correct family better with intercepts on both sides)",
+    "reading": "descriptive only: 'COR-family better' if the CI lies above 0, 'comparator better' if below, otherwise 'no clear difference'.  5 datasets per cell: no confirmatory or general claim.",
+    "secondary_contrasts": {
+      "A-B": "intercept effect, correct family",
+      "C-A": "family effect without intercepts",
+      "C-D": "intercept effect, Gaussian X",
+      "R-B": "FAIR-X GS comparator vs proposed",
+      "R-D": "standardised no-intercept vs raw Gaussian with intercept"
+    },
+    "unit": "dataset (the two inits are averaged first); held-out uses one init"
+  },
+  "code_sha256": {
+    "expfam/src/experimental/em_runner.py": "8eea7a9b6bcef80b9a9e9c778bf3022431e62f1dd2c94ff411eb0896d13232cd",
+    "expfam/src/experimental/em_runner_intercept.py": "a136efc6e1eba7753b1c7b8304c53f5407beb0a650fc1ab7da2dd5056f488a64",
+    "expfam/src/experimental/fair_x_design.py": "a9e598babc27b690e209ae60857b4558bb70ab4018538798ca0597d14d36c340",
+    "expfam/src/experimental/model_dual_expfam_consistent.py": "c058bf87bae1f7890b9729e5106ad05df3ce04ef6e2ae3a3992a8106f97ba22c",
+    "expfam/src/experimental/model_dual_expfam_intercept.py": "8b02d4cda9a1e98b6024c65ea3ed926eb711e918f3c1d7e95e4c66a01d65f7c2",
+    "expfam/src/experimental/model_dual_expfam_masked.py": "c75e55700d9837e1d285bdc75ac4bf3ea098c8e71e999e339fbdcc7817da59ae",
+    "expfam/src/experimental/mu_x_design.py": "b000bacc1cf9777773b642a9cae76f3aea428a5d45010febe27d7bdb551588bb",
+    "expfam/src/experimental/objective_consistent_numerics.py": "63f89ebb1b9206c975f4e671ff987e1924a07adb375f6467b0f345a46dcc12ff",
+    "tools/research_audit/run_mux_comparison.py": "62e2051321b06b356df0dc5aa161ef043774c47f9569323a222965259add9f78"
+  },
+  "design": {
+    "L": 10,
+    "arms": {
+      "A": {
+        "estimate_mu": false,
+        "fit_x": "correct",
+        "preprocess": "none",
+        "role": "no-intercept correct"
+      },
+      "B": {
+        "estimate_mu": true,
+        "fit_x": "correct",
+        "preprocess": "none",
+        "role": "proposed"
+      },
+      "C": {
+        "estimate_mu": false,
+        "fit_x": "gaussian",
+        "preprocess": "none",
+        "role": "no-intercept Gaussian"
+      },
+      "D": {
+        "estimate_mu": true,
+        "fit_x": "gaussian",
+        "preprocess": "none",
+        "role": "primary comparator"
+      },
+      "R": {
+        "estimate_mu": false,
+        "fit_x": "gaussian",
+        "preprocess": "standardize",
+        "role": "reference (FAIR-X GS)"
+      }
+    },
+    "budget": 40,
+    "d": 15,
+    "fit": "em_runner_intercept.run_em_intercept, numerics consistent, fail_fast, strict Q + M-step Q diagnostic; K fitted = K_TRUE",
+    "heldout_arms": [
+      "B",
+      "D"
+    ],
+    "inits": [
+      0,
+      1
+    ],
+    "k_trues": [
+      3,
+      7
+    ],
+    "mu_grid": {
+      "bernoulli": [
+        -2.5,
+        1.0
+      ],
+      "poisson": [
+        -0.6931471805599453,
+        2.0794415416798357
+      ]
+    },
+    "n": 150,
+    "regime": "a",
+    "reps": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "seed_base": 20261206000,
+    "series": {
+      "BB": [
+        "bernoulli",
+        "bernoulli"
+      ],
+      "PB": [
+        "poisson",
+        "bernoulli"
+      ]
+    },
+    "test_fraction": 0.2,
+    "w_true": 1.0,
+    "y_density_target": 0.2
+  },
+  "design_version": "mux-design-v1",
+  "expected_fits": {
+    "heldout": 40,
+    "main": 200
+  },
+  "experiment": "MUX (attribute intercept trial)",
+  "frozen_at": "2026-12-04T23:53:31+0900",
+  "git_dirty": "",
+  "git_head": "e5bfb8c2352c13c95357fa17c7de23744b520f73",
+  "manifest_heldout_sha256": "924b3fd406b537cb0f1a5f3cbd2b73651511540323653a815987343f21935969",
+  "manifest_main_sha256": "639a85e4ae4c0a22be607325803a16318f46320bfbbb4c87258e155c80ed0116",
+  "verification": "V0-V4 passed before freezing (expfam/results/mu_x_intercept_20261204/verification)",
+  "workers": 8
+}
