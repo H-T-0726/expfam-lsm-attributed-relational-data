@@ -2,7 +2,8 @@
 
 - 状態：論文用の資料（案）。詳しい文書の入口。
 - branch は `docs/mu-x-thesis-materials-20261207`（実験 branch を merge 済み）。
-- 結果の一次資料：`expfam/results/formal_main_20261207/`。実験報告：`reports/formal_main_20261207/01_results.md`。
+- 結果の一次資料：`expfam/results/formal_main_20261207/`。実験報告：`reports/formal_main_20261207/01_results.md`（§7 が最終レビューへの対応の追記）。
+- 2026-12-07 の最終レビューの指摘（M-2〜M-5）を 01・04・05・06 に反映した。正式モデルの定義は `AGENTS.md` §1・RESEARCH_MASTER §24.1・KNOWN_ISSUES KI-025 を正とする。
 
 | # | 依頼された成果物 | 場所 |
 |---|---|---|
