@@ -1,0 +1,34 @@
+{
+  "I||5|100|P|15|0.6666666666666666": {
+    "x_hash": "d6d83b2bc0d63faa",
+    "y_hash": "87850469bca951ff",
+    "data_seed": 80261213100,
+    "x_max": 20.0,
+    "const_cols": 0,
+    "finite": true
+  },
+  "I||5|101|P|15|0.6666666666666666": {
+    "x_hash": "8cd809055cfe3501",
+    "y_hash": "d6c1fe480976b58e",
+    "data_seed": 80261213101,
+    "x_max": 19.0,
+    "const_cols": 0,
+    "finite": true
+  },
+  "I||9|100|P|15|1.2": {
+    "x_hash": "e23b36efbed771d1",
+    "y_hash": "3cebbfc30fccab6b",
+    "data_seed": 80261217100,
+    "x_max": 25.0,
+    "const_cols": 0,
+    "finite": true
+  },
+  "I||9|101|P|15|1.2": {
+    "x_hash": "58f308addf5e7032",
+    "y_hash": "fc05d7c8434ac35c",
+    "data_seed": 80261217101,
+    "x_max": 24.0,
+    "const_cols": 0,
+    "finite": true
+  }
+}
