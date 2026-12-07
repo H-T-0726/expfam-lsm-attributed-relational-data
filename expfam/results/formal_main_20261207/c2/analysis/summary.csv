@@ -1,0 +1,9 @@
+arm,k_true,datasets,C_Q_correct,C_Q_under,C_Q_over,C_Q_incomplete,C_Q_mean_K,C_Lap_correct,C_Lap_under,C_Lap_over,C_Lap_incomplete,C_Lap_mean_K,no_mu_frozen_correct,no_mu_frozen_under,no_mu_frozen_over,no_mu_frozen_incomplete,no_mu_frozen_mean_K
+A-COR,3,10,10,0,0,0,3.0,10,0,0,0,3.0,10,0,0,0,3.0
+A-COR,7,10,10,0,0,0,7.0,10,0,0,0,7.0,10,0,0,0,7.0
+A-W1,3,10,10,0,0,0,3.0,10,0,0,0,3.0,0,0,10,0,4.0
+A-W1,7,10,9,0,1,0,7.1,10,0,0,0,7.0,0,0,10,0,8.0
+C-COR,3,10,10,0,0,0,3.0,0,0,0,10,nan,10,0,0,0,3.0
+C-COR,7,10,10,0,0,0,7.0,0,0,0,10,nan,10,0,0,0,7.0
+C-W3,3,10,10,0,0,0,3.0,0,0,0,10,nan,0,0,10,0,4.0
+C-W3,7,10,10,0,0,0,7.0,0,0,0,10,nan,0,0,10,0,8.0

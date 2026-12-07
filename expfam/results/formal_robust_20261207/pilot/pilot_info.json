@@ -1,0 +1,7 @@
+{
+  "git_head": "21e8dc22308f129bb44b2b6e9fee829cbab2ed6c",
+  "n_fits": 14,
+  "pilot_iter_smoke": 3,
+  "note": "pilot fits are not results; identity rows compare the 10-iteration state (plain fit or snapshot of a 12-iteration fit) with frozen records",
+  "time": "2026-12-07T01:43:10+0900"
+}
