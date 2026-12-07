@@ -1,0 +1,5 @@
+﻿APPROVED-BY-RESEARCHER
+experiment: R1A (protocol v1, 1080 fits, 40 iterations)
+protocol sha256: d0ebbfb2953a8ffe8735ac51f5e4c8f96091cf31eeb917483ed0f6e884ae3d04
+scope: R1A only. R3 and R1B v2 are NOT approved.
+date: 2026-12-07
