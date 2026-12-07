@@ -99,7 +99,11 @@ FORMAL-MAIN（3,600 fit、2026-12-07）で、正式モデルの主な結果は�
 
 ## 8. pytest（ローカル）
 
-（全体の実行結果を記入する。）
+- 全体（このブランチ、2026-12-07）：2,450 passed、71 failed、3 skipped、1 error。
+- 比較：同じ PC のクリーンな origin/main（`274c48f`、#195 の時点）で同じ実行をすると、2,406 passed、70 failed、1 error。
+  - 70 件の失敗と 1 件のエラーは、ブランチと main でまったく同じテストだった。内訳は `test_k_true_robustness_sweep.py` 64、`test_em_budget_nesting.py` 2、`test_em_convergence_sensitivity.py` 2、`test_k_confirm_g.py` 1、`test_k_nd_h.py` 1、`test_dual_expfam.py::test_q_monotonicity` のエラー 1。
+  - ブランチだけの失敗は 1 件：`test_family_selection.py::test_only_the_authorised_existing_file_is_modified`。main と比べて既存ファイル（AGENTS.md、EXPERIMENT_REGISTRY.md、KNOWN_ISSUES.md、RESEARCH_MASTER.md、`model_dual_expfam_intercept.py`）が変わっていることを検出する guard である。EXPERIMENT_REGISTRY.md 以外は、#198 などから引き継いだ変更である。#196〜#200 のブランチでも失敗していた既知のものである。
+- 今回追加したテスト（`test_formal_robust.py` 19 件）と、FORMAL-MAIN・μ_x 系のテスト（63 件）はすべて通った。**今回の変更による新しい失敗はない。**
 
 ## 9. 修論に採用できる結論（synthetic・正式モデル）
 
