@@ -1,5 +1,7 @@
 # R3：属性の数 d = 5〜60（protocol、未実行）
 
+> **追補（2026-12-07、実行前の監査）**：fit の protocol は変更なし。解析に追補（d ≥ K_TRUE に限った傾向、極端な条件の一覧）を事前登録した。mode B の混合集合は d が小さいほど Bernoulli の列が飽和するので、mode B は Poisson 集合を主に読む（`04_pre_execution_audit.md` §3）。200 fit の再利用は同 §5 で確認した。以下の本文は当時の記録として変えていない。
+
 正本は `formal_r1r3_design.py` と、凍結済みの `r3/protocol/`。
 
 ## 1. 問い

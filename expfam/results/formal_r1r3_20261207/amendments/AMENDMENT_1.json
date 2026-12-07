@@ -1,0 +1,51 @@
+{
+ "amendment": 1,
+ "date": "2026-12-07T19:44:09+0900",
+ "status": "registered before any research fit (no run directory exists for R1A, R1B, R1B v2 or R3)",
+ "git_head_of_new_code": "b073cab",
+ "unchanged_v1_protocols": {
+  "r1a": "d0ebbfb2953a8ffe8735ac51f5e4c8f96091cf31eeb917483ed0f6e884ae3d04",
+  "r1b": "8ded5a9b09e1366750f16613fc5cb1c482e564c338e4a1f79e167a986f6ce227",
+  "r3": "087132efc161dca9b750b45175c24a95d7ca1e89595c5b32b51c5501b4c061eb"
+ },
+ "items": [
+  {
+   "id": "A1-1",
+   "experiment": "R1B",
+   "type": "protocol revision (fits change)",
+   "before": "R1B v1: 20 iterations, state copy at 10, primary state 20",
+   "after": "R1B v2: 40 iterations, state copies at 10 and 20, primary state 40; fit_id prefix R1B2-; data, seeds, cells, candidates, arms, estimator unchanged",
+   "reason": "existing 80-iteration records (C2-R) show criterion values of over-specified K still falling between iterations 10 and 40 (Gaussian-X arm most), so a 20-iteration truncation favours small K; no record for K >= 9; R1A uses 40",
+   "new_protocol_sha256": "2c2878e4011b256735257612444d0a552718dbf24f397d963900497e5bf2a438",
+   "v1_disposition": "kept unchanged as a record; not to be approved or executed (run_formal_r1b_v2 refuses if r1b/run exists)",
+   "requires": "researcher approval of the v2 SHA-256 (Human Gate: experimental condition change)"
+  },
+  {
+   "id": "A1-2",
+   "experiment": "R3",
+   "type": "analysis supplement (no fit changes, v1 protocol unchanged)",
+   "before": "d trend over all d; 'd < K reported separately' in the plan text",
+   "after": "additional outputs r3_d_trend_d_ge_k.csv (trend restricted to d >= K_TRUE; this is the trend read for K_TRUE = 7) and r3_stress_cells.csv (mode A and B, d = 5, K_TRUE = 7)",
+   "reason": "the v1 trend code includes the d < K cell, which the plan text says is reported separately; mode B d = 5, K_TRUE = 7 has saturated Bernoulli columns (audit_20261208)"
+  },
+  {
+   "id": "A1-3",
+   "experiment": "R1B (v1 and v2)",
+   "type": "documentation correction (no fit or analysis change)",
+   "before": "'the Y-only model has no K-dependent parameter, so the criterion is degenerate'",
+   "after": "Y-only is excluded because the current criteria do not support it (C_Q counts the fixed loadings; the C_Lap Hessian is singular along K(K-1)/2 rotation directions for K >= 2) and because it is outside the comparison; K selection from Y alone is not mathematically meaningless"
+  }
+ ],
+ "new_code_sha256": {
+  "expfam/src/experimental/formal_r1b_v2_design.py": "a94dbbeaeb9ff224179ad3989ac9536f94b6ec03caa2840ead2c967c25d7d07f",
+  "tools/research_audit/run_formal_r1b_v2.py": "634662c8ab1814fced1777af1e83beb5f349f365ecfab062636d09a3290dfcad",
+  "tools/research_audit/analyze_formal_r1r3_v2.py": "b4f89451cbf97efcdc00f94c2857ba20762849455e8bb20f4c9396f2e9f66b84",
+  "tools/research_audit/audit_formal_r1r3_generation.py": "8fb1442dbc3e76a040383e630ba70a5b763e34a9542a707e26381f1475fa5588",
+  "tools/research_audit/audit_formal_r1r3_reuse.py": "7641363d4765faca084b82902662164af3ae0264173cf562b1677856e2b0ccef"
+ },
+ "audit_outputs_sha256": {
+  "generation_by_cell_family.csv": "7e73d9d16b2afa25d5f3f944aebf2c71cac858f300e55afc7458c23884c5b803",
+  "reuse_r1a_r3.csv": "dc766447519b17dec7de35dae6d8f9f5ffdddaf34be5c989e95120d57a339731",
+  "reuse_summary.json": "74701477b286c9a2db778f964165dcc77370bce0fc0b465690a84925da57ba21"
+ }
+}
