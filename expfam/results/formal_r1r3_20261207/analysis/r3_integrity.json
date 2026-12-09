@@ -1,0 +1,25 @@
+{
+ "exp": "R3",
+ "rows": 1880,
+ "planned": 1880,
+ "missing": [],
+ "duplicates": [],
+ "extra": [],
+ "status": {
+  "OK": 1880
+ },
+ "failures": [],
+ "nonfinite_cells_in_ok_rows": 0,
+ "npz_checked": 1880,
+ "npz_hash_mismatch": [],
+ "recompute_rmse_n": 1880,
+ "recompute_rmse_max_abs_diff": 8.326672684688674e-17,
+ "mstep_q_decreases_total": 0,
+ "fits_with_q_decrease": 0,
+ "per_fit_sha256": "37d69108f4ac2b6d6eb5701320e94736e536cd6da1030c564cdcc642944078d1",
+ "protocol_sha256": "087132efc161dca9b750b45175c24a95d7ca1e89595c5b32b51c5501b4c061eb",
+ "analysis": {
+  "n_reused_r1a_rows": 200,
+  "cells": 110
+ }
+}
