@@ -1,0 +1,49 @@
+{
+ "ok_fits": 2940,
+ "npz_missing_or_hash_mismatch": [],
+ "nonfinite_npz": [],
+ "data_hash_mismatch_vs_csv": [],
+ "data_hash_mismatch_vs_preflight": [],
+ "q_length_not_40": 0,
+ "rmse_recomputed": 460,
+ "rmse_max_abs_diff": 1.6653345369377348e-16,
+ "selection_rows_indep": 1380,
+ "selection_rows_frozen": 1380,
+ "selection_rows_unmatched": 0,
+ "selection_rows_differ": 0,
+ "figures": [
+  "fig_r1b2_correct_by_ktrue.png",
+  "fig_r1b2_under_correct_over.png",
+  "fig_r1b2_criterion_profile.png",
+  "fig_r1b2_truncation.png",
+  "fig_r1b2_selected_minus_true.png"
+ ],
+ "rows": 2940,
+ "planned": 2940,
+ "status": {
+  "OK": 2940
+ },
+ "missing": [],
+ "duplicates": 0,
+ "nonfinite_criteria_in_ok_rows": 0,
+ "per_fit_sha256": "a510c3f799f691575f4e77867cb16ff95fa67b3d4d31cfe434e749c4f53dd9a6",
+ "protocol_sha256": "2c2878e4011b256735257612444d0a552718dbf24f397d963900497e5bf2a438",
+ "mstep_q_decreases_by_arm": {
+  "M-COR": 0,
+  "P-COR": 0,
+  "P-FG": 0
+ },
+ "q_rise_over_sd_max": 5.184406091231562,
+ "f_rownorm_max": 9.107653942321646,
+ "w_hat_range": [
+  0.358920790725191,
+  1.4134807070232793
+ ],
+ "r1a_twins": {
+  "n": 460,
+  "same_data": 460,
+  "max_abs_diff_rmse": 0.0,
+  "n_identical": 460
+ },
+ "external_backup_of_npz": "see the report; this script does not check any backup"
+}

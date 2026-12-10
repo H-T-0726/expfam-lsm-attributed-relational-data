@@ -1,0 +1,13 @@
+regime,arm,state,lap_status,n_fits
+I,M-COR,C_Lap_status_10,OK,380
+I,M-COR,C_Lap_status_20,OK,380
+I,M-COR,C_Lap_status_40,OK,380
+I,P-COR,C_Lap_status_10,OK,1140
+I,P-COR,C_Lap_status_20,OK,1140
+I,P-COR,C_Lap_status_40,OK,1140
+I,P-FG,C_Lap_status_10,OK,1140
+I,P-FG,C_Lap_status_20,OK,1140
+I,P-FG,C_Lap_status_40,OK,1140
+T,P-COR,C_Lap_status_10,OK,280
+T,P-COR,C_Lap_status_20,OK,280
+T,P-COR,C_Lap_status_40,OK,280
