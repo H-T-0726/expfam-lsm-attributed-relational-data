@@ -265,3 +265,48 @@ R1B v2 の K ごとの実測中央値に、pilot で得た倍率を掛けて見�
   - 注意：この環境は `core.autocrlf=true` である。新しい worktree で checkout し直すと、コードが CRLF になり、execute 時のハッシュ照合で止まる。
   - 実行は、この worktree（`D:/tento/kennkyu-r2k3k`）で行う。
 - **承認前の確認**：`APPROVAL.txt` がない状態で execute を試し、拒否されることを確認した。fit は 0 件で、run ディレクトリも作られていない。
+
+## 11. 改訂：protocol v2（2026-12-11、研究者レビューの HIGH-01・HIGH-02・MEDIUM-01 への対応）
+
+§0〜§10 は v1 の記録としてそのまま残す。v1（`protocol/`、SHA `b12d4090…d932`）は承認も実行もされておらず、ファイルは変更していない。v2 が v1 に代わる。
+
+- **変えていないもの**：実験条件、データ、manifest（SHA `a409e3d8…`、2,400 fit、v1 と同じ）、40 反復、候補 K、推定器、C_Q と C_Lap v2 の計算、選択規則、seed、pilot。
+  - `manifest.csv`・`reuse_map.csv`・`preflight.json`・`information_pre_fit.csv` は v2 の freeze で作り直した。いずれも v1 と（改行を正規化して）同一であることを確認した。
+- **HIGH-01（runner）**：
+  - fit は同時に worker 数までしか投入しない。
+  - 停止条件に達したら、新しい fit は投入しない。実行中の fit は最後まで実行し、結果を記録する。未開始の fit は `stop_*.json` に一覧で記録する。
+  - NPZ は worker がまず `run/tmp/<fit_id>/` に書く。main process がそれを `run/states/` に移したあとで、CSV に 1 行追記して fsync する。
+  - resume では、最初に `per_fit.csv` と NPZ を照合する。
+    - 次のどれかがあれば停止する：途中で切れた行、重複行、manifest にない fit_id、STOP_DATA_HASH の行、NPZ が欠けているか SHA が合わない行。
+    - CSV 行のない NPZ と、tmp に残ったファイルは `run/quarantine_<時刻>/` へ移す（削除はしない）。その fit は実行し直す。
+  - 失敗による停止条件：`per_fit.csv` の最初の 80 行のうち、9 行以上が失敗なら停止する。80 行は session をまたいで数え、判定は 80 行目を記録したときに 1 回だけ行う。
+  - 確認には模擬 fit を使い、推定器は呼んでいない。テスト 4 件で、実行中の fit と未開始の fit が区別されること、重複・孤立した NPZ・欠損が残らないこと、累積の失敗数を確認した。
+  - テストで、同じ秒に始まった session どうしでファイル名が衝突する不具合が見つかった。session の時刻にナノ秒を付けて直した。
+- **HIGH-02（解析）**：
+  - セルごとに次の数を出す。
+    - 予定データ数（10）、選択できたデータ数、incomplete の数（理由別：fit_failed／clap_not_ok／criterion_nan）
+    - 選択できた割合
+    - 選択できたデータの中での正解率
+    - 予定データ全体に対する成功率（incomplete は成功に数えない）
+    - 過小・過大の割合（選択できたデータの中で／予定データ全体で）
+  - 割合にはすべて、分母と Wilson 95% CI を付ける。
+  - 比較は 2 通り出す：選択できたデータの中で比べたものと、予定データ全体で比べたもの（incomplete は不正解として扱う）。どちらにも、比較できた数と除外した数を明記する。
+  - 判定規則 (1) に条件を追加した。過小選択が減っても、incomplete が増えていれば「改善とは解釈できない」とする。「改善」と呼ぶのは、予定データ全体での成功数が増え、かつ incomplete が増えていない場合に限る。
+  - C_Lap の計算と条件は変えていない。NO_OK_START は現行の基準の限界として扱い、補完しない。
+- **MEDIUM-01（ハッシュ）**：
+  - v1 に記録した R1B v2 の per_fit SHA `4d5e0cb0…`、R3 の per_fit SHA `71362a55…` は、CRLF で checkout されたファイルのハッシュだった（`core.autocrlf=true`）。
+  - LF に正規化すると、R1B v2 は `a510c3f7…`、R3 は `37d69108…` になり、報告書・registry の値と一致する。
+  - 内容も、結果 commit（`caf5d55`／`f20dd38`）の git blob と、元の実行ディレクトリ（`D:/tento/kennkyu-r1r3`）のファイルの両方と同一だった。
+    - R1B v2：2,940 行 × 78 列、229,320 セル（うち数値 145,680）
+    - R3：1,880 行 × 47 列、88,360 セル（うち数値 51,800）
+    - どちらも差は 0 で、fit_id の並びも一致した。
+  - v2 では、テキストのハッシュを LF に正規化して記録する（生のハッシュも併記）。
+  - execute と解析は、開始前に次がすべて protocol_v2 と一致することを確認し、一致しなければ実行を拒否する：コード、解析コード、manifest などの付属ファイル 4 つ、再利用する一次資料。
+  - これにより、checkout し直して改行コードが変わっても、照合では止まらなくなった。
+  - ただし `protocol_v2/` 自体は `-text`（バイト単位で固定）で、承認ファイルには生のハッシュを書く。
+  - R1B v2 の凍結コードハッシュは、CRLF と LF が混在した checkout で記録されていた。そのため推定器コードの同一性は、改行コードの違いを除いて判定する（`sha_variants`）。
+- **v2 の freeze をやり直した件**：最初の v2 freeze では、`supersedes` に v1 の LF 正規化 SHA（`aca2f7…`）しか記録していなかった。この版は commit 前に削除し、生の SHA（`b12d4090…`）も記録するよう直してから、もう一度 freeze した。この版を承認・提示したことはない。
+- **protocol v2 の SHA-256**：`2c1e36d087e9e86b9188a3065a220cb1d14768112cd64b6b951a22393ce72feb`
+  - freeze 時の git head は `c88c19b`、対象コードに未 commit の変更なし。
+- **承認ファイルの置き場所**：`expfam/results/formal_r2k_r3k_20261211/protocol_v2/APPROVAL.txt`。§9 の `protocol/` は `protocol_v2/` に読み替える。
+- **承認前の確認**：承認ファイルがない状態で execute を試し、拒否されることを確認した。fit は 0 件で、run ディレクトリも作られていない。
