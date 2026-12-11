@@ -181,6 +181,14 @@ def sha_lf(p) -> str:
     return hashlib.sha256(Path(p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+def sha_variants(p) -> set[str]:
+    """SHA-256 of the file as is, LF-normalised and CRLF-normalised: the R1B v2 protocol recorded raw hashes of a
+    checkout in which some text files were CRLF and some LF, so equality is tested up to line endings."""
+    lf = Path(p).read_bytes().replace(b"\r\n", b"\n")
+    return {hashlib.sha256(Path(p).read_bytes()).hexdigest(), hashlib.sha256(lf).hexdigest(),
+            hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest()}
+
+
 def _git_blob(commit: str, path: str) -> bytes:
     return subprocess.run(["git", "show", f"{commit}:{path}"], cwd=ROOT, capture_output=True, check=True).stdout
 
@@ -359,7 +367,7 @@ def reuse_checks() -> dict:
     out["r3_twins_checked"], out["r3_twin_hash_mismatch"] = n3, bad3
     pb = json.loads((R1B2 / "protocol" / "protocol.json").read_text())
     shared = sorted(set(pb["code_sha256"]) & set(OWN_CODE))
-    out["estimator_code_differs_from_r1b_v2"] = [p for p in shared if sha_lf(ROOT / p) != pb["code_sha256"][p]]
+    out["estimator_code_differs_from_r1b_v2"] = [p for p in shared if pb["code_sha256"][p] not in sha_variants(ROOT / p)]
     df = list(csv.DictReader(open(R1B2 / "run" / "per_fit.csv", newline="")))
     by = {r["fit_id"]: r for r in df}
     need = set(D.reuse_map().values())
@@ -388,7 +396,8 @@ def cmd_check() -> dict:
 
 
 def cmd_freeze() -> None:
-    PDIR.mkdir(parents=True, exist_ok=False)
+    if PDIR.exists():
+        raise rm.Stop(f"{PDIR} exists (write-once)")
     pdir = PDIR
     man = D.manifest()
     if len(man) > D.CAP:
@@ -406,6 +415,7 @@ def cmd_freeze() -> None:
     if bad:
         raise rm.Stop(f"preflight problems: {bad[:5]}")
     info = information_rows()
+    PDIR.mkdir(parents=True, exist_ok=False)
     rm.write_csv_new(pdir / "manifest.csv", man, list(dict.fromkeys(k for j in man for k in j)))
     rm.write_csv_new(pdir / "reuse_map.csv", [{"virtual_fit_id": a, "r1b_v2_fit_id": b}
                                               for a, b in D.reuse_map().items()], ["virtual_fit_id", "r1b_v2_fit_id"])
