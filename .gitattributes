@@ -18,3 +18,5 @@ expfam/results/k_selection/k_nd_sensitivity_H_pilot_20261203/** -text
 expfam/results/k_selection/k_nd_sensitivity_H_main_20261203/** -text
 # K-selection synthesis v2 (2026-12-03): SHA256SUMS must match on every platform.
 expfam/results/k_selection/k_selection_synthesis_v2_20261203/** -text
+# FORMAL R2-K / R3-K frozen protocol (2026-12-11): protocol.json SHA-256 is checked at execute and named in APPROVAL.txt.
+expfam/results/formal_r2k_r3k_20261211/protocol/** -text
