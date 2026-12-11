@@ -1,9 +1,10 @@
 """Pre-specified analysis of FORMAL R2-K / R3-K (written and tested on synthetic tables BEFORE any research fit).
 
 usage: python analyze_formal_r2k_r3k.py
-inputs : formal_r2k_r3k_20261211/run/per_fit.csv (new fits), the 400 R1B v2 fits listed in protocol/reuse_map.csv
-         (baseline n 150 / d 15, read for R2-K and both R3-K modes), protocol/information_pre_fit.csv, R3 per_fit.csv
-         (twins, reproducibility only)
+inputs : formal_r2k_r3k_20261211/run/per_fit.csv (new fits), the 400 R1B v2 fits listed in protocol_v2/reuse_map.csv
+         (baseline n 150 / d 15, read for R2-K and both R3-K modes), protocol_v2/information_pre_fit.csv, R3 per_fit.csv
+         (twins, reproducibility only).  Refuses unless code, analysis code, support files and reused primary files
+         equal protocol_v2 (LF-normalised SHA-256, run.verify_frozen).
 outputs: formal_r2k_r3k_20261211/analysis/*.csv, integrity.json (write-once)
 Plan: run_formal_r2k_r3k.ANALYSIS_PLAN (frozen in protocol.json).  Unit = dataset; inits averaged.
 """
@@ -35,7 +36,7 @@ def cond_label(exp, mode, n, d) -> str:
 def load() -> pd.DataFrame:
     new = pd.read_csv(OUT / "run" / "per_fit.csv")
     base = pd.read_csv(run.R1B2 / "run" / "per_fit.csv")
-    rmap = pd.read_csv(OUT / "protocol" / "reuse_map.csv")
+    rmap = pd.read_csv(run.PDIR / "reuse_map.csv")
     virt = {j["fit_id"]: j for j in D.baseline_jobs()}
     b = base.set_index("fit_id")
     rows = []
@@ -74,10 +75,17 @@ def selection(df: pd.DataFrame) -> pd.DataFrame:
                 col = f"{crit}_{it}"
                 st = f"C_Lap_status_{it}" if crit == "C_Lap" else None
                 ks = a1.select(ok, col, st) if complete else np.nan
+                if not complete:
+                    why = "fit_failed"
+                elif np.isnan(ks):
+                    why = ("clap_not_ok" if st and not (ok[st] == "OK").all() else "criterion_nan")
+                else:
+                    why = ""
                 m = ok.groupby("k")[col].mean() if complete else pd.Series(dtype=float)
                 other = m.drop(kt, errors="ignore")
                 rec = {"exp": exp, "mode": mode, "n": n, "d": d, "k_true": kt, "cond": cond, "dataset_id": ds,
                        "criterion": crit, "iter": it, "complete": bool(complete), "k_selected": ks,
+                       "incomplete_reason": why,
                        "rank_deficient": D.rank_deficient(d, kt),
                        "gap_minus1": m.get(kt - 1, np.nan) - m.get(kt, np.nan),
                        "gap_plus1": m.get(kt + 1, np.nan) - m.get(kt, np.nan),
@@ -100,26 +108,46 @@ def selection(df: pd.DataFrame) -> pd.DataFrame:
     return sel
 
 
+def _rate(c: int, n: int, prefix: str) -> dict:
+    lo, hi = a1.wilson(c, n)
+    return {f"{prefix}": c / n if n else np.nan, f"{prefix}_den": n, f"{prefix}_lo": lo, f"{prefix}_hi": hi}
+
+
 def tally(sel: pd.DataFrame) -> pd.DataFrame:
+    """Every rate with its denominator and Wilson 95% CI: planned (all datasets of the cell), selectable (outcome not
+    incomplete).  correct_rate = correct / selectable (kept name), success_rate_planned = correct / planned."""
     rows = []
     for key, g in sel.groupby(CELL + ["cond", "criterion", "iter"]):
         v = g[g.outcome != "incomplete"]
-        n, c = len(v), int((v.outcome == "correct").sum())
-        lo, hi = a1.wilson(c, n)
-        rows.append({**dict(zip(CELL + ["cond", "criterion", "iter"], key)), "n_datasets": n,
-                     "rank_deficient": bool(g.rank_deficient.iloc[0]), "correct": c,
-                     "under": int((v.outcome == "under").sum()), "over": int((v.outcome == "over").sum()),
-                     "incomplete": int((g.outcome == "incomplete").sum()), "correct_rate": c / n if n else np.nan,
-                     "wilson_lo": lo, "wilson_hi": hi, "abs_err_mean": v.abs_err.mean(), "abs_err_max": v.abs_err.max(),
-                     "edge_hits": int(v.edge_hit.sum()), "at_k1": int(v.natural_lower_bound.sum()),
-                     "gap_minus1_median": v.gap_minus1.median(), "gap_plus1_median": v.gap_plus1.median(),
-                     "gap_minus1_per_n_median": v.gap_minus1_per_n.median(),
-                     "gap_plus1_per_n_median": v.gap_plus1_per_n.median(),
-                     "margin_median": v.margin.median(), "margin_min": v.margin.min(),
-                     "margin_per_n_median": v.margin_per_n.median(),
-                     "init_agree": int(v.init_agree.sum()),
-                     "t0_correct": int((v.sel_t0 == v.k_true).sum()), "t1_correct": int((v.sel_t1 == v.k_true).sum()),
-                     "mean_selected": v.k_selected.mean()})
+        planned, n = len(g), len(v)
+        c, u, o = (int((v.outcome == x).sum()) for x in ("correct", "under", "over"))
+        inc = g[g.outcome == "incomplete"]
+        rec = {**dict(zip(CELL + ["cond", "criterion", "iter"], key)), "n_planned": planned, "n_selectable": n,
+               "n_datasets": n, "n_incomplete": len(inc),
+               "incomplete_fit_failed": int((inc.incomplete_reason == "fit_failed").sum()),
+               "incomplete_clap_not_ok": int((inc.incomplete_reason == "clap_not_ok").sum()),
+               "incomplete_criterion_nan": int((inc.incomplete_reason == "criterion_nan").sum()),
+               "rank_deficient": bool(g.rank_deficient.iloc[0]), "correct": c, "under": u, "over": o,
+               "incomplete": len(inc)}
+        rec.update(_rate(n, planned, "selectable_rate"))
+        rec.update(_rate(c, n, "correct_rate"))
+        rec["wilson_lo"], rec["wilson_hi"] = rec["correct_rate_lo"], rec["correct_rate_hi"]
+        rec.update(_rate(c, planned, "success_rate_planned"))
+        rec.update(_rate(u, n, "under_rate"))
+        rec.update(_rate(u, planned, "under_rate_planned"))
+        rec.update(_rate(o, n, "over_rate"))
+        rec.update(_rate(o, planned, "over_rate_planned"))
+        rec.update({"abs_err_mean": v.abs_err.mean(), "abs_err_max": v.abs_err.max(),
+                    "edge_hits": int(v.edge_hit.sum()), "at_k1": int(v.natural_lower_bound.sum()),
+                    "gap_minus1_median": v.gap_minus1.median(), "gap_plus1_median": v.gap_plus1.median(),
+                    "gap_minus1_per_n_median": v.gap_minus1_per_n.median(),
+                    "gap_plus1_per_n_median": v.gap_plus1_per_n.median(),
+                    "margin_median": v.margin.median(), "margin_min": v.margin.min(),
+                    "margin_per_n_median": v.margin_per_n.median(),
+                    "init_agree": int(v.init_agree.sum()), "init_agree_den": int(v.init_agree.notna().sum()),
+                    "t0_correct": int((v.sel_t0 == v.k_true).sum()), "t1_correct": int((v.sel_t1 == v.k_true).sum()),
+                    "mean_selected": v.k_selected.mean()})
+        rows.append(rec)
     return pd.DataFrame(rows)
 
 
@@ -142,10 +170,47 @@ PAIRS = ([("n075", "n150", "unpaired"), ("n300", "n150", "unpaired"), ("n300", "
          + [(f"A-d{d:02d}", f"B-d{d:02d}", "paired") for d in D.NEW_D])
 
 
+def _side(o: pd.Series, tag: str) -> dict:
+    return {f"{tag}_correct": int(o.eq("correct").sum()), f"{tag}_under": int(o.eq("under").sum()),
+            f"{tag}_over": int(o.eq("over").sum()), f"{tag}_incomplete": int(o.eq("incomplete").sum())}
+
+
+def _compare(oa: pd.Series, ob: pd.Series, pairing: str, scope: str) -> dict:
+    """oa, ob: outcome per dataset_id (all planned datasets of each side).  scope 'selectable': incomplete datasets
+    excluded (paired: a pair is compared only if both sides are selectable); scope 'planned': all planned datasets,
+    incomplete = not correct."""
+    r = {"scope": scope, "n_planned_a": len(oa), "n_planned_b": len(ob)}
+    if pairing == "paired":
+        j = pd.concat([oa, ob], axis=1, keys=["a", "b"], join="inner")
+        r["n_pairs_planned"] = len(j)
+        if scope == "selectable":
+            keep = j.a.ne("incomplete") & j.b.ne("incomplete")
+            r.update(excluded_pairs=int((~keep).sum()), excluded_incomplete_a=int(j.a.eq("incomplete").sum()),
+                     excluded_incomplete_b=int(j.b.eq("incomplete").sum()))
+            j = j[keep]
+        ca, cb = j.a.eq("correct"), j.b.eq("correct")
+        n10, n01 = int((ca & ~cb).sum()), int((~ca & cb).sum())
+        r.update(n_a=len(j), n_b=len(j), **_side(j.a, "a"), **_side(j.b, "b"), a_only_correct=n10,
+                 b_only_correct=n01, p_descriptive=a1.mcnemar_exact(n10, n01), test="exact McNemar (descriptive)")
+    else:
+        if scope == "selectable":
+            r.update(excluded_incomplete_a=int(oa.eq("incomplete").sum()),
+                     excluded_incomplete_b=int(ob.eq("incomplete").sum()))
+            oa, ob = oa[oa.ne("incomplete")], ob[ob.ne("incomplete")]
+        na, nb = len(oa), len(ob)
+        ca, cb = int(oa.eq("correct").sum()), int(ob.eq("correct").sum())
+        r.update(n_a=na, n_b=nb, **_side(oa, "a"), **_side(ob, "b"))
+        if na and nb:
+            lo, hi = newcombe(ca, na, cb, nb)
+            r.update(diff_correct_rate=ca / na - cb / nb, newcombe_lo=lo, newcombe_hi=hi,
+                     p_descriptive=_fisher(ca, na, cb, nb))
+        r["test"] = "Fisher exact (descriptive)"
+    return r
+
+
 def comparisons(sel: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    s = sel[sel.outcome != "incomplete"]
-    idx = s.set_index(["cond", "k_true", "criterion", "iter", "dataset_id"]).sort_index()
+    idx = sel.set_index(["cond", "k_true", "criterion", "iter", "dataset_id"]).sort_index()
     for a, b, pairing in PAIRS:
         for kt in D.K_LIST:
             for crit in ("C_Q", "C_Lap"):
@@ -155,40 +220,18 @@ def comparisons(sel: pd.DataFrame) -> pd.DataFrame:
                         B = idx.loc[(b, kt, crit, it)]
                     except KeyError:
                         continue
-                    r = {"comparison": f"{a} vs {b}", "pairing": pairing, "k_true": kt, "criterion": crit,
-                         "iter": it, "rank_deficient": bool(A.rank_deficient.any() or B.rank_deficient.any())}
-                    if pairing == "paired":
-                        j = A[["outcome"]].join(B[["outcome"]], lsuffix="_a", rsuffix="_b", how="inner")
-                        ca, cb = j.outcome_a.eq("correct"), j.outcome_b.eq("correct")
-                        n10, n01 = int((ca & ~cb).sum()), int((~ca & cb).sum())
-                        r.update(n_a=len(j), n_b=len(j), a_correct=int(ca.sum()), b_correct=int(cb.sum()),
-                                 a_under=int(j.outcome_a.eq("under").sum()), b_under=int(j.outcome_b.eq("under").sum()),
-                                 a_over=int(j.outcome_a.eq("over").sum()), b_over=int(j.outcome_b.eq("over").sum()),
-                                 a_only_correct=n10, b_only_correct=n01, p_descriptive=a1.mcnemar_exact(n10, n01),
-                                 test="exact McNemar (descriptive)")
-                    else:
-                        na, nb = len(A), len(B)
-                        ca, cb = int(A.outcome.eq("correct").sum()), int(B.outcome.eq("correct").sum())
-                        lo, hi = newcombe(ca, na, cb, nb)
-                        r.update(n_a=na, n_b=nb, a_correct=ca, b_correct=cb, a_under=int(A.outcome.eq("under").sum()),
-                                 b_under=int(B.outcome.eq("under").sum()), a_over=int(A.outcome.eq("over").sum()),
-                                 b_over=int(B.outcome.eq("over").sum()), diff_correct_rate=ca / na - cb / nb,
-                                 newcombe_lo=lo, newcombe_hi=hi, p_descriptive=_fisher(ca, na, cb, nb),
-                                 test="Fisher exact (descriptive)")
-                    rows.append(r)
+                    base = {"comparison": f"{a} vs {b}", "pairing": pairing, "k_true": kt, "criterion": crit,
+                            "iter": it, "rank_deficient": bool(A.rank_deficient.any() or B.rank_deficient.any())}
+                    for scope in ("selectable", "planned"):
+                        rows.append({**base, **_compare(A.outcome, B.outcome, pairing, scope)})
     # C_Lap vs C_Q within each cell (paired)
-    for (cond, kt, it), g in s.groupby(["cond", "k_true", "iter"]):
+    for (cond, kt, it), g in sel.groupby(["cond", "k_true", "iter"]):
         q = g[g.criterion == "C_Q"].set_index("dataset_id").outcome
         lp = g[g.criterion == "C_Lap"].set_index("dataset_id").outcome
-        j = pd.concat([lp, q], axis=1, keys=["a", "b"]).dropna()
-        ca, cb = j.a.eq("correct"), j.b.eq("correct")
-        n10, n01 = int((ca & ~cb).sum()), int((~ca & cb).sum())
-        rows.append({"comparison": f"C_Lap vs C_Q @ {cond}", "pairing": "paired", "k_true": kt, "criterion": "both",
-                     "iter": it, "rank_deficient": bool(g.rank_deficient.any()), "n_a": len(j), "n_b": len(j),
-                     "a_correct": int(ca.sum()), "b_correct": int(cb.sum()), "a_under": int(j.a.eq("under").sum()),
-                     "b_under": int(j.b.eq("under").sum()), "a_over": int(j.a.eq("over").sum()),
-                     "b_over": int(j.b.eq("over").sum()), "a_only_correct": n10, "b_only_correct": n01,
-                     "p_descriptive": a1.mcnemar_exact(n10, n01), "test": "exact McNemar (descriptive)"})
+        base = {"comparison": f"C_Lap vs C_Q @ {cond}", "pairing": "paired", "k_true": kt, "criterion": "both",
+                "iter": it, "rank_deficient": bool(g.rank_deficient.any())}
+        for scope in ("selectable", "planned"):
+            rows.append({**base, **_compare(lp, q, "paired", scope)})
     return pd.DataFrame(rows)
 
 
@@ -210,9 +253,19 @@ def q1(tab: pd.DataFrame) -> dict:
         for it in (20, 40):
             t = tab[(tab.exp == "R2K") & (tab.k_true == 9) & (tab.criterion == crit) & (tab.iter == it)]
             u = {int(r.n): int(r.under) for r in t.itertuples()}
-            res[it] = {"under_by_n": u, "decreases_150_to_300": u.get(300, 99) < u.get(150, -1),
+            inc = {int(r.n): int(r.n_incomplete) for r in t.itertuples()}
+            suc = {int(r.n): int(r.correct) for r in t.itertuples()}
+            sel_n = {int(r.n): int(r.n_selectable) for r in t.itertuples()}
+            dec = u.get(300, 99) < u.get(150, -1)
+            inc_up = inc.get(300, 0) > inc.get(150, 0)
+            res[it] = {"under_by_n": u, "incomplete_by_n": inc, "selectable_by_n": sel_n,
+                       "success_over_planned_by_n": suc, "decreases_150_to_300": dec,
                        "monotone_75_150_300": u.get(75, -1) >= u.get(150, -1) >= u.get(300, 99),
-                       "appears_at_75": u.get(75, 0) > 0, "none_at_300": u.get(300, 1) == 0}
+                       "appears_at_75": u.get(75, 0) > 0, "none_at_300": u.get(300, 1) == 0,
+                       "incomplete_increased_150_to_300": inc_up,
+                       "improvement_150_to_300": bool(dec and not inc_up and suc.get(300, -1) > suc.get(150, 99)),
+                       "under_decrease_not_interpretable": bool(dec and inc_up),
+                       "none_at_300_with_incomplete": bool(u.get(300, 1) == 0 and inc.get(300, 0) > 0)}
         key = "decreases_150_to_300" if crit == "C_Q" else "appears_at_75"
         res["evaluated"] = key if crit == "C_Q" else "appears_at_75, none_at_300"
         res["truncation_dependent"] = (res[20][key] != res[40][key]
@@ -273,14 +326,20 @@ def integrity(new: pd.DataFrame) -> dict:
             "mstep_q_decreases_total": int(new.mstep_q_decreases.fillna(0).sum()),
             "peak_mem_mb_max": float(new.peak_mem_mb.max()) if "peak_mem_mb" in new else None,
             "per_fit_sha256": a1.sha(OUT / "run" / "per_fit.csv"),
-            "protocol_sha256": a1.sha(OUT / "protocol" / "protocol.json")}
+            "per_fit_sha256_lf": run.sha_lf(OUT / "run" / "per_fit.csv"),
+            "protocol_sha256": a1.sha(run.PDIR / "protocol.json")}
 
 
 def main() -> None:
+    proto = json.loads((run.PDIR / "protocol.json").read_text())
+    bad = run.verify_frozen(proto)
+    if bad:
+        raise SystemExit(f"refused: differs from protocol_v2 {bad}")
     AN.mkdir(parents=True, exist_ok=True)
     df = load()
     new = df[df.exp.isin(["R2K", "R3K"]) & ~df.fit_id.isin(D.reuse_map())]
     rep = integrity(new)
+    rep["verified_against_protocol_v2"] = {"protocol_sha256": a1.sha(run.PDIR / "protocol.json"), "problems": []}
     sel = selection(df)
     tab = tally(sel)
     a1.write_new(AN / "selection.csv", sel)
@@ -288,7 +347,7 @@ def main() -> None:
     a1.write_new(AN / "comparisons.csv", comparisons(sel))
     a1.write_new(AN / "truncation.csv", truncation(sel))
     a1.write_new(AN / "information_relation.csv",
-                 information_relation(sel, pd.read_csv(OUT / "protocol" / "information_pre_fit.csv")))
+                 information_relation(sel, pd.read_csv(run.PDIR / "information_pre_fit.csv")))
     a1.write_new(AN / "runtime.csv", runtime(df))
     rep["q1_reading_rule"] = q1(tab)
     rep["r3_twins"] = twins(df)
