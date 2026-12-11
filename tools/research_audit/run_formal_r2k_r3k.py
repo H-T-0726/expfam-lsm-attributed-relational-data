@@ -427,7 +427,8 @@ def cmd_freeze() -> None:
         raise rm.Stop(f"regenerated support files differ from protocol v1: {same_as_v1}")
     proto = {"experiment": "FORMAL R2-K / R3-K (K selection vs n and d)", "design_version": D.DESIGN_VERSION,
              "protocol_version": PROTOCOL_VERSION, "revision": REVISION,
-             "supersedes": {"path": "protocol/protocol.json", "sha256": sha_lf(PDIR_V1 / "protocol.json"),
+             "supersedes": {"path": "protocol/protocol.json", "sha256": rm.sha256_file(PDIR_V1 / "protocol.json"),
+                            "sha256_lf": sha_lf(PDIR_V1 / "protocol.json"),
                             "executed": (OUT / "run").exists()},
              "model": fmod.FORMAL_MODEL_VERSION, "estimator": fmod.ESTIMATOR,
              "frozen_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "git_head": rm._git("rev-parse", "HEAD"),
