@@ -5,7 +5,7 @@ modes   check                 reuse identity, seeds, information, fit counts; no
                               reuse_map.csv}; refuses unless the reused R1B v2 / R3 data hashes and the estimator code
                               hashes equal those frozen for R1B v2
         smoke                 technical pilot on PILOT datasets (rep 100, never research data): 8 edge fits with 3
-                              iterations (states 1, 2, 3, C_Lap at each) + 3 timing fits with 40 iterations; writes
+                              iterations (states 1, 2, 3, C_Lap at each) + 4 timing fits with 40 iterations; writes
                               pilot/smoke.csv with runtime and peak memory
         execute [--resume]    REFUSES unless protocol/APPROVAL.txt names the protocol SHA-256 and contains
                               'APPROVED-BY-RESEARCHER' (written by the researcher, not by an agent)
@@ -51,7 +51,8 @@ SMOKE_ITER = 3
 SMOKE_CASES = [  # (exp, mode, n, d, K_TRUE, k)
     ("R2K", "", 300, 15, 9, 12), ("R2K", "", 300, 15, 3, 1), ("R2K", "", 75, 15, 9, 12), ("R2K", "", 75, 15, 3, 1),
     ("R3K", "B", 150, 5, 9, 12), ("R3K", "A", 150, 60, 9, 12), ("R3K", "B", 150, 60, 3, 1), ("R3K", "A", 150, 5, 9, 6)]
-TIMING_CASES = [("R2K", "", 300, 15, 9, 12), ("R2K", "", 300, 15, 3, 3), ("R2K", "", 75, 15, 9, 12)]
+TIMING_CASES = [("R2K", "", 300, 15, 9, 12), ("R2K", "", 300, 15, 3, 3), ("R2K", "", 75, 15, 9, 12),
+                ("R3K", "B", 150, 5, 9, 12)]
 
 ANALYSIS_PLAN = {
     "unit": "dataset (exp, condition, K_TRUE, rep).  The 2 inits are averaged within a dataset (criterion mean over "
@@ -72,8 +73,8 @@ ANALYSIS_PLAN = {
                "and between modes A / B at the same d: same Z and Y per dataset -> paired (discordant counts, exact "
                "McNemar p, descriptive).  C_Q vs C_Lap within a cell: paired (exact McNemar, descriptive).  The "
                "baseline (n 150, d 15) is the same 400 R1B v2 fits for R2-K and both R3-K modes.",
-    "primary_questions": "Q1 (R2-K): does the under-selection at K_TRUE = 9 (R1B v2: C_Q 3/10 under, C_Lap 3/10 "
-                         "under at n = 150) decrease at n = 300 and increase at n = 75?  Q2 (R2-K): the correct / "
+    "primary_questions": "Q1 (R2-K): does the under-selection at K_TRUE = 9 (R1B v2 at n = 150, iteration 40: C_Q "
+                         "3/10 under, C_Lap 0/10 under) decrease at n = 300 and increase at n = 75?  Q2 (R2-K): the correct / "
                          "under / over profile over n for K_TRUE 3, 7, 9 and both criteria.  Q3 (R3-K): the same "
                          "profile over d in mode A (column information fixed: total X information grows with d) and "
                          "mode B (total X information fixed), and the paired A - B difference at d 5 and 60.  Q4: the "
@@ -83,11 +84,12 @@ ANALYSIS_PLAN = {
                  "test of an n or d effect has useful power (example: 7/10 -> 10/10 gives Fisher p = 0.21).  All "
                  "p-values are descriptive and unadjusted and are labelled as such; conclusions are stated as counts "
                  "with Wilson / Newcombe intervals.",
-    "reading_rules": "(1) 'under-selection at K_TRUE 9 decreases with n' is reported as OBSERVED only if the under "
-                     "count at n = 300 is lower than at n = 150 for that criterion at iteration 40, and is called "
-                     "'consistent with the information explanation' only if additionally n = 75 >= n = 150 >= n = 300 "
-                     "in under counts; otherwise the observed pattern is reported as it is (no effect / opposite / "
-                     "non-monotone are valid results).  (2) Every selection statement is 'at 40 fixed iterations' (no "
+    "reading_rules": "(1) For C_Q: 'under-selection at K_TRUE 9 decreases with n' is reported as OBSERVED only if "
+                     "the under count at n = 300 is lower than at n = 150 at iteration 40, and is called 'consistent "
+                     "with the information explanation' only if additionally n = 75 >= n = 150 >= n = 300 in under "
+                     "counts.  For C_Lap (0 under at n = 150) only 'under-selection appears at n = 75' and 'none at "
+                     "n = 300' are evaluated.  Otherwise the observed pattern is reported as it is (no effect / "
+                     "opposite / non-monotone are valid results).  (2) Every selection statement is 'at 40 fixed iterations' (no "
                      "convergence claim, KI-024); a statement whose direction differs between the iteration-20 and "
                      "iteration-40 states is marked truncation-dependent and not used as a conclusion.  (3) d = 5 with "
                      "K_TRUE 7 / 9 (d < K_TRUE, rank F = 5) is tabulated separately and not pooled into d trends.  "
@@ -330,8 +332,8 @@ def cmd_smoke() -> None:
     with open(pdir / "smoke_info.json", "x") as f:
         json.dump({"git_head": rm._git("rev-parse", "HEAD"), "n_fits": len(rows), "pilot_rep": PILOT_REP,
                    "note": "technical pilot: not a result.  8 edge fits (3 iterations, states 1 / 2 / 3 with C_Lap) "
-                           "check that every extreme cell runs; 3 timing fits (40 iterations, states 10 / 20 / 40) "
-                           "measure runtime and peak memory for the budget.  Up to 11 fits ran concurrently on 8 "
+                           "check that every extreme cell runs; 4 timing fits (40 iterations, states 10 / 20 / 40) "
+                           "measure runtime and peak memory for the budget.  Up to 12 fits ran concurrently on 8 "
                            "workers.", "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}, f, indent=2)
 
 

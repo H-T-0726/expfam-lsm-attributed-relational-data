@@ -100,7 +100,10 @@ def gen(ds: int, n: int, k: int, d: int, t: float) -> dict:
 
 
 def col_target(job: dict) -> float:
-    if job["exp"] == "R2K":
+    """By mode, not by exp: the runner hands fit_one a copy with exp = 'R1B' (R1B v2 fit path)."""
+    if job["mode"] == "":            # R2-K
+        if int(job["d"]) != D_BASE:
+            raise ValueError("R2-K job with d != 15")
         return r3d.column_target("R1", int(job["k_true"]), D_BASE, "I")
     return r3d.column_target("R3" + job["mode"], int(job["k_true"]), int(job["d"]))
 
