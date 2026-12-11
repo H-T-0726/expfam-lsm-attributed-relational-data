@@ -1,0 +1,8 @@
+{
+  "git_head": "562368dd4d5edaead1e9599cac46ce6a6a03ed4b",
+  "git_dirty": "",
+  "python": "D:\\tento\\kennkyu\\.venv\\Scripts\\python.exe",
+  "n_fits": 7,
+  "note": "Supplementary pilot (added 2026-12-12 after the first pilot): pilot rep 100 had Poisson X max 62 at lambda 8,\nK_TRUE 9 while research data reach 362.  Rule fixed before running: for K_TRUE 7 and 9 take the pilot rep in\n100..199 with the largest Poisson count at (Y2, lambda 8); run the X8 K cells there.  Plus the heaviest K fit of\nthe first pilot (D050, K_TRUE 9, k 12, rep 100) again to record peak memory (psutil).",
+  "time": "2026-12-12T04:00:46+0900"
+}
