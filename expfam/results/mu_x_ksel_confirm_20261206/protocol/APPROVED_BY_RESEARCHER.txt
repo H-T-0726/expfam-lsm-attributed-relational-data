@@ -1,0 +1,12 @@
+Human Gate approval record (written by Claude Code on the researcher's instruction)
+
+Source: researcher's prompt of 2026-12-06 「修士研究：μ_x付きモデルのK選択確認実験と実データ移行準備」, Phase 2.
+Approved: K-selection confirmation, X in {Poisson, Bernoulli}, Y Bernoulli, non-zero true intercepts, K_TRUE 3 / 7,
+10 new datasets each, candidates {2,3,4} / {5,7,9}, true X family without / with mu, 2 inits = 480 fits;
+pilot <= 8 fits; absolute cap 488.  Not approved: changes of candidates or conditions after results, merge,
+force push, changes to the formal model, real-data experiments.
+
+Experiment: KSEL-C
+Protocol SHA-256: 7cfc8bb8c5a4d5674b0628c9b93b88d989c1ddd8fb7c652dc44ac78dd24cb2f9
+Expected fits: 480 (pilot used: 4)
+Recorded: 2026-12-05T10:52:18Z

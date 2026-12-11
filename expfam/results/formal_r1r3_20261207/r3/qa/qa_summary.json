@@ -1,0 +1,61 @@
+{
+ "ok_fits": 1880,
+ "npz_missing_or_hash_mismatch": [],
+ "nonfinite_npz": [],
+ "data_hash_mismatch_vs_csv": [],
+ "data_hash_mismatch_vs_preflight": [],
+ "rmse_recomputed": 1880,
+ "rmse_max_abs_diff": 2.220446049250313e-16,
+ "reuse": {
+  "reuse_planned": 200,
+  "reuse_found_in_r1a": 200,
+  "reuse_problems": [],
+  "r3_ids_absent_from_r3_manifest": true,
+  "protocol_reuse_map_equal": true,
+  "code_hash_equal_on_shared_files": true,
+  "estimator_equal": true,
+  "r1a_per_fit_sha256": "05da95026047b93bec33aba31373d0aeccf1a5dd98ce1398b48d5d479a6d3fbe"
+ },
+ "reuse_fit_recheck": {
+  "ok_fits": 200,
+  "npz_missing_or_hash_mismatch": [],
+  "nonfinite_npz": [],
+  "data_hash_mismatch_vs_csv": [],
+  "data_hash_mismatch_vs_preflight": [],
+  "rmse_recomputed": 200,
+  "rmse_max_abs_diff": 1.1102230246251565e-16
+ },
+ "figures": [
+  "fig_r3_rmse_vs_d.png",
+  "fig_r3_gap_vs_d.png",
+  "fig_r3_rmse_vs_total_information.png",
+  "fig_r3_misspecification_vs_d.png",
+  "fig_r3_runtime_vs_d.png"
+ ],
+ "rows": 1880,
+ "status": {
+  "OK": 1880
+ },
+ "yo_rows_all_from_r1a": true,
+ "yo_rows": 40,
+ "per_fit_sha256": "37d69108f4ac2b6d6eb5701320e94736e536cd6da1030c564cdcc642944078d1",
+ "protocol_sha256": "087132efc161dca9b750b45175c24a95d7ca1e89595c5b32b51c5501b4c061eb",
+ "mstep_q_decreases_by_arm": {
+  "B-COR": 0,
+  "B-FG": 0,
+  "G-COR": 0,
+  "M-COR": 0,
+  "M-FG": 0,
+  "P-COR": 0,
+  "P-FG": 0
+ },
+ "q_rise_over_sd_max": 0.8128922173493354,
+ "f_rownorm_max": 11.646244684480829,
+ "mu_abs_max": 8.663967381353219,
+ "w_hat_range": [
+  0.8186995085372956,
+  1.4006911039855392
+ ],
+ "strong_saturation_threshold": 0.2,
+ "external_backup_of_npz": "none (states exist only on this PC)"
+}

@@ -1,0 +1,17 @@
+criterion,arm,series,k_true,n,correct,under,over,INCOMPLETE
+C_Q,A,PB,3,2,0,0,2,0
+C_Q,A,PB,7,2,0,0,2,0
+C_Q,A,BB,3,2,0,0,2,0
+C_Q,A,BB,7,2,2,0,0,0
+C_Q,B,PB,3,2,2,0,0,0
+C_Q,B,PB,7,2,2,0,0,0
+C_Q,B,BB,3,2,2,0,0,0
+C_Q,B,BB,7,2,1,1,0,0
+C_Lap,A,PB,3,2,0,0,2,0
+C_Lap,A,PB,7,2,0,0,2,0
+C_Lap,A,BB,3,2,0,0,2,0
+C_Lap,A,BB,7,2,1,0,1,0
+C_Lap,B,PB,3,2,2,0,0,0
+C_Lap,B,PB,7,2,2,0,0,0
+C_Lap,B,BB,3,2,2,0,0,0
+C_Lap,B,BB,7,2,2,0,0,0

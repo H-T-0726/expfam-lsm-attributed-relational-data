@@ -384,6 +384,54 @@ KNOWN_NOTATION_DEFECTS: dict[tuple[str, str], NotationDefect] = {
                 "EXPERIMENT_REGISTRY.md, appended forward-correction section dated 2026-12-03 (registry-links CI repair, append-only); the figures are tracked in Git at the corrected path; the row itself says the states are outside Git"
             ),
         ),
+        NotationDefect(
+            source="EXPERIMENT_REGISTRY.md",
+            raw="r1a/qa/*.csv",
+            correction="expfam/results/formal_r1r3_20261207/r1a/qa/*.csv",
+            reason=(
+                "Result-CSV column of the FORMAL R1A registry row wrote the QA "
+                "table path relative to the experiment directory "
+                "'expfam/results/formal_r1r3_20261207/', and the validator rebases "
+                "it onto 'expfam/results' instead. The QA tables exist and are "
+                "tracked under the recorded correction, which this run resolved. "
+                "The row is preserved as written."
+            ),
+            evidence=(
+                "EXPERIMENT_REGISTRY.md, appended forward-correction section dated 2026-12-11 (registry-links CI repair for the FORMAL R1A / R3 / R1B v2 rows, append-only)"
+            ),
+        ),
+        NotationDefect(
+            source="EXPERIMENT_REGISTRY.md",
+            raw="r3/qa/*.csv",
+            correction="expfam/results/formal_r1r3_20261207/r3/qa/*.csv",
+            reason=(
+                "Result-CSV column of the FORMAL R3 registry row wrote the QA "
+                "table path relative to the experiment directory "
+                "'expfam/results/formal_r1r3_20261207/', and the validator rebases "
+                "it onto 'expfam/results' instead. The QA tables exist and are "
+                "tracked under the recorded correction, which this run resolved. "
+                "The row is preserved as written."
+            ),
+            evidence=(
+                "EXPERIMENT_REGISTRY.md, appended forward-correction section dated 2026-12-11 (registry-links CI repair for the FORMAL R1A / R3 / R1B v2 rows, append-only)"
+            ),
+        ),
+        NotationDefect(
+            source="EXPERIMENT_REGISTRY.md",
+            raw="r1b_v2/qa/*.csv",
+            correction="expfam/results/formal_r1r3_20261207/r1b_v2/qa/*.csv",
+            reason=(
+                "Result-CSV column of the FORMAL R1B v2 registry row wrote the QA "
+                "table path relative to the experiment directory "
+                "'expfam/results/formal_r1r3_20261207/', and the validator rebases "
+                "it onto 'expfam/results' instead. The QA tables exist and are "
+                "tracked under the recorded correction, which this run resolved. "
+                "The row is preserved as written."
+            ),
+            evidence=(
+                "EXPERIMENT_REGISTRY.md, appended forward-correction section dated 2026-12-11 (registry-links CI repair for the FORMAL R1A / R3 / R1B v2 rows, append-only)"
+            ),
+        ),
     )
 }
 

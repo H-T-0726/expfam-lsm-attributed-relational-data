@@ -1,0 +1,29 @@
+{
+ "pairs": 200,
+ "all_identical": true,
+ "not_identical": {
+  "x_identical": 0,
+  "y_identical": 0,
+  "z_identical": 0,
+  "families_identical": 0,
+  "mu_identical": 0,
+  "F_identical": 0,
+  "w0_w_identical": 0,
+  "target_identical": 0,
+  "k_identical": 0,
+  "seeds_identical": 0,
+  "num_iter_identical": 0,
+  "fit_spec_identical": 0,
+  "regime_identical": 0
+ },
+ "mapped_ids_in_r3_manifest": 0,
+ "protocol_code_sha256_identical": true,
+ "protocol_estimator_identical": true,
+ "protocol_num_iter": [
+  40,
+  40
+ ],
+ "analysis_code_identical": true,
+ "yo_fit_independent_of_x": true,
+ "yo_check": "2 two-iteration Y-only fits, pilot dataset KT7 rep 100, X = P d15 vs B d60"
+}

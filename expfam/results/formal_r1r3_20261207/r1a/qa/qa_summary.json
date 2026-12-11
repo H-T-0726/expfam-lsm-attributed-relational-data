@@ -1,0 +1,32 @@
+{
+ "ok_fits": 1080,
+ "npz_missing_or_hash_mismatch": [],
+ "nonfinite_npz": [],
+ "data_hash_mismatch_vs_csv": [],
+ "data_hash_mismatch_vs_preflight": [],
+ "preflight_keys_checked": true,
+ "rmse_recomputed": 1080,
+ "rmse_max_abs_diff": 2.220446049250313e-16,
+ "figures": [
+  "fig_r1a_rmse_vs_k_regimeI.png",
+  "fig_r1a_gap_vs_k_regimeI.png",
+  "fig_r1a_paired_contrasts_regimeI.png",
+  "fig_r1a_regime_I_vs_T.png",
+  "fig_r1a_runtime_q_init_regimeI.png"
+ ],
+ "per_fit_sha256": "05da95026047b93bec33aba31373d0aeccf1a5dd98ce1398b48d5d479a6d3fbe",
+ "protocol_sha256": "d0ebbfb2953a8ffe8735ac51f5e4c8f96091cf31eeb917483ed0f6e884ae3d04",
+ "status": {
+  "OK": 1080
+ },
+ "rows": 1080,
+ "q_rise_last10_over_sd_max": 1.6098236871363425,
+ "f_rownorm_max": 9.107653942321646,
+ "mu_abs_max": 8.678681766345662,
+ "w_hat_range": [
+  0.5096181985372581,
+  2.034309207747299
+ ],
+ "max_eta_y": 99.73127736202386,
+ "external_backup_of_npz": "none (states exist only on this PC)"
+}

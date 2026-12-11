@@ -1,0 +1,22 @@
+{
+  "exp": "NS",
+  "rows": 320,
+  "planned": 320,
+  "missing": [],
+  "duplicates": [],
+  "extra": [],
+  "status": {
+    "OK": 320
+  },
+  "failures": [],
+  "nonfinite_cells_in_ok_rows": 0,
+  "npz_checked": 320,
+  "npz_hash_mismatch": [],
+  "recompute_rmse_n": 320,
+  "recompute_rmse_max_abs_diff": 8.326672684688674e-17,
+  "mstep_q_decreases_total": 31,
+  "fits_with_q_decrease": 18,
+  "analysis": {},
+  "per_fit_sha256": "f13823f616619d99fe58bfee33c27eded4dbdfbdb072f8459147e524fd4a8eab",
+  "protocol_sha256": "5543ca2f931fc92c8b6fc06ef0e7226ab4f31059862147a6ec4b58993d91946a"
+}

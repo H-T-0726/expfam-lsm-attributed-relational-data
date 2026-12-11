@@ -1,0 +1,142 @@
+{
+  "datasets": [
+    {
+      "dataset_id": "MR-BB-KT3-r0",
+      "source_phase": "P2",
+      "data_seed": 20261208130,
+      "x_hash_full": "089dc2db59762032",
+      "y_hash": "c9f1611c89738d5d",
+      "z_hash": "5eb34f65196f3935",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_r2"
+    },
+    {
+      "dataset_id": "MR-BB-KT7-r0",
+      "source_phase": "P2",
+      "data_seed": 20261208170,
+      "x_hash_full": "68506186797cd870",
+      "y_hash": "ed5adc5a97682961",
+      "z_hash": "3a544eb0fb48c2cd",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_r2"
+    },
+    {
+      "dataset_id": "MR-PB-KT3-r0",
+      "source_phase": "P2",
+      "data_seed": 20261208030,
+      "x_hash_full": "9bd2179b0c4725c1",
+      "y_hash": "aa55f1ed4c195dd1",
+      "z_hash": "24f8e4308092c8d0",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_r2"
+    },
+    {
+      "dataset_id": "MR-PB-KT7-r0",
+      "source_phase": "P2",
+      "data_seed": 20261208070,
+      "x_hash_full": "d10ac309b6f60172",
+      "y_hash": "314dcdbf14d8baa6",
+      "z_hash": "5f296ef7dcad6fc6",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_r2"
+    },
+    {
+      "dataset_id": "MX-BB-KT3-r0",
+      "source_phase": "P1",
+      "data_seed": 20261206130,
+      "x_hash_full": "c718efb83da26ce2",
+      "y_hash": "9f1ad078f3074303",
+      "z_hash": "6554bda661197196",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux"
+    },
+    {
+      "dataset_id": "MX-BB-KT7-r0",
+      "source_phase": "P1",
+      "data_seed": 20261206170,
+      "x_hash_full": "7706ab4cccb856e9",
+      "y_hash": "6c48bfd0edf5fcf7",
+      "z_hash": "bbce87965b590258",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux"
+    },
+    {
+      "dataset_id": "MX-PB-KT3-r0",
+      "source_phase": "P1",
+      "data_seed": 20261206030,
+      "x_hash_full": "673aaead2a44187d",
+      "y_hash": "15d97aa212cefad5",
+      "z_hash": "0da70523017bdeb4",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux"
+    },
+    {
+      "dataset_id": "MX-PB-KT7-r0",
+      "source_phase": "P1",
+      "data_seed": 20261206070,
+      "x_hash_full": "e1b0c7d93864d48d",
+      "y_hash": "913980e6aa9b3e94",
+      "z_hash": "ebcf4237a6f27ee8",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux"
+    }
+  ],
+  "expected_hashes": {
+    "MIT-MRM-BB-KT3-r0-B-t0": {
+      "x_hash": "089dc2db59762032",
+      "y_hash": "c9f1611c89738d5d"
+    },
+    "MIT-MRM-BB-KT3-r0-D-t0": {
+      "x_hash": "089dc2db59762032",
+      "y_hash": "c9f1611c89738d5d"
+    },
+    "MIT-MRM-BB-KT7-r0-B-t0": {
+      "x_hash": "68506186797cd870",
+      "y_hash": "ed5adc5a97682961"
+    },
+    "MIT-MRM-BB-KT7-r0-D-t0": {
+      "x_hash": "68506186797cd870",
+      "y_hash": "ed5adc5a97682961"
+    },
+    "MIT-MRM-PB-KT3-r0-B-t0": {
+      "x_hash": "9bd2179b0c4725c1",
+      "y_hash": "aa55f1ed4c195dd1"
+    },
+    "MIT-MRM-PB-KT3-r0-D-t0": {
+      "x_hash": "9bd2179b0c4725c1",
+      "y_hash": "aa55f1ed4c195dd1"
+    },
+    "MIT-MRM-PB-KT7-r0-B-t0": {
+      "x_hash": "d10ac309b6f60172",
+      "y_hash": "314dcdbf14d8baa6"
+    },
+    "MIT-MRM-PB-KT7-r0-D-t0": {
+      "x_hash": "d10ac309b6f60172",
+      "y_hash": "314dcdbf14d8baa6"
+    },
+    "MIT-MXM-BB-KT3-r0-B-t0": {
+      "x_hash": "c718efb83da26ce2",
+      "y_hash": "9f1ad078f3074303"
+    },
+    "MIT-MXM-BB-KT3-r0-D-t0": {
+      "x_hash": "c718efb83da26ce2",
+      "y_hash": "9f1ad078f3074303"
+    },
+    "MIT-MXM-BB-KT7-r0-B-t0": {
+      "x_hash": "7706ab4cccb856e9",
+      "y_hash": "6c48bfd0edf5fcf7"
+    },
+    "MIT-MXM-BB-KT7-r0-D-t0": {
+      "x_hash": "7706ab4cccb856e9",
+      "y_hash": "6c48bfd0edf5fcf7"
+    },
+    "MIT-MXM-PB-KT3-r0-B-t0": {
+      "x_hash": "673aaead2a44187d",
+      "y_hash": "15d97aa212cefad5"
+    },
+    "MIT-MXM-PB-KT3-r0-D-t0": {
+      "x_hash": "673aaead2a44187d",
+      "y_hash": "15d97aa212cefad5"
+    },
+    "MIT-MXM-PB-KT7-r0-B-t0": {
+      "x_hash": "e1b0c7d93864d48d",
+      "y_hash": "913980e6aa9b3e94"
+    },
+    "MIT-MXM-PB-KT7-r0-D-t0": {
+      "x_hash": "e1b0c7d93864d48d",
+      "y_hash": "913980e6aa9b3e94"
+    }
+  }
+}

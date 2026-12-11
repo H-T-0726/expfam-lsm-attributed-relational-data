@@ -1,0 +1,5 @@
+protocol_sha256: bd2f31d71bb52ef3d1200eeae62078812c078e457bf16efe873d105002bb5fa7
+approval_source: researcher's instruction of 2026-12-07 「修士研究：μ_x正式採用・主要実験の再構成・一括実行・統合報告」
+  (Phase 3 experiments A-1 <= 480, C-2 <= 1600, C-1 <= 400, B-1 <= 360, A-2 <= 880 main fits; total <= 4168;
+   「承認済みの作業については、各Phase終了時に私の返信を求めず、次に進んで構いません」).
+written_by: Claude Code agent (not signed by the researcher); the protocol was frozen and committed before any main fit.

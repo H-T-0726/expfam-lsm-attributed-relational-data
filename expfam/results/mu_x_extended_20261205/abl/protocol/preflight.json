@@ -1,0 +1,456 @@
+{
+  "datasets": [
+    {
+      "dataset_id": "MH-KT3-r0",
+      "source_phase": "",
+      "data_seed": 20261209030,
+      "x_hash_full": "e18e74f1b2dff175",
+      "y_hash": "e032215217d60dc7",
+      "z_hash": "e1a04061b92e2c80",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_het"
+    },
+    {
+      "dataset_id": "MH-KT3-r1",
+      "source_phase": "",
+      "data_seed": 20261209031,
+      "x_hash_full": "3be2325903ed9c33",
+      "y_hash": "3817e045a889567a",
+      "z_hash": "7d2fd58bf2060c8a",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_het"
+    },
+    {
+      "dataset_id": "MH-KT3-r2",
+      "source_phase": "",
+      "data_seed": 20261209032,
+      "x_hash_full": "1203ac4427964496",
+      "y_hash": "4ec2911ea41a0175",
+      "z_hash": "0dd0a9748437746c",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_het"
+    },
+    {
+      "dataset_id": "MH-KT3-r3",
+      "source_phase": "",
+      "data_seed": 20261209033,
+      "x_hash_full": "6de28a053fec5f53",
+      "y_hash": "190a646c609932c1",
+      "z_hash": "c272d2553f2b0fd8",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_het"
+    },
+    {
+      "dataset_id": "MH-KT3-r4",
+      "source_phase": "",
+      "data_seed": 20261209034,
+      "x_hash_full": "7c3bcf8f549b59f1",
+      "y_hash": "ea5e0a316ac3c56b",
+      "z_hash": "d2d22d20184132fd",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_het"
+    },
+    {
+      "dataset_id": "MH-KT7-r0",
+      "source_phase": "",
+      "data_seed": 20261209070,
+      "x_hash_full": "69514cc1466b87f5",
+      "y_hash": "6116fc3ddf7a5f88",
+      "z_hash": "b5ef6793987a9f14",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_het"
+    },
+    {
+      "dataset_id": "MH-KT7-r1",
+      "source_phase": "",
+      "data_seed": 20261209071,
+      "x_hash_full": "cdd46bfe6fa7428f",
+      "y_hash": "26d4229a3109b7b0",
+      "z_hash": "9fce9037304ba665",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_het"
+    },
+    {
+      "dataset_id": "MH-KT7-r2",
+      "source_phase": "",
+      "data_seed": 20261209072,
+      "x_hash_full": "763d9258c33768c9",
+      "y_hash": "ebc61d3afe2c0952",
+      "z_hash": "b71f55c5aae28956",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_het"
+    },
+    {
+      "dataset_id": "MH-KT7-r3",
+      "source_phase": "",
+      "data_seed": 20261209073,
+      "x_hash_full": "c3f6cb9f61576e16",
+      "y_hash": "1757af3d58db8fdd",
+      "z_hash": "f886510f05669dbb",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_het"
+    },
+    {
+      "dataset_id": "MH-KT7-r4",
+      "source_phase": "",
+      "data_seed": 20261209074,
+      "x_hash_full": "2b6505cbd8fb78c6",
+      "y_hash": "0cf6c2a24b2a68f7",
+      "z_hash": "b6a42c438b843ba2",
+      "matches_frozen_preflight": "expfam/results/mu_x_intercept_20261204/mux_het"
+    }
+  ],
+  "expected_hashes": {
+    "MAM-KT3-r0-M5-t0": {
+      "x_hash": "67ae5a8c284344f5",
+      "y_hash": "e032215217d60dc7"
+    },
+    "MAM-KT3-r0-M5-t1": {
+      "x_hash": "67ae5a8c284344f5",
+      "y_hash": "e032215217d60dc7"
+    },
+    "MAM-KT3-r0-M6-t0": {
+      "x_hash": "7c7ccb8b075ef779",
+      "y_hash": "e032215217d60dc7"
+    },
+    "MAM-KT3-r0-M6-t1": {
+      "x_hash": "7c7ccb8b075ef779",
+      "y_hash": "e032215217d60dc7"
+    },
+    "MAM-KT3-r0-M7-t0": {
+      "x_hash": "1e6560a70cbfee52",
+      "y_hash": "e032215217d60dc7"
+    },
+    "MAM-KT3-r0-M7-t1": {
+      "x_hash": "1e6560a70cbfee52",
+      "y_hash": "e032215217d60dc7"
+    },
+    "MAM-KT3-r0-M8-t0": {
+      "x_hash": "3c2f7ec55709d000",
+      "y_hash": "e032215217d60dc7"
+    },
+    "MAM-KT3-r0-M8-t1": {
+      "x_hash": "3c2f7ec55709d000",
+      "y_hash": "e032215217d60dc7"
+    },
+    "MAM-KT3-r1-M5-t0": {
+      "x_hash": "ee3ced8a2a5a8224",
+      "y_hash": "3817e045a889567a"
+    },
+    "MAM-KT3-r1-M5-t1": {
+      "x_hash": "ee3ced8a2a5a8224",
+      "y_hash": "3817e045a889567a"
+    },
+    "MAM-KT3-r1-M6-t0": {
+      "x_hash": "41b9b3f7f5c09239",
+      "y_hash": "3817e045a889567a"
+    },
+    "MAM-KT3-r1-M6-t1": {
+      "x_hash": "41b9b3f7f5c09239",
+      "y_hash": "3817e045a889567a"
+    },
+    "MAM-KT3-r1-M7-t0": {
+      "x_hash": "ba22373ed3a686df",
+      "y_hash": "3817e045a889567a"
+    },
+    "MAM-KT3-r1-M7-t1": {
+      "x_hash": "ba22373ed3a686df",
+      "y_hash": "3817e045a889567a"
+    },
+    "MAM-KT3-r1-M8-t0": {
+      "x_hash": "025bb7239da6fade",
+      "y_hash": "3817e045a889567a"
+    },
+    "MAM-KT3-r1-M8-t1": {
+      "x_hash": "025bb7239da6fade",
+      "y_hash": "3817e045a889567a"
+    },
+    "MAM-KT3-r2-M5-t0": {
+      "x_hash": "2cb75fe949b80163",
+      "y_hash": "4ec2911ea41a0175"
+    },
+    "MAM-KT3-r2-M5-t1": {
+      "x_hash": "2cb75fe949b80163",
+      "y_hash": "4ec2911ea41a0175"
+    },
+    "MAM-KT3-r2-M6-t0": {
+      "x_hash": "82c5f2be8438af00",
+      "y_hash": "4ec2911ea41a0175"
+    },
+    "MAM-KT3-r2-M6-t1": {
+      "x_hash": "82c5f2be8438af00",
+      "y_hash": "4ec2911ea41a0175"
+    },
+    "MAM-KT3-r2-M7-t0": {
+      "x_hash": "b04cf5f34a0437e9",
+      "y_hash": "4ec2911ea41a0175"
+    },
+    "MAM-KT3-r2-M7-t1": {
+      "x_hash": "b04cf5f34a0437e9",
+      "y_hash": "4ec2911ea41a0175"
+    },
+    "MAM-KT3-r2-M8-t0": {
+      "x_hash": "0e0ce6c752114021",
+      "y_hash": "4ec2911ea41a0175"
+    },
+    "MAM-KT3-r2-M8-t1": {
+      "x_hash": "0e0ce6c752114021",
+      "y_hash": "4ec2911ea41a0175"
+    },
+    "MAM-KT3-r3-M5-t0": {
+      "x_hash": "179df07d53fa1d68",
+      "y_hash": "190a646c609932c1"
+    },
+    "MAM-KT3-r3-M5-t1": {
+      "x_hash": "179df07d53fa1d68",
+      "y_hash": "190a646c609932c1"
+    },
+    "MAM-KT3-r3-M6-t0": {
+      "x_hash": "a2ee8d2cae1a4c7f",
+      "y_hash": "190a646c609932c1"
+    },
+    "MAM-KT3-r3-M6-t1": {
+      "x_hash": "a2ee8d2cae1a4c7f",
+      "y_hash": "190a646c609932c1"
+    },
+    "MAM-KT3-r3-M7-t0": {
+      "x_hash": "43138ad19ae34d58",
+      "y_hash": "190a646c609932c1"
+    },
+    "MAM-KT3-r3-M7-t1": {
+      "x_hash": "43138ad19ae34d58",
+      "y_hash": "190a646c609932c1"
+    },
+    "MAM-KT3-r3-M8-t0": {
+      "x_hash": "3734737015ccb15e",
+      "y_hash": "190a646c609932c1"
+    },
+    "MAM-KT3-r3-M8-t1": {
+      "x_hash": "3734737015ccb15e",
+      "y_hash": "190a646c609932c1"
+    },
+    "MAM-KT3-r4-M5-t0": {
+      "x_hash": "1d1ff8a0d2c62d05",
+      "y_hash": "ea5e0a316ac3c56b"
+    },
+    "MAM-KT3-r4-M5-t1": {
+      "x_hash": "1d1ff8a0d2c62d05",
+      "y_hash": "ea5e0a316ac3c56b"
+    },
+    "MAM-KT3-r4-M6-t0": {
+      "x_hash": "91a7d668f5fd364c",
+      "y_hash": "ea5e0a316ac3c56b"
+    },
+    "MAM-KT3-r4-M6-t1": {
+      "x_hash": "91a7d668f5fd364c",
+      "y_hash": "ea5e0a316ac3c56b"
+    },
+    "MAM-KT3-r4-M7-t0": {
+      "x_hash": "7bc85ab1dfdcc778",
+      "y_hash": "ea5e0a316ac3c56b"
+    },
+    "MAM-KT3-r4-M7-t1": {
+      "x_hash": "7bc85ab1dfdcc778",
+      "y_hash": "ea5e0a316ac3c56b"
+    },
+    "MAM-KT3-r4-M8-t0": {
+      "x_hash": "fc6220f12045cd38",
+      "y_hash": "ea5e0a316ac3c56b"
+    },
+    "MAM-KT3-r4-M8-t1": {
+      "x_hash": "fc6220f12045cd38",
+      "y_hash": "ea5e0a316ac3c56b"
+    },
+    "MAM-KT7-r0-M5-t0": {
+      "x_hash": "623b5ae01365bb88",
+      "y_hash": "6116fc3ddf7a5f88"
+    },
+    "MAM-KT7-r0-M5-t1": {
+      "x_hash": "623b5ae01365bb88",
+      "y_hash": "6116fc3ddf7a5f88"
+    },
+    "MAM-KT7-r0-M6-t0": {
+      "x_hash": "c070048345701d4c",
+      "y_hash": "6116fc3ddf7a5f88"
+    },
+    "MAM-KT7-r0-M6-t1": {
+      "x_hash": "c070048345701d4c",
+      "y_hash": "6116fc3ddf7a5f88"
+    },
+    "MAM-KT7-r0-M7-t0": {
+      "x_hash": "4a9b84d7fa2f3f13",
+      "y_hash": "6116fc3ddf7a5f88"
+    },
+    "MAM-KT7-r0-M7-t1": {
+      "x_hash": "4a9b84d7fa2f3f13",
+      "y_hash": "6116fc3ddf7a5f88"
+    },
+    "MAM-KT7-r0-M8-t0": {
+      "x_hash": "0989e4f44fabd1b8",
+      "y_hash": "6116fc3ddf7a5f88"
+    },
+    "MAM-KT7-r0-M8-t1": {
+      "x_hash": "0989e4f44fabd1b8",
+      "y_hash": "6116fc3ddf7a5f88"
+    },
+    "MAM-KT7-r1-M5-t0": {
+      "x_hash": "30fda0bb48747e2e",
+      "y_hash": "26d4229a3109b7b0"
+    },
+    "MAM-KT7-r1-M5-t1": {
+      "x_hash": "30fda0bb48747e2e",
+      "y_hash": "26d4229a3109b7b0"
+    },
+    "MAM-KT7-r1-M6-t0": {
+      "x_hash": "4a38f4f825d3b850",
+      "y_hash": "26d4229a3109b7b0"
+    },
+    "MAM-KT7-r1-M6-t1": {
+      "x_hash": "4a38f4f825d3b850",
+      "y_hash": "26d4229a3109b7b0"
+    },
+    "MAM-KT7-r1-M7-t0": {
+      "x_hash": "aa880272bfd58814",
+      "y_hash": "26d4229a3109b7b0"
+    },
+    "MAM-KT7-r1-M7-t1": {
+      "x_hash": "aa880272bfd58814",
+      "y_hash": "26d4229a3109b7b0"
+    },
+    "MAM-KT7-r1-M8-t0": {
+      "x_hash": "932cb2b47426845e",
+      "y_hash": "26d4229a3109b7b0"
+    },
+    "MAM-KT7-r1-M8-t1": {
+      "x_hash": "932cb2b47426845e",
+      "y_hash": "26d4229a3109b7b0"
+    },
+    "MAM-KT7-r2-M5-t0": {
+      "x_hash": "549530a7b1e7a713",
+      "y_hash": "ebc61d3afe2c0952"
+    },
+    "MAM-KT7-r2-M5-t1": {
+      "x_hash": "549530a7b1e7a713",
+      "y_hash": "ebc61d3afe2c0952"
+    },
+    "MAM-KT7-r2-M6-t0": {
+      "x_hash": "9d215b3cab49fd2a",
+      "y_hash": "ebc61d3afe2c0952"
+    },
+    "MAM-KT7-r2-M6-t1": {
+      "x_hash": "9d215b3cab49fd2a",
+      "y_hash": "ebc61d3afe2c0952"
+    },
+    "MAM-KT7-r2-M7-t0": {
+      "x_hash": "39ab9aaf12270a69",
+      "y_hash": "ebc61d3afe2c0952"
+    },
+    "MAM-KT7-r2-M7-t1": {
+      "x_hash": "39ab9aaf12270a69",
+      "y_hash": "ebc61d3afe2c0952"
+    },
+    "MAM-KT7-r2-M8-t0": {
+      "x_hash": "6f1e3f7561d93db8",
+      "y_hash": "ebc61d3afe2c0952"
+    },
+    "MAM-KT7-r2-M8-t1": {
+      "x_hash": "6f1e3f7561d93db8",
+      "y_hash": "ebc61d3afe2c0952"
+    },
+    "MAM-KT7-r3-M5-t0": {
+      "x_hash": "577d4d5af45d257b",
+      "y_hash": "1757af3d58db8fdd"
+    },
+    "MAM-KT7-r3-M5-t1": {
+      "x_hash": "577d4d5af45d257b",
+      "y_hash": "1757af3d58db8fdd"
+    },
+    "MAM-KT7-r3-M6-t0": {
+      "x_hash": "5fd1d245a1056073",
+      "y_hash": "1757af3d58db8fdd"
+    },
+    "MAM-KT7-r3-M6-t1": {
+      "x_hash": "5fd1d245a1056073",
+      "y_hash": "1757af3d58db8fdd"
+    },
+    "MAM-KT7-r3-M7-t0": {
+      "x_hash": "60a6fcfb6dba4e7f",
+      "y_hash": "1757af3d58db8fdd"
+    },
+    "MAM-KT7-r3-M7-t1": {
+      "x_hash": "60a6fcfb6dba4e7f",
+      "y_hash": "1757af3d58db8fdd"
+    },
+    "MAM-KT7-r3-M8-t0": {
+      "x_hash": "3ed2808b12f04687",
+      "y_hash": "1757af3d58db8fdd"
+    },
+    "MAM-KT7-r3-M8-t1": {
+      "x_hash": "3ed2808b12f04687",
+      "y_hash": "1757af3d58db8fdd"
+    },
+    "MAM-KT7-r4-M5-t0": {
+      "x_hash": "b7a5d40b036750da",
+      "y_hash": "0cf6c2a24b2a68f7"
+    },
+    "MAM-KT7-r4-M5-t1": {
+      "x_hash": "b7a5d40b036750da",
+      "y_hash": "0cf6c2a24b2a68f7"
+    },
+    "MAM-KT7-r4-M6-t0": {
+      "x_hash": "07b8e737018180ca",
+      "y_hash": "0cf6c2a24b2a68f7"
+    },
+    "MAM-KT7-r4-M6-t1": {
+      "x_hash": "07b8e737018180ca",
+      "y_hash": "0cf6c2a24b2a68f7"
+    },
+    "MAM-KT7-r4-M7-t0": {
+      "x_hash": "855f4c87ae57e1d9",
+      "y_hash": "0cf6c2a24b2a68f7"
+    },
+    "MAM-KT7-r4-M7-t1": {
+      "x_hash": "855f4c87ae57e1d9",
+      "y_hash": "0cf6c2a24b2a68f7"
+    },
+    "MAM-KT7-r4-M8-t0": {
+      "x_hash": "4a039306a8f2a894",
+      "y_hash": "0cf6c2a24b2a68f7"
+    },
+    "MAM-KT7-r4-M8-t1": {
+      "x_hash": "4a039306a8f2a894",
+      "y_hash": "0cf6c2a24b2a68f7"
+    },
+    "MAH-KT3-r0-M5-t0": {
+      "x_hash": "67ae5a8c284344f5",
+      "y_hash": "e032215217d60dc7"
+    },
+    "MAH-KT3-r1-M5-t0": {
+      "x_hash": "ee3ced8a2a5a8224",
+      "y_hash": "3817e045a889567a"
+    },
+    "MAH-KT3-r2-M5-t0": {
+      "x_hash": "2cb75fe949b80163",
+      "y_hash": "4ec2911ea41a0175"
+    },
+    "MAH-KT3-r3-M5-t0": {
+      "x_hash": "179df07d53fa1d68",
+      "y_hash": "190a646c609932c1"
+    },
+    "MAH-KT3-r4-M5-t0": {
+      "x_hash": "1d1ff8a0d2c62d05",
+      "y_hash": "ea5e0a316ac3c56b"
+    },
+    "MAH-KT7-r0-M5-t0": {
+      "x_hash": "623b5ae01365bb88",
+      "y_hash": "6116fc3ddf7a5f88"
+    },
+    "MAH-KT7-r1-M5-t0": {
+      "x_hash": "30fda0bb48747e2e",
+      "y_hash": "26d4229a3109b7b0"
+    },
+    "MAH-KT7-r2-M5-t0": {
+      "x_hash": "549530a7b1e7a713",
+      "y_hash": "ebc61d3afe2c0952"
+    },
+    "MAH-KT7-r3-M5-t0": {
+      "x_hash": "577d4d5af45d257b",
+      "y_hash": "1757af3d58db8fdd"
+    },
+    "MAH-KT7-r4-M5-t0": {
+      "x_hash": "b7a5d40b036750da",
+      "y_hash": "0cf6c2a24b2a68f7"
+    }
+  }
+}

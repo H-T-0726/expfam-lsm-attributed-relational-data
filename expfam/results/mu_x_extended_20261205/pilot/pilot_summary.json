@@ -1,0 +1,90 @@
+{
+  "fits": 10,
+  "elapsed_s": 68.2,
+  "status": {
+    "abl_main": [
+      "OK",
+      "",
+      0,
+      51.84
+    ],
+    "abl_heldout": [
+      "OK",
+      "",
+      0,
+      52.09
+    ],
+    "yd_gauss_Y1": [
+      "OK",
+      "",
+      0,
+      51.82
+    ],
+    "yd_pois_Y1": [
+      "OK",
+      "",
+      0,
+      56.92
+    ],
+    "yd_gauss_Y3": [
+      "OK",
+      "",
+      0,
+      50.8
+    ],
+    "leak_gauss_Y2": [
+      "OK",
+      "",
+      0,
+      25.39
+    ],
+    "leak_gauss_Y2_flipped": [
+      "OK",
+      "",
+      0,
+      25.76
+    ],
+    "ksel_K9_mu": [
+      "OK",
+      "",
+      0,
+      58.44
+    ],
+    "iter_capture_3_of_6": [
+      "OK",
+      "",
+      0,
+      39.85
+    ],
+    "iter_plain_3": [
+      "OK",
+      "",
+      0,
+      25.63
+    ]
+  },
+  "leak_check_gaussian_y": {
+    "mu_hat": true,
+    "w0_hat": true,
+    "w_hat": true,
+    "sigma_y_hat": true,
+    "F_fro": true,
+    "Q_strict": true
+  },
+  "no_leakage": true,
+  "capture_check": {
+    "rmse_c_mean": true,
+    "rmse_c_last": true,
+    "mu": true,
+    "w0": true,
+    "w": true
+  },
+  "ksel_clap": [
+    "OK",
+    "11542.028920041468",
+    10.53,
+    "12543.723667700995"
+  ],
+  "git_head": "e4e282c6508aef655687c89eb7c2792df7281bcd",
+  "capture_identical": true
+}

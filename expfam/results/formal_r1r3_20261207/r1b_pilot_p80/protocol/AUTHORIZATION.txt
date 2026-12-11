@@ -1,0 +1,13 @@
+R1B iteration pilot P80 - authorization record
+protocol SHA-256: 8404c9743d58625da194de80006b8c657b92bc6be14005167dec26f6e050fca1
+
+THIS FILE WAS WRITTEN BY THE AGENT (Claude Code), not by the researcher.  It records the researcher's instruction
+given in the working session on 2026-12-07, after the pilot had been specified (data, arms, candidates, 80
+iterations, 112 fits, decision rule) in reports/formal_r1r3_design_20261207/04_pre_execution_audit.md section 2.4:
+
+  "R1Bについては、本番2,940 fitより前に、提案していた112 fitのpilotを優先したいです。40反復と80反復を比較し、
+   K選択、評価値のgap、Qの推移、特に高いKの最適化状況を確認してください。"
+
+Scope of this authorization: the 112 pilot fits of this protocol only (pilot seeds rep 100 / 101).
+It does not authorize R1A, R1B (v1 / v2 / any later version) or R3: those require protocol/APPROVAL.txt written by
+the researcher with the line APPROVED-BY-RESEARCHER.
