@@ -292,7 +292,12 @@ def cmd_freeze() -> None:
                         "40 fixed iterations, no convergence claim (KI-024)",
                         "10 datasets per cell: descriptive inference only",
                         "n comparison between independent datasets; d comparison paired",
-                        "C_Q is not Schwarz BIC (KI-010)"]}
+                        "C_Q is not Schwarz BIC (KI-010)",
+                        "technical pilot (pilot data rep 100, not a result): C_Lap v2 returned NO_OK_START at every "
+                        "state for mode B, d 5, K_TRUE 9, K 12 (Poisson counts up to ~80); C_Lap selections of such "
+                        "datasets are 'incomplete' by the frozen rule (counted, not imputed); C_Q is unaffected",
+                        "technical pilot runtime (40 iterations, K 12): n 75 172 s, n 300 1694 s, mode B d 5 K_TRUE 9 "
+                        "953 s (R1B v2 n 150 median 536 s); peak memory per worker <= 0.74 GB"]}
     with open(pdir / "protocol.json", "x") as f:
         json.dump(proto, f, indent=2, sort_keys=True, default=list)
     print("protocol sha256", rm.sha256_file(pdir / "protocol.json"), "new fits", len(man))
