@@ -22,3 +22,5 @@ expfam/results/k_selection/k_selection_synthesis_v2_20261203/** -text
 expfam/results/formal_r2k_r3k_20261211/protocol/** -text
 # FORMAL R2-K / R3-K protocol v2 (2026-12-11): supersedes protocol/ (v1, never executed); SHA-256 named in APPROVAL.txt.
 expfam/results/formal_r2k_r3k_20261211/protocol_v2/** -text
+# FORMAL DENS / BAL protocol (2026-12-12): protocol.json SHA-256 named in APPROVAL.txt.
+expfam/results/formal_dens_bal_20261212/protocol/** -text
