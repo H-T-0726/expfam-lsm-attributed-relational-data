@@ -687,3 +687,15 @@ MUX-EXT KSEL（探索的、8 データ）の「μ なしで K を過大選択」
 | 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
 |---|---|---|---|---|---|---|---|
 | formal_r1r3_20261207/r1b_v2 | 正式モデル（μ_x 推定、L = 10、2 初期値、40 反復で打ち切り、10・20 反復の状態も保存）で潜在次元 K を選択。候補 max(1, K_TRUE − 3)〜K_TRUE + 3、データ単位で 2 初期値の平均の基準値が最小の K。n = 150、d = 15、Bernoulli-Y。regime I：P-COR・P-FG（K_TRUE 1〜9）、M-COR（2・5・8）。regime T：P-COR（5・9）。2,940 fit、各セル 10 データ。protocol v2 SHA `2c2878e4…f5a438`、研究者の承認ファイルあり（R1B v2 のみ）。R1B v1（20 反復）は実行していない | `expfam/src/experimental/formal_r1r3_design.py`・`formal_r1b_v2_design.py`、`tools/research_audit/run_formal_r1b_v2.py`、解析 `analyze_formal_r1r3_v2.py R1B2`（凍結）、QA・図 `qa_formal_r1b_v2.py`（本番の前に commit） | `expfam/results/formal_r1r3_20261207/r1b_v2/run/per_fit.csv`（SHA `a510c3f7…53dd9a6`）、`expfam/results/formal_r1r3_20261207/analysis/r1b2_*.csv`、`r1b_v2/qa/*.csv` | `expfam/results/formal_r1r3_20261207/r1b_v2/qa/fig_r1b2_*.png` | 2,940/2,940 OK（964 fit の後に session 終了で停止し、resume で残りを実行、重複なし）。Draft PR #203、**main 未採用** | 不可（main 採用後に判断） | 報告 `reports/formal_r1r3_design_20261207/09_R1B_v2_result.md`。確認的な検定（regime I、K_TRUE 2〜9 の 80 データ、exact McNemar、Holm）：(i) C_Lap 80 vs C_Q 76（p = 0.125、Holm 0.25、有意でない）。(ii) P-COR 76 vs P-FG 76（Holm 1.0）。(ii) は 20 と 40 で方向が変わるため打ち切り依存とし、主張しない。regime I：K_TRUE ≤ 7 は全て正解、C_Q は K_TRUE 8・9 で過小 1・3、C_Lap は全て正解、過大は 0。regime T・K_TRUE 9：C_Q 0/10（全て候補の下端 K = 6、過小の幅は下限）、C_Lap 2/10。選択は全て「40 反復の時点」で、収束とは言わない（KI-024）。C_Q は Schwarz BIC ではない（KI-010）。NPZ 2,940 個（約 600 MB）は git 外でこの PC のみ、外部バックアップなし |
+
+## 追記：前方訂正（2026-12-11、FORMAL R1A・R3・R1B v2 の行、append-only）
+
+既存の行は書き換えず、次のとおり読み替える。
+
+- 結果 CSV 列のパスの訂正：FORMAL R1A・R3・R1B v2 の行の結果 CSV 列にある `r1a/qa/*.csv`・`r3/qa/*.csv`・`r1b_v2/qa/*.csv` は、`expfam/results/formal_r1r3_20261207/` からの相対パスである。
+  - 正しいパス：`expfam/results/formal_r1r3_20261207/r1a/qa/*.csv`、`expfam/results/formal_r1r3_20261207/r3/qa/*.csv`、`expfam/results/formal_r1r3_20261207/r1b_v2/qa/*.csv`
+  - registry-links CI は、この 3 つを `tools/validate_registry_paths.py` の KNOWN_NOTATION_DEFECTS で扱う。
+- R1B v2 の protocol SHA の省略表記の訂正：FORMAL R1B v2 の行にある「`2c2878e4…f5a438`」は誤記である。
+  - 正式な SHA-256：`2c2878e4011b256735257612444d0a552718dbf24f397d963900497e5bf2a438`（`r1b_v2/protocol/APPROVAL.txt` および凍結時の hash と一致）
+  - 省略して書くときは `2c2878e4…bf2a438` とする。
+  - 同じ誤記が `reports/formal_r1r3_design_20261207/08_R3_result.md` §9 にもある。日付入りの報告書なので本文は書き換えず、この訂正で読み替える。
