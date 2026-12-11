@@ -3,6 +3,8 @@
 modes   check                 reuse identity, calibration, fit counts; no fit, writes nothing
         smoke                 technical pilot on PILOT datasets (rep 100, never research data), 40 iterations;
                               writes pilot/smoke.csv (+ pilot_info.json)
+        smoke-extreme         supplementary pilot: X8 cells on the pilot rep (100..199) with the largest Poisson
+                              count, + peak memory of the heaviest fit; writes pilot_extreme/
         freeze                protocol/{protocol.json, manifest.csv, preflight.json, information_pre_fit.csv,
                               reuse_map.csv}; refuses unless the reused R1A / R1B v2 data hashes, estimator code and
                               primary files are identical (up to line endings) to the frozen R1A / R1B v2 records
@@ -319,6 +321,54 @@ def cmd_smoke() -> None:
                    "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}, f, indent=2)
 
 
+EXTREME_REPS = range(100, 200)   # pilot reps only (research reps are 0..9)
+
+
+def extreme_pilot_jobs() -> list[dict]:
+    """Supplementary pilot (added 2026-12-12 after the first pilot): pilot rep 100 had Poisson X max 62 at lambda 8,
+    K_TRUE 9 while research data reach 362.  Rule fixed before running: for K_TRUE 7 and 9 take the pilot rep in
+    100..199 with the largest Poisson count at (Y2, lambda 8); run the X8 K cells there.  Plus the heaviest K fit of
+    the first pilot (D050, K_TRUE 9, k 12, rep 100) again to record peak memory (psutil)."""
+    reps = {k: max(EXTREME_REPS, key=lambda r: (DB.data(k, r, "Y2", "P", 8.0)["X"].max(), -r)) for k in (7, 9)}
+    cases = [("K", "Y2", 8.0, "P-COR", 9, 12, reps[9]), ("K", "Y2", 8.0, "P-COR", 9, 9, reps[9]),
+             ("K", "Y2", 8.0, "P-COR", 9, 6, reps[9]), ("Z", "Y2", 8.0, "P-FG", 9, 9, reps[9]),
+             ("K", "Y2", 8.0, "P-COR", 7, 10, reps[7]), ("K", "Y2", 8.0, "P-COR", 7, 7, reps[7]),
+             ("K", "D050", 2.0, "P-COR", 9, 12, DB.PILOT_REP)]
+    jobs = []
+    for kind, ycond, lam, arm, kt, k, rep in cases:
+        j = DB._job(kind, "PILOT", ycond, lam, arm, kt, rep, k, 0)
+        j["fit_id"] = "PILOTX-" + j["fit_id"]
+        jobs.append(j)
+    return jobs
+
+
+def cmd_smoke_extreme() -> None:
+    pdir = OUT / "pilot_extreme"
+    pdir.mkdir(parents=True, exist_ok=False)
+    jobs = extreme_pilot_jobs()
+    research = {r3d.dataset_seed(k, r) for k in DB.K_LIST for r in DB.REPS}
+    if any(j["data_seed"] in research or j["rep"] in DB.REPS for j in jobs):
+        raise rm.Stop("pilot job uses research data")
+    rows = []
+    with ProcessPoolExecutor(N_WORKERS) as ex:
+        futs = [ex.submit(fit_job, j, None, None) for j in jobs]
+        for fu in as_completed(futs):
+            r = fu.result()
+            g = DB.job_data(r)
+            r["x_max_data"] = float(g["X"].max())
+            r["isolated_data"] = int((g["Y"].sum(1) == 0).sum())
+            rows.append(r)
+            print(r["fit_id"], r["status"], r["runtime_s"], r["peak_mem_mb"], r.get("C_Lap_status_40", ""),
+                  str(r.get("failure_reason", ""))[:200], flush=True)
+    rm.write_csv_new(pdir / "smoke.csv", sorted(rows, key=lambda r: r["fit_id"]),
+                     list(dict.fromkeys(FIELDS + ["x_max_data", "isolated_data"])))
+    with open(pdir / "pilot_info.json", "x") as f:
+        json.dump({"git_head": rm._git("rev-parse", "HEAD"), "git_dirty": rm._git("status", "--porcelain", "--",
+                                                                                     *OWN_CODE),
+                   "python": sys.executable, "n_fits": len(rows), "note": extreme_pilot_jobs.__doc__,
+                   "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}, f, indent=2)
+
+
 # ------------------------------------------------------------------------------------------------ freeze
 def cmd_freeze() -> None:
     if PDIR.exists():
@@ -383,7 +433,10 @@ def cmd_freeze() -> None:
         "failure_handling": "failed fits recorded with reason, never retried or dropped; C_Lap NO_OK_START etc. -> "
                             "'incomplete' for C_Lap only (C_Q unaffected), never imputed",
         "stop_conditions": STOP_CONDITIONS,
-        "pilot": {"file": "pilot/smoke.csv", "sha256_lf": rk.sha_lf(pilot) if pilot.exists() else None},
+        "pilot": {"file": "pilot/smoke.csv", "sha256_lf": rk.sha_lf(pilot) if pilot.exists() else None,
+                  "extreme_file": "pilot_extreme/smoke.csv",
+                  "extreme_sha256_lf": rk.sha_lf(OUT / "pilot_extreme" / "smoke.csv")
+                  if (OUT / "pilot_extreme" / "smoke.csv").exists() else None},
         "limits": [
             "not a replication independent of R1 (plan S); the baseline cell is R1A / R1B v2 itself",
             "candidate grid centred on the true K (not available on real data); edge hits reported",
@@ -432,6 +485,8 @@ if __name__ == "__main__":
         print(json.dumps(cmd_check(), indent=1, default=str))
     elif mode == "smoke":
         cmd_smoke()
+    elif mode == "smoke-extreme":
+        cmd_smoke_extreme()
     elif mode == "freeze":
         cmd_freeze()
     elif mode == "execute":
