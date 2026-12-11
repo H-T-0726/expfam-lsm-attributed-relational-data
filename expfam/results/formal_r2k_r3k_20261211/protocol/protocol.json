@@ -1,0 +1,171 @@
+{
+  "analysis_code_sha256": {
+    "tools/research_audit/analyze_formal_r1r3.py": "3c88a4568f49e936239fcf00ff43ed9f63805c72730fc1b1ff7080ca30fb63d6",
+    "tools/research_audit/analyze_formal_r2k_r3k.py": "c7f329a1fcc39900ec49cdf227a072da9359ec3f9cf30f280d52e59cc3aaa163"
+  },
+  "analysis_plan": {
+    "inference": "No confirmatory hypothesis test.  With 10 datasets per cell and a high baseline correct rate no test of an n or d effect has useful power (example: 7/10 -> 10/10 gives Fisher p = 0.21).  All p-values are descriptive and unadjusted and are labelled as such; conclusions are stated as counts with Wilson / Newcombe intervals.",
+    "information": "pre-fit (true parameters, before any fit), per dataset: population J_X eigenvalues, sample J_X eigenvalues (mean over nodes of sum_c A''(eta_ic) f_c f_c^T), rank F, population per-direction Y information I_Y(n), sample per-node Y information matrix eigenvalues (mean over nodes of w^2 sum_j A''(eta_ij) z_j z_j^T), eigenvalues of their sum, predicted RMSE.  Relation to outcomes: per cell tables and dataset-level Spearman correlation of min-direction total information with gap-1 / n (descriptive).",
+    "outcomes": "per cell (condition x K_TRUE x criterion x state): correct / under / over counts, correct rate with Wilson 95% CI, under rate, over rate, mean and max |K_hat - K_TRUE|, edge hits (K_hat at the lower candidate end when that end is > 1, or at the upper end; the lower end 1 for K_TRUE 3 is the natural boundary and is reported but not called an edge hit), criterion gaps gap-1 = C(K_TRUE-1) - C(K_TRUE) and gap+1 = C(K_TRUE+1) - C(K_TRUE) and margin = min_{k != K_TRUE} C(k) - C(K_TRUE), raw and divided by n (the criteria scale with n), init agreement (K_hat of init 0 == init 1) and agreement of each init with the 2-init mean selection, C_Q vs C_Lap agreement, runtime (median per condition and k).",
+    "pairing": "R2-K across n: independent datasets (different seeds) -> unpaired comparisons (difference of proportions with Newcombe hybrid-score 95% CI, two-sided Fisher exact p, descriptive).  R3-K across d and between modes A / B at the same d: same Z and Y per dataset -> paired (discordant counts, exact McNemar p, descriptive).  C_Q vs C_Lap within a cell: paired (exact McNemar, descriptive).  The baseline (n 150, d 15) is the same 400 R1B v2 fits for R2-K and both R3-K modes.",
+    "primary_questions": "Q1 (R2-K): does the under-selection at K_TRUE = 9 (R1B v2 at n = 150, iteration 40: C_Q 3/10 under, C_Lap 0/10 under) decrease at n = 300 and increase at n = 75?  Q2 (R2-K): the correct / under / over profile over n for K_TRUE 3, 7, 9 and both criteria.  Q3 (R3-K): the same profile over d in mode A (column information fixed: total X information grows with d) and mode B (total X information fixed), and the paired A - B difference at d 5 and 60.  Q4: the relation of the outcomes to the pre-fit information (per-direction X eigenvalues, per-node Y information, their sum per direction).",
+    "reading_rules": "(1) For C_Q: 'under-selection at K_TRUE 9 decreases with n' is reported as OBSERVED only if the under count at n = 300 is lower than at n = 150 at iteration 40, and is called 'consistent with the information explanation' only if additionally n = 75 >= n = 150 >= n = 300 in under counts.  For C_Lap (0 under at n = 150) only 'under-selection appears at n = 75' and 'none at n = 300' are evaluated.  Otherwise the observed pattern is reported as it is (no effect / opposite / non-monotone are valid results).  (2) Every selection statement is 'at 40 fixed iterations' (no convergence claim, KI-024); a statement whose direction differs between the iteration-20 and iteration-40 states is marked truncation-dependent and not used as a conclusion.  (3) d = 5 with K_TRUE 7 / 9 (d < K_TRUE, rank F = 5) is tabulated separately and not pooled into d trends.  (4) Edge hits at the candidate ends are reported as 'the true optimum may lie outside the grid'; the grid is centred on the true K (a design limit, not available on real data).  (5) C_Q is a Q-based complete-data criterion, not Schwarz BIC (KI-010).",
+    "reproducibility": "R3 twins (160 K = K_TRUE fits, same jobs as R3): max |difference| of rmse_c_mean and C_Q at iteration 40, reported (identity expected; a difference is reported, not corrected).",
+    "selection": "per dataset x criterion (C_Q, C_Lap v2) x state (10, 20, 40; PRIMARY 40): K_hat = argmin over the candidates max(1, K_TRUE-3)..K_TRUE+3 of the 2-init mean (ties within 1e-9 -> smaller K); C_Lap only if every candidate fit has C_Lap_status OK.  Same rule as R1B v2 (analyze_formal_r1r3.select).",
+    "unit": "dataset (exp, condition, K_TRUE, rep).  The 2 inits are averaged within a dataset (criterion mean over inits per candidate), never treated as independent samples.  Failed fits are results (never retried); a dataset with a failed or incomplete candidate gets outcome 'incomplete' for that criterion (counted)."
+  },
+  "candidate_rule": "max(1, K_TRUE - 3) .. K_TRUE + 3 (same as R1B v2; centred on the true K)",
+  "cap": 2400,
+  "code_sha256": {
+    "expfam/src/experimental/data_generator_canonical.py": "fcd494849ea16fc576b24daf442a5f5490d5add9c2f2ce29c66bce1a2c2a6763",
+    "expfam/src/experimental/em_runner.py": "8eea7a9b6bcef80b9a9e9c778bf3022431e62f1dd2c94ff411eb0896d13232cd",
+    "expfam/src/experimental/em_runner_intercept.py": "095543876c1085672c0f2b99b823ad1eabb40ba1833392a303ff079c2eb6a6a8",
+    "expfam/src/experimental/eval_utils.py": "29cf72cbbb4366db6e693b8f340fbb20295b08b75f7e1a3eb3f2f8bb0b209821",
+    "expfam/src/experimental/fair_x_design.py": "a9e598babc27b690e209ae60857b4558bb70ab4018538798ca0597d14d36c340",
+    "expfam/src/experimental/formal_model.py": "33e8e98dc049cdd6f107d5a70e930ab8f70132aca423c539fe4ae4892620a34d",
+    "expfam/src/experimental/formal_r1b_v2_design.py": "a94dbbeaeb9ff224179ad3989ac9536f94b6ec03caa2840ead2c967c25d7d07f",
+    "expfam/src/experimental/formal_r1r3_design.py": "010e8e5a3b29859eca20fa22145e48668024e0484f6db8c927cff1865bd6ff95",
+    "expfam/src/experimental/formal_r2k_r3k_design.py": "18804f18154fc393aa6ea03e0f721564ec76b0163ab6d65528580e51d2eb28d6",
+    "expfam/src/experimental/formal_robust_design.py": "f9eaff74467729c1748638c1b70db228e378c91234b4772dcac2fdf629f59f5c",
+    "expfam/src/experimental/k_exp2_design.py": "f9dd90063917cd87b942d5b1863721e631cdb86553d5ba64bc32aedab6e59a0b",
+    "expfam/src/experimental/laplace_k_criterion.py": "d96009f97704262dfd390236eb4a026b5546156016a04229471161654d07fcf9",
+    "expfam/src/experimental/laplace_k_criterion_v2.py": "1106ce7f52cadd8acd8476d679e6395eaa1344668814f9590cfc880a2868bce5",
+    "expfam/src/experimental/model_dual_expfam_consistent.py": "c058bf87bae1f7890b9729e5106ad05df3ce04ef6e2ae3a3992a8106f97ba22c",
+    "expfam/src/experimental/model_dual_expfam_intercept.py": "0d6f1c5e28c5266e400d8e6e743ab0e2010a119f641651f9cfb628cb711ff2e1",
+    "expfam/src/experimental/model_dual_expfam_masked.py": "c75e55700d9837e1d285bdc75ac4bf3ea098c8e71e999e339fbdcc7817da59ae",
+    "expfam/src/experimental/model_dual_expfam_percolumn.py": "ade325d2b1b1a01f7344cbd9d116a1974eadf12201f60f65daa6248390736059",
+    "expfam/src/experimental/mu_x_design.py": "d042d76ed5c46e4b87541fe4aacddc11ad8d0a51ad66ccc746bb0566a7e3d247",
+    "expfam/src/experimental/objective_consistent_numerics.py": "63f89ebb1b9206c975f4e671ff987e1924a07adb375f6467b0f345a46dcc12ff",
+    "tools/research_audit/run_formal_r1b_v2.py": "634662c8ab1814fced1777af1e83beb5f349f365ecfab062636d09a3290dfcad",
+    "tools/research_audit/run_formal_r1r3.py": "cc36b8905e027a29f1a7350601e0c90811944a1c71bfe77f7dc3e57d5db5a5ae",
+    "tools/research_audit/run_formal_r2k_r3k.py": "cd2c8068a4ad77c68df94cffd09c73e7345c08ad0fc9c9fdb76c093d32655a48",
+    "tools/research_audit/run_formal_robust.py": "f2f4eb56c4b1fdd89ebb74d47759cd1a198f939c586f9b82ac3d9bdbf3eb3741",
+    "tools/research_audit/run_mux_comparison.py": "62e2051321b06b356df0dc5aa161ef043774c47f9569323a222965259add9f78"
+  },
+  "criteria": [
+    "C_Q",
+    "C_Lap v2"
+  ],
+  "d_list": [
+    5,
+    15,
+    60
+  ],
+  "density": 0.2,
+  "design_doc": "formal_r2k_r3k_design.py docstring; reports/formal_r2k_r3k_design_20261211/",
+  "design_version": "formal-r2k-r3k-v1",
+  "estimator": {
+    "L": 10,
+    "compute_strict_Q": true,
+    "failure_policy": "fail_fast",
+    "mstep": "[mu|F]: closed form (all Gaussian X) else Adam lr 0.01 <= 50; w0, w: Adam lr 0.01 <= 50",
+    "mstep_q_diagnostic": true,
+    "numerics_mode": "consistent",
+    "runner": "em_runner_intercept.run_em_intercept"
+  },
+  "expected_new_fits": 2400,
+  "experiment": "FORMAL R2-K / R3-K (K selection vs n and d)",
+  "failure_handling": "failed fits recorded with reason, never retried or dropped; STOP_DATA_HASH or an exception outside a fit stops the run",
+  "fixed_and_varied": {
+    "R2-K": "fixed: (w0_K, w_K), X set, t = KAPPA K / 15, frame rule; varied: n (Y information per node x (n-1)/149, global-parameter sample size, log n penalty); new datasets at n 75 / 300 (unpaired with n 150)",
+    "R3-K": "fixed: n, Z, Y per dataset; varied: d and t (mode A t = KAPPA K / 15, mode B t = KAPPA K / d); paired across d and modes"
+  },
+  "frozen_at": "2026-12-11T13:01:37+0900",
+  "git_dirty": "",
+  "git_head": "0cecdcfb7a1db026340d992710b9b210e06d7f99",
+  "inits": [
+    0,
+    1
+  ],
+  "k_true": [
+    3,
+    7,
+    9
+  ],
+  "kappa": 2.0,
+  "limits": [
+    "candidate grid centred on the true K (not available on real data); edge hits reported",
+    "40 fixed iterations, no convergence claim (KI-024)",
+    "10 datasets per cell: descriptive inference only",
+    "n comparison between independent datasets; d comparison paired",
+    "C_Q is not Schwarz BIC (KI-010)",
+    "technical pilot (pilot data rep 100, not a result): C_Lap v2 returned NO_OK_START at every state for mode B, d 5, K_TRUE 9, K 12 (Poisson counts up to ~80); C_Lap selections of such datasets are 'incomplete' by the frozen rule (counted, not imputed); C_Q is unaffected",
+    "technical pilot runtime (40 iterations, K 12): n 75 172 s, n 300 1694 s, mode B d 5 K_TRUE 9 953 s (R1B v2 n 150 median 536 s); peak memory per worker <= 0.74 GB"
+  ],
+  "manifest_sha256": "a409e3d89d46dcb802a687bb3c24f960c53a22ffcfbb7588ab8a74b155f77420",
+  "model": "formal-mu-x-v1",
+  "modes": [
+    "A",
+    "B"
+  ],
+  "n_list": [
+    75,
+    150,
+    300
+  ],
+  "num_iter": 40,
+  "primary_state": 40,
+  "r3_twins": 160,
+  "reps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "reuse": {
+    "baseline_datasets_checked": 30,
+    "baseline_virtual_fits": 1200,
+    "map_file": "reuse_map.csv",
+    "r1b_v2_fits_read": 400,
+    "r1b_v2_per_fit_sha256": "4d5e0cb0ca6fc810749390d8a806a649c886e96ae1f79a5596e3cf161347737e",
+    "r1b_v2_protocol_sha256": "2c2878e4011b256735257612444d0a552718dbf24f397d963900497e5bf2a438",
+    "r3_per_fit_sha256": "71362a552f87b468c710110d10e6a056a289be0d5d6041f784370a93cc70742e",
+    "r3_protocol_sha256": "087132efc161dca9b750b45175c24a95d7ca1e89595c5b32b51c5501b4c061eb",
+    "r3_twins_checked": 160,
+    "reused_r1b_v2_fits": 400
+  },
+  "snapshots": [
+    10,
+    20
+  ],
+  "stop_conditions": "data hash mismatch with the frozen preflight; code or protocol change after freeze; cap reached; disk < 5 GB; > 10% failed fits among the first 80 (stopped for inspection); approval missing. A stopped run is resumed only with --resume (no fit is re-run or dropped).",
+  "tie_tol": 1e-09,
+  "workers": 8,
+  "x": "all Poisson, fitted with the correct family + mu (P-COR)",
+  "y": "Bernoulli",
+  "y_calibration": {
+    "3": {
+      "density_grid": 0.2,
+      "density_quad": 0.19999999999017634,
+      "info_grid": 16.35618271623744,
+      "info_quad": 16.356182731010126,
+      "target": 16.356182731010126,
+      "w": 1.0,
+      "w0": -1.9672705203239662
+    },
+    "7": {
+      "density_grid": 0.19999999868312188,
+      "density_quad": 0.20000000000000007,
+      "info_grid": 16.356190181878883,
+      "info_quad": 16.356182731010133,
+      "target": 16.356182731010126,
+      "w": 1.205827099081905,
+      "w0": -2.9314331647977507
+    },
+    "9": {
+      "density_grid": 0.19999998317312434,
+      "density_quad": 0.20000000000000065,
+      "info_grid": 16.356195821849752,
+      "info_quad": 16.356182731010122,
+      "target": 16.356182731010126,
+      "w": 1.3069473800588822,
+      "w0": -3.4726794148035807
+    }
+  }
+}

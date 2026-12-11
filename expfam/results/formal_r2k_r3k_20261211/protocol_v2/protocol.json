@@ -1,0 +1,289 @@
+{
+  "analysis_code_sha256_lf": {
+    "tools/research_audit/analyze_formal_r1r3.py": "b7e5e46cb739f444c1cd3287631b1043b666a76dbc499ab3239cd71e40e4fcaa",
+    "tools/research_audit/analyze_formal_r2k_r3k.py": "14d67ef81807413f44b30105c78dd5f16a514b09327c74554c7c9c6b08238b6d"
+  },
+  "analysis_plan": {
+    "denominators": "per cell (condition x K_TRUE x criterion x state), each count with its denominator: planned datasets (10), selectable datasets (all candidate fits OK and, for C_Lap, every C_Lap_status OK), incomplete datasets split by reason (fit_failed: a candidate fit not OK; clap_not_ok: fits OK but a C_Lap_status not OK, e.g. NO_OK_START), selectable rate = selectable / planned, correct rate among selectable = correct / selectable, success rate over planned = correct / planned (an incomplete dataset is not a success), under and over rates among selectable and over planned; every rate with its Wilson 95% CI.  C_Lap's computation and conditions are unchanged; NO_OK_START is accepted as a limit of the current criterion and never imputed.",
+    "inference": "No confirmatory hypothesis test.  With 10 datasets per cell and a high baseline correct rate no test of an n or d effect has useful power (example: 7/10 -> 10/10 gives Fisher p = 0.21).  All p-values are descriptive and unadjusted and are labelled as such; conclusions are stated as counts with Wilson / Newcombe intervals.",
+    "information": "pre-fit (true parameters, before any fit), per dataset: population J_X eigenvalues, sample J_X eigenvalues (mean over nodes of sum_c A''(eta_ic) f_c f_c^T), rank F, population per-direction Y information I_Y(n), sample per-node Y information matrix eigenvalues (mean over nodes of w^2 sum_j A''(eta_ij) z_j z_j^T), eigenvalues of their sum, predicted RMSE.  Relation to outcomes: per cell tables and dataset-level Spearman correlation of min-direction total information with gap-1 / n (descriptive).",
+    "outcomes": "per cell (condition x K_TRUE x criterion x state): correct / under / over counts, correct rate with Wilson 95% CI (see denominators), under rate, over rate, mean and max |K_hat - K_TRUE|, edge hits (K_hat at the lower candidate end when that end is > 1, or at the upper end; the lower end 1 for K_TRUE 3 is the natural boundary and is reported but not called an edge hit), criterion gaps gap-1 = C(K_TRUE-1) - C(K_TRUE) and gap+1 = C(K_TRUE+1) - C(K_TRUE) and margin = min_{k != K_TRUE} C(k) - C(K_TRUE), raw and divided by n (the criteria scale with n), init agreement (K_hat of init 0 == init 1) and agreement of each init with the 2-init mean selection, C_Q vs C_Lap agreement, runtime (median per condition and k).",
+    "pairing": "R2-K across n: independent datasets (different seeds) -> unpaired comparisons (difference of proportions with Newcombe hybrid-score 95% CI, two-sided Fisher exact p, descriptive).  R3-K across d and between modes A / B at the same d: same Z and Y per dataset -> paired (discordant counts, exact McNemar p, descriptive).  C_Q vs C_Lap within a cell: paired (exact McNemar, descriptive).  The baseline (n 150, d 15) is the same 400 R1B v2 fits for R2-K and both R3-K modes.  Every comparison is given twice: (i) among selectable datasets (paired: datasets selectable on both sides; unpaired: selectable datasets of each side) and (ii) over all planned datasets with incomplete = not correct (paired: all 10 pairs).  Each row states the planned, compared and excluded (incomplete) counts per side.",
+    "primary_questions": "Q1 (R2-K): does the under-selection at K_TRUE = 9 (R1B v2 at n = 150, iteration 40: C_Q 3/10 under, C_Lap 0/10 under) decrease at n = 300 and increase at n = 75?  Q2 (R2-K): the correct / under / over profile over n for K_TRUE 3, 7, 9 and both criteria.  Q3 (R3-K): the same profile over d in mode A (column information fixed: total X information grows with d) and mode B (total X information fixed), and the paired A - B difference at d 5 and 60.  Q4: the relation of the outcomes to the pre-fit information (per-direction X eigenvalues, per-node Y information, their sum per direction).",
+    "reading_rules": "(1) For C_Q: 'under-selection at K_TRUE 9 decreases with n' is reported as OBSERVED only if the under count at n = 300 is lower than at n = 150 at iteration 40, and is called 'consistent with the information explanation' only if additionally n = 75 >= n = 150 >= n = 300 in under counts.  A lower under count is called an improvement of selection only if the success count over all planned datasets is higher and the incomplete count is not higher; if the incomplete count rose, the decrease is reported as 'not interpretable as improvement (incomplete increased)'.  The same guard applies to every under / correct statement across n, d and modes.  For C_Lap (0 under at n = 150) only 'under-selection appears at n = 75' and 'none at n = 300' are evaluated.  Otherwise the observed pattern is reported as it is (no effect / opposite / non-monotone are valid results).  (2) Every selection statement is 'at 40 fixed iterations' (no convergence claim, KI-024); a statement whose direction differs between the iteration-20 and iteration-40 states is marked truncation-dependent and not used as a conclusion.  (3) d = 5 with K_TRUE 7 / 9 (d < K_TRUE, rank F = 5) is tabulated separately and not pooled into d trends.  (4) Edge hits at the candidate ends are reported as 'the true optimum may lie outside the grid'; the grid is centred on the true K (a design limit, not available on real data).  (5) C_Q is a Q-based complete-data criterion, not Schwarz BIC (KI-010).",
+    "reproducibility": "R3 twins (160 K = K_TRUE fits, same jobs as R3): max |difference| of rmse_c_mean and C_Q at iteration 40, reported (identity expected; a difference is reported, not corrected).",
+    "selection": "per dataset x criterion (C_Q, C_Lap v2) x state (10, 20, 40; PRIMARY 40): K_hat = argmin over the candidates max(1, K_TRUE-3)..K_TRUE+3 of the 2-init mean (ties within 1e-9 -> smaller K); C_Lap only if every candidate fit has C_Lap_status OK.  Same rule as R1B v2 (analyze_formal_r1r3.select).",
+    "unit": "dataset (exp, condition, K_TRUE, rep).  The 2 inits are averaged within a dataset (criterion mean over inits per candidate), never treated as independent samples.  Failed fits are results (never retried); a dataset with a failed or incomplete candidate gets outcome 'incomplete' for that criterion (counted)."
+  },
+  "candidate_rule": "max(1, K_TRUE - 3) .. K_TRUE + 3 (same as R1B v2; centred on the true K)",
+  "cap": 2400,
+  "code_sha256_lf": {
+    "expfam/src/experimental/data_generator_canonical.py": "b59ae2fac05c10f9e4ed46af49bffff6ebd164fcc9e689f6b8a651ed6f3a8e7a",
+    "expfam/src/experimental/em_runner.py": "5723c1131ceb8f424d21c1c35d5eda274c57d98a18b7178cd213e77d89433513",
+    "expfam/src/experimental/em_runner_intercept.py": "a136efc6e1eba7753b1c7b8304c53f5407beb0a650fc1ab7da2dd5056f488a64",
+    "expfam/src/experimental/eval_utils.py": "169e3f2ea9e14df815df350c2a2badb2a5bb694b6fc59c7c446e6038ca2d485d",
+    "expfam/src/experimental/fair_x_design.py": "27bab614777c1130230c97add461961d1a6d74e21a1935d87f6d41db431938a0",
+    "expfam/src/experimental/formal_model.py": "81d0821e1c5f0f9894ef2252b36c7f938d9310bd7a08c8c979238a81782de0ab",
+    "expfam/src/experimental/formal_r1b_v2_design.py": "a94dbbeaeb9ff224179ad3989ac9536f94b6ec03caa2840ead2c967c25d7d07f",
+    "expfam/src/experimental/formal_r1r3_design.py": "60fd1e9981859ce344556a831b1fa8b1e46e7bb60d57359353fe1dddf349f22b",
+    "expfam/src/experimental/formal_r2k_r3k_design.py": "18804f18154fc393aa6ea03e0f721564ec76b0163ab6d65528580e51d2eb28d6",
+    "expfam/src/experimental/formal_robust_design.py": "ce488835b1b9f9fbaef7d52343b85dddc4363df3083c060a566f95b3b76be8c1",
+    "expfam/src/experimental/k_exp2_design.py": "9f9435a55eab09062378c69f982762478328f23e57408d02c0a7ffdd6a2124a5",
+    "expfam/src/experimental/laplace_k_criterion.py": "eb9e2e5a34b16ff1d81daed71de089cc3ed868ea07fe26fb00e9df2b3fcae27b",
+    "expfam/src/experimental/laplace_k_criterion_v2.py": "d02185d65e1f638116eb528a4c6e5532c740376202db5187065271c448f98da3",
+    "expfam/src/experimental/model_dual_expfam_consistent.py": "575c52f38c9ff28de2365c0827ee326e275e36e1f945aca71e1038aa9418af5e",
+    "expfam/src/experimental/model_dual_expfam_intercept.py": "ca0aebfcc48241ba2e6fe5daa51c87b9b15bbf0521c5f651c71b99d8ad8a7174",
+    "expfam/src/experimental/model_dual_expfam_masked.py": "9538bd29ffcc2d717fb7aa5501e3ee3a56b2c31bee97307a5a9da4c9f9671e7b",
+    "expfam/src/experimental/model_dual_expfam_percolumn.py": "b4cf8db30c3de198e02757169936ced74b17f15e03a5be5cd75f332b945d8817",
+    "expfam/src/experimental/mu_x_design.py": "b000bacc1cf9777773b642a9cae76f3aea428a5d45010febe27d7bdb551588bb",
+    "expfam/src/experimental/objective_consistent_numerics.py": "8022e250329e67337d75aa7ae47c218500371506c19ad83c5d2ca0c7c866e9c5",
+    "tools/research_audit/run_formal_r1b_v2.py": "634662c8ab1814fced1777af1e83beb5f349f365ecfab062636d09a3290dfcad",
+    "tools/research_audit/run_formal_r1r3.py": "cc36b8905e027a29f1a7350601e0c90811944a1c71bfe77f7dc3e57d5db5a5ae",
+    "tools/research_audit/run_formal_r2k_r3k.py": "2ba424e1413c123074d655a028117594ba45e7e9c103f2e7cebecbede5258a64",
+    "tools/research_audit/run_formal_robust.py": "962383ffe7de073209fea14f0fdcc277ff6e360d7875aaa7d3ea82fb6c9b624b",
+    "tools/research_audit/run_mux_comparison.py": "0e20441b4212a07df6e9d76097ba054b0dbd111b2bb1826ceb1e6b6261b2c9f0"
+  },
+  "criteria": [
+    "C_Q",
+    "C_Lap v2"
+  ],
+  "d_list": [
+    5,
+    15,
+    60
+  ],
+  "density": 0.2,
+  "design_doc": "formal_r2k_r3k_design.py docstring; reports/formal_r2k_r3k_design_20261211/",
+  "design_version": "formal-r2k-r3k-v1",
+  "estimator": {
+    "L": 10,
+    "compute_strict_Q": true,
+    "failure_policy": "fail_fast",
+    "mstep": "[mu|F]: closed form (all Gaussian X) else Adam lr 0.01 <= 50; w0, w: Adam lr 0.01 <= 50",
+    "mstep_q_diagnostic": true,
+    "numerics_mode": "consistent",
+    "runner": "em_runner_intercept.run_em_intercept"
+  },
+  "expected_new_fits": 2400,
+  "experiment": "FORMAL R2-K / R3-K (K selection vs n and d)",
+  "failure_handling": "failed fits recorded with reason, never retried or dropped; STOP_DATA_HASH or an exception outside a fit stops the run (bounded submission; see stop_conditions)",
+  "fixed_and_varied": {
+    "R2-K": "fixed: (w0_K, w_K), X set, t = KAPPA K / 15, frame rule; varied: n (Y information per node x (n-1)/149, global-parameter sample size, log n penalty); new datasets at n 75 / 300 (unpaired with n 150)",
+    "R3-K": "fixed: n, Z, Y per dataset; varied: d and t (mode A t = KAPPA K / 15, mode B t = KAPPA K / d); paired across d and modes"
+  },
+  "frozen_at": "2026-12-11T14:42:32+0900",
+  "git_dirty": "",
+  "git_head": "c88c19b0dd74d7dab95e64f6b6f789f28ede27de",
+  "hash_convention": "text files: SHA-256 after CRLF -> LF (core.autocrlf = true); protocol_v2/** is -text in .gitattributes so protocol.json (named in APPROVAL.txt) is byte-stable; NPZ: raw bytes",
+  "inits": [
+    0,
+    1
+  ],
+  "k_true": [
+    3,
+    7,
+    9
+  ],
+  "kappa": 2.0,
+  "limits": [
+    "candidate grid centred on the true K (not available on real data); edge hits reported",
+    "40 fixed iterations, no convergence claim (KI-024)",
+    "10 datasets per cell: descriptive inference only",
+    "n comparison between independent datasets; d comparison paired",
+    "C_Q is not Schwarz BIC (KI-010)",
+    "technical pilot (pilot data rep 100, not a result): C_Lap v2 returned NO_OK_START at every state for mode B, d 5, K_TRUE 9, K 12 (Poisson counts up to ~80); C_Lap selections of such datasets are 'incomplete' by the frozen rule (counted, not imputed); C_Q is unaffected",
+    "technical pilot runtime (40 iterations, K 12): n 75 172 s, n 300 1694 s, mode B d 5 K_TRUE 9 953 s (R1B v2 n 150 median 536 s); peak memory per worker <= 0.74 GB"
+  ],
+  "manifest_sha256": "a409e3d89d46dcb802a687bb3c24f960c53a22ffcfbb7588ab8a74b155f77420",
+  "model": "formal-mu-x-v1",
+  "modes": [
+    "A",
+    "B"
+  ],
+  "n_list": [
+    75,
+    150,
+    300
+  ],
+  "num_iter": 40,
+  "primary_state": 40,
+  "protocol_version": "r2k-r3k-v2",
+  "r3_twins": 160,
+  "reps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "reuse": {
+    "baseline_datasets_checked": 30,
+    "baseline_virtual_fits": 1200,
+    "map_file": "reuse_map.csv",
+    "r1b_v2_fits_read": 400,
+    "r1b_v2_per_fit_sha256_lf": "a510c3f799f691575f4e77867cb16ff95fa67b3d4d31cfe434e749c4f53dd9a6",
+    "r1b_v2_protocol_sha256": "2c2878e4011b256735257612444d0a552718dbf24f397d963900497e5bf2a438",
+    "r3_per_fit_sha256_lf": "37d69108f4ac2b6d6eb5701320e94736e536cd6da1030c564cdcc642944078d1",
+    "r3_protocol_sha256": "087132efc161dca9b750b45175c24a95d7ca1e89595c5b32b51c5501b4c061eb",
+    "r3_twins_checked": 160,
+    "reused_r1b_v2_fits": 400
+  },
+  "reused_primary": {
+    "expfam/results/formal_r1r3_20261207/r1b_v2/protocol/preflight.json": {
+      "blob_sha256": "ed311513b5688f98c2244409864422c272dcfcbb62d803fb9ca6a500d0b4c4cb",
+      "crlf_in_working_copy": true,
+      "lf_equals_blob": true,
+      "original_run_copy": "D:\\tento\\kennkyu-r1r3\\expfam\\results\\formal_r1r3_20261207\\r1b_v2\\protocol\\preflight.json",
+      "original_sha256_raw": "7493ce322b2ccadf155030b35e363cb63ed6e2918147eb554b0c8fce04962d5d",
+      "result_commit": "caf5d55",
+      "sha256_lf": "ed311513b5688f98c2244409864422c272dcfcbb62d803fb9ca6a500d0b4c4cb",
+      "sha256_raw": "7493ce322b2ccadf155030b35e363cb63ed6e2918147eb554b0c8fce04962d5d"
+    },
+    "expfam/results/formal_r1r3_20261207/r1b_v2/run/per_fit.csv": {
+      "blob_sha256": "a510c3f799f691575f4e77867cb16ff95fa67b3d4d31cfe434e749c4f53dd9a6",
+      "content_vs_blob": {
+        "cells": 229320,
+        "columns": 78,
+        "differing": 0,
+        "fit_id_equal": true,
+        "header_equal": true,
+        "identical": true,
+        "numeric_cells": 145680,
+        "rows_a": 2940,
+        "rows_b": 2940
+      },
+      "content_vs_original": {
+        "cells": 229320,
+        "columns": 78,
+        "differing": 0,
+        "fit_id_equal": true,
+        "header_equal": true,
+        "identical": true,
+        "numeric_cells": 145680,
+        "rows_a": 2940,
+        "rows_b": 2940
+      },
+      "crlf_in_working_copy": true,
+      "lf_equals_blob": true,
+      "lf_equals_reported": true,
+      "original_run_copy": "D:\\tento\\kennkyu-r1r3\\expfam\\results\\formal_r1r3_20261207\\r1b_v2\\run\\per_fit.csv",
+      "original_sha256_raw": "a510c3f799f691575f4e77867cb16ff95fa67b3d4d31cfe434e749c4f53dd9a6",
+      "reported_sha256": "a510c3f799f691575f4e77867cb16ff95fa67b3d4d31cfe434e749c4f53dd9a6",
+      "result_commit": "caf5d55",
+      "sha256_lf": "a510c3f799f691575f4e77867cb16ff95fa67b3d4d31cfe434e749c4f53dd9a6",
+      "sha256_raw": "4d5e0cb0ca6fc810749390d8a806a649c886e96ae1f79a5596e3cf161347737e"
+    },
+    "expfam/results/formal_r1r3_20261207/r3/protocol/preflight.json": {
+      "blob_sha256": "6961139be763a1b076daf66c12afeefbe28920592524f4e6b884dc65a4ce2cd1",
+      "crlf_in_working_copy": true,
+      "lf_equals_blob": true,
+      "original_run_copy": "D:\\tento\\kennkyu-r1r3\\expfam\\results\\formal_r1r3_20261207\\r3\\protocol\\preflight.json",
+      "original_sha256_raw": "bfbe70a7f54c53f3f45507ef3ae0f890253b7b8342cfcdd1014555631c9b91ad",
+      "result_commit": "f20dd38",
+      "sha256_lf": "6961139be763a1b076daf66c12afeefbe28920592524f4e6b884dc65a4ce2cd1",
+      "sha256_raw": "bfbe70a7f54c53f3f45507ef3ae0f890253b7b8342cfcdd1014555631c9b91ad"
+    },
+    "expfam/results/formal_r1r3_20261207/r3/run/per_fit.csv": {
+      "blob_sha256": "37d69108f4ac2b6d6eb5701320e94736e536cd6da1030c564cdcc642944078d1",
+      "content_vs_blob": {
+        "cells": 88360,
+        "columns": 47,
+        "differing": 0,
+        "fit_id_equal": true,
+        "header_equal": true,
+        "identical": true,
+        "numeric_cells": 51800,
+        "rows_a": 1880,
+        "rows_b": 1880
+      },
+      "content_vs_original": {
+        "cells": 88360,
+        "columns": 47,
+        "differing": 0,
+        "fit_id_equal": true,
+        "header_equal": true,
+        "identical": true,
+        "numeric_cells": 51800,
+        "rows_a": 1880,
+        "rows_b": 1880
+      },
+      "crlf_in_working_copy": true,
+      "lf_equals_blob": true,
+      "lf_equals_reported": true,
+      "original_run_copy": "D:\\tento\\kennkyu-r1r3\\expfam\\results\\formal_r1r3_20261207\\r3\\run\\per_fit.csv",
+      "original_sha256_raw": "37d69108f4ac2b6d6eb5701320e94736e536cd6da1030c564cdcc642944078d1",
+      "reported_sha256": "37d69108f4ac2b6d6eb5701320e94736e536cd6da1030c564cdcc642944078d1",
+      "result_commit": "f20dd38",
+      "sha256_lf": "37d69108f4ac2b6d6eb5701320e94736e536cd6da1030c564cdcc642944078d1",
+      "sha256_raw": "71362a552f87b468c710110d10e6a056a289be0d5d6041f784370a93cc70742e"
+    }
+  },
+  "revision": {
+    "HIGH-01": "runner: bounded submission (at most `workers` fits in flight); on a stop condition no new fit is submitted, fits already running are completed and recorded, fits never submitted are counted as not started (stop_*.json); NPZ written to run/tmp/<fit_id>/ by the worker and moved into run/states/ by the main process before its CSV row is written and fsynced; resume audits per_fit.csv (header, partial last row, duplicates, unknown ids, STOP_DATA_HASH rows, NPZ existence and SHA-256) and quarantines orphan NPZ / tmp leftovers to run/quarantine_<time>/ (moved, not deleted; the fit is re-run); the '> 10% failed among the first 80' rule counts the first 80 rows of per_fit.csv cumulatively across sessions",
+    "HIGH-02": "analysis: planned / selectable / incomplete (by reason) counts, selectable rate, correct rate among selectable and success rate over all planned datasets (incomplete = not a success), each with its denominator and Wilson 95% CI; comparisons report compared and excluded datasets and are given both among selectable datasets and over all planned datasets; a decrease of under-selection that comes with more incomplete datasets is not called an improvement (reading rule 1)",
+    "MEDIUM-01": "the R1B v2 / R3 per_fit.csv SHA-256 in protocol v1 (4d5e0cb0..., 71362a55...) were of CRLF working copies (core.autocrlf = true); the LF-normalised SHA-256 equal the reported a510c3f7... / 37d69108..., and the content is identical (rows, columns, fit_id, every cell) to the git blobs of the result commits and to the original run directory.  All text hashes are now recorded and checked LF-normalised (raw also recorded); execute and the analysis verify code, analysis code, support files and the reused primary files against this protocol before running",
+    "from": "protocol/protocol.json sha256 b12d4090c40aa7e9e44c3783e9bf182629810820ec3b1d594f16d6aab595d932 (frozen 2026-12-11, never approved, never executed; kept unchanged)",
+    "unchanged": "experiment conditions, datasets, manifest (2,400 fits, same manifest sha), 40 iterations, candidate range, estimator (fit_one / fit_formal), criteria C_Q and C_Lap v2 and their computation, selection rule, seeds, pilot"
+  },
+  "snapshots": [
+    10,
+    20
+  ],
+  "stop_conditions": "data hash mismatch with the frozen preflight (a STOP_DATA_HASH row also blocks --resume); code, analysis code, support file or reused primary file differing from protocol_v2 (LF-normalised SHA-256); cap reached; disk < 5 GB; > 8 failed fits among the first 80 rows of per_fit.csv, counted cumulatively over sessions and evaluated once, when the 80th row is recorded (stopped for inspection; a later --resume is the researcher's decision and does not re-trigger it); an exception outside a fit (worker crash); approval missing.  On a stop no new fit is submitted, running fits are completed and recorded, the rest are 'not started' (stop_*.json).  A stopped run is resumed only with --resume: recorded fits are never re-run or dropped; a fit without a CSV row is run (again) and its orphan NPZ / tmp files are quarantined, not deleted.",
+  "supersedes": {
+    "executed": false,
+    "path": "protocol/protocol.json",
+    "sha256": "b12d4090c40aa7e9e44c3783e9bf182629810820ec3b1d594f16d6aab595d932",
+    "sha256_lf": "aca2f7e504d7d2fbd2bb4199fc57bf4f74aabe960fb8841604dcf458e13ca75d"
+  },
+  "support_files_identical_to_v1": {
+    "information_pre_fit.csv": true,
+    "manifest.csv": true,
+    "preflight.json": true,
+    "reuse_map.csv": true
+  },
+  "support_files_sha256_lf": {
+    "information_pre_fit.csv": "de0eeed4cdca9407c73399acddc0be5efdae34f98d3988f468823ba03559403c",
+    "manifest.csv": "776ce94224db5a6801706fd9d3218bc9a2c806869a23c00ce76580d385f333ca",
+    "preflight.json": "48978b12695f5c9f23e949bf7b8aebbced1ec73ffc96f66ca5ac63093b71b19b",
+    "reuse_map.csv": "da32e18e185da217a77af7d51bd830134d881f0bd57ad7eaedd5e8557d1c6ec9"
+  },
+  "tie_tol": 1e-09,
+  "workers": 8,
+  "x": "all Poisson, fitted with the correct family + mu (P-COR)",
+  "y": "Bernoulli",
+  "y_calibration": {
+    "3": {
+      "density_grid": 0.2,
+      "density_quad": 0.19999999999017634,
+      "info_grid": 16.35618271623744,
+      "info_quad": 16.356182731010126,
+      "target": 16.356182731010126,
+      "w": 1.0,
+      "w0": -1.9672705203239662
+    },
+    "7": {
+      "density_grid": 0.19999999868312188,
+      "density_quad": 0.20000000000000007,
+      "info_grid": 16.356190181878883,
+      "info_quad": 16.356182731010133,
+      "target": 16.356182731010126,
+      "w": 1.205827099081905,
+      "w0": -2.9314331647977507
+    },
+    "9": {
+      "density_grid": 0.19999998317312434,
+      "density_quad": 0.20000000000000065,
+      "info_grid": 16.356195821849752,
+      "info_quad": 16.356182731010122,
+      "target": 16.356182731010126,
+      "w": 1.3069473800588822,
+      "w0": -3.4726794148035807
+    }
+  }
+}
