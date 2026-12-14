@@ -339,3 +339,6 @@ R1B v2 の K ごとの実測中央値に、pilot で得た倍率を掛けて見�
 - **実行と解析**：`tools/research_audit/run_formal_r2k_r3k_v3.py` の `execute`・`analyze` を使う。
   - `analyze` は v3 との照合のあと、凍結済みの `analyze_formal_r2k_r3k.main` をそのまま呼ぶ。この関数は v2 とも照合するが、v2 のファイルは変わっていないので通る。
 - 承認ファイルの置き場所は `protocol_v3/APPROVAL.txt`。§9 の `protocol/` と §11 の `protocol_v2/` は `protocol_v3/` に読み替える。
+- **protocol v3 の SHA-256**：`9141b253ba122b669b07a134551b5bf48f25728b681a58e40938585e623c0328`
+  - freeze 時の git head は `e975a32`、対象コードに未 commit の変更なし。
+  - 承認ファイルがない状態で execute を試し、拒否されることを確認した。fit は 0 件で、run ディレクトリも作られていない。
