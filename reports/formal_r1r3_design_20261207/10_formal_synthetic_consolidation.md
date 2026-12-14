@@ -148,3 +148,79 @@ git で GitHub に push 済みのもの：protocol・manifest・per_fit.csv・�
 - **外部バックアップは 1 つもない。** C: の `research_backups` は同じ PC の中の複製で、外部バックアップではない。C: の空きは約 24 GB。
 - NPZ の SHA-256 は各 `per_fit.csv` の `state_sha256` 列にある。複製した後は、この列と照合すれば完全性を確認できる。
 - 制限モデルの実験（MISSPEC-K、FAIR-X、CORA-SH1 など）の NPZ は、この表に含めていない。C: の `research_backups` には MISSPEC-K（162 MB）と FAIR-X（47 MB）の複製がある。
+
+## 7. 追記（2026-12-14）：DENS / BAL の結果、人工データ実験の実施状況、バックアップ対象
+
+本節は 2026-12-14 の追記である。§1〜§6 は 2026-12-11 時点の記録として書き換えていない。置き場所は Draft PR #207（`experiment/formal-density-balance-design-20261212`、#205 の上）で、**main には未採用**である。
+
+### 7.1 FORMAL DENS / BAL（2026-12-12〜14、正式モデル、事前登録）
+
+| 項目 | 内容 |
+|---|---|
+| 目的 | Y の密度と、X と Y の情報バランスが、Z の推定精度と K 選択に与える影響 |
+| 条件 | n = 150、d = 15、Bernoulli-Y、K_TRUE 3・7・9 × 10 データ、40 反復 |
+| 水準 | 密度 0.02〜0.5（w は固定）、平均 I_Y 8 での密度 0.05・0.5、Y 情報 2・8 × X λ 0.5・2・8 |
+| データ | R1 と共有している（案 S）。そのため R1 から独立した再現ではない |
+| fit | 新規 4,340 件。ほかに、K 選択 fit から Z 推定への流用 300 件、R1A 300 件・R1B v2 400 件の再利用 |
+| protocol | `868ae12d882b9778919bd5985089800166e7f0ecac42fbd3fd9f0600430d2fa7`（研究者の承認ファイルあり） |
+| 一次資料 | `expfam/results/formal_dens_bal_20261212/run/per_fit.csv`（LF SHA `632e7636…69eacb02`） |
+| 報告書 | `reports/formal_density_balance_design_20261212/03_result.md` |
+
+- **技術的な妥当性**：4,340 / 4,340 件が OK。NaN 0、NPZ はすべてハッシュが一致。C_Lap は 2,000 / 2,000 件で OK だった。
+  - 2026-12-13 に Windows Update の自動再起動で 1 回中断し、再開した。
+  - M-step での Q の減少は 70 回で、すべて YO だった。
+- **結果（OBSERVED、事前規定の記述）**：
+  - Z の推定（P-COR、K_TRUE 9）：
+    - 密度 0.02 → 0.5 で、RMSE は 0.535 → 0.246。
+    - YO と P-COR の差は 0.271 → 0.027。
+    - 平均 I_Y 8 でも、密度 0.05 では 0.426（密度 0.2 では 0.353）。
+    - P-FG と P-COR の差は、X λ 8 で 0.04〜0.15。X λ 0.5 では 0 と区別できない。
+  - K 選択：
+    - C_Lap は全条件で 9/10 以上が正解した。
+    - C_Q は密度 0.02 で 0/30（すべて過小選択）だった。過大選択は 0 件。
+- **考察（INTERPRETATION）**：
+  - Y が疎または弱いほど、X が Z の推定に寄与する余地が大きい。
+  - 誤指定の損失は、X の情報が多いときに現れる。
+  - C_Q は Y の情報が少ないと過小選択に偏る。
+- **限界**：
+  - DENS-M の差は w と w0 も一緒に変わるので、密度だけの効果ではない。
+  - 各セル 10 データの記述的な比較である。
+  - 40 反復の時点の値である。
+  - 予測 RMSE は厳密な下限ではない。
+- **事後の探索的解析**（`reports/formal_density_balance_design_20261212/04_cq_underselection_analysis.md`）：
+  - C_Q が K_TRUE − 1 の方を好んだ 82 件のうち 70 件で、Q_strict 自体が K_TRUE の方が低かった。罰則や反復数が主な原因ではない。
+  - C_Q と C_Lap の差は罰則ではなく、Q_strict と ℓ_Lap の差（≈ Z の事後エントロピー）だけから生じる（DERIVED）。
+  - この差は、情報量と強く連動していた（Spearman |ρ| ≈ 0.9）。
+  - 原因の直接の確認（ℓ_Lap の内訳）は保存されておらず、未解明である。
+
+### 7.2 正式モデルの人工データ実験の実施状況（2026-12-14 時点）
+
+| 実験 | 状態 | fit | protocol SHA-256 | 置き場所 |
+|---|---|---|---|---|
+| FORMAL-MAIN・FORMAL-ROBUST・R1B pilot P80・R1A・R3・R1B v2 | 完了 | §2 の表のとおり | §2 の表のとおり | Draft PR #203（main 未採用） |
+| FORMAL DENS / BAL | 完了・解析済み | 4,340 | `868ae12d…2fa7` | Draft PR #207（main 未採用） |
+| C_Q 過小選択・YO の Q 減少の事後解析 | 完了（探索的、保存値のみ） | 0 | — | PR #207 のブランチ |
+| FORMAL R2-K・R3-K（n・d と K 選択） | **protocol v3 を凍結、未承認・未実行**。v1・v2 は未実行のまま v3 に置き換え | 2,400（予定） | v3 `9141b253ba122b669b07a134551b5bf48f25728b681a58e40938585e623c0328` | Draft PR #205 |
+| FORMAL DENS-M の K 選択（M005） | **protocol を凍結、未承認・未実行** | 400（予定） | `732ad534c8526b86ad26aacad551d38ca2f6211b392bc9fa85cdee18f00ba053` | ブランチ `experiment/formal-dens-m-k-20261214`（PR なし） |
+| DENS-M の M050 の K 選択 | 計画に含めない（費用だけを提示） | 400（約 5 時間） | — | DENS-M の protocol の `not_in_plan` |
+
+- 再開処理の不具合（2026-12-13 に発見）は、`formal_run_session_v3.py` で直した。R2-K・R3-K v3 と DENS-M はこの修正版を使う。
+- DENS / BAL のコードと結果は変更していない。
+
+### 7.3 バックアップ対象（2026-12-14 に確認。§6 の表への追加）
+
+| 実験 | 置き場所（この PC） | NPZ | 容量 | ログ | 同じ PC 内の複製 |
+|---|---|---|---|---|---|
+| FORMAL DENS / BAL | `D:/tento/kennkyu-dbal/expfam/results/formal_dens_bal_20261212/run/states/` | 4,340 | 653 MB | `formal_dens_bal_20261212/logs/`（再開後の実行ログ 138 KB、解析ログ、pilot ログ。一時フォルダから 2026-12-14 にコピー） | なし |
+| R2-K・R3-K の pilot | `D:/tento/kennkyu-r2k3k/expfam/results/formal_r2k_r3k_20261211/` | なし | — | `logs/`（smoke 2 件） | なし |
+| 合計（μ_x 系） | — | 16,142 | 約 1.92 GB | — | 一部だけ C: にある |
+
+- **一次記録として失えないもの**（git にないもの）：
+  - 各実験の NPZ（NPZ の SHA-256 は per_fit.csv の `state_sha256` 列で照合できる）
+  - 実行ログ
+- DENS / BAL の最初の実行セッション（2026-12-12 09:15〜12-13 04:29）は、研究者のターミナルで実行された。そのため標準出力のログはなく、記録は `run/runinfo.json` と per_fit.csv だけである。
+- **git と GitHub にあるもの**：protocol、manifest、per_fit.csv、解析 CSV、報告書。
+- **外部バックアップは、今も 1 つもない。** C: の空きは約 32 GB で、同じ PC 内の複製は外部バックアップの代わりにならない。
+- 外部に複製する優先順位：
+  1. DENS / BAL（653 MB）・R1B v2（599 MB）・R3（124 MB）・R1A（71 MB）・R1B pilot P80（37 MB）の NPZ とログ。どれも複製がない。合計約 1.5 GB。
+  2. その他（C: に複製がある MAIN・ROBUST・KSEL-C・MUX-EXT）。
