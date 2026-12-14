@@ -310,3 +310,32 @@ R1B v2 の K ごとの実測中央値に、pilot で得た倍率を掛けて見�
   - freeze 時の git head は `c88c19b`、対象コードに未 commit の変更なし。
 - **承認ファイルの置き場所**：`expfam/results/formal_r2k_r3k_20261211/protocol_v2/APPROVAL.txt`。§9 の `protocol/` は `protocol_v2/` に読み替える。
 - **承認前の確認**：承認ファイルがない状態で execute を試し、拒否されることを確認した。fit は 0 件で、run ディレクトリも作られていない。
+
+## 12. 改訂：protocol v3（2026-12-14、再開処理の不具合の修正だけ）
+
+- **見つかった不具合（OBSERVED、FORMAL DENS / BAL の本実験、2026-12-13）**：
+  - Windows Update の自動再起動で実行が止まった。
+  - 実行中だった fit の `run/tmp/<fit_id>/` が、中身のない状態で残った。worker が NPZ を書くのは fit の最後なので、途中で止まると空のフォルダだけが残る。
+  - `--resume` の監査は tmp の中の**ファイル**しか数えない。そのため隔離処理は何もせずに終わり、空のフォルダも消さなかった。
+  - その fit を再投入するときの `mkdir(exist_ok=False)` が FileExistsError になり、再開できなかった。
+  - R2-K・R3-K v2 は同じ `run_formal_r2k_r3k.run_session` を使うので、同じ不具合を持つ。
+- **修正**：`tools/research_audit/formal_run_session_v3.py`
+  - `--resume` のときだけ、変更していない `run_session` を呼ぶ前に、`run/tmp` の下にある「どの深さにもファイルを含まない」フォルダを、深い方から削除する。削除したフォルダは runinfo の `removed_empty_tmp_dirs` に記録する。
+  - ファイルを含むフォルダは、これまでどおり監査と隔離に任せる。ファイルは `quarantine_<time>/` に移し、削除しない。
+  - これ以外の処理は変えていない（監査、上限付きの投入、NPZ → CSV 行の確定順、停止条件、失敗の累積判定）。
+- **テスト**：`tools/research_audit/test_formal_run_session_v3.py`。模擬 fit を使い、推定器は使わない。
+  - 不具合の再現：再起動と同じ状態（記録済み、空の tmp フォルダ 5 個）で、v2 の session は FileExistsError で止まる。v3 は 20/20 件を完了する。
+  - ファイルが残っている場合は v3 でも隔離され、空のフォルダ（入れ子を含む）だけが削除される。
+  - 何も残っていない場合、v3 は v2 と同じ動作をし、`--resume` なしの再実行も拒否する。
+  - 凍結した v3 が照合を通り、v2 と同じ条件であること。
+- **変えていないもの**：
+  - 実験条件、データ、manifest（2,400 fit、manifest SHA も同一）
+  - 推定器、C_Q と C_Lap v2、40 反復、10・20 反復目の状態、候補 K、選択規則、seed
+  - 解析計画、解析コード
+  - 付属ファイル 4 つ：v2 のコードで作り直して v2 とバイト単位で一致することを確かめ、コピーした。
+- **変えていないファイル**：
+  - `run_formal_r2k_r3k.py`：R2-K v2 と FORMAL DENS / BAL の両方の protocol に凍結されているため、変更していない。
+  - `protocol_v2/`：変更していない。未承認・未実行のまま、v3 に置き換えられた扱いになる。
+- **実行と解析**：`tools/research_audit/run_formal_r2k_r3k_v3.py` の `execute`・`analyze` を使う。
+  - `analyze` は v3 との照合のあと、凍結済みの `analyze_formal_r2k_r3k.main` をそのまま呼ぶ。この関数は v2 とも照合するが、v2 のファイルは変わっていないので通る。
+- 承認ファイルの置き場所は `protocol_v3/APPROVAL.txt`。§9 の `protocol/` と §11 の `protocol_v2/` は `protocol_v3/` に読み替える。
