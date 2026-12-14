@@ -699,3 +699,9 @@ MUX-EXT KSEL（探索的、8 データ）の「μ なしで K を過大選択」
   - 正式な SHA-256：`2c2878e4011b256735257612444d0a552718dbf24f397d963900497e5bf2a438`（`r1b_v2/protocol/APPROVAL.txt` および凍結時の hash と一致）
   - 省略して書くときは `2c2878e4…bf2a438` とする。
   - 同じ誤記が `reports/formal_r1r3_design_20261207/08_R3_result.md` §9 にもある。日付入りの報告書なので本文は書き換えず、この訂正で読み替える。
+
+## 追記：FORMAL DENS / BAL（2026-12-14、lineage E、正式モデル、事前登録、append-only）
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| formal_dens_bal_20261212 | 正式モデル（μ_x 推定、L = 10、2 初期値、40 反復で打ち切り）で、Y の密度（DENS：0.02〜0.5、w 固定）、平均 I_Y を 8 にそろえた密度（DENS-M：0.05・0.5）、X–Y の情報バランス（BAL：Y の I_Y 2・8 × X λ 0.5・2・8）が Z の推定精度と K 選択に与える影響。n = 150、d = 15、Bernoulli-Y、K_TRUE 3・7・9 × 10 データ（案 S：R1 とデータ・seed を共有し、**R1 から独立した再現ではない**）。新規 4,340 fit（Z 推定 2,340・K 選択 2,000）＋ K = K_TRUE の K 選択 fit を Z 推定に流用 300 ＋ 再利用（R1A 300・R1B v2 400）。protocol SHA `868ae12d…2fa7`、研究者の承認ファイルあり | `expfam/src/experimental/formal_dens_bal_design.py`、`tools/research_audit/run_formal_dens_bal.py`、解析 `tools/research_audit/analyze_formal_dens_bal.py`（凍結） | `expfam/results/formal_dens_bal_20261212/run/per_fit.csv`（SHA `632e7636…69eacb02`）、`expfam/results/formal_dens_bal_20261212/analysis/*.csv` | なし | 4,340/4,340 OK（Windows Update の自動再起動で 1,500 件の時点で中断し、`--resume` で再開、失敗 0）。Draft PR #207、**main 未採用** | 不可（main 採用後に判断） | 報告 `reports/formal_density_balance_design_20261212/03_result.md`。Z（P-COR、K_TRUE 9）：密度 0.02 → 0.5 で 0.535 → 0.246。YO − P-COR は 0.271 → 0.027。平均 I_Y 8 でも密度 0.05 は 0.426（密度 0.2 は 0.353。w・w0 も変わるので、密度だけの因果効果ではない）。P-FG − P-COR は X λ 8 で 0.04〜0.15、λ 0.5 では 0 と区別できない。K 選択：C_Lap は全条件で 9/10 以上。C_Q は密度 0.02 で 0/30（すべて過小選択）、過大選択は 0。M-step の Q 減少 70 回はすべて YO（原因は未調査）。予測 RMSE は厳密な下限ではない。収束とは言わない（KI-024）。C_Q は Schwarz BIC ではない（KI-010）。NPZ 4,340 個（約 0.6 GB）は git 外でこの PC のみ、外部バックアップなし |
