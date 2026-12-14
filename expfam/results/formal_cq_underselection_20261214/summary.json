@@ -1,0 +1,28 @@
+{
+ "label": "EXPLORATORY post-hoc analysis (after results were seen); saved results only; no fit",
+ "sources_sha256": {
+  "dens_bal_per_fit": "632e7636628fa9e9d700fac6f80c2dc8be55a2b3164a36a77f21babc69eacb02",
+  "r1b_v2_per_fit": "4d5e0cb0ca6fc810749390d8a806a649c886e96ae1f79a5596e3cf161347737e",
+  "r1a_per_fit": "0821f4f9e9a9446333deb958c84f2527535adcd61185d6dd217bf04794a50412",
+  "dens_bal_information": "c3ea4108357e686cc81ab5c8467b138de39fd6bb9146233c6e5807646461a374",
+  "dens_bal_k_selection": "7acf313655cd24d07f6ca1977c8584a184e658e1cc0c3a4ed3ad5255defcfd6b"
+ },
+ "identity_C_Q_eq_minus2Q_plus_pen_max_abs_resid": 7.275957614183426e-12,
+ "selection_recomputed_vs_frozen_analysis": {
+  "C_Q": {
+   "compared": 540,
+   "differ": 0
+  },
+  "C_Lap": {
+   "compared": 540,
+   "differ": 0
+  }
+ },
+ "clap_all_ok": true,
+ "yo": {
+  "npz_missing_or_mismatch": [],
+  "events": 78,
+  "abs_diff_max": 0.005464428959385259,
+  "rel_diff_max": 1.9293665842440181e-07
+ }
+}
