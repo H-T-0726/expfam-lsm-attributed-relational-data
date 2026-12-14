@@ -1,0 +1,15 @@
+{
+  "protocol_sha256": "868ae12d882b9778919bd5985089800166e7f0ecac42fbd3fd9f0600430d2fa7",
+  "protocol_version": "dens-bal-v1",
+  "git_head": "4cae5195cb5b5876a8ac5bdad3de20a3dc358bd1",
+  "git_dirty": "",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "workers": 8,
+  "started": "2026-12-12T09:16:15+0900",
+  "already_recorded": 0,
+  "failed_among_recorded": 0,
+  "failed_among_first_80_rows": 0,
+  "quarantined": [],
+  "to_run": 4340
+}
