@@ -1,0 +1,317 @@
+{
+  "analysis_code_sha256_lf": {
+    "tools/research_audit/analyze_cq_underselection.py": "8d2b9837174c0e3f8896b7432857795ae8508f56e6b90b7b319771bb4b4a7995",
+    "tools/research_audit/analyze_formal_dens_m_k.py": "cb6b6063dc848997e2a36f8a59304981e89d6f0c7be40b570302844ca1508d02",
+    "tools/research_audit/analyze_formal_r1r3.py": "b7e5e46cb739f444c1cd3287631b1043b666a76dbc499ab3239cd71e40e4fcaa",
+    "tools/research_audit/analyze_formal_r2k_r3k.py": "14d67ef81807413f44b30105c78dd5f16a514b09327c74554c7c9c6b08238b6d"
+  },
+  "analysis_plan": {
+    "comparisons": "paired by dataset (same Z, Y uniforms, X), analyze_formal_r2k_r3k._compare in the selectable and the planned scope with compared / excluded counts and exact McNemar (descriptive): PRIMARY M005-X2 vs Y8-X2 (I_Y 8: density 0.05 vs 0.2) per K_TRUE x criterion x state; secondary M005-X2 vs D005-X2, vs D020-X2, vs D002-X2; C_Lap vs C_Q within M005-X2",
+    "decomposition": "the saved-value decomposition of analyze_cq_underselection (Q_strict gain, penalty, ell_Lap gain, G = C_Q - C_Lap) for the K_TRUE vs K_TRUE - 1 pair in M005-X2 next to Y8-X2 (descriptive)",
+    "reading_rules": [
+      "10 datasets per K_TRUE: descriptive; no significance or equivalence claim",
+      "M005 and Y8 differ in density AND in (w, w0) at the same mean I_Y: a difference is 'at equal mean I_Y', not a pure causal effect of density",
+      "an under-selection decrease that comes with more incomplete datasets is not an improvement",
+      "selection at 40 fixed iterations; no convergence claim (KI-024); C_Q is not Schwarz BIC (KI-010)",
+      "data shared with DENS / BAL and R1 (plan S): not an independent replication"
+    ],
+    "tables": "analyze_formal_r2k_r3k.selection / tally / truncation (frozen v2 code) on M005-X2 together with the reused K cells Y8-X2, D005-X2, D002-X2 (DENS / BAL per_fit.csv) and D020-X2 (R1B v2): planned / selectable / incomplete with reasons, correct / under / over, success rate over planned datasets, Wilson 95% CI, at 10 / 20 / 40",
+    "unit": "dataset (K_TRUE, rep); 2 inits averaged per candidate; selection = argmin over max(1, K_TRUE - 3) .. K_TRUE + 3 of the 2-init mean (ties within 1e-9 -> smaller K); C_Lap only if every candidate x init is OK (else 'incomplete', counted by reason, never imputed); states 10, 20, 40 (primary 40)",
+    "z_twins": "the 60 new fits with k = K_TRUE vs the DENS / BAL M005 P-COR Z fits of the same job: number of differing values of rmse_c_mean, Q_strict, C_Q, w0_hat, w_hat, mu_hat, f_rownorm_hat, x_hash, y_hash (identity expected; a difference is reported, not corrected)"
+  },
+  "cap": 400,
+  "cell": [
+    "DENS-M",
+    "M005",
+    2.0,
+    "P-COR"
+  ],
+  "code_sha256_lf": {
+    "expfam/src/experimental/data_generator_canonical.py": "b59ae2fac05c10f9e4ed46af49bffff6ebd164fcc9e689f6b8a651ed6f3a8e7a",
+    "expfam/src/experimental/em_runner.py": "5723c1131ceb8f424d21c1c35d5eda274c57d98a18b7178cd213e77d89433513",
+    "expfam/src/experimental/em_runner_intercept.py": "a136efc6e1eba7753b1c7b8304c53f5407beb0a650fc1ab7da2dd5056f488a64",
+    "expfam/src/experimental/eval_utils.py": "169e3f2ea9e14df815df350c2a2badb2a5bb694b6fc59c7c446e6038ca2d485d",
+    "expfam/src/experimental/fair_x_design.py": "27bab614777c1130230c97add461961d1a6d74e21a1935d87f6d41db431938a0",
+    "expfam/src/experimental/formal_dens_bal_design.py": "6a9176727a308019b1a1490018e07f54e9838d4ec4cb02f8c689c48e6db9813b",
+    "expfam/src/experimental/formal_dens_m_k_design.py": "61d3e1c0e1249b87f76c3e1cb02a49a3d7acadd5da3754550d6fe83aacc64090",
+    "expfam/src/experimental/formal_model.py": "81d0821e1c5f0f9894ef2252b36c7f938d9310bd7a08c8c979238a81782de0ab",
+    "expfam/src/experimental/formal_r1b_v2_design.py": "a94dbbeaeb9ff224179ad3989ac9536f94b6ec03caa2840ead2c967c25d7d07f",
+    "expfam/src/experimental/formal_r1r3_design.py": "60fd1e9981859ce344556a831b1fa8b1e46e7bb60d57359353fe1dddf349f22b",
+    "expfam/src/experimental/formal_r2k_r3k_design.py": "18804f18154fc393aa6ea03e0f721564ec76b0163ab6d65528580e51d2eb28d6",
+    "expfam/src/experimental/formal_robust_design.py": "ce488835b1b9f9fbaef7d52343b85dddc4363df3083c060a566f95b3b76be8c1",
+    "expfam/src/experimental/k_exp2_design.py": "9f9435a55eab09062378c69f982762478328f23e57408d02c0a7ffdd6a2124a5",
+    "expfam/src/experimental/laplace_k_criterion.py": "eb9e2e5a34b16ff1d81daed71de089cc3ed868ea07fe26fb00e9df2b3fcae27b",
+    "expfam/src/experimental/laplace_k_criterion_v2.py": "d02185d65e1f638116eb528a4c6e5532c740376202db5187065271c448f98da3",
+    "expfam/src/experimental/model_dual_expfam_consistent.py": "575c52f38c9ff28de2365c0827ee326e275e36e1f945aca71e1038aa9418af5e",
+    "expfam/src/experimental/model_dual_expfam_intercept.py": "ca0aebfcc48241ba2e6fe5daa51c87b9b15bbf0521c5f651c71b99d8ad8a7174",
+    "expfam/src/experimental/model_dual_expfam_masked.py": "9538bd29ffcc2d717fb7aa5501e3ee3a56b2c31bee97307a5a9da4c9f9671e7b",
+    "expfam/src/experimental/model_dual_expfam_percolumn.py": "b4cf8db30c3de198e02757169936ced74b17f15e03a5be5cd75f332b945d8817",
+    "expfam/src/experimental/mu_x_design.py": "b000bacc1cf9777773b642a9cae76f3aea428a5d45010febe27d7bdb551588bb",
+    "expfam/src/experimental/objective_consistent_numerics.py": "8022e250329e67337d75aa7ae47c218500371506c19ad83c5d2ca0c7c866e9c5",
+    "tools/research_audit/formal_run_session_v3.py": "98c187d1c4c6fcc4619a7c1eb05b059a7fbdbf4b3402268c131ee3bb7982199a",
+    "tools/research_audit/run_formal_dens_bal.py": "c57605769a82ff6a76d084a66e8961224e48636f8d0e451bc6c0b97207ac6f89",
+    "tools/research_audit/run_formal_dens_m_k.py": "e8182c9374e8542ca010c415811e0402dcea130abf5e454ec547237a90cce865",
+    "tools/research_audit/run_formal_r1b_v2.py": "634662c8ab1814fced1777af1e83beb5f349f365ecfab062636d09a3290dfcad",
+    "tools/research_audit/run_formal_r1r3.py": "cc36b8905e027a29f1a7350601e0c90811944a1c71bfe77f7dc3e57d5db5a5ae",
+    "tools/research_audit/run_formal_r2k_r3k.py": "2ba424e1413c123074d655a028117594ba45e7e9c103f2e7cebecbede5258a64",
+    "tools/research_audit/run_formal_robust.py": "962383ffe7de073209fea14f0fdcc277ff6e360d7875aaa7d3ea82fb6c9b624b",
+    "tools/research_audit/run_mux_comparison.py": "0e20441b4212a07df6e9d76097ba054b0dbd111b2bb1826ceb1e6b6261b2c9f0"
+  },
+  "comparisons": {
+    "primary": [
+      [
+        "M005-X2",
+        "Y8-X2"
+      ]
+    ],
+    "secondary": [
+      [
+        "M005-X2",
+        "D005-X2"
+      ],
+      [
+        "M005-X2",
+        "D020-X2"
+      ],
+      [
+        "M005-X2",
+        "D002-X2"
+      ]
+    ]
+  },
+  "design_doc": "formal_dens_m_k_design.py docstring; reports/formal_density_balance_design_20261212/05_dens_m_k_design.md",
+  "design_version": "formal-dens-m-k-v1",
+  "estimator": {
+    "L": 10,
+    "compute_strict_Q": true,
+    "failure_policy": "fail_fast",
+    "mstep": "[mu|F]: closed form (all Gaussian X) else Adam lr 0.01 <= 50; w0, w: Adam lr 0.01 <= 50",
+    "mstep_q_diagnostic": true,
+    "numerics_mode": "consistent",
+    "runner": "em_runner_intercept.run_em_intercept"
+  },
+  "expected_new_fits": 400,
+  "experiment": "FORMAL DENS-M K selection (M005: density 0.05, I_Y 8, lambda_x 2)",
+  "frozen_at": "2026-12-14T17:33:34+0900",
+  "git_dirty": "",
+  "git_head": "02bb7b1b12d9a89c75d8d85306287b6bdecad8d7",
+  "hash_convention": "text files: SHA-256 after CRLF -> LF (core.autocrlf = true); protocol/** is -text in .gitattributes so protocol.json (named in APPROVAL.txt) is byte-stable; NPZ: raw bytes",
+  "limits": [
+    "10 datasets per K_TRUE: descriptive only",
+    "candidate grid centred on the true K",
+    "40 fixed iterations, no convergence claim (KI-024)",
+    "C_Q is not Schwarz BIC (KI-010)",
+    "M005 vs Y8 changes density and (w, w0) together at equal mean I_Y: not a pure density effect",
+    "one density at I_Y 8 below 0.2 (0.05); 0.5 not in plan",
+    "data shared with DENS / BAL and R1: not an independent replication"
+  ],
+  "manifest_sha256": "6401237c9aa90ac06a9c67f8e122fb41801713c85ce41f1986e0b878464fff88",
+  "model": "formal-mu-x-v1",
+  "not_in_plan": {
+    "cell": "M050-X2 P-COR K selection (density 0.5, I_Y 8, lambda_x 2), K_TRUE 3 / 7 / 9",
+    "cpu_hours_estimate": 42.3,
+    "estimate_basis": "median runtime per candidate of the DENS / BAL Y8-X2 K fits x (M050 / Y8 P-COR Z-fit runtime ratio)",
+    "fits": 400,
+    "npz_gb_estimate": 0.16,
+    "status": "NOT authorised (researcher, 2026-12-14: show necessity and cost; do not extend the scale)",
+    "wall_hours_estimate_8_workers": 5.3,
+    "what_it_adds": "a third density at the same mean I_Y (0.05 / 0.2 / 0.5): whether the M005 vs Y8 difference is a monotone density effect or specific to sparse graphs.  DENS / BAL Z: M050 and Y8 gave nearly the same RMSE (P-COR K_TRUE 9: 0.350 vs 0.353) and Y8-X2 C_Lap was 10 / 10 / 10"
+  },
+  "pilot": "none on research data.  Technical check (test_formal_dens_m_k.py): 2-iteration K-path fit on pilot data (rep 100) of the M005 cell, C_Lap evaluated; the same estimator and K path ran 2,000 / 2,000 K fits OK in DENS / BAL (C_Lap OK at 40 in all), and the DENS / BAL pilot covered M005 Z fits",
+  "primary_state": 40,
+  "protocol_version": "dens-m-k-v1",
+  "researcher_request_2026_12_14": {
+    "candidates": "max(1, K_TRUE - 3) .. K_TRUE + 3",
+    "criteria": [
+      "C_Q",
+      "C_Lap v2"
+    ],
+    "d": 15,
+    "data": "shared with DENS / BAL (and R1); paired comparisons",
+    "datasets": 10,
+    "density": 0.05,
+    "inits": 2,
+    "iy": 8.0,
+    "k_true": [
+      3,
+      7,
+      9
+    ],
+    "lambda_x": 2.0,
+    "n": 150,
+    "num_iter": 40,
+    "x": "Poisson, P-COR (correct family + mu)",
+    "y": "Bernoulli"
+  },
+  "reuse_checks": {
+    "data_hash_mismatch_vs_dens_bal": [],
+    "data_keys": 30,
+    "dens_bal_protocol_verifies": [],
+    "id_overlap_with_dens_bal": [],
+    "new_seeds": [],
+    "preflight_problems": [],
+    "r1b_v2_base_fits": 400,
+    "r1b_v2_base_not_ok": 0,
+    "reused_k_expected": 1200,
+    "reused_k_fits": 1200,
+    "reused_k_not_ok": 0,
+    "seeds_within_r1": true,
+    "z_twins": 60,
+    "z_twins_missing": []
+  },
+  "reuse_of_existing_z_fits": "not possible for selection (no states 10 / 20, no C_Lap); the 60 k = K_TRUE fits are run and compared with the DENS / BAL Z fits as a reproducibility check",
+  "reused_k_cells": [
+    "Y8-X2",
+    "D005-X2",
+    "D002-X2",
+    "D020-X2 (R1B v2)"
+  ],
+  "reused_primary": {
+    "expfam/results/formal_dens_bal_20261212/protocol/information_pre_fit.csv": {
+      "blob_sha256": "c3ea4108357e686cc81ab5c8467b138de39fd6bb9146233c6e5807646461a374",
+      "blob_sha256_lf": "c3ea4108357e686cc81ab5c8467b138de39fd6bb9146233c6e5807646461a374",
+      "content_vs_blob": {
+        "cells": 22200,
+        "columns": 37,
+        "differing": 0,
+        "fit_id_equal": true,
+        "header_equal": true,
+        "identical": true,
+        "numeric_cells": 19800,
+        "rows_a": 600,
+        "rows_b": 600
+      },
+      "lf_equals_blob": true,
+      "original_lf_equal": true,
+      "original_run_copy": "D:\\tento\\kennkyu-dbal\\expfam\\results\\formal_dens_bal_20261212\\protocol\\information_pre_fit.csv",
+      "original_sha256_lf": "c3ea4108357e686cc81ab5c8467b138de39fd6bb9146233c6e5807646461a374",
+      "raw_equals_blob": true,
+      "result_commit": "4cae519",
+      "sha256_lf": "c3ea4108357e686cc81ab5c8467b138de39fd6bb9146233c6e5807646461a374",
+      "sha256_raw": "c3ea4108357e686cc81ab5c8467b138de39fd6bb9146233c6e5807646461a374"
+    },
+    "expfam/results/formal_dens_bal_20261212/protocol/preflight.json": {
+      "blob_sha256": "a26064cac3dc3d14eb3342163e372e678f824318616f18e37b32c20c687d0360",
+      "blob_sha256_lf": "2db3c99fcc0bbc8a57df13f03230d878172769ad227298ee0096f0545b56186e",
+      "lf_equals_blob": true,
+      "original_lf_equal": true,
+      "original_run_copy": "D:\\tento\\kennkyu-dbal\\expfam\\results\\formal_dens_bal_20261212\\protocol\\preflight.json",
+      "original_sha256_lf": "2db3c99fcc0bbc8a57df13f03230d878172769ad227298ee0096f0545b56186e",
+      "raw_equals_blob": true,
+      "result_commit": "4cae519",
+      "sha256_lf": "2db3c99fcc0bbc8a57df13f03230d878172769ad227298ee0096f0545b56186e",
+      "sha256_raw": "a26064cac3dc3d14eb3342163e372e678f824318616f18e37b32c20c687d0360"
+    },
+    "expfam/results/formal_dens_bal_20261212/protocol/protocol.json": {
+      "blob_sha256": "868ae12d882b9778919bd5985089800166e7f0ecac42fbd3fd9f0600430d2fa7",
+      "blob_sha256_lf": "1c8afa50a304e48dd03a2881aef80677af13cc48e782067146a9115d4c830277",
+      "lf_equals_blob": true,
+      "original_lf_equal": true,
+      "original_run_copy": "D:\\tento\\kennkyu-dbal\\expfam\\results\\formal_dens_bal_20261212\\protocol\\protocol.json",
+      "original_sha256_lf": "1c8afa50a304e48dd03a2881aef80677af13cc48e782067146a9115d4c830277",
+      "raw_equals_blob": true,
+      "result_commit": "4cae519",
+      "sha256_lf": "1c8afa50a304e48dd03a2881aef80677af13cc48e782067146a9115d4c830277",
+      "sha256_raw": "868ae12d882b9778919bd5985089800166e7f0ecac42fbd3fd9f0600430d2fa7"
+    },
+    "expfam/results/formal_dens_bal_20261212/run/per_fit.csv": {
+      "blob_sha256": "632e7636628fa9e9d700fac6f80c2dc8be55a2b3164a36a77f21babc69eacb02",
+      "blob_sha256_lf": "632e7636628fa9e9d700fac6f80c2dc8be55a2b3164a36a77f21babc69eacb02",
+      "content_vs_blob": {
+        "cells": 377580,
+        "columns": 87,
+        "differing": 0,
+        "fit_id_equal": true,
+        "header_equal": true,
+        "identical": true,
+        "numeric_cells": 184980,
+        "rows_a": 4340,
+        "rows_b": 4340
+      },
+      "lf_equals_blob": true,
+      "lf_equals_reported": true,
+      "original_lf_equal": true,
+      "original_run_copy": "D:\\tento\\kennkyu-dbal\\expfam\\results\\formal_dens_bal_20261212\\run\\per_fit.csv",
+      "original_sha256_lf": "632e7636628fa9e9d700fac6f80c2dc8be55a2b3164a36a77f21babc69eacb02",
+      "raw_equals_blob": false,
+      "reported_sha256": "632e7636628fa9e9d700fac6f80c2dc8be55a2b3164a36a77f21babc69eacb02",
+      "result_commit": "8cbdbd6",
+      "sha256_lf": "632e7636628fa9e9d700fac6f80c2dc8be55a2b3164a36a77f21babc69eacb02",
+      "sha256_raw": "0a441c97099706d7915c56fe0b715e33359b89b5b46e08d06b8e5140c30520d7"
+    },
+    "expfam/results/formal_r1r3_20261207/r1b_v2/run/per_fit.csv": {
+      "blob_sha256": "a510c3f799f691575f4e77867cb16ff95fa67b3d4d31cfe434e749c4f53dd9a6",
+      "blob_sha256_lf": "a510c3f799f691575f4e77867cb16ff95fa67b3d4d31cfe434e749c4f53dd9a6",
+      "content_vs_blob": {
+        "cells": 229320,
+        "columns": 78,
+        "differing": 0,
+        "fit_id_equal": true,
+        "header_equal": true,
+        "identical": true,
+        "numeric_cells": 145680,
+        "rows_a": 2940,
+        "rows_b": 2940
+      },
+      "lf_equals_blob": true,
+      "lf_equals_reported": true,
+      "original_lf_equal": true,
+      "original_run_copy": "D:\\tento\\kennkyu-r1r3\\expfam\\results\\formal_r1r3_20261207\\r1b_v2\\run\\per_fit.csv",
+      "original_sha256_lf": "a510c3f799f691575f4e77867cb16ff95fa67b3d4d31cfe434e749c4f53dd9a6",
+      "raw_equals_blob": false,
+      "reported_sha256": "a510c3f799f691575f4e77867cb16ff95fa67b3d4d31cfe434e749c4f53dd9a6",
+      "result_commit": "caf5d55",
+      "sha256_lf": "a510c3f799f691575f4e77867cb16ff95fa67b3d4d31cfe434e749c4f53dd9a6",
+      "sha256_raw": "4d5e0cb0ca6fc810749390d8a806a649c886e96ae1f79a5596e3cf161347737e"
+    }
+  },
+  "session": "run-session-v3 (resume fix 2026-12-14)",
+  "snapshots": [
+    10,
+    20
+  ],
+  "states": [
+    10,
+    20,
+    40
+  ],
+  "stop_conditions": "data hash mismatch with the frozen preflight (a STOP_DATA_HASH row also blocks --resume); code, analysis code, support file or reused primary file differing from protocol_v2 (LF-normalised SHA-256); cap reached; disk < 5 GB; > 8 failed fits among the first 80 rows of per_fit.csv, counted cumulatively over sessions and evaluated once, when the 80th row is recorded (stopped for inspection; a later --resume is the researcher's decision and does not re-trigger it); an exception outside a fit (worker crash); approval missing.  On a stop no new fit is submitted, running fits are completed and recorded, the rest are 'not started' (stop_*.json).  A stopped run is resumed only with --resume: recorded fits are never re-run or dropped; a fit without a CSV row is run (again) and its orphan NPZ / tmp files are quarantined, not deleted.  Session v3: on --resume, empty run/tmp directories are removed and listed in the runinfo.",
+  "support_files_sha256_lf": {
+    "manifest.csv": "a3ec16ef080fa6ab5fae171c4f5937da98bf0e541a9218cb2de8f2d433ea702b",
+    "preflight.json": "b6b8b188c0f6c065de9d552b5f9e884a383c24de27b3c5adbc7e54e5b19d2afb",
+    "z_twin_map.csv": "655b871265e589058bd7a509289d939df89d6cb789d388e9e358d8eaad373ada"
+  },
+  "time_estimate": {
+    "basis": "DENS / BAL Y8-X2 K-fit median runtime per candidate x (M005 / Y8 Z-fit runtime ratio)",
+    "cpu_hours": 39.2,
+    "npz_gb": 0.16,
+    "wall_hours_8_workers": 4.9
+  },
+  "workers": 8,
+  "y_calibration": {
+    "3": {
+      "density": 0.05000000000000001,
+      "density_grid": 0.04999999999632872,
+      "iy": 7.999999999999961,
+      "iy_grid": 7.999999995373929,
+      "w": 1.1255095583943906,
+      "w0": -4.350655012166018
+    },
+    "7": {
+      "density": 0.05000000000000001,
+      "density_grid": 0.05000000017227264,
+      "iy": 8.000000000000005,
+      "iy_grid": 8.000001751212526,
+      "w": 1.4422551966943462,
+      "w0": -6.917413857946791
+    },
+    "9": {
+      "density": 0.05000000000000001,
+      "density_grid": 0.0499999977256564,
+      "iy": 8.000000000000002,
+      "iy_grid": 8.000004535377952,
+      "w": 1.5963231860481646,
+      "w0": -8.388993838579946
+    }
+  }
+}

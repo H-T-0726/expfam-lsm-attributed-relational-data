@@ -75,3 +75,16 @@
 
 - session は、R2-K・R3-K v3 で直した再開処理（`formal_run_session_v3`）を使う。
 - DENS / BAL のコードと成果物は変更しない。読み込むだけで、ハッシュを照合する。
+
+## 7. 凍結した protocol
+
+- **SHA-256**：`732ad534c8526b86ad26aacad551d38ca2f6211b392bc9fa85cdee18f00ba053`
+- 場所：`expfam/results/formal_dens_m_k_20261214/protocol/`。付属ファイルは manifest.csv（400 行）、preflight.json（30 データ）、z_twin_map.csv（60 行）。
+- freeze 時の git head は `02bb7b1`、対象コードに未 commit の変更なし。
+- freeze で確認したこと（すべて合格）：
+  - データ 30 個のハッシュが、DENS / BAL の preflight と一致。
+  - DENS / BAL の protocol との照合が通る。
+  - 再利用する per_fit.csv（DENS / BAL・R1B v2）と protocol ファイルが、結果 commit・元の実行ディレクトリと一致。
+  - 比較に使う K 選択 fit 1,200 件（DENS / BAL）と 400 件（R1B v2）が、すべて OK。
+  - fit_id が DENS / BAL と重複しない。新しい seed はない。
+- 承認ファイルがない状態で execute を試し、拒否されることを確認した。fit は 0 件で、run ディレクトリも作られていない。
