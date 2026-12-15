@@ -24,3 +24,5 @@ expfam/results/formal_r2k_r3k_20261211/protocol/** -text
 expfam/results/formal_r2k_r3k_20261211/protocol_v2/** -text
 # FORMAL R2-K / R3-K protocol v3 (2026-12-14): supersedes protocol_v2 (never executed); resume fix only; SHA-256 named in APPROVAL.txt.
 expfam/results/formal_r2k_r3k_20261211/protocol_v3/** -text
+# FORMAL R2-K / R3-K protocol v4 (2026-12-16): plan B (d = 5 removed); supersedes protocol_v3 (never executed); SHA-256 named in APPROVAL.txt.
+expfam/results/formal_r2k_r3k_20261211/protocol_v4/** -text
