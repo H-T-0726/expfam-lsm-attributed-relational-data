@@ -1,0 +1,228 @@
+{
+  "L": 10,
+  "analysis_code_sha256_lf": {
+    "tools/research_audit/analyze_formal_y_misspec.py": "d0e17325a7c53b7035b5cfd51141ec01ab729302e2c4aadaa5b6042bee494bef"
+  },
+  "analysis_plan": {
+    "failures": "a failed fit is reported; a dataset with a failed fit in either arm is listed and excluded from that contrast only; nothing is imputed or re-run",
+    "not_compared": "log-likelihoods, C_Q, Q_strict and held-out log scores are NOT compared between arms (different supports / dispersion); K is known (no K selection, no C_Lap: v2 does not support Gaussian Y and no new evaluator is developed)",
+    "primary": "per sub-experiment (YM-P, YM-B) and K_TRUE (3, 7): paired difference Delta = rmse_c_mean(Gaussian-Y) - rmse_c_mean(correct Y) on the same dataset (10 datasets); mean, t 95% CI (df = 9), and the counts of datasets with Delta > 0 / < 0 / = 0.  rmse_c_mean = centred orthogonal-Procrustes RMSE of the posterior-mean Z vs the generating Z at K = K_TRUE (the metric of A2 / R1A, same function)",
+    "reading_rules": "the contrast includes family, link / conditional-mean structure and variance function: read as 'value of a relational observation model suited to the data', never as a pure family effect; no generalisation beyond n 150, d 15, X Poisson + mu, the two Y conditions and 40 iterations; a non-significant difference is not equivalence; the experiment was planned after the correct-arm results were known (stated in every report); all 80 results are reported",
+    "secondary": "the same per sub-experiment pooling K_TRUE (20 datasets, t CI df = 19); dataset-level bootstrap 95% CI of the mean Delta (B = 10000, seed 20261216); per-arm means; ratio of arm means (descriptive); init spread |rmse_t0 - rmse_t1| per arm; sigma_Y-hat and w-hat of the Gaussian-Y arm (descriptive); M-step Q decreases (KI-024)",
+    "unit": "dataset (the 2 inits are averaged within a dataset: inits are not independent samples)"
+  },
+  "approval_scope": "APPROVAL.txt in protocol/ naming this protocol's SHA-256 + 'APPROVED-BY-RESEARCHER' approves: the technical pilot (4 fits) and the 80 main fits, resumes with --resume, and the single run of the frozen analysis",
+  "cap": 80,
+  "code_sha256_lf": {
+    "expfam/src/experimental/data_generator_canonical.py": "b59ae2fac05c10f9e4ed46af49bffff6ebd164fcc9e689f6b8a651ed6f3a8e7a",
+    "expfam/src/experimental/em_runner.py": "5723c1131ceb8f424d21c1c35d5eda274c57d98a18b7178cd213e77d89433513",
+    "expfam/src/experimental/em_runner_intercept.py": "a136efc6e1eba7753b1c7b8304c53f5407beb0a650fc1ab7da2dd5056f488a64",
+    "expfam/src/experimental/eval_utils.py": "169e3f2ea9e14df815df350c2a2badb2a5bb694b6fc59c7c446e6038ca2d485d",
+    "expfam/src/experimental/fair_x_design.py": "27bab614777c1130230c97add461961d1a6d74e21a1935d87f6d41db431938a0",
+    "expfam/src/experimental/formal_main_design.py": "6d6bc96d5cdeb2a9c7dcd78e791056cb6cf3955ca2a01df7df721470fa856a7a",
+    "expfam/src/experimental/formal_model.py": "81d0821e1c5f0f9894ef2252b36c7f938d9310bd7a08c8c979238a81782de0ab",
+    "expfam/src/experimental/formal_r1r3_design.py": "60fd1e9981859ce344556a831b1fa8b1e46e7bb60d57359353fe1dddf349f22b",
+    "expfam/src/experimental/formal_robust_design.py": "ce488835b1b9f9fbaef7d52343b85dddc4363df3083c060a566f95b3b76be8c1",
+    "expfam/src/experimental/formal_y_misspec_design.py": "eb124f2aa091401b954afc2ac8a81c3c39e5fb510a1e82db0854c35cbe4ae289",
+    "expfam/src/experimental/k_exp2_design.py": "9f9435a55eab09062378c69f982762478328f23e57408d02c0a7ffdd6a2124a5",
+    "expfam/src/experimental/laplace_k_criterion.py": "eb9e2e5a34b16ff1d81daed71de089cc3ed868ea07fe26fb00e9df2b3fcae27b",
+    "expfam/src/experimental/laplace_k_criterion_v2.py": "d02185d65e1f638116eb528a4c6e5532c740376202db5187065271c448f98da3",
+    "expfam/src/experimental/model_dual_expfam_consistent.py": "575c52f38c9ff28de2365c0827ee326e275e36e1f945aca71e1038aa9418af5e",
+    "expfam/src/experimental/model_dual_expfam_intercept.py": "ca0aebfcc48241ba2e6fe5daa51c87b9b15bbf0521c5f651c71b99d8ad8a7174",
+    "expfam/src/experimental/model_dual_expfam_masked.py": "9538bd29ffcc2d717fb7aa5501e3ee3a56b2c31bee97307a5a9da4c9f9671e7b",
+    "expfam/src/experimental/model_dual_expfam_percolumn.py": "b4cf8db30c3de198e02757169936ced74b17f15e03a5be5cd75f332b945d8817",
+    "expfam/src/experimental/mu_x_design.py": "b000bacc1cf9777773b642a9cae76f3aea428a5d45010febe27d7bdb551588bb",
+    "expfam/src/experimental/mu_x_ext_design.py": "9935d4cbce01beabf981113e9d74f219ddf31794b2160797e1bd818e858871f7",
+    "expfam/src/experimental/objective_consistent_numerics.py": "8022e250329e67337d75aa7ae47c218500371506c19ad83c5d2ca0c7c866e9c5",
+    "tools/research_audit/formal_run_session_v3.py": "98c187d1c4c6fcc4619a7c1eb05b059a7fbdbf4b3402268c131ee3bb7982199a",
+    "tools/research_audit/run_formal_main.py": "6fde242094f23b227c64c96adc5122b9c322370b9f044592583e07e2cd66afcf",
+    "tools/research_audit/run_formal_r1r3.py": "cc36b8905e027a29f1a7350601e0c90811944a1c71bfe77f7dc3e57d5db5a5ae",
+    "tools/research_audit/run_formal_r2k_r3k.py": "2ba424e1413c123074d655a028117594ba45e7e9c103f2e7cebecbede5258a64",
+    "tools/research_audit/run_formal_robust.py": "962383ffe7de073209fea14f0fdcc277ff6e360d7875aaa7d3ea82fb6c9b624b",
+    "tools/research_audit/run_formal_y_misspec.py": "2b97a43319d1d964a437cfd51c4d1032c87794aa4df46067d9c54d7c1abb27dd",
+    "tools/research_audit/run_mux_comparison.py": "0e20441b4212a07df6e9d76097ba054b0dbd111b2bb1826ceb1e6b6261b2c9f0"
+  },
+  "contrast_note": "family + link / conditional-mean structure + variance function together; not a pure family effect",
+  "d": 15,
+  "decision": "the researcher decided on 2026-12-16 to run the Y-family misspecification experiment (80 fits)",
+  "design_doc": "reports/formal_y_misspec_design_20261216/01_design.md",
+  "design_version": "formal-y-misspec-v1",
+  "estimator": "formal_model.fit_formal (frozen formal estimator; family_y = 'gaussian' in the new arm)",
+  "expected_new_fits": 80,
+  "experiment": "FORMAL Y-MISSPEC",
+  "frozen_at": "2026-12-16T04:57:03+0900",
+  "git_dirty": "",
+  "git_head": "c179fd200740431fc9f447923b2cb0041bd7b920",
+  "hash_convention": "text files: SHA-256 after CRLF -> LF; protocol/** is -text in .gitattributes so protocol.json (named in APPROVAL.txt) is byte-stable; NPZ: raw bytes",
+  "inits": [
+    0,
+    1
+  ],
+  "k_fit": "K_TRUE (known)",
+  "k_true": [
+    3,
+    7
+  ],
+  "manifest_file_sha256_lf": "f24b9fbc51a3e2bec13465836bbde636041a302b7861f952212aa2f745bdba7d",
+  "manifest_sha256": "08269b9554ad27bbe1c4ebdfe99390c3a68243fa7ba68bef8bf0e1cfae19be2a",
+  "n": 150,
+  "num_iter": 40,
+  "pairing": {
+    "checks": {
+      "code_ok": true,
+      "correct_per_fit_equals_original_run": {
+        "YM-B": true,
+        "YM-P": true
+      },
+      "data_hash_mismatch": [],
+      "field_mismatches": [],
+      "mask_mismatch": [],
+      "pair_map_one_to_one": true,
+      "pair_problems": []
+    },
+    "code_identity": {
+      "YM-B": {
+        "differs": [],
+        "docstring_only": [],
+        "git_head": "e8d3d11f0f323068c0455fc46fd6ef33c3361383",
+        "identical": [
+          "expfam/src/experimental/data_generator_canonical.py",
+          "expfam/src/experimental/em_runner.py",
+          "expfam/src/experimental/em_runner_intercept.py",
+          "expfam/src/experimental/eval_utils.py",
+          "expfam/src/experimental/fair_x_design.py",
+          "expfam/src/experimental/formal_model.py",
+          "expfam/src/experimental/formal_r1r3_design.py",
+          "expfam/src/experimental/formal_robust_design.py",
+          "expfam/src/experimental/k_exp2_design.py",
+          "expfam/src/experimental/laplace_k_criterion.py",
+          "expfam/src/experimental/laplace_k_criterion_v2.py",
+          "expfam/src/experimental/model_dual_expfam_consistent.py",
+          "expfam/src/experimental/model_dual_expfam_intercept.py",
+          "expfam/src/experimental/model_dual_expfam_masked.py",
+          "expfam/src/experimental/model_dual_expfam_percolumn.py",
+          "expfam/src/experimental/mu_x_design.py",
+          "expfam/src/experimental/objective_consistent_numerics.py",
+          "tools/research_audit/run_formal_r1r3.py",
+          "tools/research_audit/run_formal_robust.py",
+          "tools/research_audit/run_mux_comparison.py"
+        ]
+      },
+      "YM-P": {
+        "differs": [],
+        "docstring_only": [
+          "expfam/src/experimental/model_dual_expfam_intercept.py"
+        ],
+        "git_head": "7dc4d603d29b8bbc2417e80e3eb8635d44582713",
+        "identical": [
+          "expfam/src/experimental/data_generator_canonical.py",
+          "expfam/src/experimental/em_runner.py",
+          "expfam/src/experimental/em_runner_intercept.py",
+          "expfam/src/experimental/fair_x_design.py",
+          "expfam/src/experimental/formal_main_design.py",
+          "expfam/src/experimental/formal_model.py",
+          "expfam/src/experimental/k_exp2_design.py",
+          "expfam/src/experimental/laplace_k_criterion.py",
+          "expfam/src/experimental/laplace_k_criterion_v2.py",
+          "expfam/src/experimental/model_dual_expfam_consistent.py",
+          "expfam/src/experimental/model_dual_expfam_masked.py",
+          "expfam/src/experimental/model_dual_expfam_percolumn.py",
+          "expfam/src/experimental/mu_x_design.py",
+          "expfam/src/experimental/mu_x_ext_design.py",
+          "expfam/src/experimental/objective_consistent_numerics.py",
+          "tools/research_audit/run_formal_main.py",
+          "tools/research_audit/run_mux_comparison.py"
+        ]
+      }
+    },
+    "family_specific_initial_w": "em_runner moment-matching initial (w0, w) (and sigma_Y for Gaussian) belongs to each fitted family and differs; initial Z, F, mu, sigma do not depend on family_y (checked)",
+    "fit_functions": {
+      "YM-B": "run_formal_r1r3.fit_one",
+      "YM-P": "run_formal_main.fit_one"
+    },
+    "init_independence": {
+      "compared": [
+        "F",
+        "Z",
+        "attr:_mask_f",
+        "attr:_mu_init",
+        "mu",
+        "sigma",
+        "var_f",
+        "var_z"
+      ],
+      "differ": [],
+      "ok": true
+    },
+    "rule": "new job = correct-Y job with only family_y changed: same data_seed (data, generating Z), mask (YM-P: A2 80 % training pairs; YM-B: all pairs), init_seed, mc_seed, K, 40 iterations, L, X family + mu, lineage, metric function, Procrustes processing"
+  },
+  "pilot": {
+    "gaussian_y_pilot_fits": [
+      "PILOT-YMP-KT7-r100-t0",
+      "PILOT-YMB-KT7-r100-t0"
+    ],
+    "num_iter": 40,
+    "purpose": "runtime / memory of Gaussian-Y fits and exact reproduction of 2 existing correct-Y fits with the current code (rmse_c_mean, Q_strict, data hashes equal to the frozen per_fit rows); technical, never a result; execute refuses unless it passed",
+    "reproduction_fits": [
+      "A2-P-XP-KT7-r0-F1-t0",
+      "R1A-I-KT7-r0-P-COR-t0"
+    ]
+  },
+  "planned_after_correct_results_known": "yes: A2 (finished 2026-12-06) and R1A (finished 2026-12-08) results, including the correct-arm rmse_c_mean, were known when this experiment was designed; the comparison, metric and analysis are fixed here before any Gaussian-Y fit, and every result is reported",
+  "protocol_version": "y-misspec-v1",
+  "question": "with X fitted with its correct family + mu, how much does fitting Y with the Gaussian family (identity link, constant variance, sigma_Y^2 estimated) instead of its generating family change the recovery of Z?",
+  "reps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "reused_primary": {
+    "YM-B": "05da95026047b93bec33aba31373d0aeccf1a5dd98ce1398b48d5d479a6d3fbe",
+    "YM-P": "94c1b8da23c78e3f8bc0c74eb8ff832fb9edeca7c1752b20d28415a026ab1e37"
+  },
+  "session": "run-session-v3 (resume fix 2026-12-14)",
+  "stop_conditions": [
+    "STOP_DATA_HASH on any fit (data differ from the correct-arm fit)",
+    "more than 8 failed fits among the first 80 recorded rows (session v3 rule)",
+    "disk < 5 GB",
+    "exception outside a fit",
+    "pilot reproduction mismatch (execute refuses)"
+  ],
+  "sub_experiments": {
+    "YM-B": {
+      "new_arm": "P-COR-GY",
+      "source": "R1A P-COR (regime I, set P)",
+      "true_family_y": "bernoulli"
+    },
+    "YM-P": {
+      "new_arm": "F1-GY",
+      "source": "A2 F1 (ycond P, X poisson)",
+      "true_family_y": "poisson"
+    }
+  },
+  "support_files_sha256_lf": {
+    "correspondence.json": "810d87cd1c92abf784fbc046efb281bbab074ead67bc437d2e828995046fce5c",
+    "expected_hashes.json": "aff7875d5f83cc7f97ae543197c4b425000cb816c48ec63693ac75347792dbd7",
+    "manifest.csv": "f24b9fbc51a3e2bec13465836bbde636041a302b7861f952212aa2f745bdba7d",
+    "pair_map.csv": "9c08fb3accc671836cd00db75da314ef7ac56fe7234eda081c6eeb2130e2633d"
+  },
+  "time_estimate": {
+    "basis": "median runtime of the correct-Y fits (A2 F1 239 s, R1A P-COR 276 s at 40 iterations) x 80; the Gaussian-Y E-step / M-step have the same cost order; the pilot measures it",
+    "cpu_h": [
+      5,
+      7
+    ],
+    "wall_h_8_workers": [
+      0.75,
+      1.25
+    ]
+  },
+  "workers": 8
+}
