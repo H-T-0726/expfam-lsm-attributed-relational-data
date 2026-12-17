@@ -1321,3 +1321,18 @@ A・B は通常の誤指定の比較である。C は「尤度が定義されな
   - 元論文の人工データは μ*_x = 0 で生成されている（§4.1 Step 3）。
 - **μ なしの旧実装との関係**：`experimental/model_dual_expfam_percolumn.py` を単体で使った過去の結果は制限モデルの prototype 結果のまま。
   正式モデルの列ごと family は `DualExpFamLSMPerColumnInterceptConsistent`（intercept 推定器）で扱う（`AGENTS.md` §1・§3）。
+
+## 25. 2026-12-18 正式モデルの実験結果の main への統合と研究データの管理（forward update）
+
+- **統合（FACT）**：正式モデル（μ_x）の実験結果を持つ 7 件の PR（#201・#202・#203・#205・#209・#207・#208）を、merge commit で main に統合した（最終の merge commit `fed34adb70cc652e265f298fa5ad7482e5626aa1`）。
+  統合の記録・merge commit SHA・検証結果は `docs/data_management/integration_record_20261218.md`。研究結果・凍結 protocol・承認記録は変えていない。
+- **追跡性（FACT）**：修論で使う正式モデルの 16 実験（A1・A2・B1・C1・C2、KSEL-C、B2・C2-R・N-SENS・ROBUST-DIAG、R1A・R3・R1B v2、DENS/BAL、DENS-M、Y-MISSPEC）の実行時の commit は、すべて main の履歴にある。
+  実験と章・節、モデル、確認的・探索的、結果ファイル、protocol、承認記録の対応は `docs/data_management/thesis_experiment_map.csv`。
+  章・節の割り当ては 2026-12-16 の修論計画（案 D）の時点のもので、この統合で変えていない。
+- **区別（このファイルの §24・KI-023 と同じ）**：
+  - 正式モデル（μ_x 推定）の結果は上の 16 実験と、μ_x 試験実装の MUX・MUX-R2・MUX-HET・MUX-EXT だけ。それ以前の結果は制限モデル（μ = 0）。
+  - C_Q 過小選択の追加解析（#207 の `04_cq_underselection_analysis.md`）は探索的（事後）。Y-MISSPEC は凍結 protocol による事前指定だが、比較そのものは correct arm の結果を知った後に追加した。
+  - R2-K/R3-K（#205 の設計、#209 の protocol_v4、Draft #210 の記録）は**未実行・保留**で、修論への採用は決めていない。
+- **研究データの管理（2026-12-17 の研究者の判断）**：コード・protocol・承認記録・集計結果・報告書・台帳は GitHub、NPZ・ログ・生の結果は OneDrive（研究者の個人用）のバックアップで管理する。
+  実験ごとの GitHub の commit と OneDrive の保存場所の対応は `docs/data_management/experiment_storage_map.csv`、方針と復元手順は `docs/data_management/README.md`。
+- 研究方針（案 D）、主張、Claim Ledger の内容はこの節で変えない。

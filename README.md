@@ -22,6 +22,9 @@ with attribute information," NOLTA, IEICE, vol. 15, no. 2, 2024.
 | Phase 6（per-column 監査 / objective-consistent numerics / 人工データ検証 / MovieLens user-disjoint 検証） | 完了（2026-08-21〜08-22、issue #23・#25・#27・#28・#31・#33）。experimental prototype 系列であり**本文採用不可** |
 | Phase 7（K 選択の理論監査 → score pilot → held-out 設計・実装 → full pilot） | 完了（2026-08-22〜08-24、issue #35・#37・#39・#41・#43）。`reports/k_selection_theory/` |
 | canonical docs の統合 | 2026-08-31。**現在形の主張の正本は `RESEARCH_MASTER.md` §14「2026-08-31 Current Claim Ledger」** |
+| 正式モデル（属性の切片 μ_x を含むモデル）の採用 | 2026-12-07。仕様は `RESEARCH_MASTER.md` §24。それ以前の結果は μ = 0 の制限モデル（`KNOWN_ISSUES.md` KI-023） |
+| 正式モデルの人工データ実験の main への統合 | 2026-12-18（merge commit で 7 件、最終 `fed34ad`）。修論で使う 16 実験の対応表と統合記録は `docs/data_management/`、要約は `RESEARCH_MASTER.md` §25 |
+| 研究データの管理 | 2026-12-17 から GitHub（コード・protocol・集計結果・報告書・台帳）と OneDrive（NPZ・ログ・バックアップ）を併用。`docs/data_management/README.md` |
 
 現在進行中の作業は GitHub Issue で管理している。
 
@@ -120,6 +123,8 @@ python tools/...                          # 2026-07-08 以降のフェーズ
 | 1/2 係数の経緯を知りたい | `docs/math_notes/half_factor_primary_source_confirmation_20260818.md` |
 | 実データ実験の総括を読みたい | `reports/real_data_experiment_summary.md` |
 | 実行環境を知りたい | `reports/environment/baseline_20260818.md` |
+| 実験の結果・commit・保存場所（GitHub と OneDrive）を辿りたい | `docs/data_management/README.md`（`thesis_experiment_map.csv`・`experiment_storage_map.csv`） |
+| バックアップから NPZ を復元したい | `docs/data_management/backup_manifests/<アーカイブ>/README_RESTORE.md` |
 | 補助資料の地図がほしい | `docs/README.md` |
 | **Claude Code で作業する** | **`CLAUDE.md`** |
 

@@ -1,0 +1,14 @@
+worktree,path
+kennkyu-dbal,expfam/results/formal_dens_bal_20261212/run/tmp
+kennkyu-densm,expfam/results/formal_dens_m_k_20261214/run/tmp
+kennkyu-thesis-experiments,expfam/results/formal_y_misspec_20261216/run/tmp
+kennkyu-thesis-experiments,expfam/results/formal_y_misspec_20261216/run_aborted_memoryerror_20261217_attempt01/states
+kennkyu-thesis-experiments,expfam/results/formal_y_misspec_20261216/run_aborted_memoryerror_20261217_attempt01/tmp/YMB-R1A-I-KT7-r0-P-COR-t1
+kennkyu-thesis-experiments,expfam/results/formal_y_misspec_20261216/run_aborted_memoryerror_20261217_attempt01/tmp/YMB-R1A-I-KT7-r4-P-COR-t0
+kennkyu-thesis-experiments,expfam/results/formal_y_misspec_20261216/run_aborted_memoryerror_20261217_attempt01/tmp/YMB-R1A-I-KT7-r4-P-COR-t1
+kennkyu-thesis-experiments,expfam/results/formal_y_misspec_20261216/run_aborted_memoryerror_20261217_attempt01/tmp/YMB-R1A-I-KT7-r5-P-COR-t0
+kennkyu-thesis-experiments,expfam/results/formal_y_misspec_20261216/run_aborted_memoryerror_20261217_attempt01/tmp/YMB-R1A-I-KT7-r5-P-COR-t1
+kennkyu-thesis-experiments,expfam/results/formal_y_misspec_20261216/run_aborted_memoryerror_20261217_attempt01/tmp/YMB-R1A-I-KT7-r6-P-COR-t0
+kennkyu-thesis-experiments,expfam/results/formal_y_misspec_20261216/run_aborted_memoryerror_20261217_attempt01/tmp/YMB-R1A-I-KT7-r6-P-COR-t1
+kennkyu-thesis-experiments,expfam/results/formal_y_misspec_20261216/run_aborted_memoryerror_20261217_attempt01/tmp/YMB-R1A-I-KT7-r7-P-COR-t0
+kennkyu-thesis-experiments,reports/r2k_r3k_v4_preflight_20261217/p1_results/run_p1/tmp
