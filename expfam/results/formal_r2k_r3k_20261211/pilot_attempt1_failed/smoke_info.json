@@ -1,0 +1,7 @@
+{
+  "git_head": "7a701bbbc15bb8b796a6ce946ff01aaa9a83f648",
+  "n_fits": 11,
+  "pilot_rep": 100,
+  "note": "technical pilot: not a result.  8 edge fits (3 iterations, states 1 / 2 / 3 with C_Lap) check that every extreme cell runs; 3 timing fits (40 iterations, states 10 / 20 / 40) measure runtime and peak memory for the budget.  Up to 11 fits ran concurrently on 8 workers.",
+  "time": "2026-12-11T12:30:05+0900"
+}
