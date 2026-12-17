@@ -1,0 +1,98 @@
+{
+  "C2R-A-a-KT3-r0|": {
+    "x_hash": "39eca0a78fef1b0a",
+    "y_hash": "802607cabcba4a2b",
+    "data_seed": 20261228000,
+    "x_max": 51.0,
+    "x_min": 0.0,
+    "const_cols": 0,
+    "y_mean": 0.203668903803132,
+    "y_symmetric": true,
+    "finite": true,
+    "matches_formal_main_c2": true
+  },
+  "C2R-A-a-KT3-r1|": {
+    "x_hash": "923a23e372c58a8d",
+    "y_hash": "6c3df74be8b96e4d",
+    "data_seed": 20261228001,
+    "x_max": 60.0,
+    "x_min": 0.0,
+    "const_cols": 0,
+    "y_mean": 0.19248322147651006,
+    "y_symmetric": true,
+    "finite": true,
+    "matches_formal_main_c2": true
+  },
+  "C2R-A-a-KT7-r0|": {
+    "x_hash": "802db5f4e71a9284",
+    "y_hash": "02abcd2b383fbf24",
+    "data_seed": 20261232000,
+    "x_max": 56.0,
+    "x_min": 0.0,
+    "const_cols": 0,
+    "y_mean": 0.1992841163310962,
+    "y_symmetric": true,
+    "finite": true,
+    "matches_formal_main_c2": true
+  },
+  "C2R-A-a-KT7-r1|": {
+    "x_hash": "e6773d4682fa4ba0",
+    "y_hash": "36e26ca15dee9f2d",
+    "data_seed": 20261232001,
+    "x_max": 36.0,
+    "x_min": 0.0,
+    "const_cols": 0,
+    "y_mean": 0.19749440715883668,
+    "y_symmetric": true,
+    "finite": true,
+    "matches_formal_main_c2": true
+  },
+  "C2R-C-a-KT3-r0|": {
+    "x_hash": "3f70baccf409421f",
+    "y_hash": "943d20961e5f6d91",
+    "data_seed": 20261428000,
+    "x_max": 1.0,
+    "x_min": 0.0,
+    "const_cols": 0,
+    "y_mean": 0.003585785845573692,
+    "y_symmetric": true,
+    "finite": true,
+    "matches_formal_main_c2": true
+  },
+  "C2R-C-a-KT3-r1|": {
+    "x_hash": "ebd96784e5f1ad32",
+    "y_hash": "fc2e9e0452845adf",
+    "data_seed": 20261428001,
+    "x_max": 1.0,
+    "x_min": 0.0,
+    "const_cols": 0,
+    "y_mean": -0.002373761609337653,
+    "y_symmetric": true,
+    "finite": true,
+    "matches_formal_main_c2": true
+  },
+  "C2R-C-a-KT7-r0|": {
+    "x_hash": "9d7f4df10627dbf8",
+    "y_hash": "6339eb8445382f04",
+    "data_seed": 20261432000,
+    "x_max": 1.0,
+    "x_min": 0.0,
+    "const_cols": 0,
+    "y_mean": -0.03211763497719893,
+    "y_symmetric": true,
+    "finite": true,
+    "matches_formal_main_c2": true
+  },
+  "C2R-C-a-KT7-r1|": {
+    "x_hash": "6ed6a50ead48193b",
+    "y_hash": "c01827a51986c9de",
+    "data_seed": 20261432001,
+    "x_max": 1.0,
+    "x_min": 0.0,
+    "const_cols": 0,
+    "y_mean": -0.01402949472593225,
+    "y_symmetric": true,
+    "finite": true,
+    "matches_formal_main_c2": true
+  }
+}

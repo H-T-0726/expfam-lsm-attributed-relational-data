@@ -1,0 +1,5 @@
+protocol_sha256: b6149c96a4d1730837aad784b80485383da8df3723e3219558f785666b874a1a
+approval_source: researcher's instruction of 2026-12-07 「修士研究：正式モデルの最終人工データ検証を一括実行」
+  (main fits B2 <= 320, C2-R <= 256, N-SENS <= 384; pilot <= 24; additional diagnostics <= 16; total <= 1000;
+   「承認されたPhaseについては、問題がなければ自律的に次へ進んでください」). This protocol: additional diagnostics <= 16 (post-hoc diagnostic of the C2 r7 case).
+written_by: Claude Code agent (not signed by the researcher); the protocol was frozen and committed before any main fit.

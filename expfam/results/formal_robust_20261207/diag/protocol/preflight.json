@@ -1,0 +1,14 @@
+{
+  "DIAG-A-a-KT7-r7|": {
+    "x_hash": "15f1ad56a1a806e1",
+    "y_hash": "7b768fbf9760547a",
+    "data_seed": 20261232007,
+    "x_max": 89.0,
+    "x_min": 0.0,
+    "const_cols": 0,
+    "y_mean": 0.20062639821029082,
+    "y_symmetric": true,
+    "finite": true,
+    "matches_formal_main_c2": true
+  }
+}

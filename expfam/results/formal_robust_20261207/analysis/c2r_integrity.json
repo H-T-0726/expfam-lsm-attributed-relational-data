@@ -1,0 +1,36 @@
+{
+  "exp": "C2R",
+  "rows": 256,
+  "planned": 256,
+  "missing": [],
+  "duplicates": [],
+  "extra": [],
+  "status": {
+    "OK": 256
+  },
+  "failures": [],
+  "nonfinite_cells_in_ok_rows": 0,
+  "npz_checked": 256,
+  "npz_hash_mismatch": [],
+  "recompute_rmse_n": 192,
+  "recompute_rmse_max_abs_diff": 9.71445146547012e-17,
+  "mstep_q_decreases_total": 2,
+  "fits_with_q_decrease": 2,
+  "q_decreases_by_window": {
+    "<= 10": 0,
+    "<= 40": 1,
+    "<= 80": 2
+  },
+  "analysis": {
+    "n_agreement_rows": 256,
+    "agreement_all_identical": {
+      "Q_strict_identical": false,
+      "C_Q_identical": false,
+      "w0_hat_identical": false,
+      "w_hat_identical": false,
+      "C_Lap_identical": false
+    }
+  },
+  "per_fit_sha256": "89c854aba0e10b5284e5452637ddea4926e8b10b5c082fc4109a7782ee200a7c",
+  "protocol_sha256": "3e576092b3d59b7037f4cb85db37102fde05517570adec9dca9473e0253f1a62"
+}

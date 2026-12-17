@@ -1,0 +1,29 @@
+{
+  "exp": "DIAG",
+  "rows": 8,
+  "planned": 8,
+  "missing": [],
+  "duplicates": [],
+  "extra": [],
+  "status": {
+    "OK": 8
+  },
+  "failures": [],
+  "nonfinite_cells_in_ok_rows": 0,
+  "npz_checked": 8,
+  "npz_hash_mismatch": [],
+  "recompute_rmse_n": 6,
+  "recompute_rmse_max_abs_diff": 5.551115123125783e-17,
+  "mstep_q_decreases_total": 0,
+  "fits_with_q_decrease": 0,
+  "q_decreases_by_window": {
+    "<= 10": 0,
+    "<= 40": 0,
+    "<= 80": 0
+  },
+  "analysis": {
+    "n_agreement_rows": 0
+  },
+  "per_fit_sha256": "bd577b1037a27e9bc8ba72cc2c52a6c39ae197a58aeadd7cdeb8675eaeb5c077",
+  "protocol_sha256": "b6149c96a4d1730837aad784b80485383da8df3723e3219558f785666b874a1a"
+}
