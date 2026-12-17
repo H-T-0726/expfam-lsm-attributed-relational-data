@@ -1,0 +1,14 @@
+{
+ "name": "P0",
+ "cmd": [
+  "python",
+  "tools/research_audit/run_formal_r2k_r3k_v4.py",
+  "pilot"
+ ],
+ "pid": 15220,
+ "start": "2026-12-17T02:58:23+0900",
+ "end": "2026-12-17T03:03:40+0900",
+ "wall_s": 317.0,
+ "returncode": 0,
+ "monitor_returncode": 0
+}

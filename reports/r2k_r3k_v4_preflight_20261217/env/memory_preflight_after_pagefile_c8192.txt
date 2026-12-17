@@ -1,0 +1,25 @@
+time: 2026-12-17T02:56:54
+LastBoot: 12/17/2026 02:53:51
+Physical total MB: 16,231
+Available MB: 8,880
+Committed MB: 7,542
+Commit limit MB: 24,423
+Commit headroom MB: 16,882
+AutomaticManagedPagefile: False
+PagefileUsage(active) C:\pagefile.sys: allocated 8192 MB, current 0 MB, peak 0 MB
+PagefileSetting c:\pagefile.sys: init 8192 max 8192
+PagefileSetting d:\pagefile.sys: init 16384 max 16384
+ExistingPageFiles: \??\C:\pagefile.sys; \??\D:\pagefile.sys
+Counter \\mycomputer\paging file(c:\pagefile.sys)\% usage = 0.00
+Counter \\mycomputer\paging file(_total)\% usage = 0.00
+Drive C: free 22.5 GB
+Drive D: free 825.6 GB
+python procs: 0
+  Code 18332 private 407 MB
+  MsMpEng 5268 private 405 MB
+  Code 7160 private 311 MB
+  claude 16776 private 246 MB
+  Code 16640 private 207 MB
+  esrv_svc 17776 private 204 MB
+  Code 1796 private 172 MB
+  Code 16272 private 105 MB

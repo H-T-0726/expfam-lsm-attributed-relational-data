@@ -1,0 +1,193 @@
+{
+ "protocol_sha256_raw": "9141b253ba122b669b07a134551b5bf48f25728b681a58e40938585e623c0328",
+ "manifest_file_sha256_lf": "776ce94224db5a6801706fd9d3218bc9a2c806869a23c00ce76580d385f333ca",
+ "support_file_sha256_lf_in_protocol": "776ce94224db5a6801706fd9d3218bc9a2c806869a23c00ce76580d385f333ca",
+ "manifest_job_sha_in_protocol (rm.manifest_sha of the job dicts, other convention)": "a409e3d89d46dcb802a687bb3c24f960c53a22ffcfbb7588ab8a74b155f77420",
+ "protocol_version": "r2k-r3k-v3",
+ "approval_present": false,
+ "run_dir_present": false,
+ "fits_total": 2400,
+ "unique_fit_ids": 2400,
+ "fits_by_cell": [
+  {
+   "exp": "R2K",
+   "mode": "-",
+   "n": 75,
+   "d": 15,
+   "fits": 400
+  },
+  {
+   "exp": "R2K",
+   "mode": "-",
+   "n": 300,
+   "d": 15,
+   "fits": 400
+  },
+  {
+   "exp": "R3K",
+   "mode": "A",
+   "n": 150,
+   "d": 5,
+   "fits": 400
+  },
+  {
+   "exp": "R3K",
+   "mode": "A",
+   "n": 150,
+   "d": 60,
+   "fits": 400
+  },
+  {
+   "exp": "R3K",
+   "mode": "B",
+   "n": 150,
+   "d": 5,
+   "fits": 400
+  },
+  {
+   "exp": "R3K",
+   "mode": "B",
+   "n": 150,
+   "d": 60,
+   "fits": 400
+  }
+ ],
+ "fits_k_fit_gt_d": 520,
+ "fits_k_fit_gt_d_by_k_gen": {
+  "3": 40,
+  "7": 200,
+  "9": 280
+ },
+ "fits_k_gen_gt_d": 560,
+ "cells_with_any_k_fit_gt_d": [
+  {
+   "exp": "R3K",
+   "mode": "A",
+   "n": 150,
+   "d": 5,
+   "k_true": 3,
+   "fits": 120
+  },
+  {
+   "exp": "R3K",
+   "mode": "A",
+   "n": 150,
+   "d": 5,
+   "k_true": 7,
+   "fits": 140
+  },
+  {
+   "exp": "R3K",
+   "mode": "A",
+   "n": 150,
+   "d": 5,
+   "k_true": 9,
+   "fits": 140
+  },
+  {
+   "exp": "R3K",
+   "mode": "B",
+   "n": 150,
+   "d": 5,
+   "k_true": 3,
+   "fits": 120
+  },
+  {
+   "exp": "R3K",
+   "mode": "B",
+   "n": 150,
+   "d": 5,
+   "k_true": 7,
+   "fits": 140
+  },
+  {
+   "exp": "R3K",
+   "mode": "B",
+   "n": 150,
+   "d": 5,
+   "k_true": 9,
+   "fits": 140
+  }
+ ],
+ "planA_fits": 2400,
+ "planB_fits": 1600,
+ "planB_k_fit_gt_d": 0,
+ "planB_min_d_minus_max_k": 3,
+ "planB_cells": [
+  {
+   "exp": "R2K",
+   "mode": "-",
+   "n": 75,
+   "d": 15,
+   "fits": 400
+  },
+  {
+   "exp": "R2K",
+   "mode": "-",
+   "n": 300,
+   "d": 15,
+   "fits": 400
+  },
+  {
+   "exp": "R3K",
+   "mode": "A",
+   "n": 150,
+   "d": 60,
+   "fits": 400
+  },
+  {
+   "exp": "R3K",
+   "mode": "B",
+   "n": 150,
+   "d": 60,
+   "fits": 400
+  }
+ ],
+ "seed_checks": {
+  "fit_id_unique": true,
+  "init_mc_seed_pairs_unique_per_fit_key": true,
+  "data_seed_one_per_dataset": true,
+  "datasets": 180,
+  "data_seed_shared_across_datasets": 30
+ },
+ "candidate_rule": "max(1, K_TRUE - 3) .. K_TRUE + 3 (same as R1B v2; centred on the true K)",
+ "n_list": [
+  75,
+  150,
+  300
+ ],
+ "d_list": [
+  5,
+  15,
+  60
+ ],
+ "k_true": [
+  3,
+  7,
+  9
+ ],
+ "modes": [
+  "A",
+  "B"
+ ],
+ "kappa": 2.0,
+ "density": 0.2,
+ "num_iter": 40,
+ "reps": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "inits": [
+  0,
+  1
+ ],
+ "workers": 8
+}

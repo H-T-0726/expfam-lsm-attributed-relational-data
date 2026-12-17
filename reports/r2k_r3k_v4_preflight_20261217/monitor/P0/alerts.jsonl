@@ -1,0 +1,2 @@
+{"kind": "row", "fit_id": "PILOT-v4timing-R3K-A-d60-KT9-r100-k12-t0", "status": "OK", "failure_reason": "", "clap": {"C_Lap_status_10": "OK", "C_Lap_status_20": "OK", "C_Lap_status_40": "OK"}, "memory_error": false, "clap_error_columns": [], "time": "2026-12-17T03:03:38"}
+{"kind": "row", "fit_id": "PILOT-v4timing-R3K-B-d60-KT9-r100-k12-t0", "status": "OK", "failure_reason": "", "clap": {"C_Lap_status_10": "OK", "C_Lap_status_20": "OK", "C_Lap_status_40": "OK"}, "memory_error": false, "clap_error_columns": [], "time": "2026-12-17T03:03:38"}
