@@ -1,0 +1,30 @@
+time: 2026-12-17T02:38:13
+LastBoot: 12/17/2026 02:33:50
+Physical total MB: 16,231
+Available MB: 8,851
+Committed MB: 7,552
+Commit limit MB: 17,255
+Commit headroom MB: 9,703
+Pages/sec: 0
+AutomaticManagedPagefile: False
+Pagefile C:\pagefile.sys: allocated 1024 MB, current 0 MB, peak 0 MB
+PagefileSetting c:\pagefile.sys: init 0 max 0
+PagefileSetting d:\pagefile.sys: init 16384 max 16384
+Drive C: free 29.9 GB
+Drive D: free 809.6 GB
+PhysicalDisk 0: ASU800NS38-256GTS-C SSD 238 GB
+PhysicalDisk 1: ST1000LM048-2E7172 HDD 932 GB
+Partition C: disk 0
+Partition D: disk 1
+python procs: 0
+Top private-bytes processes:
+  MsMpEng 5444 private 423 MB ws 435 MB
+  Code 12248 private 404 MB ws 410 MB
+  Code 15808 private 347 MB ws 420 MB
+  claude 2724 private 242 MB ws 230 MB
+  esrv_svc 17988 private 211 MB ws 215 MB
+  Code 14888 private 211 MB ws 258 MB
+  Code 16260 private 172 MB ws 173 MB
+  Code 15032 private 105 MB ws 152 MB
+  Code 16944 private 99 MB ws 134 MB
+  Code 15028 private 97 MB ws 131 MB

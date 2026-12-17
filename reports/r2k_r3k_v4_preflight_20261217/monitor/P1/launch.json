@@ -1,0 +1,13 @@
+{
+ "name": "P1",
+ "cmd": [
+  "python",
+  "reports/r2k_r3k_v4_preflight_20261217/tools/p1_stress.py"
+ ],
+ "pid": 15952,
+ "start": "2026-12-17T03:04:20+0900",
+ "end": "2026-12-17T04:09:12+0900",
+ "wall_s": 3892.9,
+ "returncode": 0,
+ "monitor_returncode": 0
+}

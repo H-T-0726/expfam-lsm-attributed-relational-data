@@ -1,0 +1,51 @@
+{
+  "purpose": "P1 technical stress pilot (not a result)",
+  "condition": [
+    "R2K",
+    "",
+    300,
+    15,
+    9,
+    12
+  ],
+  "reps": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207
+  ],
+  "data_seeds": [
+    90261230200,
+    90261230201,
+    90261230202,
+    90261230203,
+    90261230204,
+    90261230205,
+    90261230206,
+    90261230207
+  ],
+  "heaviest_manifest_condition": [
+    "R2K",
+    "",
+    300,
+    15,
+    9,
+    12
+  ],
+  "git_head": "e37e9449462199d185aa031d636260147d7f9a39",
+  "workers": 8,
+  "start": "2026-12-17T03:04:23+0900",
+  "note": "P1 stress pilot; same session code as production",
+  "session_version": "run-session-v3 (resume fix 2026-12-14)",
+  "removed_empty_tmp_dirs": [],
+  "started": "2026-12-17T03:04:23+0900",
+  "already_recorded": 0,
+  "failed_among_recorded": 0,
+  "failed_among_first_80_rows": 0,
+  "quarantined": [],
+  "to_run": 8
+}

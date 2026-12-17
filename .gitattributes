@@ -32,3 +32,11 @@ expfam/results/formal_y_misspec_20261216/protocol/** -text
 # their SHA-256 are recorded in reports/formal_y_misspec_run_20261217/HASHES_v2.txt and 10_PRESERVATION_RECORD_20261217.md.
 expfam/results/formal_y_misspec_20261216/** -text
 reports/formal_y_misspec_run_20261217/** -text
+# R2-K / R3-K v4 design records (2026-12-17): approval, technical pilots P0/P1 and pre-run audit, byte-identical copies; main experiment NOT executed (on hold).
+expfam/results/formal_r2k_r3k_20261211/pilot_v4/** -text
+reports/r2k_r3k_v4_preflight_20261217/** -text
+reports/thesis_additional_experiments_20261216/** -text
+# The three files below were already tracked (commit e37e9449) with normal text handling; keep them that way.
+reports/thesis_additional_experiments_20261216/09_ORIGINAL_MODEL_CORRESPONDENCE.md text
+reports/thesis_additional_experiments_20261216/tools/check_original_correspondence.out.txt text
+reports/thesis_additional_experiments_20261216/tools/check_original_correspondence.py text

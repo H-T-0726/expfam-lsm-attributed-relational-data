@@ -1,0 +1,26 @@
+time: 2026-12-17T02:20:53
+CPU: Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz; cores 6; logical 12
+Physical total MB: 16,231
+Available MB: 8,377
+Committed MB: 9,459
+Commit limit MB: 17,255
+Commit headroom MB: 7,797
+Pages/sec: 0
+AutomaticManagedPagefile: True
+Pagefile C:\pagefile.sys: allocated 1024 MB, current 70 MB, peak 128 MB
+Drive C: free 24.4 GB
+Drive D: free 824.1 GB
+python procs: 0
+Top private-bytes processes:
+  Code 2872 private 412 MB ws 417 MB
+  MsMpEng 19996 private 410 MB ws 372 MB
+  Code 18316 private 337 MB ws 425 MB
+  esrv_svc 8496 private 282 MB ws 69 MB
+  claude 12380 private 264 MB ws 234 MB
+  explorer 932 private 222 MB ws 308 MB
+  Code 7872 private 210 MB ws 273 MB
+  Code 14536 private 186 MB ws 103 MB
+  esrv 14556 private 152 MB ws 36 MB
+  Code 14944 private 137 MB ws 112 MB
+  Code 13784 private 117 MB ws 162 MB
+  StartMenuExperienceHost 10376 private 114 MB ws 177 MB

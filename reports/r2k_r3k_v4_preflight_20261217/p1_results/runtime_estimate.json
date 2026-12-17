@@ -1,0 +1,73 @@
+{
+ "r1b_v2_median_runtime_s_by_k": {
+  "1": 246.9,
+  "2": 279.2,
+  "3": 293.1,
+  "4": 304.6,
+  "5": 317.6,
+  "6": 331.4,
+  "7": 351.4,
+  "8": 346.2,
+  "9": 371.7,
+  "10": 410.4,
+  "11": 475.6,
+  "12": 536.3
+ },
+ "p1_median_s": 3643.92,
+ "p0_median_s": 308.89,
+ "dec11_n300_k12_s": 1693.69,
+ "contention_factor_p1_over_dec11": 2.151,
+ "cells": {
+  "R2K_n300_d15": {
+   "n_fits": 400,
+   "r_low": 6.037,
+   "r_high": 6.795,
+   "source": "low: Dec-11 n300 K3 timing x contention factor / R1B K3; high: P1 n300 K12 / R1B K12",
+   "cpu_h_low": 235.7,
+   "cpu_h_high": 265.3
+  },
+  "R2K_n75_d15": {
+   "n_fits": 400,
+   "r_low": 0.321,
+   "r_high": 0.69,
+   "source": "low: Dec-11 n75 K12 timing / R1B K12 (protocol's 0.31); high: same x contention factor",
+   "cpu_h_low": 12.5,
+   "cpu_h_high": 26.9
+  },
+  "R3KA_n150_d60": {
+   "n_fits": 400,
+   "r_low": 1.239,
+   "r_high": 2.0,
+   "source": "low: P0 d60 K12 (2 concurrent) x contention factor / R1B K12; high: protocol's upper 2.0",
+   "cpu_h_low": 48.4,
+   "cpu_h_high": 78.1
+  },
+  "R3KB_n150_d60": {
+   "n_fits": 400,
+   "r_low": 1.239,
+   "r_high": 2.0,
+   "source": "low: P0 d60 K12 (2 concurrent) x contention factor / R1B K12; high: protocol's upper 2.0",
+   "cpu_h_low": 48.4,
+   "cpu_h_high": 78.1
+  }
+ },
+ "total_cpu_h": [
+  345.0,
+  448.5
+ ],
+ "wall_h_8_workers": [
+  44.1,
+  57.1
+ ],
+ "protocol_estimate": {
+  "cpu_h": [
+   222,
+   292
+  ],
+  "wall_h_8_workers": [
+   28,
+   37
+  ]
+ },
+ "first_40_fits_n300_k11_12_wall_h": 4.8
+}

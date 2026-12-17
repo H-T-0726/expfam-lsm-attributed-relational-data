@@ -1,0 +1,185 @@
+{
+ "rows": 8,
+ "unique_fit_ids": 8,
+ "fit_ids_match_jobs": true,
+ "seed_overlap_with_research": [],
+ "per_fit": [
+  {
+   "fit_id": "P1STRESS-R2K-n300-KT9-r204-k12-t0",
+   "status": "OK",
+   "seeds_match": true,
+   "x_hash_match": true,
+   "y_hash_match": true,
+   "state_exists": true,
+   "state_sha_match": true,
+   "shapes_ok": true,
+   "all_finite": true,
+   "q_after_monotone_nondecreasing": false,
+   "c_lap_status": {
+    "C_Lap_status_10": "OK",
+    "C_Lap_status_20": "OK",
+    "C_Lap_status_40": "OK"
+   },
+   "c_lap_values_finite": {
+    "C_Lap_10": true,
+    "C_Lap_20": true,
+    "C_Lap_40": true
+   }
+  },
+  {
+   "fit_id": "P1STRESS-R2K-n300-KT9-r206-k12-t0",
+   "status": "OK",
+   "seeds_match": true,
+   "x_hash_match": true,
+   "y_hash_match": true,
+   "state_exists": true,
+   "state_sha_match": true,
+   "shapes_ok": true,
+   "all_finite": true,
+   "q_after_monotone_nondecreasing": false,
+   "c_lap_status": {
+    "C_Lap_status_10": "OK",
+    "C_Lap_status_20": "OK",
+    "C_Lap_status_40": "OK"
+   },
+   "c_lap_values_finite": {
+    "C_Lap_10": true,
+    "C_Lap_20": true,
+    "C_Lap_40": true
+   }
+  },
+  {
+   "fit_id": "P1STRESS-R2K-n300-KT9-r207-k12-t0",
+   "status": "OK",
+   "seeds_match": true,
+   "x_hash_match": true,
+   "y_hash_match": true,
+   "state_exists": true,
+   "state_sha_match": true,
+   "shapes_ok": true,
+   "all_finite": true,
+   "q_after_monotone_nondecreasing": false,
+   "c_lap_status": {
+    "C_Lap_status_10": "OK",
+    "C_Lap_status_20": "OK",
+    "C_Lap_status_40": "OK"
+   },
+   "c_lap_values_finite": {
+    "C_Lap_10": true,
+    "C_Lap_20": true,
+    "C_Lap_40": true
+   }
+  },
+  {
+   "fit_id": "P1STRESS-R2K-n300-KT9-r200-k12-t0",
+   "status": "OK",
+   "seeds_match": true,
+   "x_hash_match": true,
+   "y_hash_match": true,
+   "state_exists": true,
+   "state_sha_match": true,
+   "shapes_ok": true,
+   "all_finite": true,
+   "q_after_monotone_nondecreasing": false,
+   "c_lap_status": {
+    "C_Lap_status_10": "OK",
+    "C_Lap_status_20": "OK",
+    "C_Lap_status_40": "OK"
+   },
+   "c_lap_values_finite": {
+    "C_Lap_10": true,
+    "C_Lap_20": true,
+    "C_Lap_40": true
+   }
+  },
+  {
+   "fit_id": "P1STRESS-R2K-n300-KT9-r201-k12-t0",
+   "status": "OK",
+   "seeds_match": true,
+   "x_hash_match": true,
+   "y_hash_match": true,
+   "state_exists": true,
+   "state_sha_match": true,
+   "shapes_ok": true,
+   "all_finite": true,
+   "q_after_monotone_nondecreasing": false,
+   "c_lap_status": {
+    "C_Lap_status_10": "OK",
+    "C_Lap_status_20": "OK",
+    "C_Lap_status_40": "OK"
+   },
+   "c_lap_values_finite": {
+    "C_Lap_10": true,
+    "C_Lap_20": true,
+    "C_Lap_40": true
+   }
+  },
+  {
+   "fit_id": "P1STRESS-R2K-n300-KT9-r203-k12-t0",
+   "status": "OK",
+   "seeds_match": true,
+   "x_hash_match": true,
+   "y_hash_match": true,
+   "state_exists": true,
+   "state_sha_match": true,
+   "shapes_ok": true,
+   "all_finite": true,
+   "q_after_monotone_nondecreasing": false,
+   "c_lap_status": {
+    "C_Lap_status_10": "OK",
+    "C_Lap_status_20": "OK",
+    "C_Lap_status_40": "OK"
+   },
+   "c_lap_values_finite": {
+    "C_Lap_10": true,
+    "C_Lap_20": true,
+    "C_Lap_40": true
+   }
+  },
+  {
+   "fit_id": "P1STRESS-R2K-n300-KT9-r202-k12-t0",
+   "status": "OK",
+   "seeds_match": true,
+   "x_hash_match": true,
+   "y_hash_match": true,
+   "state_exists": true,
+   "state_sha_match": true,
+   "shapes_ok": true,
+   "all_finite": true,
+   "q_after_monotone_nondecreasing": false,
+   "c_lap_status": {
+    "C_Lap_status_10": "OK",
+    "C_Lap_status_20": "OK",
+    "C_Lap_status_40": "OK"
+   },
+   "c_lap_values_finite": {
+    "C_Lap_10": true,
+    "C_Lap_20": true,
+    "C_Lap_40": true
+   }
+  },
+  {
+   "fit_id": "P1STRESS-R2K-n300-KT9-r205-k12-t0",
+   "status": "OK",
+   "seeds_match": true,
+   "x_hash_match": true,
+   "y_hash_match": true,
+   "state_exists": true,
+   "state_sha_match": true,
+   "shapes_ok": true,
+   "all_finite": true,
+   "q_after_monotone_nondecreasing": false,
+   "c_lap_status": {
+    "C_Lap_status_10": "OK",
+    "C_Lap_status_20": "OK",
+    "C_Lap_status_40": "OK"
+   },
+   "c_lap_values_finite": {
+    "C_Lap_10": true,
+    "C_Lap_20": true,
+    "C_Lap_40": true
+   }
+  }
+ ],
+ "all_checks_pass": true
+}

@@ -1,0 +1,109 @@
+{
+ "name": "P0",
+ "launch": {
+  "name": "P0",
+  "cmd": [
+   "python",
+   "tools/research_audit/run_formal_r2k_r3k_v4.py",
+   "pilot"
+  ],
+  "pid": 15220,
+  "start": "2026-12-17T02:58:23+0900",
+  "end": "2026-12-17T03:03:40+0900",
+  "wall_s": 317.0,
+  "returncode": 0,
+  "monitor_returncode": 0
+ },
+ "n_fits": 2,
+ "status": {
+  "OK": 2
+ },
+ "failure_reasons": [],
+ "c_lap_status_counts": {
+  "C_Lap_status_10": {
+   "OK": 2
+  },
+  "C_Lap_status_20": {
+   "OK": 2
+  },
+  "C_Lap_status_40": {
+   "OK": 2
+  }
+ },
+ "c_lap_error_cells": 0,
+ "memory_error_anywhere": false,
+ "alerts": [],
+ "runtime_s": {
+  "count": 2.0,
+  "mean": 308.9,
+  "std": 0.9,
+  "min": 308.3,
+  "25%": 308.6,
+  "50%": 308.9,
+  "75%": 309.2,
+  "max": 309.5
+ },
+ "nan_count_sum": 0.0,
+ "retry_count_sum": 0.0,
+ "mstep_q_decreases_sum": 0.0,
+ "peak_mem_mb_row_ws": {
+  "count": 2.0,
+  "mean": 676.4,
+  "std": 0.2,
+  "min": 676.2,
+  "25%": 676.3,
+  "50%": 676.4,
+  "75%": 676.4,
+  "max": 676.5
+ },
+ "system": {
+  "start_commit_headroom_mb": 17031.4,
+  "min_commit_headroom_mb": 15938.5,
+  "time_of_min_headroom_s": 277.8,
+  "max_commit_total_mb": 8484.9,
+  "commit_limit_mb": 24423.4,
+  "commit_rise_over_start_mb": 1092.8999999999996,
+  "max_workers_private_sum_mb": 861.7,
+  "max_parent_private_mb": 102.6,
+  "min_phys_avail_mb": 8311.4,
+  "cpu_percent_mean_while_all_workers": 26.49542483660131,
+  "cpu_percent_max": 90.9,
+  "max_workers_alive": 2,
+  "seconds_with_max_workers_alive": 306.0,
+  "disk_free_gb_start_end": [
+   825.61,
+   825.61
+  ]
+ },
+ "workers": {
+  "sum_of_per_worker_os_peak_private_mb": 1302.4,
+  "max_per_worker_os_peak_private_mb": 651.3,
+  "max_em_plateau_private_mb": 102.1,
+  "max_laplace_phase_private_mb": 430.9,
+  "max_peak_ws_mb": 645.2,
+  "max_simultaneous_laplace_workers": 2,
+  "seconds_with_ge_6_laplace": 0.0,
+  "seconds_with_8_laplace": 0.0
+ },
+ "workers_posthoc_rule": {
+  "rule": "t > 120 s and private > 300 MB (post hoc)",
+  "max_simultaneous_laplace_workers": 0,
+  "seconds_with_8_laplace": 0.0,
+  "seconds_with_ge_6_laplace": 0.0,
+  "em_level_private_mb_range": [
+   101.4,
+   255.7
+  ],
+  "laplace_level_private_mb_max": 255.7
+ },
+ "paging": {
+  "pages_input_per_s_mean": 276.39677824041263,
+  "pages_input_per_s_p95": 1534.0469855599815,
+  "pages_input_per_s_max": 5705.767246464155,
+  "pages_per_s_mean": 276.39677824041263,
+  "pages_per_s_max": 5705.767246464155,
+  "pagefile_pct_max": 0.0,
+  "samples": 61
+ },
+ "laplace_rule": "private > own EM plateau + 100 MB"
+}
