@@ -36,3 +36,7 @@ reports/formal_y_misspec_run_20261217/** -text
 expfam/results/formal_r2k_r3k_20261211/pilot_v4/** -text
 reports/r2k_r3k_v4_preflight_20261217/** -text
 reports/thesis_additional_experiments_20261216/** -text
+# The three files below were already tracked (commit e37e9449) with normal text handling; keep them that way.
+reports/thesis_additional_experiments_20261216/09_ORIGINAL_MODEL_CORRESPONDENCE.md text
+reports/thesis_additional_experiments_20261216/tools/check_original_correspondence.out.txt text
+reports/thesis_additional_experiments_20261216/tools/check_original_correspondence.py text
