@@ -1,0 +1,15 @@
+{
+ "decision": "V2_40_ITERATIONS",
+ "evaluable_cq_cells": 8,
+ "evaluable_pairs": 16,
+ "pairs_differing_40_vs_80": [],
+ "rows": 112,
+ "planned": 112,
+ "missing": [],
+ "status": {
+  "OK": 112
+ },
+ "npz_hash_mismatch": [],
+ "per_fit_sha256": "1f386da74dcef2a7ca9f759fbd8f47f3aa75e8b56975badd64b890212c159e33",
+ "protocol_sha256": "8404c9743d58625da194de80006b8c657b92bc6be14005167dec26f6e050fca1"
+}

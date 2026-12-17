@@ -1,0 +1,3 @@
+mode,d,k_true,reason
+A,5,7,"d < K_TRUE: rank F = 5, X informs 5 of 7 directions"
+B,5,7,"d < K_TRUE and saturated Bernoulli columns in the mixed set (loading norm 7.39; 54% of P(x = 1) outside [0.01, 0.99])"

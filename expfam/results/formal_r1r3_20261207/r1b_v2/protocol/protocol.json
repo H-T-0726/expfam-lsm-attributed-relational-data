@@ -1,0 +1,112 @@
+{
+  "analysis_code_sha256": {
+    "tools/research_audit/analyze_formal_r1r3.py": "b7e5e46cb739f444c1cd3287631b1043b666a76dbc499ab3239cd71e40e4fcaa",
+    "tools/research_audit/analyze_formal_r1r3_v2.py": "b4f89451cbf97efcdc00f94c2857ba20762849455e8bb20f4c9396f2e9f66b84"
+  },
+  "analysis_plan": {
+    "R1B_v2": "As R1B v1 (unit = dataset, 2-init mean, candidates max(1, K_TRUE-3)..K_TRUE+3, ties within 1e-9 -> smaller K, C_Lap only if every candidate is OK, K_TRUE = 1 separate) with PRIMARY STATE = iteration 40.  Confirmatory comparisons (exact McNemar over the 80 datasets of K_TRUE 2..9, regime I, Holm over the two) at iteration 40: (i) C_Lap vs C_Q correct, P-COR; (ii) P-COR vs P-FG correct with C_Q.  Truncation analysis (pre-specified, descriptive): the same selection and the same two tests at iterations 10 and 20; per K_TRUE the number of datasets whose selected K differs between 20 and 40 and between 10 and 40 ('truncation-sensitive'); the change of each candidate's criterion from 20 to 40 by k - K_TRUE; the change of the margin.  Reading rule: every selection statement is made 'at 40 fixed iterations' (no convergence claim, KI-024); a confirmatory conclusion is reported as truncation-dependent, and not claimed, if its direction or its Holm decision at 0.05 differs between iterations 20 and 40.  The K = K_TRUE fits are compared with their R1A twins (max |difference| of rmse_c_mean, reported).",
+    "common": "unit = dataset (K_TRUE, rep); the 2 inits are averaged within a dataset (not independent samples); paired differences between arms on the same dataset; mean, t 95% CI and dataset-level bootstrap 95% CI (B = 10000, seed 20261208); direction counts; failed fits reported, never retried; a dataset with a failed fit is excluded from the affected contrast only (count reported); no convergence claim (fixed iterations, KI-024); M-step Q decreases reported; init spread = |t0 - t1| per dataset."
+  },
+  "candidate_rule": "max(1, K_TRUE - 3) .. K_TRUE + 3",
+  "cap": 3000,
+  "changes_from_v1": {
+    "data_seeds_cells_candidates_arms_estimator": "unchanged",
+    "fit_id_prefix": [
+      "R1B-",
+      "R1B2-"
+    ],
+    "num_iter": [
+      20,
+      40
+    ],
+    "primary_state": [
+      20,
+      40
+    ],
+    "snapshots": [
+      [
+        10
+      ],
+      [
+        10,
+        20
+      ]
+    ]
+  },
+  "code_sha256": {
+    "expfam/src/experimental/data_generator_canonical.py": "fcd494849ea16fc576b24daf442a5f5490d5add9c2f2ce29c66bce1a2c2a6763",
+    "expfam/src/experimental/em_runner.py": "8eea7a9b6bcef80b9a9e9c778bf3022431e62f1dd2c94ff411eb0896d13232cd",
+    "expfam/src/experimental/em_runner_intercept.py": "095543876c1085672c0f2b99b823ad1eabb40ba1833392a303ff079c2eb6a6a8",
+    "expfam/src/experimental/eval_utils.py": "29cf72cbbb4366db6e693b8f340fbb20295b08b75f7e1a3eb3f2f8bb0b209821",
+    "expfam/src/experimental/fair_x_design.py": "a9e598babc27b690e209ae60857b4558bb70ab4018538798ca0597d14d36c340",
+    "expfam/src/experimental/formal_model.py": "33e8e98dc049cdd6f107d5a70e930ab8f70132aca423c539fe4ae4892620a34d",
+    "expfam/src/experimental/formal_r1b_v2_design.py": "a94dbbeaeb9ff224179ad3989ac9536f94b6ec03caa2840ead2c967c25d7d07f",
+    "expfam/src/experimental/formal_r1r3_design.py": "010e8e5a3b29859eca20fa22145e48668024e0484f6db8c927cff1865bd6ff95",
+    "expfam/src/experimental/formal_robust_design.py": "f9eaff74467729c1748638c1b70db228e378c91234b4772dcac2fdf629f59f5c",
+    "expfam/src/experimental/k_exp2_design.py": "f9dd90063917cd87b942d5b1863721e631cdb86553d5ba64bc32aedab6e59a0b",
+    "expfam/src/experimental/laplace_k_criterion.py": "d96009f97704262dfd390236eb4a026b5546156016a04229471161654d07fcf9",
+    "expfam/src/experimental/laplace_k_criterion_v2.py": "1106ce7f52cadd8acd8476d679e6395eaa1344668814f9590cfc880a2868bce5",
+    "expfam/src/experimental/model_dual_expfam_consistent.py": "c058bf87bae1f7890b9729e5106ad05df3ce04ef6e2ae3a3992a8106f97ba22c",
+    "expfam/src/experimental/model_dual_expfam_intercept.py": "0d6f1c5e28c5266e400d8e6e743ab0e2010a119f641651f9cfb628cb711ff2e1",
+    "expfam/src/experimental/model_dual_expfam_masked.py": "c75e55700d9837e1d285bdc75ac4bf3ea098c8e71e999e339fbdcc7817da59ae",
+    "expfam/src/experimental/model_dual_expfam_percolumn.py": "ade325d2b1b1a01f7344cbd9d116a1974eadf12201f60f65daa6248390736059",
+    "expfam/src/experimental/mu_x_design.py": "d042d76ed5c46e4b87541fe4aacddc11ad8d0a51ad66ccc746bb0566a7e3d247",
+    "expfam/src/experimental/objective_consistent_numerics.py": "63f89ebb1b9206c975f4e671ff987e1924a07adb375f6467b0f345a46dcc12ff",
+    "tools/research_audit/run_formal_r1b_v2.py": "634662c8ab1814fced1777af1e83beb5f349f365ecfab062636d09a3290dfcad",
+    "tools/research_audit/run_formal_r1r3.py": "cc36b8905e027a29f1a7350601e0c90811944a1c71bfe77f7dc3e57d5db5a5ae",
+    "tools/research_audit/run_formal_robust.py": "f2f4eb56c4b1fdd89ebb74d47759cd1a198f939c586f9b82ac3d9bdbf3eb3741",
+    "tools/research_audit/run_mux_comparison.py": "62e2051321b06b356df0dc5aa161ef043774c47f9569323a222965259add9f78"
+  },
+  "density": 0.2,
+  "design_version": "formal-r1b-v2",
+  "estimator": {
+    "L": 10,
+    "compute_strict_Q": true,
+    "failure_policy": "fail_fast",
+    "mstep": "[mu|F]: closed form (all Gaussian X) else Adam lr 0.01 <= 50; w0, w: Adam lr 0.01 <= 50",
+    "mstep_q_diagnostic": true,
+    "numerics_mode": "consistent",
+    "runner": "em_runner_intercept.run_em_intercept"
+  },
+  "expected_fits": 2940,
+  "experiment": "FORMAL R1B",
+  "failure_handling": "failed fits recorded with reason, never retried or dropped; STOP_DATA_HASH or an exception outside a fit stops the run",
+  "frozen_at": "2026-12-07T19:43:29+0900",
+  "git_dirty": "",
+  "git_head": "b073cabf907614c2d632a3182c00ddde74413103",
+  "inits": [
+    0,
+    1
+  ],
+  "kappa": 2.0,
+  "manifest_sha256": "8c4a476de284040f3e4b752fb3e238bb0a127280c48ab2cbf1e30bc1bd1b4d2b",
+  "model": "formal-mu-x-v1",
+  "n": 150,
+  "num_iter": 40,
+  "primary_state": 40,
+  "protocol_version": "v2",
+  "r1a_twins": 460,
+  "reason": "see formal_r1b_v2_design.py docstring and reports/formal_r1r3_design_20261207/04_pre_execution_audit.md",
+  "reps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "snapshots": [
+    10,
+    20
+  ],
+  "stop_conditions": "data hash mismatch; code / protocol change; cap reached; disk < 5 GB; > 10% failed fits in the first 80 (stopped for inspection); approval missing",
+  "supersedes": "R1B v1 (formal-r1r3-v1, 20 iterations); v1 is kept unchanged and is not to be executed",
+  "tie_tol": 1e-09,
+  "v1_information_pre_fit_sha256": "be728165ec8e6fbb62654720f23d7ae70716ac90d186d7caa421adf923990ec5",
+  "v1_protocol_sha256": "8ded5a9b09e1366750f16613fc5cb1c482e564c338e4a1f79e167a986f6ce227",
+  "workers": 8
+}

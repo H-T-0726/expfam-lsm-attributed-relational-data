@@ -1,0 +1,53 @@
+{
+ "exp": "R1B v2",
+ "rows": 2940,
+ "planned": 2940,
+ "missing": [],
+ "duplicates": [],
+ "extra": [],
+ "status": {
+  "OK": 2940
+ },
+ "failures": [],
+ "npz_hash_mismatch": [],
+ "mstep_q_decreases_total": 0,
+ "per_fit_sha256": "a510c3f799f691575f4e77867cb16ff95fa67b3d4d31cfe434e749c4f53dd9a6",
+ "protocol_sha256": "2c2878e4011b256735257612444d0a552718dbf24f397d963900497e5bf2a438",
+ "analysis": {
+  "tests_primary": [
+   {
+    "comparison": "C_Lap vs C_Q (P-COR)",
+    "n_datasets": 80,
+    "a_correct": 80,
+    "b_correct": 76,
+    "a_only": 4,
+    "b_only": 0,
+    "p_exact": 0.125,
+    "p_holm": 0.25,
+    "iter": 40,
+    "direction": 1,
+    "truncation_dependent": false
+   },
+   {
+    "comparison": "P-COR vs P-FG (C_Q)",
+    "n_datasets": 80,
+    "a_correct": 76,
+    "b_correct": 76,
+    "a_only": 0,
+    "b_only": 0,
+    "p_exact": 1.0,
+    "p_holm": 1.0,
+    "iter": 40,
+    "direction": 0,
+    "truncation_dependent": true
+   }
+  ],
+  "truncation_dependent": {
+   "C_Lap vs C_Q (P-COR)": false,
+   "P-COR vs P-FG (C_Q)": true
+  },
+  "datasets_changed_20_vs_40": 2,
+  "r1a_twins_compared": 460,
+  "r1a_twins_max_abs_diff_rmse": 0.0
+ }
+}

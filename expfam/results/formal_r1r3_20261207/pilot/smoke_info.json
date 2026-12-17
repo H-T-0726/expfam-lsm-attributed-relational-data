@@ -1,0 +1,8 @@
+{
+  "git_head": "bc251e7d3ad9004ce2388f167483474762efff60",
+  "n_fits": 17,
+  "iterations": 3,
+  "seeds": "pilot reps 100 / 101 (dataset seeds disjoint from the research reps 0..9)",
+  "note": "technical smoke test: not a result; only checks that every edge cell runs, C_Lap v2 status, and the snapshot identity on mixed X; runtime per iteration for the budget",
+  "time": "2026-12-07T19:02:33+0900"
+}

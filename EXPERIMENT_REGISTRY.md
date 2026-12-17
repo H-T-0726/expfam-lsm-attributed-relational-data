@@ -669,3 +669,33 @@ MUX-EXT KSEL（探索的、8 データ）の「μ なしで K を過大選択」
 | 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
 |---|---|---|---|---|---|---|---|
 | formal_robust_20261207 | 正式モデル（μ_x 推定、FORMAL-MAIN と同じ推定器、L = 10、2 初期値）の追加検証。B2 320（n = 150、10 列の X の期待情報量 J_X = 2I をそろえた P10・G10・B10・混合 MA/MB × 正しい分布/全 Gaussian、YO、K_TRUE 3/7 × 10 新データ、40 反復）・C2R 256（FORMAL-MAIN C2 の series A/C × K_TRUE 3/7 の最初の 2 データ × 正しい/誤った分布 × μ あり/なし、候補 K_TRUE−1〜+2、80 反復で 10/40/80 反復目を評価）・DIAG 8（C2 A-W1 KT7 r7 の事後の診断）・NS 320（B2 の生成器で n = 75/300、K_TRUE 3/7 × 8 新データ、P10・MA × 正しい分布/全 Gaussian、YO）＝ 904 fit（全 OK）＋ pilot 14 fit。protocol は実行前に凍結（SHA は各 `protocol/APPROVAL.txt`） | `expfam/src/experimental/formal_robust_design.py`、`expfam/src/experimental/test_formal_robust.py`、`tools/research_audit/run_formal_robust.py`、`tools/research_audit/analyze_formal_robust.py`、`tools/research_audit/plot_formal_robust.py`、`tools/research_audit/posthoc_c2r_agreement_magnitude.py`（事後） | `expfam/results/formal_robust_20261207/{b2,c2r,diag,ns}/run/per_fit.csv`、`expfam/results/formal_robust_20261207/analysis/` | `expfam/results/formal_robust_20261207/figures/` | current_support（synthetic・正式モデル） | ✗ | 報告 `reports/formal_robust_20261207/00〜05`。B2：多様さの効果は検出されず（CI 幅 ±0.003〜0.005）、全 Gaussian は K7 で悪化。C2R：選択は 10/40/80 反復で不変（正式は正解、μ なし誤指定は K+1）、正式誤指定の gap は series A で縮小。C2R の 10 反復目は凍結記録とビット一致せず（最大相対 8.7e-14、事後に記録）。NS：X の寄与は n 75 で大、n 300 で小。NPZ は git 外、同じ PC の複製 `C:/Users/tento/research_backups/formal_robust_20261207/`（外部バックアップではない）。80 反復でも収束とは言わない |
+
+## 追記：FORMAL R1A（2026-12-08、lineage E、正式モデル、事前登録、append-only）
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| formal_r1r3_20261207/r1a | 正式モデル（μ_x 推定、L = 10、2 初期値、40 反復）で真の K を与えた推定精度。K_TRUE 1〜9 × 10 新データ、n = 150、d = 15。regime I（方向あたりの X・Y の情報量を固定：P-COR / P-FG / M-COR / M-FG / YO）900 fit、regime T（合計を固定：K_TRUE 1・5・9、P-COR / P-FG / YO）180 fit。protocol v1 SHA `d0ebbfb2…ae3d04`、研究者の承認ファイルあり（R1A のみ）。R1B・R3 は未実行 | `expfam/src/experimental/formal_r1r3_design.py`、`tools/research_audit/run_formal_r1r3.py`、解析 `analyze_formal_r1r3.py`（凍結）、QA・図 `qa_formal_r1a.py`（結果を見る前に commit） | `expfam/results/formal_r1r3_20261207/r1a/run/per_fit.csv`（SHA `05da9502…6d3fbe`）、`expfam/results/formal_r1r3_20261207/analysis/r1a_*.csv`、`r1a/qa/*.csv` | `expfam/results/formal_r1r3_20261207/r1a/qa/fig_r1a_*.png` | 1,080/1,080 OK。Draft PR #203、**main 未採用** | 不可（main 採用後に判断） | 報告 `reports/formal_r1r3_design_20261207/06_R1A_result.md`。regime I の P-COR：RMSE 0.252〜0.277、「観測 − 予測」の K への傾きは 0 と区別できない。regime T：0.161 → 0.453。P-FG − P-COR は K ≥ 4 で正（CI が 0 を含まない）、K ≤ 3 は差なし。K = 9 は 40 反復で Q が上昇中、収束とは言わない（KI-024）。NPZ 1,080 個は git 外でこの PC のみ、外部バックアップなし |
+
+## 追記：FORMAL R3（2026-12-09、lineage E、正式モデル、事前登録、append-only）
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| formal_r1r3_20261207/r3 | 正式モデル（μ_x 推定、L = 10、2 初期値、40 反復）で属性数 d を変えた推定精度。K_TRUE 3・7 × 10 データ、n = 150。mode A（列あたりの情報量を固定、d = 5・10・15・30・60：G-COR / B-COR / B-FG / P-COR / P-FG / M-COR / M-FG）、mode B（X の情報量の合計を固定、d = 5・10・30・60：P-COR / P-FG / M-COR / M-FG）。新規 1,880 fit ＋ R1A からの再利用 200 fit（d = 15 の P・M・YO）。protocol v1 SHA `087132ef…c061eb`、研究者の承認ファイルあり（R3 のみ）。R1B v2 は未実行 | `expfam/src/experimental/formal_r1r3_design.py`、`tools/research_audit/run_formal_r1r3.py`、解析 `analyze_formal_r1r3.py`・`analyze_formal_r1r3_v2.py`（凍結）、QA・図 `qa_formal_r3.py`（結果を見る前に commit） | `expfam/results/formal_r1r3_20261207/r3/run/per_fit.csv`（SHA `37d69108…4078d1`）、`expfam/results/formal_r1r3_20261207/analysis/r3_*.csv`、`r3/qa/*.csv` | `expfam/results/formal_r1r3_20261207/r3/qa/fig_r3_*.png` | 1,880/1,880 OK。Draft PR #203、**main 未採用** | 不可（main 採用後に判断） | 報告 `reports/formal_r1r3_design_20261207/08_R3_result.md`。mode A：全 arm で RMSE が d とともに低下（P-COR 0.267 → 0.220、0.274 → 0.220）。mode B：正しい指定の傾きは 0 と区別できない（0.254〜0.264）。属性数の効果と情報量の合計の効果を混同しない。d = 5・K_TRUE = 7（ランク不足）と mode B・混合の Bernoulli 強飽和 3 条件は別集計。FG − COR は mode A で d とともに増え、mode B で d が小さいほど大きい。収束とは言わない（KI-024）。NPZ 1,880 個は git 外でこの PC のみ、外部バックアップなし |
+
+## 追記：FORMAL R1B v2（2026-12-11、lineage E、正式モデル、事前登録、append-only）
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| formal_r1r3_20261207/r1b_v2 | 正式モデル（μ_x 推定、L = 10、2 初期値、40 反復で打ち切り、10・20 反復の状態も保存）で潜在次元 K を選択。候補 max(1, K_TRUE − 3)〜K_TRUE + 3、データ単位で 2 初期値の平均の基準値が最小の K。n = 150、d = 15、Bernoulli-Y。regime I：P-COR・P-FG（K_TRUE 1〜9）、M-COR（2・5・8）。regime T：P-COR（5・9）。2,940 fit、各セル 10 データ。protocol v2 SHA `2c2878e4…f5a438`、研究者の承認ファイルあり（R1B v2 のみ）。R1B v1（20 反復）は実行していない | `expfam/src/experimental/formal_r1r3_design.py`・`formal_r1b_v2_design.py`、`tools/research_audit/run_formal_r1b_v2.py`、解析 `analyze_formal_r1r3_v2.py R1B2`（凍結）、QA・図 `qa_formal_r1b_v2.py`（本番の前に commit） | `expfam/results/formal_r1r3_20261207/r1b_v2/run/per_fit.csv`（SHA `a510c3f7…53dd9a6`）、`expfam/results/formal_r1r3_20261207/analysis/r1b2_*.csv`、`r1b_v2/qa/*.csv` | `expfam/results/formal_r1r3_20261207/r1b_v2/qa/fig_r1b2_*.png` | 2,940/2,940 OK（964 fit の後に session 終了で停止し、resume で残りを実行、重複なし）。Draft PR #203、**main 未採用** | 不可（main 採用後に判断） | 報告 `reports/formal_r1r3_design_20261207/09_R1B_v2_result.md`。確認的な検定（regime I、K_TRUE 2〜9 の 80 データ、exact McNemar、Holm）：(i) C_Lap 80 vs C_Q 76（p = 0.125、Holm 0.25、有意でない）。(ii) P-COR 76 vs P-FG 76（Holm 1.0）。(ii) は 20 と 40 で方向が変わるため打ち切り依存とし、主張しない。regime I：K_TRUE ≤ 7 は全て正解、C_Q は K_TRUE 8・9 で過小 1・3、C_Lap は全て正解、過大は 0。regime T・K_TRUE 9：C_Q 0/10（全て候補の下端 K = 6、過小の幅は下限）、C_Lap 2/10。選択は全て「40 反復の時点」で、収束とは言わない（KI-024）。C_Q は Schwarz BIC ではない（KI-010）。NPZ 2,940 個（約 600 MB）は git 外でこの PC のみ、外部バックアップなし |
+
+## 追記：前方訂正（2026-12-11、FORMAL R1A・R3・R1B v2 の行、append-only）
+
+既存の行は書き換えず、次のとおり読み替える。
+
+- 結果 CSV 列のパスの訂正：FORMAL R1A・R3・R1B v2 の行の結果 CSV 列にある `r1a/qa/*.csv`・`r3/qa/*.csv`・`r1b_v2/qa/*.csv` は、`expfam/results/formal_r1r3_20261207/` からの相対パスである。
+  - 正しいパス：`expfam/results/formal_r1r3_20261207/r1a/qa/*.csv`、`expfam/results/formal_r1r3_20261207/r3/qa/*.csv`、`expfam/results/formal_r1r3_20261207/r1b_v2/qa/*.csv`
+  - registry-links CI は、この 3 つを `tools/validate_registry_paths.py` の KNOWN_NOTATION_DEFECTS で扱う。
+- R1B v2 の protocol SHA の省略表記の訂正：FORMAL R1B v2 の行にある「`2c2878e4…f5a438`」は誤記である。
+  - 正式な SHA-256：`2c2878e4011b256735257612444d0a552718dbf24f397d963900497e5bf2a438`（`r1b_v2/protocol/APPROVAL.txt` および凍結時の hash と一致）
+  - 省略して書くときは `2c2878e4…bf2a438` とする。
+  - 同じ誤記が `reports/formal_r1r3_design_20261207/08_R3_result.md` §9 にもある。日付入りの報告書なので本文は書き換えず、この訂正で読み替える。

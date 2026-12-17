@@ -1,0 +1,5 @@
+﻿APPROVED-BY-RESEARCHER
+experiment: R1B v2 (2940 fits, 40 iterations)
+protocol sha256: 2c2878e4011b256735257612444d0a552718dbf24f397d963900497e5bf2a438
+scope: R1B v2 only.
+date: 2026-12-09

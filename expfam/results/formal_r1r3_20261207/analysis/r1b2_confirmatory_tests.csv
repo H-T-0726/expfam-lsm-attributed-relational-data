@@ -1,0 +1,7 @@
+comparison,n_datasets,a_correct,b_correct,a_only,b_only,p_exact,p_holm,iter,direction,truncation_dependent
+C_Lap vs C_Q (P-COR),80,80,76,4,0,0.125,0.25,10,1,False
+P-COR vs P-FG (C_Q),80,76,76,0,0,1.0,1.0,10,0,True
+C_Lap vs C_Q (P-COR),80,80,77,3,0,0.25,0.5,20,1,False
+P-COR vs P-FG (C_Q),80,77,76,1,0,1.0,1.0,20,1,True
+C_Lap vs C_Q (P-COR),80,80,76,4,0,0.125,0.25,40,1,False
+P-COR vs P-FG (C_Q),80,76,76,0,0,1.0,1.0,40,0,True

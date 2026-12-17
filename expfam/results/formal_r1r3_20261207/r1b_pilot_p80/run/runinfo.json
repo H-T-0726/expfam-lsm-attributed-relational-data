@@ -1,0 +1,9 @@
+{
+  "protocol_sha256": "8404c9743d58625da194de80006b8c657b92bc6be14005167dec26f6e050fca1",
+  "git_head": "60e5987421a2ecffb4aecfc51cd8c711ad2caf89",
+  "git_dirty": "",
+  "started": "2026-12-07T19:53:45+0900",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "workers": 8
+}
