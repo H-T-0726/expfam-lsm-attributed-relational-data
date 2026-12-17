@@ -1,0 +1,15 @@
+worktree,branch,head_at_copy,source_dir,files,bytes,npz,log
+kennkyu-fmain,experiment/mu-x-formal-main-20261207,ea81eb890a,expfam/results/formal_main_20261207,3600,261082973,3600,0
+kennkyu-ksel,experiment/mu-x-ksel-confirm-20261206,9fde1cfd7c,expfam/results/mu_x_ksel_confirm_20261206,480,32003641,480,0
+kennkyu-robust,experiment/formal-robustness-20261207,bc251e7d3a,expfam/results/formal_robust_20261207,908,102079450,904,4
+kennkyu-r1r3,experiment/formal-r1-r3-design-20261207,4777b36f33,expfam/results/formal_r1r3_20261207,6016,858703884,6012,4
+kennkyu-dbal,experiment/formal-density-balance-design-20261212,293348c928,expfam/results/formal_dens_bal_20261212,4345,685160370,4340,5
+kennkyu-densm,experiment/formal-dens-m-k-20261214,aa260f2dfd,expfam/results/formal_dens_m_k_20261214,403,97945780,400,3
+kennkyu-r2k3k,experiment/formal-r2k-r3k-20261211,c2807d40c2,expfam/results/formal_r2k_r3k_20261211,2,1378,0,2
+kennkyu-thesis-experiments,experiment/thesis-v4-ym-20261216,e37e944946,expfam/results/formal_r2k_r3k_20261211,3,7683,0,0
+kennkyu-thesis-experiments,experiment/thesis-v4-ym-20261216,e37e944946,expfam/results/formal_y_misspec_20261216,95,5465599,80,0
+kennkyu-thesis-experiments,experiment/thesis-v4-ym-20261216,e37e944946,reports/formal_y_misspec_run_20261217,73,1592096,0,4
+kennkyu-thesis-experiments,experiment/thesis-v4-ym-20261216,e37e944946,reports/r2k_r3k_v4_preflight_20261217,64,9039132,8,5
+kennkyu-thesis-experiments,experiment/thesis-v4-ym-20261216,e37e944946,reports/thesis_additional_experiments_20261216,21,263971,0,0
+kennkyu-mux,experiment/mu-x-intercept-20261204,4fa53bd6f5,expfam/results/mu_x_intercept_20261204,580,38122541,580,0
+kennkyu-muxext,experiment/mu-x-extended-20261205,667b29e337,expfam/results/mu_x_extended_20261205,226,15996439,226,0

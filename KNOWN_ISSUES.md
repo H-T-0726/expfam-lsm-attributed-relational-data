@@ -610,3 +610,29 @@ Claim ledger は `RESEARCH_MASTER.md` §19。Phase 9 の Candidate B とその�
   Gaussian（密度）と離散分布（確率質量）の尤度は、基準となる測度が違うので直接比べられない。
 - 元論文は σ_z² を推定する（Eq.(14)）が、本研究の推定器は σ_z² = 1 固定と `scale_Z` を使う。元論文の BIC（Eq.(26)）は μ_x の d 個を数える。
 - **まだ主張してはいけないこと**：「正式モデルは実データで有効」「分布族を自動選択できる」「元論文と同じ推定法」。
+
+## 2026-12-18 forward update（正式モデルの結果の main への統合、append-only）
+
+根拠: `docs/data_management/integration_record_20261218.md`。新しい fit はしていない。既存の記述は変えていない。
+
+### V. 新規 KI-026 — 既存の pytest の失敗と、raw SHA-256 の照合が改行に依存すること（2026-12-18）
+
+**重要度: 中**（研究結果の正しさには影響しないが、再現性の確認と CI の拡張を妨げる）
+
+**確認された事実（FACT：main `fed34ad` の clean checkout で、テストファイルごとに別プロセスで実行）**
+- 77 ファイル中 8 ファイルで失敗・エラーがある。統合前の main（`274c48f`）でも同じ 8 ファイル・同じ件数で失敗しており、正式モデルの統合によるものではない。
+  1. `expfam/src/experimental/test_misspecification_m1.py`、`test_seed_separation_e2a.py`、`test_z_point_estimator_e1.py`：収集時の ImportError（`run_misspecification_m1` などの runner モジュールが import path にない）。
+  2. `expfam/src/test_dual_expfam.py::test_q_monotonicity`：fixture `results_table` が定義されていない。
+  3. `tools/research_audit/test_em_budget_nesting.py::test_nan_retry_is_invisible_in_the_returned_counters`：`em_runner.py` のソース文字列を照合するテストで、現行コードの記述と一致しない。
+  4. `tools/research_audit/test_em_convergence_sensitivity.py::test_nothing_has_been_run_yet`：「まだ実行していない」ことを確かめるテストだが、実行済みの結果ディレクトリがある。
+  5. `tools/research_audit/test_k_confirm_g.py::test_check_protocol_binds_code_and_settings` と `test_k_nd_h.py::test_protocol_mismatch_refused`：
+     凍結時の `laplace_v2_main_core.py` の raw SHA-256 と、checkout 後のファイルの SHA-256 が一致しない（`core.autocrlf=true` の CRLF 変換）。
+- 1 つのプロセスでまとめて実行すると、上のほかに約 100 件が順序に依存して失敗する（`sys.modules` の差し替え、DENS/BAL の runner による `formal_r1r3_design.job_data` の monkeypatch など）。個別に実行すると通る。
+- protocol の raw SHA-256 は、多くの実験で Windows の CRLF の checkout を前提にしている。`-text` を指定していない protocol（例：KSEL-C の `protocol.json`）は、LF で checkout した環境では承認記録の値と一致しない（Git の blob は LF で、値が違う）。
+
+**推奨する対応（未実施。実施するかは研究者が判断する）**
+- CI に pytest を加えるときは、上の 8 ファイルを既知の失敗として明示的に除外するか、別の PR で直す。研究結果のファイルは変えない。
+- 順序依存は、テストファイルごとに別プロセスで実行する（`pytest` を 1 ファイルずつ呼ぶ、または `pytest-forked` などを使う）ことで回避できる。
+- 新しい実験の protocol ディレクトリには、凍結の前に `-text` を指定する（既存の protocol は変えない）。
+
+**修論の主張への影響**：なし。正式モデルの 16 実験の結果・protocol・承認記録の照合は、main の上で全件一致した（`docs/data_management/integration_record_20261218.md` §2）。
