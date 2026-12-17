@@ -1,0 +1,16 @@
+{
+  "protocol_sha256": "28390e52e511087c4529d9472d9d5de9ddeef0c91ed1f9c43f78ebb78a904949",
+  "git_head": "e37e9449462199d185aa031d636260147d7f9a39",
+  "git_dirty": "",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "workers": 8,
+  "session_version": "run-session-v3 (resume fix 2026-12-14)",
+  "removed_empty_tmp_dirs": [],
+  "started": "2026-12-17T00:56:46+0900",
+  "already_recorded": 0,
+  "failed_among_recorded": 0,
+  "failed_among_first_80_rows": 0,
+  "quarantined": [],
+  "to_run": 80
+}

@@ -28,3 +28,7 @@ expfam/results/formal_r2k_r3k_20261211/protocol_v3/** -text
 expfam/results/formal_r2k_r3k_20261211/protocol_v4/** -text
 # FORMAL Y-MISSPEC protocol (2026-12-16): protocol.json SHA-256 is checked at execute and named in APPROVAL.txt.
 expfam/results/formal_y_misspec_20261216/protocol/** -text
+# FORMAL Y-MISSPEC results and run reports (2026-12-17): byte-identical copies of the files that were untracked in the run worktree;
+# their SHA-256 are recorded in reports/formal_y_misspec_run_20261217/HASHES_v2.txt and 10_PRESERVATION_RECORD_20261217.md.
+expfam/results/formal_y_misspec_20261216/** -text
+reports/formal_y_misspec_run_20261217/** -text
