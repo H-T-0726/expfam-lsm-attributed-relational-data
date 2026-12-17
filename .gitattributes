@@ -34,3 +34,5 @@ expfam/results/formal_y_misspec_20261216/** -text
 reports/formal_y_misspec_run_20261217/** -text
 # FORMAL DENS / BAL protocol (2026-12-12): protocol.json SHA-256 named in APPROVAL.txt.
 expfam/results/formal_dens_bal_20261212/protocol/** -text
+# FORMAL DENS-M K selection (2026-12-14): protocol.json SHA-256 is named in APPROVAL.txt.
+expfam/results/formal_dens_m_k_20261214/protocol/** -text

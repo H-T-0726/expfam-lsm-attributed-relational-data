@@ -1,0 +1,25 @@
+{
+ "rows": 400,
+ "planned": 400,
+ "missing": [],
+ "duplicates": [],
+ "extra": [],
+ "status": {
+  "OK": 400
+ },
+ "npz_hash_mismatch": [],
+ "clap_status_40": {
+  "OK": 400
+ },
+ "mstep_q_decreases_total": 0,
+ "per_fit_sha256_lf": "19ef8dceb27265345b25125c7f87aba960dda09c912a3b8ab45847de92c9854d",
+ "protocol_sha256": "732ad534c8526b86ad26aacad551d38ca2f6211b392bc9fa85cdee18f00ba053",
+ "z_twins": {
+  "compared": 60,
+  "with_any_difference": 0
+ },
+ "verified_against_protocol": {
+  "protocol_sha256": "732ad534c8526b86ad26aacad551d38ca2f6211b392bc9fa85cdee18f00ba053",
+  "problems": []
+ }
+}
