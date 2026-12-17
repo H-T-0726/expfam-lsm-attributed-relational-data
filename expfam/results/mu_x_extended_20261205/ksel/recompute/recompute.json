@@ -1,0 +1,42 @@
+{
+  "fits_recomputed": 48,
+  "max_abs_diff": {
+    "rmse_c_mean": 0.0,
+    "rmse_c_last": 0.0
+  },
+  "selection": {
+    "MK-BB-KT7-r1|A|C_Q": 7,
+    "MK-BB-KT7-r1|A|C_Lap": 9,
+    "MK-BB-KT7-r0|B|C_Q": 5,
+    "MK-BB-KT7-r0|B|C_Lap": 7,
+    "MK-BB-KT7-r0|A|C_Q": 7,
+    "MK-BB-KT7-r0|A|C_Lap": 7,
+    "MK-PB-KT7-r0|A|C_Q": 9,
+    "MK-PB-KT7-r0|A|C_Lap": 9,
+    "MK-BB-KT7-r1|B|C_Q": 7,
+    "MK-BB-KT7-r1|B|C_Lap": 7,
+    "MK-PB-KT7-r1|B|C_Q": 7,
+    "MK-PB-KT7-r1|B|C_Lap": 7,
+    "MK-PB-KT7-r0|B|C_Q": 7,
+    "MK-PB-KT7-r0|B|C_Lap": 7,
+    "MK-PB-KT7-r1|A|C_Q": 9,
+    "MK-PB-KT7-r1|A|C_Lap": 9,
+    "MK-PB-KT3-r0|A|C_Q": 4,
+    "MK-PB-KT3-r0|A|C_Lap": 4,
+    "MK-BB-KT3-r0|A|C_Q": 4,
+    "MK-BB-KT3-r0|A|C_Lap": 4,
+    "MK-PB-KT3-r1|A|C_Q": 4,
+    "MK-PB-KT3-r1|A|C_Lap": 4,
+    "MK-PB-KT3-r0|B|C_Q": 3,
+    "MK-PB-KT3-r0|B|C_Lap": 3,
+    "MK-PB-KT3-r1|B|C_Q": 3,
+    "MK-PB-KT3-r1|B|C_Lap": 3,
+    "MK-BB-KT3-r1|B|C_Q": 3,
+    "MK-BB-KT3-r1|B|C_Lap": 3,
+    "MK-BB-KT3-r0|B|C_Q": 3,
+    "MK-BB-KT3-r0|B|C_Lap": 3,
+    "MK-BB-KT3-r1|A|C_Q": 4,
+    "MK-BB-KT3-r1|A|C_Lap": 4
+  },
+  "selection_matches_analysis": true
+}

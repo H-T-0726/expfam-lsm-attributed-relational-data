@@ -1,0 +1,56 @@
+{
+  "absolute_cap": 4200,
+  "analysis_plan": {
+    "B1": "primary rmse_c_mean per arm; paired contrasts on the same dataset: S_M10 - S_B10, S_M10 - S_P10, S_M10 - S_G10 (mixed vs single family, 10 columns each), S_M20 - S_M10, S_ALL30 - S_M20 (count), FG_M10 - S_M10, FG_ALL30 - S_ALL30 (family specification), YO - S_ALL30.  Descriptive per-column information proxy: mean of A''(eta) * ||f_c||^2 per block, from the true parameters.",
+    "common": "unit = dataset; the 2 inits are averaged within a dataset (inits are not independent samples); paired differences between arms on the same dataset; mean, t 95% CI and dataset-level bootstrap 95% CI (B = 10000, seed 20261207); count of datasets in each direction; failed fits are reported and a dataset with any failed fit in a contrast is listed and excluded from that contrast only; no convergence claim (fixed iteration budget); Q decreases in the M-step are reported (KI-024)."
+  },
+  "cap": 360,
+  "code_sha256": {
+    "expfam/src/experimental/data_generator_canonical.py": "fcd494849ea16fc576b24daf442a5f5490d5add9c2f2ce29c66bce1a2c2a6763",
+    "expfam/src/experimental/em_runner.py": "8eea7a9b6bcef80b9a9e9c778bf3022431e62f1dd2c94ff411eb0896d13232cd",
+    "expfam/src/experimental/em_runner_intercept.py": "095543876c1085672c0f2b99b823ad1eabb40ba1833392a303ff079c2eb6a6a8",
+    "expfam/src/experimental/fair_x_design.py": "a9e598babc27b690e209ae60857b4558bb70ab4018538798ca0597d14d36c340",
+    "expfam/src/experimental/formal_main_design.py": "6d6bc96d5cdeb2a9c7dcd78e791056cb6cf3955ca2a01df7df721470fa856a7a",
+    "expfam/src/experimental/formal_model.py": "33e8e98dc049cdd6f107d5a70e930ab8f70132aca423c539fe4ae4892620a34d",
+    "expfam/src/experimental/k_exp2_design.py": "f9dd90063917cd87b942d5b1863721e631cdb86553d5ba64bc32aedab6e59a0b",
+    "expfam/src/experimental/laplace_k_criterion.py": "d96009f97704262dfd390236eb4a026b5546156016a04229471161654d07fcf9",
+    "expfam/src/experimental/laplace_k_criterion_v2.py": "1106ce7f52cadd8acd8476d679e6395eaa1344668814f9590cfc880a2868bce5",
+    "expfam/src/experimental/model_dual_expfam_consistent.py": "c058bf87bae1f7890b9729e5106ad05df3ce04ef6e2ae3a3992a8106f97ba22c",
+    "expfam/src/experimental/model_dual_expfam_intercept.py": "8b02d4cda9a1e98b6024c65ea3ed926eb711e918f3c1d7e95e4c66a01d65f7c2",
+    "expfam/src/experimental/model_dual_expfam_masked.py": "c75e55700d9837e1d285bdc75ac4bf3ea098c8e71e999e339fbdcc7817da59ae",
+    "expfam/src/experimental/model_dual_expfam_percolumn.py": "ade325d2b1b1a01f7344cbd9d116a1974eadf12201f60f65daa6248390736059",
+    "expfam/src/experimental/mu_x_design.py": "d042d76ed5c46e4b87541fe4aacddc11ad8d0a51ad66ccc746bb0566a7e3d247",
+    "expfam/src/experimental/mu_x_ext_design.py": "c15dec620fdf5d54bdddfd04ed2c89827487a1263f66537de22bd0f8da0c2f17",
+    "expfam/src/experimental/objective_consistent_numerics.py": "63f89ebb1b9206c975f4e671ff987e1924a07adb375f6467b0f345a46dcc12ff",
+    "tools/research_audit/run_formal_main.py": "6fde242094f23b227c64c96adc5122b9c322370b9f044592583e07e2cd66afcf",
+    "tools/research_audit/run_mux_comparison.py": "62e2051321b06b356df0dc5aa161ef043774c47f9569323a222965259add9f78"
+  },
+  "design_doc": "formal_main_design.py module docstring",
+  "design_version": "formal-main-v1",
+  "estimator": {
+    "L": 10,
+    "compute_strict_Q": true,
+    "failure_policy": "fail_fast",
+    "mstep": "[mu|F]: closed form (all Gaussian X) else Adam lr 0.01 <= 50; w0, w: Adam lr 0.01 <= 50",
+    "mstep_q_diagnostic": true,
+    "numerics_mode": "consistent",
+    "runner": "em_runner_intercept.run_em_intercept"
+  },
+  "expected_fits": 360,
+  "experiment": "FORMAL-MAIN B1",
+  "failure_handling": "failed fits recorded with reason, never retried or dropped; STOP_DATA_HASH or an exception outside a fit stops the run",
+  "frozen_at": "2026-12-06T02:03:33+0900",
+  "git_dirty": "",
+  "git_head": "7dc4d603d29b8bbc2417e80e3eb8635d44582713",
+  "inits": [
+    0,
+    1
+  ],
+  "manifest_sha256": "78687a1d03c31072c8a9c3a37aabfd6c62a866f5dd533b7f7c9812ba05f7edd1",
+  "model": "formal-mu-x-v1",
+  "n": 150,
+  "stop_conditions": "data hash mismatch; code / protocol change; cap reached; disk < 5 GB; > 10% failed fits in the first 80 (reported, run stopped for inspection)",
+  "tie_tol": 1e-09,
+  "total_cap": 4168,
+  "workers": 8
+}

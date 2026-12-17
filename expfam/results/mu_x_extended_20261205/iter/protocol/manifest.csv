@@ -1,0 +1,17 @@
+fit_id,kind,dataset_id,series,k_true,rep,k,arm,role,fit_family_x,fit_family_y,estimate_mu,preprocess,t,num_iter,data_seed,init_seed,mc_seed,mask_seed,exp,source_phase,source_fit_id,family_y,fix_x
+MIT-MRM-BB-KT3-r0-B-t0,main,MR-BB-KT3-r0,BB,3,0,3,B,proposed,bernoulli,bernoulli,True,none,0,80,20261208130,202612081300,202612081305,202612081309,ITER,P2,MRM-BB-KT3-r0-B-t0,bernoulli,False
+MIT-MRM-BB-KT3-r0-D-t0,main,MR-BB-KT3-r0,BB,3,0,3,D,primary comparator,gaussian,bernoulli,True,none,0,80,20261208130,202612081300,202612081305,202612081309,ITER,P2,MRM-BB-KT3-r0-D-t0,bernoulli,False
+MIT-MRM-BB-KT7-r0-B-t0,main,MR-BB-KT7-r0,BB,7,0,7,B,proposed,bernoulli,bernoulli,True,none,0,80,20261208170,202612081700,202612081705,202612081709,ITER,P2,MRM-BB-KT7-r0-B-t0,bernoulli,False
+MIT-MRM-BB-KT7-r0-D-t0,main,MR-BB-KT7-r0,BB,7,0,7,D,primary comparator,gaussian,bernoulli,True,none,0,80,20261208170,202612081700,202612081705,202612081709,ITER,P2,MRM-BB-KT7-r0-D-t0,bernoulli,False
+MIT-MRM-PB-KT3-r0-B-t0,main,MR-PB-KT3-r0,PB,3,0,3,B,proposed,poisson,bernoulli,True,none,0,80,20261208030,202612080300,202612080305,202612080309,ITER,P2,MRM-PB-KT3-r0-B-t0,bernoulli,False
+MIT-MRM-PB-KT3-r0-D-t0,main,MR-PB-KT3-r0,PB,3,0,3,D,primary comparator,gaussian,bernoulli,True,none,0,80,20261208030,202612080300,202612080305,202612080309,ITER,P2,MRM-PB-KT3-r0-D-t0,bernoulli,False
+MIT-MRM-PB-KT7-r0-B-t0,main,MR-PB-KT7-r0,PB,7,0,7,B,proposed,poisson,bernoulli,True,none,0,80,20261208070,202612080700,202612080705,202612080709,ITER,P2,MRM-PB-KT7-r0-B-t0,bernoulli,False
+MIT-MRM-PB-KT7-r0-D-t0,main,MR-PB-KT7-r0,PB,7,0,7,D,primary comparator,gaussian,bernoulli,True,none,0,80,20261208070,202612080700,202612080705,202612080709,ITER,P2,MRM-PB-KT7-r0-D-t0,bernoulli,False
+MIT-MXM-BB-KT3-r0-B-t0,main,MX-BB-KT3-r0,BB,3,0,3,B,proposed,bernoulli,bernoulli,True,none,0,80,20261206130,202612061300,202612061305,202612061309,ITER,P1,MXM-BB-KT3-r0-B-t0,bernoulli,False
+MIT-MXM-BB-KT3-r0-D-t0,main,MX-BB-KT3-r0,BB,3,0,3,D,primary comparator,gaussian,bernoulli,True,none,0,80,20261206130,202612061300,202612061305,202612061309,ITER,P1,MXM-BB-KT3-r0-D-t0,bernoulli,False
+MIT-MXM-BB-KT7-r0-B-t0,main,MX-BB-KT7-r0,BB,7,0,7,B,proposed,bernoulli,bernoulli,True,none,0,80,20261206170,202612061700,202612061705,202612061709,ITER,P1,MXM-BB-KT7-r0-B-t0,bernoulli,False
+MIT-MXM-BB-KT7-r0-D-t0,main,MX-BB-KT7-r0,BB,7,0,7,D,primary comparator,gaussian,bernoulli,True,none,0,80,20261206170,202612061700,202612061705,202612061709,ITER,P1,MXM-BB-KT7-r0-D-t0,bernoulli,False
+MIT-MXM-PB-KT3-r0-B-t0,main,MX-PB-KT3-r0,PB,3,0,3,B,proposed,poisson,bernoulli,True,none,0,80,20261206030,202612060300,202612060305,202612060309,ITER,P1,MXM-PB-KT3-r0-B-t0,bernoulli,False
+MIT-MXM-PB-KT3-r0-D-t0,main,MX-PB-KT3-r0,PB,3,0,3,D,primary comparator,gaussian,bernoulli,True,none,0,80,20261206030,202612060300,202612060305,202612060309,ITER,P1,MXM-PB-KT3-r0-D-t0,bernoulli,False
+MIT-MXM-PB-KT7-r0-B-t0,main,MX-PB-KT7-r0,PB,7,0,7,B,proposed,poisson,bernoulli,True,none,0,80,20261206070,202612060700,202612060705,202612060709,ITER,P1,MXM-PB-KT7-r0-B-t0,bernoulli,False
+MIT-MXM-PB-KT7-r0-D-t0,main,MX-PB-KT7-r0,PB,7,0,7,D,primary comparator,gaussian,bernoulli,True,none,0,80,20261206070,202612060700,202612060705,202612060709,ITER,P1,MXM-PB-KT7-r0-D-t0,bernoulli,False

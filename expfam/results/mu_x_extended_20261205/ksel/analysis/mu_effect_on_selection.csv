@@ -1,0 +1,9 @@
+dataset_id,k_true,C_Q_A,C_Q_B,C_Lap_A,C_Lap_B,C_Q_changed_by_mu,C_Lap_changed_by_mu
+MK-BB-KT3-r0,3,4,3,4,3,True,True
+MK-BB-KT3-r1,3,4,3,4,3,True,True
+MK-BB-KT7-r0,7,7,5,7,7,True,False
+MK-BB-KT7-r1,7,7,7,9,7,False,True
+MK-PB-KT3-r0,3,4,3,4,3,True,True
+MK-PB-KT3-r1,3,4,3,4,3,True,True
+MK-PB-KT7-r0,7,9,7,9,7,True,True
+MK-PB-KT7-r1,7,9,7,9,7,True,True

@@ -1,0 +1,168 @@
+{
+  "analysis_plan": {
+    "YD": {
+      "also": "mu RMSE per block, sigma_y_hat (Gaussian Y), Q diagnostics, max eta",
+      "cells": "within each Y family: K_TRUE 3, 7, pooled (6 datasets)",
+      "contrasts": [
+        "Y2-Y1",
+        "Y3-Y1",
+        "Y3-Y2"
+      ],
+      "heldout": [
+        "Y1-Y2",
+        "Y1-Y3"
+      ],
+      "never": "log scores are not compared across Y families"
+    },
+    "common": {
+      "difference": "D = metric(first) - metric(second); RMSE: D > 0 => second better; log score: D > 0 => first better",
+      "exploratory": true,
+      "failures": "a failed fit is never dropped silently: a dataset enters a contrast only through (dataset, init) pairs where both fits are OK; the number of incomplete datasets is reported",
+      "intervals": "95% percentile bootstrap over datasets (B=10000, seed 20261205) AND 95% t interval over datasets; a direction is read only when the interval excludes 0; K-specific cells (n<=5) are read with the t interval",
+      "primary_metric": "rmse_c_mean (centred Procrustes RMSE of the MC-mean Z, rotation only)",
+      "secondary": [
+        "rmse_u_mean",
+        "rmse_c_last"
+      ],
+      "unit": "dataset (inits averaged where 2 inits)"
+    }
+  },
+  "code_sha256": {
+    "expfam/src/experimental/data_generator_canonical.py": "fcd494849ea16fc576b24daf442a5f5490d5add9c2f2ce29c66bce1a2c2a6763",
+    "expfam/src/experimental/em_runner.py": "8eea7a9b6bcef80b9a9e9c778bf3022431e62f1dd2c94ff411eb0896d13232cd",
+    "expfam/src/experimental/em_runner_intercept.py": "095543876c1085672c0f2b99b823ad1eabb40ba1833392a303ff079c2eb6a6a8",
+    "expfam/src/experimental/eval_utils.py": "29cf72cbbb4366db6e693b8f340fbb20295b08b75f7e1a3eb3f2f8bb0b209821",
+    "expfam/src/experimental/fair_x_design.py": "a9e598babc27b690e209ae60857b4558bb70ab4018538798ca0597d14d36c340",
+    "expfam/src/experimental/k_exp2_design.py": "f9dd90063917cd87b942d5b1863721e631cdb86553d5ba64bc32aedab6e59a0b",
+    "expfam/src/experimental/laplace_k_criterion.py": "d96009f97704262dfd390236eb4a026b5546156016a04229471161654d07fcf9",
+    "expfam/src/experimental/laplace_k_criterion_v2.py": "1106ce7f52cadd8acd8476d679e6395eaa1344668814f9590cfc880a2868bce5",
+    "expfam/src/experimental/model_dual_expfam_consistent.py": "c058bf87bae1f7890b9729e5106ad05df3ce04ef6e2ae3a3992a8106f97ba22c",
+    "expfam/src/experimental/model_dual_expfam_intercept.py": "8b02d4cda9a1e98b6024c65ea3ed926eb711e918f3c1d7e95e4c66a01d65f7c2",
+    "expfam/src/experimental/model_dual_expfam_masked.py": "c75e55700d9837e1d285bdc75ac4bf3ea098c8e71e999e339fbdcc7817da59ae",
+    "expfam/src/experimental/model_dual_expfam_percolumn.py": "ade325d2b1b1a01f7344cbd9d116a1974eadf12201f60f65daa6248390736059",
+    "expfam/src/experimental/mu_x_design.py": "d042d76ed5c46e4b87541fe4aacddc11ad8d0a51ad66ccc746bb0566a7e3d247",
+    "expfam/src/experimental/mu_x_design_r2.py": "c8ed4951f9385a172abfb48fc5bd7e24ca1a0e2b52c22674a1754c88fb4cf932",
+    "expfam/src/experimental/mu_x_ext_design.py": "9935d4cbce01beabf981113e9d74f219ddf31794b2160797e1bd818e858871f7",
+    "expfam/src/experimental/mu_x_hetero_design.py": "921a6930990eeeebf216492495c2e1b421d6ace98a03a530a0c3d42a5c1c12ac",
+    "expfam/src/experimental/objective_consistent_numerics.py": "63f89ebb1b9206c975f4e671ff987e1924a07adb375f6467b0f345a46dcc12ff",
+    "tools/research_audit/run_mux_comparison.py": "62e2051321b06b356df0dc5aa161ef043774c47f9569323a222965259add9f78",
+    "tools/research_audit/run_mux_ext.py": "287b3fdb63855c8570d85f3f9e7293ee904b6247d6ca5bebcda3bf957404989a"
+  },
+  "common": {
+    "L": 10,
+    "budget": 40,
+    "failure_policy": "fail_fast",
+    "inits": [
+      0,
+      1
+    ],
+    "n": 150,
+    "numerics": "consistent"
+  },
+  "design": {
+    "all_fits_masked": true,
+    "k_trues": [
+      3,
+      7
+    ],
+    "models": {
+      "Y1": {
+        "estimate_mu": true,
+        "family_x_list": [
+          "bernoulli",
+          "bernoulli",
+          "bernoulli",
+          "bernoulli",
+          "bernoulli",
+          "poisson",
+          "poisson",
+          "poisson",
+          "poisson",
+          "poisson",
+          "gaussian",
+          "gaussian",
+          "gaussian",
+          "gaussian",
+          "gaussian"
+        ],
+        "fix_x": false,
+        "role": "per-column correct X + mu"
+      },
+      "Y2": {
+        "estimate_mu": true,
+        "family_x_list": null,
+        "fix_x": false,
+        "role": "all-Gaussian X + mu"
+      },
+      "Y3": {
+        "estimate_mu": false,
+        "family_x_list": [
+          "bernoulli",
+          "bernoulli",
+          "bernoulli",
+          "bernoulli",
+          "bernoulli",
+          "poisson",
+          "poisson",
+          "poisson",
+          "poisson",
+          "poisson",
+          "gaussian",
+          "gaussian",
+          "gaussian",
+          "gaussian",
+          "gaussian"
+        ],
+        "fix_x": true,
+        "role": "Y only (F = 0)"
+      }
+    },
+    "reps": [
+      0,
+      1,
+      2
+    ],
+    "seed_base": 20261211000,
+    "sigma_y_fit": "existing masked M-step MLE, init = train-pair SD",
+    "sigma_y_true": 1.0,
+    "test_fraction": 0.2,
+    "x_rule": "MUX-HET block design",
+    "y_families": [
+      "gaussian",
+      "poisson"
+    ],
+    "y_rule": {
+      "gaussian": {
+        "kexp2_series": "C",
+        "w": {
+          "3": 1.0,
+          "7": 1.0
+        },
+        "w0": {
+          "3": 0.0,
+          "7": 0.0
+        }
+      },
+      "poisson": {
+        "kexp2_series": "B",
+        "w": {
+          "3": 0.12,
+          "7": 0.12
+        },
+        "w0": {
+          "3": -0.021757029304322578,
+          "7": -0.05076640171008602
+        }
+      }
+    }
+  },
+  "design_version": "mux-ext-design-v1",
+  "expected_fits": 72,
+  "experiment": "MUX-EXT YD",
+  "fit_cap_all_new_runs": 240,
+  "frozen_at": "2026-12-05T09:52:10+0900",
+  "git_dirty": "",
+  "git_head": "e4e282c6508aef655687c89eb7c2792df7281bcd",
+  "manifest_sha256": "057b708af0194d917f3883870b69dc704b81fa25775c2de6eb211a727add8208",
+  "workers": 8
+}

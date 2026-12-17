@@ -1,0 +1,594 @@
+{
+  "datasets": [
+    {
+      "dataset_id": "MY-G-KT3-r0",
+      "source_phase": "",
+      "data_seed": 20261211030,
+      "x_hash_full": "172e1894dd9a98cd",
+      "y_hash": "767680bd185a236e",
+      "z_hash": "11adc641b252515a",
+      "check": [],
+      "y_mean": -0.026747119075683105,
+      "y_sd": 2.101676404043493,
+      "y_max": 10.309987927498257,
+      "eta_y_min": -12.542404596333618,
+      "eta_y_max": 9.128792761803892,
+      "w": 1.0,
+      "w0": 0.0,
+      "x_max_poisson": 30.0,
+      "info_share_true": {
+        "bernoulli": 0.06777171831081347,
+        "poisson": 0.6287517044520652,
+        "gaussian": 0.30347657723712135,
+        "bernoulli_raw": 0.4802215692191265,
+        "poisson_raw": 4.455252687801402,
+        "gaussian_raw": 2.1503955008738007
+      }
+    },
+    {
+      "dataset_id": "MY-G-KT3-r1",
+      "source_phase": "",
+      "data_seed": 20261211031,
+      "x_hash_full": "14a478568d97d7d9",
+      "y_hash": "de32faee57c7f988",
+      "z_hash": "289286e2c982c983",
+      "check": [],
+      "y_mean": -0.00704320620802959,
+      "y_sd": 1.9783511305456047,
+      "y_max": 9.189035305638605,
+      "eta_y_min": -9.28279489347828,
+      "eta_y_max": 8.796054288022425,
+      "w": 1.0,
+      "w0": 0.0,
+      "x_max_poisson": 67.0,
+      "info_share_true": {
+        "bernoulli": 0.023238983478160932,
+        "poisson": 0.8200625294420611,
+        "gaussian": 0.15669848707977796,
+        "bernoulli_raw": 0.38984494017874,
+        "poisson_raw": 13.75693683132075,
+        "gaussian_raw": 2.62869124112607
+      }
+    },
+    {
+      "dataset_id": "MY-G-KT3-r2",
+      "source_phase": "",
+      "data_seed": 20261211032,
+      "x_hash_full": "f0f12fff0b9b2ef9",
+      "y_hash": "91d3bd8f922e1330",
+      "z_hash": "1e6813477f6dde50",
+      "check": [],
+      "y_mean": -0.02326618705432442,
+      "y_sd": 1.976330156860669,
+      "y_max": 9.187010221723181,
+      "eta_y_min": -11.286664642758009,
+      "eta_y_max": 8.677208138864975,
+      "w": 1.0,
+      "w0": 0.0,
+      "x_max_poisson": 53.0,
+      "info_share_true": {
+        "bernoulli": 0.04145302633213634,
+        "poisson": 0.803730131868248,
+        "gaussian": 0.15481684179961563,
+        "bernoulli_raw": 0.5515719013412022,
+        "poisson_raw": 10.69439305704216,
+        "gaussian_raw": 2.0599851771221274
+      }
+    },
+    {
+      "dataset_id": "MY-G-KT7-r0",
+      "source_phase": "",
+      "data_seed": 20261211070,
+      "x_hash_full": "5b6ee93008cb2f66",
+      "y_hash": "254e49b161efeb1a",
+      "z_hash": "bc28e4552f8f3690",
+      "check": [],
+      "y_mean": -0.02271206989115035,
+      "y_sd": 2.8282416026540362,
+      "y_max": 12.698004045191967,
+      "eta_y_min": -12.689945970508392,
+      "eta_y_max": 10.883757058265314,
+      "w": 1.0,
+      "w0": 0.0,
+      "x_max_poisson": 133.0,
+      "info_share_true": {
+        "bernoulli": 0.025731489424707564,
+        "poisson": 0.7734115913217421,
+        "gaussian": 0.20085691925355045,
+        "bernoulli_raw": 0.8424682966263913,
+        "poisson_raw": 25.322076587851456,
+        "gaussian_raw": 6.576206446358338
+      }
+    },
+    {
+      "dataset_id": "MY-G-KT7-r1",
+      "source_phase": "",
+      "data_seed": 20261211071,
+      "x_hash_full": "2b26c73c26392e1b",
+      "y_hash": "f3bb3f5f33be7c01",
+      "z_hash": "4534d2e72c12d075",
+      "check": [],
+      "y_mean": -0.01668361739381472,
+      "y_sd": 2.6942556402558258,
+      "y_max": 12.463220053962022,
+      "eta_y_min": -10.959999425625083,
+      "eta_y_max": 11.254780877554092,
+      "w": 1.0,
+      "w0": 0.0,
+      "x_max_poisson": 114.0,
+      "info_share_true": {
+        "bernoulli": 0.025165524100392078,
+        "poisson": 0.7862525026164845,
+        "gaussian": 0.18858197328312354,
+        "bernoulli_raw": 0.9232208181156527,
+        "poisson_raw": 28.84440935206912,
+        "gaussian_raw": 6.918306289261703
+      }
+    },
+    {
+      "dataset_id": "MY-G-KT7-r2",
+      "source_phase": "",
+      "data_seed": 20261211072,
+      "x_hash_full": "ca902eca5f151875",
+      "y_hash": "b09335f050080ffa",
+      "z_hash": "18c8b74caf3fb624",
+      "check": [],
+      "y_mean": -0.005209625045909257,
+      "y_sd": 2.8429394478801773,
+      "y_max": 11.008526402037417,
+      "eta_y_min": -11.156735741728177,
+      "eta_y_max": 10.818163913035084,
+      "w": 1.0,
+      "w0": 0.0,
+      "x_max_poisson": 387.0,
+      "info_share_true": {
+        "bernoulli": 0.006612430754617539,
+        "poisson": 0.8963934810011757,
+        "gaussian": 0.09699408824420688,
+        "bernoulli_raw": 0.4979028237641919,
+        "poisson_raw": 67.4966380680252,
+        "gaussian_raw": 7.303461044412419
+      }
+    },
+    {
+      "dataset_id": "MY-P-KT3-r0",
+      "source_phase": "",
+      "data_seed": 20261211130,
+      "x_hash_full": "c7608796d7c46e69",
+      "y_hash": "7e8ef6fb4fa7c703",
+      "z_hash": "21a81276edd92166",
+      "check": [],
+      "y_mean": 1.0017002237136465,
+      "y_sd": 1.0153615503452025,
+      "y_max": 7.0,
+      "eta_y_min": -1.1228513681285461,
+      "eta_y_max": 1.1983251418186776,
+      "w": 0.12,
+      "w0": -0.021757029304322578,
+      "x_max_poisson": 56.0,
+      "info_share_true": {
+        "bernoulli": 0.03671564431184546,
+        "poisson": 0.7508682213879436,
+        "gaussian": 0.21241613430021103,
+        "bernoulli_raw": 0.406621902695855,
+        "poisson_raw": 8.315786651090141,
+        "gaussian_raw": 2.3524863668151346
+      }
+    },
+    {
+      "dataset_id": "MY-P-KT3-r1",
+      "source_phase": "",
+      "data_seed": 20261211131,
+      "x_hash_full": "e0de869afe76e813",
+      "y_hash": "ae1bd4d1765aa06b",
+      "z_hash": "62593ea92b6345b3",
+      "check": [],
+      "y_mean": 1.010648769574944,
+      "y_sd": 1.030615584445127,
+      "y_max": 7.0,
+      "eta_y_min": -1.0666962299925504,
+      "eta_y_max": 1.2170659116759182,
+      "w": 0.12,
+      "w0": -0.021757029304322578,
+      "x_max_poisson": 364.0,
+      "info_share_true": {
+        "bernoulli": 0.028723051083772842,
+        "poisson": 0.91433355100015,
+        "gaussian": 0.05694339791607717,
+        "bernoulli_raw": 0.667638973813738,
+        "poisson_raw": 21.252780978344028,
+        "gaussian_raw": 1.323593083453285
+      }
+    },
+    {
+      "dataset_id": "MY-P-KT3-r2",
+      "source_phase": "",
+      "data_seed": 20261211132,
+      "x_hash_full": "73153a0d5fd888ff",
+      "y_hash": "761d4ef8c10a7276",
+      "z_hash": "38349dcbb08e4c56",
+      "check": [],
+      "y_mean": 1.0167337807606265,
+      "y_sd": 1.0297529419822273,
+      "y_max": 8.0,
+      "eta_y_min": -0.9779583736946285,
+      "eta_y_max": 0.971004260053013,
+      "w": 0.12,
+      "w0": -0.021757029304322578,
+      "x_max_poisson": 26.0,
+      "info_share_true": {
+        "bernoulli": 0.03457274203135148,
+        "poisson": 0.5568532719089,
+        "gaussian": 0.40857398605974854,
+        "bernoulli_raw": 0.3231340307753585,
+        "poisson_raw": 5.204627453014771,
+        "gaussian_raw": 3.8187355479562104
+      }
+    },
+    {
+      "dataset_id": "MY-P-KT7-r0",
+      "source_phase": "",
+      "data_seed": 20261211170,
+      "x_hash_full": "b6f3b2d91fd4e3e7",
+      "y_hash": "da7b41241a5916ab",
+      "z_hash": "7d0a23747c42a2ef",
+      "check": [],
+      "y_mean": 0.9948993288590604,
+      "y_sd": 1.0564686973278261,
+      "y_max": 8.0,
+      "eta_y_min": -1.545433001090355,
+      "eta_y_max": 1.6845825761882451,
+      "w": 0.12,
+      "w0": -0.05076640171008602,
+      "x_max_poisson": 122.0,
+      "info_share_true": {
+        "bernoulli": 0.032474845809878444,
+        "poisson": 0.7635163892951196,
+        "gaussian": 0.20400876489500197,
+        "bernoulli_raw": 0.9579527769379494,
+        "poisson_raw": 22.522436277138834,
+        "gaussian_raw": 6.017911955455714
+      }
+    },
+    {
+      "dataset_id": "MY-P-KT7-r1",
+      "source_phase": "",
+      "data_seed": 20261211171,
+      "x_hash_full": "2b48bdc8dcfb8729",
+      "y_hash": "e01469d4153c1223",
+      "z_hash": "5f7f4c9d08614603",
+      "check": [],
+      "y_mean": 0.9831767337807606,
+      "y_sd": 1.0402562593401046,
+      "y_max": 7.0,
+      "eta_y_min": -1.3825725489592797,
+      "eta_y_max": 1.4062870284629754,
+      "w": 0.12,
+      "w0": -0.05076640171008602,
+      "x_max_poisson": 170.0,
+      "info_share_true": {
+        "bernoulli": 0.01521337455179325,
+        "poisson": 0.871793469863366,
+        "gaussian": 0.11299315558484077,
+        "bernoulli_raw": 0.7719115572913059,
+        "poisson_raw": 44.23393722856179,
+        "gaussian_raw": 5.7331608049098
+      }
+    },
+    {
+      "dataset_id": "MY-P-KT7-r2",
+      "source_phase": "",
+      "data_seed": 20261211172,
+      "x_hash_full": "676fb9cfbff2c743",
+      "y_hash": "dd3a0aa0ccb1b9db",
+      "z_hash": "8086a7414108064d",
+      "check": [],
+      "y_mean": 0.9880089485458613,
+      "y_sd": 1.0550143694900265,
+      "y_max": 12.0,
+      "eta_y_min": -1.9800586341671997,
+      "eta_y_max": 1.7390691629160184,
+      "w": 0.12,
+      "w0": -0.05076640171008602,
+      "x_max_poisson": 88.0,
+      "info_share_true": {
+        "bernoulli": 0.03442463204325122,
+        "poisson": 0.7891028949328154,
+        "gaussian": 0.17647247302393343,
+        "bernoulli_raw": 1.0232852267734582,
+        "poisson_raw": 23.456382446569112,
+        "gaussian_raw": 5.245711104498817
+      }
+    }
+  ],
+  "expected_hashes": {
+    "MYM-G-KT3-r0-Y1-t0": {
+      "x_hash": "172e1894dd9a98cd",
+      "y_hash": "767680bd185a236e"
+    },
+    "MYM-G-KT3-r0-Y1-t1": {
+      "x_hash": "172e1894dd9a98cd",
+      "y_hash": "767680bd185a236e"
+    },
+    "MYM-G-KT3-r0-Y2-t0": {
+      "x_hash": "172e1894dd9a98cd",
+      "y_hash": "767680bd185a236e"
+    },
+    "MYM-G-KT3-r0-Y2-t1": {
+      "x_hash": "172e1894dd9a98cd",
+      "y_hash": "767680bd185a236e"
+    },
+    "MYM-G-KT3-r0-Y3-t0": {
+      "x_hash": "172e1894dd9a98cd",
+      "y_hash": "767680bd185a236e"
+    },
+    "MYM-G-KT3-r0-Y3-t1": {
+      "x_hash": "172e1894dd9a98cd",
+      "y_hash": "767680bd185a236e"
+    },
+    "MYM-G-KT3-r1-Y1-t0": {
+      "x_hash": "14a478568d97d7d9",
+      "y_hash": "de32faee57c7f988"
+    },
+    "MYM-G-KT3-r1-Y1-t1": {
+      "x_hash": "14a478568d97d7d9",
+      "y_hash": "de32faee57c7f988"
+    },
+    "MYM-G-KT3-r1-Y2-t0": {
+      "x_hash": "14a478568d97d7d9",
+      "y_hash": "de32faee57c7f988"
+    },
+    "MYM-G-KT3-r1-Y2-t1": {
+      "x_hash": "14a478568d97d7d9",
+      "y_hash": "de32faee57c7f988"
+    },
+    "MYM-G-KT3-r1-Y3-t0": {
+      "x_hash": "14a478568d97d7d9",
+      "y_hash": "de32faee57c7f988"
+    },
+    "MYM-G-KT3-r1-Y3-t1": {
+      "x_hash": "14a478568d97d7d9",
+      "y_hash": "de32faee57c7f988"
+    },
+    "MYM-G-KT3-r2-Y1-t0": {
+      "x_hash": "f0f12fff0b9b2ef9",
+      "y_hash": "91d3bd8f922e1330"
+    },
+    "MYM-G-KT3-r2-Y1-t1": {
+      "x_hash": "f0f12fff0b9b2ef9",
+      "y_hash": "91d3bd8f922e1330"
+    },
+    "MYM-G-KT3-r2-Y2-t0": {
+      "x_hash": "f0f12fff0b9b2ef9",
+      "y_hash": "91d3bd8f922e1330"
+    },
+    "MYM-G-KT3-r2-Y2-t1": {
+      "x_hash": "f0f12fff0b9b2ef9",
+      "y_hash": "91d3bd8f922e1330"
+    },
+    "MYM-G-KT3-r2-Y3-t0": {
+      "x_hash": "f0f12fff0b9b2ef9",
+      "y_hash": "91d3bd8f922e1330"
+    },
+    "MYM-G-KT3-r2-Y3-t1": {
+      "x_hash": "f0f12fff0b9b2ef9",
+      "y_hash": "91d3bd8f922e1330"
+    },
+    "MYM-G-KT7-r0-Y1-t0": {
+      "x_hash": "5b6ee93008cb2f66",
+      "y_hash": "254e49b161efeb1a"
+    },
+    "MYM-G-KT7-r0-Y1-t1": {
+      "x_hash": "5b6ee93008cb2f66",
+      "y_hash": "254e49b161efeb1a"
+    },
+    "MYM-G-KT7-r0-Y2-t0": {
+      "x_hash": "5b6ee93008cb2f66",
+      "y_hash": "254e49b161efeb1a"
+    },
+    "MYM-G-KT7-r0-Y2-t1": {
+      "x_hash": "5b6ee93008cb2f66",
+      "y_hash": "254e49b161efeb1a"
+    },
+    "MYM-G-KT7-r0-Y3-t0": {
+      "x_hash": "5b6ee93008cb2f66",
+      "y_hash": "254e49b161efeb1a"
+    },
+    "MYM-G-KT7-r0-Y3-t1": {
+      "x_hash": "5b6ee93008cb2f66",
+      "y_hash": "254e49b161efeb1a"
+    },
+    "MYM-G-KT7-r1-Y1-t0": {
+      "x_hash": "2b26c73c26392e1b",
+      "y_hash": "f3bb3f5f33be7c01"
+    },
+    "MYM-G-KT7-r1-Y1-t1": {
+      "x_hash": "2b26c73c26392e1b",
+      "y_hash": "f3bb3f5f33be7c01"
+    },
+    "MYM-G-KT7-r1-Y2-t0": {
+      "x_hash": "2b26c73c26392e1b",
+      "y_hash": "f3bb3f5f33be7c01"
+    },
+    "MYM-G-KT7-r1-Y2-t1": {
+      "x_hash": "2b26c73c26392e1b",
+      "y_hash": "f3bb3f5f33be7c01"
+    },
+    "MYM-G-KT7-r1-Y3-t0": {
+      "x_hash": "2b26c73c26392e1b",
+      "y_hash": "f3bb3f5f33be7c01"
+    },
+    "MYM-G-KT7-r1-Y3-t1": {
+      "x_hash": "2b26c73c26392e1b",
+      "y_hash": "f3bb3f5f33be7c01"
+    },
+    "MYM-G-KT7-r2-Y1-t0": {
+      "x_hash": "ca902eca5f151875",
+      "y_hash": "b09335f050080ffa"
+    },
+    "MYM-G-KT7-r2-Y1-t1": {
+      "x_hash": "ca902eca5f151875",
+      "y_hash": "b09335f050080ffa"
+    },
+    "MYM-G-KT7-r2-Y2-t0": {
+      "x_hash": "ca902eca5f151875",
+      "y_hash": "b09335f050080ffa"
+    },
+    "MYM-G-KT7-r2-Y2-t1": {
+      "x_hash": "ca902eca5f151875",
+      "y_hash": "b09335f050080ffa"
+    },
+    "MYM-G-KT7-r2-Y3-t0": {
+      "x_hash": "ca902eca5f151875",
+      "y_hash": "b09335f050080ffa"
+    },
+    "MYM-G-KT7-r2-Y3-t1": {
+      "x_hash": "ca902eca5f151875",
+      "y_hash": "b09335f050080ffa"
+    },
+    "MYM-P-KT3-r0-Y1-t0": {
+      "x_hash": "c7608796d7c46e69",
+      "y_hash": "7e8ef6fb4fa7c703"
+    },
+    "MYM-P-KT3-r0-Y1-t1": {
+      "x_hash": "c7608796d7c46e69",
+      "y_hash": "7e8ef6fb4fa7c703"
+    },
+    "MYM-P-KT3-r0-Y2-t0": {
+      "x_hash": "c7608796d7c46e69",
+      "y_hash": "7e8ef6fb4fa7c703"
+    },
+    "MYM-P-KT3-r0-Y2-t1": {
+      "x_hash": "c7608796d7c46e69",
+      "y_hash": "7e8ef6fb4fa7c703"
+    },
+    "MYM-P-KT3-r0-Y3-t0": {
+      "x_hash": "c7608796d7c46e69",
+      "y_hash": "7e8ef6fb4fa7c703"
+    },
+    "MYM-P-KT3-r0-Y3-t1": {
+      "x_hash": "c7608796d7c46e69",
+      "y_hash": "7e8ef6fb4fa7c703"
+    },
+    "MYM-P-KT3-r1-Y1-t0": {
+      "x_hash": "e0de869afe76e813",
+      "y_hash": "ae1bd4d1765aa06b"
+    },
+    "MYM-P-KT3-r1-Y1-t1": {
+      "x_hash": "e0de869afe76e813",
+      "y_hash": "ae1bd4d1765aa06b"
+    },
+    "MYM-P-KT3-r1-Y2-t0": {
+      "x_hash": "e0de869afe76e813",
+      "y_hash": "ae1bd4d1765aa06b"
+    },
+    "MYM-P-KT3-r1-Y2-t1": {
+      "x_hash": "e0de869afe76e813",
+      "y_hash": "ae1bd4d1765aa06b"
+    },
+    "MYM-P-KT3-r1-Y3-t0": {
+      "x_hash": "e0de869afe76e813",
+      "y_hash": "ae1bd4d1765aa06b"
+    },
+    "MYM-P-KT3-r1-Y3-t1": {
+      "x_hash": "e0de869afe76e813",
+      "y_hash": "ae1bd4d1765aa06b"
+    },
+    "MYM-P-KT3-r2-Y1-t0": {
+      "x_hash": "73153a0d5fd888ff",
+      "y_hash": "761d4ef8c10a7276"
+    },
+    "MYM-P-KT3-r2-Y1-t1": {
+      "x_hash": "73153a0d5fd888ff",
+      "y_hash": "761d4ef8c10a7276"
+    },
+    "MYM-P-KT3-r2-Y2-t0": {
+      "x_hash": "73153a0d5fd888ff",
+      "y_hash": "761d4ef8c10a7276"
+    },
+    "MYM-P-KT3-r2-Y2-t1": {
+      "x_hash": "73153a0d5fd888ff",
+      "y_hash": "761d4ef8c10a7276"
+    },
+    "MYM-P-KT3-r2-Y3-t0": {
+      "x_hash": "73153a0d5fd888ff",
+      "y_hash": "761d4ef8c10a7276"
+    },
+    "MYM-P-KT3-r2-Y3-t1": {
+      "x_hash": "73153a0d5fd888ff",
+      "y_hash": "761d4ef8c10a7276"
+    },
+    "MYM-P-KT7-r0-Y1-t0": {
+      "x_hash": "b6f3b2d91fd4e3e7",
+      "y_hash": "da7b41241a5916ab"
+    },
+    "MYM-P-KT7-r0-Y1-t1": {
+      "x_hash": "b6f3b2d91fd4e3e7",
+      "y_hash": "da7b41241a5916ab"
+    },
+    "MYM-P-KT7-r0-Y2-t0": {
+      "x_hash": "b6f3b2d91fd4e3e7",
+      "y_hash": "da7b41241a5916ab"
+    },
+    "MYM-P-KT7-r0-Y2-t1": {
+      "x_hash": "b6f3b2d91fd4e3e7",
+      "y_hash": "da7b41241a5916ab"
+    },
+    "MYM-P-KT7-r0-Y3-t0": {
+      "x_hash": "b6f3b2d91fd4e3e7",
+      "y_hash": "da7b41241a5916ab"
+    },
+    "MYM-P-KT7-r0-Y3-t1": {
+      "x_hash": "b6f3b2d91fd4e3e7",
+      "y_hash": "da7b41241a5916ab"
+    },
+    "MYM-P-KT7-r1-Y1-t0": {
+      "x_hash": "2b48bdc8dcfb8729",
+      "y_hash": "e01469d4153c1223"
+    },
+    "MYM-P-KT7-r1-Y1-t1": {
+      "x_hash": "2b48bdc8dcfb8729",
+      "y_hash": "e01469d4153c1223"
+    },
+    "MYM-P-KT7-r1-Y2-t0": {
+      "x_hash": "2b48bdc8dcfb8729",
+      "y_hash": "e01469d4153c1223"
+    },
+    "MYM-P-KT7-r1-Y2-t1": {
+      "x_hash": "2b48bdc8dcfb8729",
+      "y_hash": "e01469d4153c1223"
+    },
+    "MYM-P-KT7-r1-Y3-t0": {
+      "x_hash": "2b48bdc8dcfb8729",
+      "y_hash": "e01469d4153c1223"
+    },
+    "MYM-P-KT7-r1-Y3-t1": {
+      "x_hash": "2b48bdc8dcfb8729",
+      "y_hash": "e01469d4153c1223"
+    },
+    "MYM-P-KT7-r2-Y1-t0": {
+      "x_hash": "676fb9cfbff2c743",
+      "y_hash": "dd3a0aa0ccb1b9db"
+    },
+    "MYM-P-KT7-r2-Y1-t1": {
+      "x_hash": "676fb9cfbff2c743",
+      "y_hash": "dd3a0aa0ccb1b9db"
+    },
+    "MYM-P-KT7-r2-Y2-t0": {
+      "x_hash": "676fb9cfbff2c743",
+      "y_hash": "dd3a0aa0ccb1b9db"
+    },
+    "MYM-P-KT7-r2-Y2-t1": {
+      "x_hash": "676fb9cfbff2c743",
+      "y_hash": "dd3a0aa0ccb1b9db"
+    },
+    "MYM-P-KT7-r2-Y3-t0": {
+      "x_hash": "676fb9cfbff2c743",
+      "y_hash": "dd3a0aa0ccb1b9db"
+    },
+    "MYM-P-KT7-r2-Y3-t1": {
+      "x_hash": "676fb9cfbff2c743",
+      "y_hash": "dd3a0aa0ccb1b9db"
+    }
+  }
+}

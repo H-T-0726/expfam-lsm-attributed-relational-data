@@ -1,0 +1,262 @@
+{
+  "datasets": [
+    {
+      "dataset_id": "MK-PB-KT3-r0",
+      "source_phase": "",
+      "data_seed": 20261212030,
+      "x_hash_full": "cbe74ec9df3a943e",
+      "y_hash": "6b921526ea25642e",
+      "z_hash": "2e31c3678f772b98"
+    },
+    {
+      "dataset_id": "MK-PB-KT3-r1",
+      "source_phase": "",
+      "data_seed": 20261212031,
+      "x_hash_full": "1e9bb3e52b630d37",
+      "y_hash": "5b173d6a1e565d2e",
+      "z_hash": "5e2f447e2f831fdb"
+    },
+    {
+      "dataset_id": "MK-PB-KT7-r0",
+      "source_phase": "",
+      "data_seed": 20261212070,
+      "x_hash_full": "6a4349898824727e",
+      "y_hash": "8d311c4a8fb7170a",
+      "z_hash": "c5ca5ad9265db404"
+    },
+    {
+      "dataset_id": "MK-PB-KT7-r1",
+      "source_phase": "",
+      "data_seed": 20261212071,
+      "x_hash_full": "2ffe6d3c23ddc150",
+      "y_hash": "81f39db09d7493aa",
+      "z_hash": "4548b71a852e31a0"
+    },
+    {
+      "dataset_id": "MK-BB-KT3-r0",
+      "source_phase": "",
+      "data_seed": 20261212130,
+      "x_hash_full": "58db5e38743e51be",
+      "y_hash": "bcfffdacb12a8ff0",
+      "z_hash": "7cfc094097908b3b"
+    },
+    {
+      "dataset_id": "MK-BB-KT3-r1",
+      "source_phase": "",
+      "data_seed": 20261212131,
+      "x_hash_full": "f5f5acfbfa2b2dad",
+      "y_hash": "bf4388e079007db6",
+      "z_hash": "e29a76e0bf76378a"
+    },
+    {
+      "dataset_id": "MK-BB-KT7-r0",
+      "source_phase": "",
+      "data_seed": 20261212170,
+      "x_hash_full": "9547d51c5dd26ed3",
+      "y_hash": "4f7da1cc557170a0",
+      "z_hash": "b93609daf752e4d1"
+    },
+    {
+      "dataset_id": "MK-BB-KT7-r1",
+      "source_phase": "",
+      "data_seed": 20261212171,
+      "x_hash_full": "f99cb9dde1319169",
+      "y_hash": "7df008a9b94361be",
+      "z_hash": "619038b6da378126"
+    }
+  ],
+  "expected_hashes": {
+    "MKM-PB-KT3-r0-K2-A": {
+      "x_hash": "cbe74ec9df3a943e",
+      "y_hash": "6b921526ea25642e"
+    },
+    "MKM-PB-KT3-r0-K2-B": {
+      "x_hash": "cbe74ec9df3a943e",
+      "y_hash": "6b921526ea25642e"
+    },
+    "MKM-PB-KT3-r0-K3-A": {
+      "x_hash": "cbe74ec9df3a943e",
+      "y_hash": "6b921526ea25642e"
+    },
+    "MKM-PB-KT3-r0-K3-B": {
+      "x_hash": "cbe74ec9df3a943e",
+      "y_hash": "6b921526ea25642e"
+    },
+    "MKM-PB-KT3-r0-K4-A": {
+      "x_hash": "cbe74ec9df3a943e",
+      "y_hash": "6b921526ea25642e"
+    },
+    "MKM-PB-KT3-r0-K4-B": {
+      "x_hash": "cbe74ec9df3a943e",
+      "y_hash": "6b921526ea25642e"
+    },
+    "MKM-PB-KT3-r1-K2-A": {
+      "x_hash": "1e9bb3e52b630d37",
+      "y_hash": "5b173d6a1e565d2e"
+    },
+    "MKM-PB-KT3-r1-K2-B": {
+      "x_hash": "1e9bb3e52b630d37",
+      "y_hash": "5b173d6a1e565d2e"
+    },
+    "MKM-PB-KT3-r1-K3-A": {
+      "x_hash": "1e9bb3e52b630d37",
+      "y_hash": "5b173d6a1e565d2e"
+    },
+    "MKM-PB-KT3-r1-K3-B": {
+      "x_hash": "1e9bb3e52b630d37",
+      "y_hash": "5b173d6a1e565d2e"
+    },
+    "MKM-PB-KT3-r1-K4-A": {
+      "x_hash": "1e9bb3e52b630d37",
+      "y_hash": "5b173d6a1e565d2e"
+    },
+    "MKM-PB-KT3-r1-K4-B": {
+      "x_hash": "1e9bb3e52b630d37",
+      "y_hash": "5b173d6a1e565d2e"
+    },
+    "MKM-PB-KT7-r0-K5-A": {
+      "x_hash": "6a4349898824727e",
+      "y_hash": "8d311c4a8fb7170a"
+    },
+    "MKM-PB-KT7-r0-K5-B": {
+      "x_hash": "6a4349898824727e",
+      "y_hash": "8d311c4a8fb7170a"
+    },
+    "MKM-PB-KT7-r0-K7-A": {
+      "x_hash": "6a4349898824727e",
+      "y_hash": "8d311c4a8fb7170a"
+    },
+    "MKM-PB-KT7-r0-K7-B": {
+      "x_hash": "6a4349898824727e",
+      "y_hash": "8d311c4a8fb7170a"
+    },
+    "MKM-PB-KT7-r0-K9-A": {
+      "x_hash": "6a4349898824727e",
+      "y_hash": "8d311c4a8fb7170a"
+    },
+    "MKM-PB-KT7-r0-K9-B": {
+      "x_hash": "6a4349898824727e",
+      "y_hash": "8d311c4a8fb7170a"
+    },
+    "MKM-PB-KT7-r1-K5-A": {
+      "x_hash": "2ffe6d3c23ddc150",
+      "y_hash": "81f39db09d7493aa"
+    },
+    "MKM-PB-KT7-r1-K5-B": {
+      "x_hash": "2ffe6d3c23ddc150",
+      "y_hash": "81f39db09d7493aa"
+    },
+    "MKM-PB-KT7-r1-K7-A": {
+      "x_hash": "2ffe6d3c23ddc150",
+      "y_hash": "81f39db09d7493aa"
+    },
+    "MKM-PB-KT7-r1-K7-B": {
+      "x_hash": "2ffe6d3c23ddc150",
+      "y_hash": "81f39db09d7493aa"
+    },
+    "MKM-PB-KT7-r1-K9-A": {
+      "x_hash": "2ffe6d3c23ddc150",
+      "y_hash": "81f39db09d7493aa"
+    },
+    "MKM-PB-KT7-r1-K9-B": {
+      "x_hash": "2ffe6d3c23ddc150",
+      "y_hash": "81f39db09d7493aa"
+    },
+    "MKM-BB-KT3-r0-K2-A": {
+      "x_hash": "58db5e38743e51be",
+      "y_hash": "bcfffdacb12a8ff0"
+    },
+    "MKM-BB-KT3-r0-K2-B": {
+      "x_hash": "58db5e38743e51be",
+      "y_hash": "bcfffdacb12a8ff0"
+    },
+    "MKM-BB-KT3-r0-K3-A": {
+      "x_hash": "58db5e38743e51be",
+      "y_hash": "bcfffdacb12a8ff0"
+    },
+    "MKM-BB-KT3-r0-K3-B": {
+      "x_hash": "58db5e38743e51be",
+      "y_hash": "bcfffdacb12a8ff0"
+    },
+    "MKM-BB-KT3-r0-K4-A": {
+      "x_hash": "58db5e38743e51be",
+      "y_hash": "bcfffdacb12a8ff0"
+    },
+    "MKM-BB-KT3-r0-K4-B": {
+      "x_hash": "58db5e38743e51be",
+      "y_hash": "bcfffdacb12a8ff0"
+    },
+    "MKM-BB-KT3-r1-K2-A": {
+      "x_hash": "f5f5acfbfa2b2dad",
+      "y_hash": "bf4388e079007db6"
+    },
+    "MKM-BB-KT3-r1-K2-B": {
+      "x_hash": "f5f5acfbfa2b2dad",
+      "y_hash": "bf4388e079007db6"
+    },
+    "MKM-BB-KT3-r1-K3-A": {
+      "x_hash": "f5f5acfbfa2b2dad",
+      "y_hash": "bf4388e079007db6"
+    },
+    "MKM-BB-KT3-r1-K3-B": {
+      "x_hash": "f5f5acfbfa2b2dad",
+      "y_hash": "bf4388e079007db6"
+    },
+    "MKM-BB-KT3-r1-K4-A": {
+      "x_hash": "f5f5acfbfa2b2dad",
+      "y_hash": "bf4388e079007db6"
+    },
+    "MKM-BB-KT3-r1-K4-B": {
+      "x_hash": "f5f5acfbfa2b2dad",
+      "y_hash": "bf4388e079007db6"
+    },
+    "MKM-BB-KT7-r0-K5-A": {
+      "x_hash": "9547d51c5dd26ed3",
+      "y_hash": "4f7da1cc557170a0"
+    },
+    "MKM-BB-KT7-r0-K5-B": {
+      "x_hash": "9547d51c5dd26ed3",
+      "y_hash": "4f7da1cc557170a0"
+    },
+    "MKM-BB-KT7-r0-K7-A": {
+      "x_hash": "9547d51c5dd26ed3",
+      "y_hash": "4f7da1cc557170a0"
+    },
+    "MKM-BB-KT7-r0-K7-B": {
+      "x_hash": "9547d51c5dd26ed3",
+      "y_hash": "4f7da1cc557170a0"
+    },
+    "MKM-BB-KT7-r0-K9-A": {
+      "x_hash": "9547d51c5dd26ed3",
+      "y_hash": "4f7da1cc557170a0"
+    },
+    "MKM-BB-KT7-r0-K9-B": {
+      "x_hash": "9547d51c5dd26ed3",
+      "y_hash": "4f7da1cc557170a0"
+    },
+    "MKM-BB-KT7-r1-K5-A": {
+      "x_hash": "f99cb9dde1319169",
+      "y_hash": "7df008a9b94361be"
+    },
+    "MKM-BB-KT7-r1-K5-B": {
+      "x_hash": "f99cb9dde1319169",
+      "y_hash": "7df008a9b94361be"
+    },
+    "MKM-BB-KT7-r1-K7-A": {
+      "x_hash": "f99cb9dde1319169",
+      "y_hash": "7df008a9b94361be"
+    },
+    "MKM-BB-KT7-r1-K7-B": {
+      "x_hash": "f99cb9dde1319169",
+      "y_hash": "7df008a9b94361be"
+    },
+    "MKM-BB-KT7-r1-K9-A": {
+      "x_hash": "f99cb9dde1319169",
+      "y_hash": "7df008a9b94361be"
+    },
+    "MKM-BB-KT7-r1-K9-B": {
+      "x_hash": "f99cb9dde1319169",
+      "y_hash": "7df008a9b94361be"
+    }
+  }
+}

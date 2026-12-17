@@ -1,0 +1,4 @@
+cell,mu,datasets,C_Q_correct,C_Q_under,C_Q_over,C_Q_incomplete,C_Lap_correct,C_Lap_under,C_Lap_over,C_Lap_incomplete,G_frozen_C_Q_correct,G_frozen_C_Q_under,G_frozen_C_Q_over,G_frozen_C_Q_incomplete,G_frozen_C_Lap_correct,G_frozen_C_Lap_under,G_frozen_C_Lap_over,G_frozen_C_Lap_incomplete
+C1-A-b-9,M0,10,0,10,0,0,10,0,0,0,0,10,0,0,10,0,0,0
+C1-A-b-9,MU,10,1,9,0,0,10,0,0,0,0,0,0,10,0,0,0,10
+C1-B-b-9,M0,10,8,2,0,0,10,0,0,0,9,1,0,0,10,0,0,0

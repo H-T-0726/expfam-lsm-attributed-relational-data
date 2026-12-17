@@ -585,3 +585,28 @@ Claim ledger は `RESEARCH_MASTER.md` §19。Phase 9 の Candidate B とその�
 - Claim Ledger への反映は `RESEARCH_MASTER.md` §23。§14 L.747 の倍率は support-invalid の arm の値であることを照合した。support の中の比較を QUALIFIED ONLY として追加し、NOT ALLOWED を追加した。
 - 誤指定の 3 分類（support-compatible / representation mismatch / support-invalid）は、`reports/advisor_feedback/distribution_misspecification_synthesis_20261013.md` §4 と同じ。
 - 上の L.142（KI-003 の forward update）の誤指定最悪比 A 4.3414×・B 9.0405×・C 40.3706× も、この読み方に従う。
+
+### T. 新規 KI-023 — 2026-12 以前の実験は μ = 0 の制限モデルによる（2026-12-07）
+
+- 正式モデルは属性の切片 μ_x を持つ（RESEARCH_MASTER §24）。それ以前の実験（fixed Exp1〜4、学会予稿、K-exp2・G・H、MISSPEC-K、FAIR-X、AF、per-column、実データ）は
+  μ を 0 に固定した制限モデルで、人工データは真の μ = 0 で生成されている（historical・canonical・canonical-mixed の生成器はいずれも η_X = Fz）。
+- 真の μ ≠ 0 では、制限モデルは Z の推定を悪くし（MUX・MUX-R2）、K を過大に選ぶ（KSEL-C、確認済み）。
+- **してはいけないこと**：制限モデルの結果を正式モデルの結果として書く・同じ表に混ぜる。
+- **してよいこと**：「真の μ = 0、μ を 0 に固定した推定」の結果として、条件を明記して引用する。
+
+### U. 新規 KI-024 — M-step の Adam は固定回数で、Q が単調に増えない（2026-12-07）
+
+- w0・w と [μ | F]（Gaussian 以外の列を含むとき）の M-step は、lr 0.01・最大 50 回の Adam で、最適点まで解かない。
+  最適点の近くで Adam の一歩が行き過ぎ、Q が減ることがある（Gaussian-Y の診断で、最適点から始めて 36/36 で減少、中央値 −0.006 nat。
+  `reports/mu_x_ksel_confirm_20261206/03_mechanism_intercept_and_k.md` §5）。記録上の最大の減少 −0.343（`MYM-G-KT3-r1-Y3-t1`）は未解明。
+- 正式実験ではこの推定器を固定する（途中で変えない）。改善案（safeguard 付き更新など）は別の推定器として比較する。
+- 旧資料の「w0・w の Newton」は誤り（PR #196 の正誤表）。
+
+
+### V. 新規 KI-025 — 正式モデルの検証範囲と、元論文との差（2026-12-07）
+
+- 正式モデル（μ_x あり、列ごとの family G/B/P）の検証は人工データ（n = 150）だけ。**実データでの有効性は未検証**。
+- 分布族の自動選択は未完成で、正式仕様に含まない。{0,1} の列では Bernoulli の尤度が Poisson を常に上回るので、尤度に基づく基準では選べない。
+  Gaussian（密度）と離散分布（確率質量）の尤度は、基準となる測度が違うので直接比べられない。
+- 元論文は σ_z² を推定する（Eq.(14)）が、本研究の推定器は σ_z² = 1 固定と `scale_Z` を使う。元論文の BIC（Eq.(26)）は μ_x の d 個を数える。
+- **まだ主張してはいけないこと**：「正式モデルは実データで有効」「分布族を自動選択できる」「元論文と同じ推定法」。

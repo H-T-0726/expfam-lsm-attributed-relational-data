@@ -1,0 +1,7 @@
+{
+  "rows": 48,
+  "expected": 48,
+  "failed": 0,
+  "mstep_q_decreases_total": 0,
+  "git_head": "4d88ac44744ff131a6cbce1979980e9ff7b10003"
+}

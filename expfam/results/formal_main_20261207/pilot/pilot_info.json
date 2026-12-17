@@ -1,0 +1,7 @@
+{
+  "git_head": "b1d4f2d666c67c21d667fbb557f5955d7ee3a554",
+  "n_fits": 15,
+  "pilot_iter_smoke": 3,
+  "note": "pilot fits are not results; references = restricted model (mu = 0) bit identity",
+  "time": "2026-12-06T02:02:26+0900"
+}

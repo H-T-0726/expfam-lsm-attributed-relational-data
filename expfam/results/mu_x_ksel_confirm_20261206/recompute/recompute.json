@@ -1,0 +1,90 @@
+{
+  "fits": 480,
+  "ok": 480,
+  "rmse_max_abs_diff": 1.1102230246251565e-16,
+  "selection_matches_analysis": true,
+  "tally": {
+    "C_Q A all": {
+      "over": 27,
+      "correct": 13
+    },
+    "C_Q A PB-3": {
+      "over": 10
+    },
+    "C_Q A PB-7": {
+      "correct": 3,
+      "over": 7
+    },
+    "C_Q A BB-3": {
+      "over": 10
+    },
+    "C_Q A BB-7": {
+      "correct": 10
+    },
+    "C_Q B all": {
+      "correct": 39,
+      "under": 1
+    },
+    "C_Q B PB-3": {
+      "correct": 10
+    },
+    "C_Q B PB-7": {
+      "correct": 10
+    },
+    "C_Q B BB-3": {
+      "correct": 10
+    },
+    "C_Q B BB-7": {
+      "under": 1,
+      "correct": 9
+    },
+    "C_Lap A all": {
+      "over": 38,
+      "correct": 2
+    },
+    "C_Lap A PB-3": {
+      "over": 10
+    },
+    "C_Lap A PB-7": {
+      "over": 10
+    },
+    "C_Lap A BB-3": {
+      "over": 10
+    },
+    "C_Lap A BB-7": {
+      "correct": 2,
+      "over": 8
+    },
+    "C_Lap B all": {
+      "correct": 40
+    },
+    "C_Lap B PB-3": {
+      "correct": 10
+    },
+    "C_Lap B PB-7": {
+      "correct": 10
+    },
+    "C_Lap B BB-3": {
+      "correct": 10
+    },
+    "C_Lap B BB-7": {
+      "correct": 10
+    }
+  },
+  "confirmatory": {
+    "C_Q": {
+      "b": 27,
+      "c": 0,
+      "p_one_sided": 7.450580596923828e-09,
+      "p_holm": 7.450580596923828e-09
+    },
+    "C_Lap": {
+      "b": 38,
+      "c": 0,
+      "p_one_sided": 3.637978807091713e-12,
+      "p_holm": 7.275957614183426e-12
+    }
+  },
+  "confirmatory_matches_analysis": true,
+  "mechanism_max_abs_diff": 0.0
+}
