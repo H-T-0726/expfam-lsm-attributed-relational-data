@@ -1,0 +1,11 @@
+src,arm,fits,fits_with_decrease,decreases
+dens_bal,M-COR,240,0,0
+dens_bal,M-FG,240,0,0
+dens_bal,P-COR,2540,0,0
+dens_bal,P-FG,840,0,0
+dens_bal,YO,480,63,70
+r1a_base,M-COR,60,0,0
+r1a_base,M-FG,60,0,0
+r1a_base,P-COR,60,0,0
+r1a_base,P-FG,60,0,0
+r1a_base,YO,60,8,8

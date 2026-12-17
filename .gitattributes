@@ -32,3 +32,5 @@ expfam/results/formal_y_misspec_20261216/protocol/** -text
 # their SHA-256 are recorded in reports/formal_y_misspec_run_20261217/HASHES_v2.txt and 10_PRESERVATION_RECORD_20261217.md.
 expfam/results/formal_y_misspec_20261216/** -text
 reports/formal_y_misspec_run_20261217/** -text
+# FORMAL DENS / BAL protocol (2026-12-12): protocol.json SHA-256 named in APPROVAL.txt.
+expfam/results/formal_dens_bal_20261212/protocol/** -text

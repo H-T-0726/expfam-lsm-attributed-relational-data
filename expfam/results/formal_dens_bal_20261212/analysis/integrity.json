@@ -1,0 +1,30 @@
+{
+ "rows": 4340,
+ "planned": 4340,
+ "missing": [],
+ "duplicates": [],
+ "extra": [],
+ "status": {
+  "OK": 4340
+ },
+ "failures": [],
+ "npz_hash_mismatch": [],
+ "z_missing_virtual": 0,
+ "mstep_q_decreases_total": 70,
+ "retry_total": 0,
+ "nan_total": 0,
+ "clap_status_40": {
+  "OK": 2000
+ },
+ "peak_mem_mb_max": 710.2,
+ "per_fit_sha256": "632e7636628fa9e9d700fac6f80c2dc8be55a2b3164a36a77f21babc69eacb02",
+ "per_fit_sha256_lf": "632e7636628fa9e9d700fac6f80c2dc8be55a2b3164a36a77f21babc69eacb02",
+ "protocol_sha256": "868ae12d882b9778919bd5985089800166e7f0ecac42fbd3fd9f0600430d2fa7",
+ "verified_against_protocol": {
+  "protocol_sha256": "868ae12d882b9778919bd5985089800166e7f0ecac42fbd3fd9f0600430d2fa7",
+  "problems": []
+ },
+ "secondary_npz": {
+  "ok": 2940
+ }
+}
