@@ -1,0 +1,10 @@
+{
+ "n": 12,
+ "d": 4,
+ "k": 2,
+ "formal_vs_c1_grad": 1.7763568394002505e-15,
+ "formal_vs_c1_prec": 1.7763568394002505e-15,
+ "repro_vs_chalf_grad": 8.881784197001252e-16,
+ "repro_vs_chalf_prec": 4.440892098500626e-16,
+ "formal_vs_chalf_grad": 2.9220672569321615
+}

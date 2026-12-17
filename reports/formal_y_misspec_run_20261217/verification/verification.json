@@ -1,0 +1,57 @@
+{
+ "rows": 80,
+ "unique": 80,
+ "status": {
+  "OK": 80
+ },
+ "set_equals_manifest": true,
+ "job_field_mismatch_vs_manifest": [],
+ "pair_map_matches": true,
+ "data_hash_mismatch": [],
+ "partner_field_mismatch": [],
+ "mask_mismatch": [],
+ "correct_partner_family_y": [
+  "(not a column)",
+  "poisson"
+ ],
+ "new_family_y": [
+  "gaussian"
+ ],
+ "npz_sha_all_ok": true,
+ "npz_all_finite": true,
+ "rmse_recompute_max_abs_diff": 1.1102230246251565e-16,
+ "nonfinite_rmse": 0,
+ "nan_count_total": 0.0,
+ "retry_total": 0.0,
+ "mstep_q_decreases_total": 0.0,
+ "runtime_s": {
+  "median": 255.925,
+  "max": 296.36,
+  "sum": 20791.47
+ },
+ "frozen_contrast_rows_matched": 6,
+ "frozen_vs_independent_max_abs_diff": {
+  "n_datasets": 0.0,
+  "mean_delta": 7.155734338404329e-17,
+  "sd_delta": 9.020562075079397e-17,
+  "t_ci_low": 9.71445146547012e-17,
+  "t_ci_high": 5.551115123125783e-17,
+  "boot_ci_low": 1.0061396160665481e-16,
+  "boot_ci_high": 1.1796119636642288e-16,
+  "n_wrong_worse": 0.0,
+  "n_wrong_better": 0.0,
+  "n_tie": 0.0
+ },
+ "per_dataset_rows_matched": 40,
+ "per_dataset_max_abs_diff": 1.457167719820518e-16,
+ "inputs_sha256": {
+  "expfam\\results\\formal_y_misspec_20261216\\run\\per_fit.csv": "eff484d5ee6be8127a036ae7b454d161cffc5820385d54ef0a86e0b09d9f16f8",
+  "expfam\\results\\formal_y_misspec_20261216\\protocol\\manifest.csv": "f24b9fbc51a3e2bec13465836bbde636041a302b7861f952212aa2f745bdba7d",
+  "expfam\\results\\formal_y_misspec_20261216\\protocol\\pair_map.csv": "9c08fb3accc671836cd00db75da314ef7ac56fe7234eda081c6eeb2130e2633d",
+  "expfam\\results\\formal_y_misspec_20261216\\protocol\\expected_hashes.json": "aff7875d5f83cc7f97ae543197c4b425000cb816c48ec63693ac75347792dbd7",
+  "expfam\\results\\formal_y_misspec_20261216\\analysis\\contrasts.csv": "5a21868daa020711b1175a5cc848453a4b37a111559e0e04a05629e25dbed67d",
+  "expfam\\results\\formal_y_misspec_20261216\\analysis\\per_dataset.csv": "6f1e646a8b300a34d4a891962f51cd6bd49971eea46812004ee62b0e5f329640",
+  "expfam\\results\\formal_main_20261207\\a2\\run\\per_fit.csv": "418863267b72a108ba9c0fd3e017c7050bbe693e1cd41c4c803a2d2f9f3b76c0",
+  "expfam\\results\\formal_r1r3_20261207\\r1a\\run\\per_fit.csv": "0821f4f9e9a9446333deb958c84f2527535adcd61185d6dd217bf04794a50412"
+ }
+}

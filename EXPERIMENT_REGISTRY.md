@@ -700,6 +700,12 @@ MUX-EXT KSEL（探索的、8 データ）の「μ なしで K を過大選択」
   - 省略して書くときは `2c2878e4…bf2a438` とする。
   - 同じ誤記が `reports/formal_r1r3_design_20261207/08_R3_result.md` §9 にもある。日付入りの報告書なので本文は書き換えず、この訂正で読み替える。
 
+## 追記：FORMAL Y-MISSPEC（2026-12-17、lineage E、正式モデル、事前指定・correct arm の結果を知った後に追加した比較、append-only）
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| formal_y_misspec_20261216 | 正式モデル（μ_x 推定、L = 10、2 初期値、40 反復）で関係データ Y の分布を Gaussian に誤指定したときの Z の推定精度（rmse_c_mean）。YM-B（真の Y = Bernoulli、correct arm は R1A を再利用）と YM-P（真の Y = Poisson、correct arm は A2 を再利用）× K_TRUE 3・7 × 10 データ × 2 初期値 = 新規 80 fit。**正しい Y の結果を知った後に計画した比較**（integrity.json の planned_after_correct_results_known = true）。比較は family だけでなくリンク・平均構造・分散関数を含む。protocol SHA `28390e52…a904949`、研究者の承認ファイルあり | `expfam/src/experimental/formal_y_misspec_design.py`、`tools/research_audit/run_formal_y_misspec.py`、解析 `tools/research_audit/analyze_formal_y_misspec.py`（凍結） | `expfam/results/formal_y_misspec_20261216/run/per_fit.csv`（SHA `eff484d5…9f16f8`）、`expfam/results/formal_y_misspec_20261216/analysis/*.csv` | `reports/formal_y_misspec_run_20261217/figures_v2/` | 80/80 OK（実行時 commit `e37e9449`）。初回は YM-B K7 の 7 fit がデータ生成時の MemoryError（研究値 0 件）で、研究者の承認（案 B、一度限り）により初回を保存したうえで最初から再実行。逸脱記録 `expfam/results/formal_y_misspec_20261216/PROTOCOL_DEVIATION_20261217_MEMORYERROR.md`。Draft PR、**main 未採用** | 不可（main 採用後に判断） | 報告 `reports/formal_y_misspec_run_20261217/09_FINAL_REPORT.md`、保存記録 `reports/formal_y_misspec_run_20261217/10_PRESERVATION_RECORD_20261217.md`。平均 Δ（Gaussian-Y − 正しい Y、データセット単位、10 件）：YM-B は K_TRUE 3 で +0.0167（t 区間 +0.0108〜+0.0226）、7 で +0.0342（+0.0296〜+0.0388）、どちらも 10/10 で悪化。YM-P は 3 で −0.0013（−0.0030〜+0.0004）、7 で +0.0008（−0.0014〜+0.0030）で差は検出されなかった。悪化率は平均 RMSE の比で 6.5 %・13.1 %（13.1387397 %）。v1 報告の 13.2 % はデータセットごとの相対変化の平均（13.1646717 %）で定義が違う。NPZ・ログは Git 外（`D:/tento/research_backups/formal_model_backup_20261217/`） |
+
 ## 追記：FORMAL DENS / BAL（2026-12-14、lineage E、正式モデル、事前登録、append-only）
 
 | 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |

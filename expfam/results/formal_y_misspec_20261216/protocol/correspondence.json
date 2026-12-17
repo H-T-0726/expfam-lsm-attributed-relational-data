@@ -1,0 +1,100 @@
+{
+ "approval_exists": false,
+ "by_sub_k": {
+  "YM-B-KT3": 20,
+  "YM-B-KT7": 20,
+  "YM-P-KT3": 20,
+  "YM-P-KT7": 20
+ },
+ "code_identity": {
+  "YM-B": {
+   "differs": [],
+   "docstring_only": [],
+   "git_head": "e8d3d11f0f323068c0455fc46fd6ef33c3361383",
+   "identical": [
+    "expfam/src/experimental/data_generator_canonical.py",
+    "expfam/src/experimental/em_runner.py",
+    "expfam/src/experimental/em_runner_intercept.py",
+    "expfam/src/experimental/eval_utils.py",
+    "expfam/src/experimental/fair_x_design.py",
+    "expfam/src/experimental/formal_model.py",
+    "expfam/src/experimental/formal_r1r3_design.py",
+    "expfam/src/experimental/formal_robust_design.py",
+    "expfam/src/experimental/k_exp2_design.py",
+    "expfam/src/experimental/laplace_k_criterion.py",
+    "expfam/src/experimental/laplace_k_criterion_v2.py",
+    "expfam/src/experimental/model_dual_expfam_consistent.py",
+    "expfam/src/experimental/model_dual_expfam_intercept.py",
+    "expfam/src/experimental/model_dual_expfam_masked.py",
+    "expfam/src/experimental/model_dual_expfam_percolumn.py",
+    "expfam/src/experimental/mu_x_design.py",
+    "expfam/src/experimental/objective_consistent_numerics.py",
+    "tools/research_audit/run_formal_r1r3.py",
+    "tools/research_audit/run_formal_robust.py",
+    "tools/research_audit/run_mux_comparison.py"
+   ]
+  },
+  "YM-P": {
+   "differs": [],
+   "docstring_only": [
+    "expfam/src/experimental/model_dual_expfam_intercept.py"
+   ],
+   "git_head": "7dc4d603d29b8bbc2417e80e3eb8635d44582713",
+   "identical": [
+    "expfam/src/experimental/data_generator_canonical.py",
+    "expfam/src/experimental/em_runner.py",
+    "expfam/src/experimental/em_runner_intercept.py",
+    "expfam/src/experimental/fair_x_design.py",
+    "expfam/src/experimental/formal_main_design.py",
+    "expfam/src/experimental/formal_model.py",
+    "expfam/src/experimental/k_exp2_design.py",
+    "expfam/src/experimental/laplace_k_criterion.py",
+    "expfam/src/experimental/laplace_k_criterion_v2.py",
+    "expfam/src/experimental/model_dual_expfam_consistent.py",
+    "expfam/src/experimental/model_dual_expfam_masked.py",
+    "expfam/src/experimental/model_dual_expfam_percolumn.py",
+    "expfam/src/experimental/mu_x_design.py",
+    "expfam/src/experimental/mu_x_ext_design.py",
+    "expfam/src/experimental/objective_consistent_numerics.py",
+    "tools/research_audit/run_formal_main.py",
+    "tools/research_audit/run_mux_comparison.py"
+   ]
+  }
+ },
+ "code_ok": true,
+ "correct_per_fit_equals_original_run": {
+  "YM-B": true,
+  "YM-P": true
+ },
+ "correct_per_fit_sha256_lf": {
+  "YM-B": "05da95026047b93bec33aba31373d0aeccf1a5dd98ce1398b48d5d479a6d3fbe",
+  "YM-P": "94c1b8da23c78e3f8bc0c74eb8ff832fb9edeca7c1752b20d28415a026ab1e37"
+ },
+ "data_checked": true,
+ "data_hash_mismatch": [],
+ "datasets": 40,
+ "field_mismatches": [],
+ "fits": 80,
+ "init_independence": {
+  "compared": [
+   "F",
+   "Z",
+   "attr:_mask_f",
+   "attr:_mu_init",
+   "mu",
+   "sigma",
+   "var_f",
+   "var_z"
+  ],
+  "differ": [],
+  "ok": true
+ },
+ "mask_mismatch": [],
+ "ok": true,
+ "pair_map_one_to_one": true,
+ "pair_problems": [],
+ "pilot_dir_exists": false,
+ "pilot_uses_research_data": false,
+ "run_dir_exists": false,
+ "unique_fit_ids": 80
+}
