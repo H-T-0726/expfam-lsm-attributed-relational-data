@@ -60,3 +60,10 @@ expfam/results/k_selection/*.partial/
 # Large state archives kept outside the repository
 # (see the run directory's STATE_ARCHIVE.md for the location and sha256)
 expfam/results/**/checkpoint_states.npz
+
+# MovieLens 100K (GroupLens licence: no redistribution without permission). Obtain from the official site and
+# verify with tools/data/fetch_movielens_100k.py; see docs/data_management/movielens_100k_data_policy.md
+expfam/data/ml-100k.zip
+expfam/data/ml-100k.zip.part
+expfam/data/ml-100k/
+expfam/data/movielens_pilot/movielens_movies_metadata.csv
