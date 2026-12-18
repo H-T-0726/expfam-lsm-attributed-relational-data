@@ -722,3 +722,9 @@ MUX-EXT KSEL（探索的、8 データ）の「μ なしで K を過大選択」
 | 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
 |---|---|---|---|---|---|---|---|
 | data_management_20261218 | 正式モデルの結果の main への統合記録と、GitHub・OneDrive の保存場所の対応表（新しい fit なし） | `docs/data_management/backup_manifests/formal_model_backup_20261217/tools/verify_backup.py` | `docs/data_management/experiment_storage_map.csv`, `docs/data_management/thesis_experiment_map.csv` | — | 記録 | — | NPZ・ログは Git の外（OneDrive の `research_backups/`）。manifest の SHA-256 で照合する |
+
+<!-- forward append 2026-12-18 (experiment/movielens-formal-prep-20261218) -->
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| ML-FORMAL-PREP_20261218 | MovieLens 100K を正式モデルで扱う実データ実験の設計と実装準備（学習群のみの基礎集計、M0〜M3、比較法、評価コード） | `tools/research_audit/movielens_formal_prep.py` | `reports/movielens_formal_prep_20261218/train_descriptives.csv`, `within_train_half_baselines.csv` | — | 設計のみ。**実データの fit は未承認・未実行** | 5.7 候補 | 評価群は未使用。MovieLens は再配布不可（ml-100k.zip が公開リポジトリで追跡されている件は要判断）。報告 `reports/movielens_formal_prep_20261218/01_design.md` |
