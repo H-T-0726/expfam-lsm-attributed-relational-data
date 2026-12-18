@@ -1,0 +1,23 @@
+{
+  "exp": "A1",
+  "per_fit_source": "expfam/results/formal_main_20261207/a1/run/per_fit.csv",
+  "per_fit_sha256_lf": "6a95fdbfc88c807d2bd4c5572f66ce4f684c1abb54054ddd7a96b0c8d25525ba",
+  "states_dir": "D:\\tento\\kennkyu-fmain\\expfam\\results\\formal_main_20261207\\a1\\run\\states",
+  "rows_in_source": 480,
+  "evaluated": 480,
+  "status_counts": {
+    "OK": 480
+  },
+  "not_evaluable": 0,
+  "not_evaluable_reasons": {},
+  "z_rmse_matches_stored": 480,
+  "git_head": "6f9f9d7195ddee194bd4370ca8a4c34c4241dff3",
+  "git_dirty_tool": "",
+  "tool_sha256_lf": "da67fcf02a1714811b9ff6c420dc6d36a1a8d1b2cd2fda5ea0b0b9413eaae645",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "wall_s": 85.5,
+  "time": "2026-12-18T21:01:09+0900",
+  "command": "tools/research_audit/param_accuracy_formal.py A1 A2 YM R1A R3 --workers 4",
+  "no_new_fit": true
+}
