@@ -722,3 +722,9 @@ MUX-EXT KSEL（探索的、8 データ）の「μ なしで K を過大選択」
 | 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
 |---|---|---|---|---|---|---|---|
 | data_management_20261218 | 正式モデルの結果の main への統合記録と、GitHub・OneDrive の保存場所の対応表（新しい fit なし） | `docs/data_management/backup_manifests/formal_model_backup_20261217/tools/verify_backup.py` | `docs/data_management/experiment_storage_map.csv`, `docs/data_management/thesis_experiment_map.csv` | — | 記録 | — | NPZ・ログは Git の外（OneDrive の `research_backups/`）。manifest の SHA-256 で照合する |
+
+<!-- forward append 2026-12-18 (experiment/xy-joint-misspec-20261218) -->
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| XY-MISSPEC_20261218 | X（真 Poisson）と Y（真 Bernoulli／Poisson）を両方 Gaussian で推定するセル D の 80 fit。A・B・C は A2・R1A・Y-MISSPEC を再利用した 2×2 | `expfam/src/experimental/formal_xy_misspec_design.py`, `tools/research_audit/run_formal_xy_misspec.py`, `tools/research_audit/analyze_formal_xy_misspec.py`, `tools/research_audit/figures_formal_xy_misspec.py` | `expfam/results/formal_xy_misspec_20261218/run/per_fit.csv`, `expfam/results/formal_xy_misspec_20261218/analysis/contrasts.csv` | `expfam/results/formal_xy_misspec_20261218/figures/fig_xy_cells.png`, `expfam/results/formal_xy_misspec_20261218/figures/fig_xy_contrasts.png` | 完了（80/80、失敗 0、除外 0） | 5.3.3 候補 | protocol は実行前に凍結（SHA-256 970150d8…）。D は A/B/C の結果を見た後に計画。NPZ は Git の外（`run/NPZ_SHA256SUMS.txt`）。報告 `reports/xy_misspec_20261218/03_results.md` |

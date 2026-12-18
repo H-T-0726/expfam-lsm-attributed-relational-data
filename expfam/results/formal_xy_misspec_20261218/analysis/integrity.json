@@ -1,0 +1,27 @@
+{
+  "seed_or_hash_problems": [],
+  "n_fit_records": 320,
+  "n_datasets": 40,
+  "n_complete": 40,
+  "n_excluded": 0,
+  "failed_by_cell": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0
+  },
+  "bootstrap": {
+    "B": 10000,
+    "seed": 20261218
+  },
+  "ci_note": "descriptive t and bootstrap 95% CIs over datasets; inits averaged first; not a confirmatory test",
+  "plan": {
+    "unit": "dataset (the 2 inits are averaged within a dataset first: inits are not independent samples)",
+    "metric": "rmse_c_mean = centred orthogonal-Procrustes RMSE of the posterior-mean Z (mean of the L = 10 final samples) vs the generating Z at K = K_TRUE (the metric of A2 / R1A / Y-MISSPEC, same function)",
+    "primary": "per series (YM-P: true Y Poisson, A2 80 % training mask; YM-B: true Y Bernoulli, all pairs) and K_TRUE (3, 7): paired D - A on the same 10 datasets",
+    "secondary": "B - A, C - A, D - B, D - C and the interaction (D - B) - (C - A) = D - B - C + A; per cell mean, SD, median; per contrast mean, median, descriptive t 95% CI (df = n_datasets - 1), dataset-level bootstrap 95% CI (B = 10000, seed 20261218), counts of datasets with contrast > 0 / < 0 / = 0 (exact float comparison); failed fits; valid datasets",
+    "dataset_rule": "the primary analysis uses datasets with all 4 cells x 2 inits OK; any other dataset is listed in excluded.csv with the reason; nothing is imputed or re-run",
+    "not_compared": "raw log-likelihoods, Q_strict, C_Q and held-out log scores are NOT compared across cells (different families / supports / dispersion)",
+    "reading_rules": "a cell contrast includes family + link / conditional-mean structure + variance function; the two series also differ in the Y mask (YM-P masked, YM-B all pairs) and Y density, so series differences are not attributed to the Y family alone; the CI is descriptive (10 datasets, a non-significant difference is not equivalence); no generalisation beyond n 150, d 15, X Poisson + mu, these Y conditions, K known and 40 iterations; planned after A, B, C were known"
+  }
+}

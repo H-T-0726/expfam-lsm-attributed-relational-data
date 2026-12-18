@@ -1,0 +1,322 @@
+{
+ "XYD-A2-P-XP-KT3-r0-FG-t0": {
+  "x_hash": "cdde9daba9d56651",
+  "y_hash": "9d61231629fc8a5b"
+ },
+ "XYD-A2-P-XP-KT3-r0-FG-t1": {
+  "x_hash": "cdde9daba9d56651",
+  "y_hash": "9d61231629fc8a5b"
+ },
+ "XYD-A2-P-XP-KT3-r1-FG-t0": {
+  "x_hash": "2901571e22200914",
+  "y_hash": "fb415985f2132e5e"
+ },
+ "XYD-A2-P-XP-KT3-r1-FG-t1": {
+  "x_hash": "2901571e22200914",
+  "y_hash": "fb415985f2132e5e"
+ },
+ "XYD-A2-P-XP-KT3-r2-FG-t0": {
+  "x_hash": "3f62f0ff0563ea75",
+  "y_hash": "3a50c6c643c081e4"
+ },
+ "XYD-A2-P-XP-KT3-r2-FG-t1": {
+  "x_hash": "3f62f0ff0563ea75",
+  "y_hash": "3a50c6c643c081e4"
+ },
+ "XYD-A2-P-XP-KT3-r3-FG-t0": {
+  "x_hash": "d8f26d5ccfbbb8d4",
+  "y_hash": "72383a20ec850ac0"
+ },
+ "XYD-A2-P-XP-KT3-r3-FG-t1": {
+  "x_hash": "d8f26d5ccfbbb8d4",
+  "y_hash": "72383a20ec850ac0"
+ },
+ "XYD-A2-P-XP-KT3-r4-FG-t0": {
+  "x_hash": "2ef3f00e40b4839d",
+  "y_hash": "c253874433bccf88"
+ },
+ "XYD-A2-P-XP-KT3-r4-FG-t1": {
+  "x_hash": "2ef3f00e40b4839d",
+  "y_hash": "c253874433bccf88"
+ },
+ "XYD-A2-P-XP-KT3-r5-FG-t0": {
+  "x_hash": "e8c51ceb174f4987",
+  "y_hash": "fd62c3372f7023c0"
+ },
+ "XYD-A2-P-XP-KT3-r5-FG-t1": {
+  "x_hash": "e8c51ceb174f4987",
+  "y_hash": "fd62c3372f7023c0"
+ },
+ "XYD-A2-P-XP-KT3-r6-FG-t0": {
+  "x_hash": "82401c75d5bb8424",
+  "y_hash": "25803bab7788071c"
+ },
+ "XYD-A2-P-XP-KT3-r6-FG-t1": {
+  "x_hash": "82401c75d5bb8424",
+  "y_hash": "25803bab7788071c"
+ },
+ "XYD-A2-P-XP-KT3-r7-FG-t0": {
+  "x_hash": "43d0e362e8061bc9",
+  "y_hash": "1146f659828cf5a4"
+ },
+ "XYD-A2-P-XP-KT3-r7-FG-t1": {
+  "x_hash": "43d0e362e8061bc9",
+  "y_hash": "1146f659828cf5a4"
+ },
+ "XYD-A2-P-XP-KT3-r8-FG-t0": {
+  "x_hash": "91e22085dd899a43",
+  "y_hash": "2fe27ea757345dee"
+ },
+ "XYD-A2-P-XP-KT3-r8-FG-t1": {
+  "x_hash": "91e22085dd899a43",
+  "y_hash": "2fe27ea757345dee"
+ },
+ "XYD-A2-P-XP-KT3-r9-FG-t0": {
+  "x_hash": "1434728c1ea4f42f",
+  "y_hash": "ac0e890c9252707a"
+ },
+ "XYD-A2-P-XP-KT3-r9-FG-t1": {
+  "x_hash": "1434728c1ea4f42f",
+  "y_hash": "ac0e890c9252707a"
+ },
+ "XYD-A2-P-XP-KT7-r0-FG-t0": {
+  "x_hash": "a7770e755aba5f4a",
+  "y_hash": "80bd6428c5e1c02d"
+ },
+ "XYD-A2-P-XP-KT7-r0-FG-t1": {
+  "x_hash": "a7770e755aba5f4a",
+  "y_hash": "80bd6428c5e1c02d"
+ },
+ "XYD-A2-P-XP-KT7-r1-FG-t0": {
+  "x_hash": "2067ca14215eee32",
+  "y_hash": "b544d7f90fe6bb08"
+ },
+ "XYD-A2-P-XP-KT7-r1-FG-t1": {
+  "x_hash": "2067ca14215eee32",
+  "y_hash": "b544d7f90fe6bb08"
+ },
+ "XYD-A2-P-XP-KT7-r2-FG-t0": {
+  "x_hash": "0e5fd2ad7b72a66e",
+  "y_hash": "c3cd0d2b64a81953"
+ },
+ "XYD-A2-P-XP-KT7-r2-FG-t1": {
+  "x_hash": "0e5fd2ad7b72a66e",
+  "y_hash": "c3cd0d2b64a81953"
+ },
+ "XYD-A2-P-XP-KT7-r3-FG-t0": {
+  "x_hash": "ab551c9cc4c2d5fa",
+  "y_hash": "5d456ce2eb1e49aa"
+ },
+ "XYD-A2-P-XP-KT7-r3-FG-t1": {
+  "x_hash": "ab551c9cc4c2d5fa",
+  "y_hash": "5d456ce2eb1e49aa"
+ },
+ "XYD-A2-P-XP-KT7-r4-FG-t0": {
+  "x_hash": "d334abb07a92c6a4",
+  "y_hash": "dbc0eff37f39e9a8"
+ },
+ "XYD-A2-P-XP-KT7-r4-FG-t1": {
+  "x_hash": "d334abb07a92c6a4",
+  "y_hash": "dbc0eff37f39e9a8"
+ },
+ "XYD-A2-P-XP-KT7-r5-FG-t0": {
+  "x_hash": "1204852e13083c84",
+  "y_hash": "4b22daf5aa9ce794"
+ },
+ "XYD-A2-P-XP-KT7-r5-FG-t1": {
+  "x_hash": "1204852e13083c84",
+  "y_hash": "4b22daf5aa9ce794"
+ },
+ "XYD-A2-P-XP-KT7-r6-FG-t0": {
+  "x_hash": "030b566e0f6c3056",
+  "y_hash": "5b6df946b9743eb9"
+ },
+ "XYD-A2-P-XP-KT7-r6-FG-t1": {
+  "x_hash": "030b566e0f6c3056",
+  "y_hash": "5b6df946b9743eb9"
+ },
+ "XYD-A2-P-XP-KT7-r7-FG-t0": {
+  "x_hash": "9081f63b2185349c",
+  "y_hash": "78351d4ff76549e5"
+ },
+ "XYD-A2-P-XP-KT7-r7-FG-t1": {
+  "x_hash": "9081f63b2185349c",
+  "y_hash": "78351d4ff76549e5"
+ },
+ "XYD-A2-P-XP-KT7-r8-FG-t0": {
+  "x_hash": "29773a3e8186fded",
+  "y_hash": "65c7a5ce80e77515"
+ },
+ "XYD-A2-P-XP-KT7-r8-FG-t1": {
+  "x_hash": "29773a3e8186fded",
+  "y_hash": "65c7a5ce80e77515"
+ },
+ "XYD-A2-P-XP-KT7-r9-FG-t0": {
+  "x_hash": "24e88a2a044c9bd3",
+  "y_hash": "27933aaf501e2abf"
+ },
+ "XYD-A2-P-XP-KT7-r9-FG-t1": {
+  "x_hash": "24e88a2a044c9bd3",
+  "y_hash": "27933aaf501e2abf"
+ },
+ "XYD-R1A-I-KT3-r0-P-FG-t0": {
+  "x_hash": "54b3a38185652bd9",
+  "y_hash": "cacd02c49415af30"
+ },
+ "XYD-R1A-I-KT3-r0-P-FG-t1": {
+  "x_hash": "54b3a38185652bd9",
+  "y_hash": "cacd02c49415af30"
+ },
+ "XYD-R1A-I-KT3-r1-P-FG-t0": {
+  "x_hash": "ee7faf29e97e5fe8",
+  "y_hash": "51e49c31c8a1aea2"
+ },
+ "XYD-R1A-I-KT3-r1-P-FG-t1": {
+  "x_hash": "ee7faf29e97e5fe8",
+  "y_hash": "51e49c31c8a1aea2"
+ },
+ "XYD-R1A-I-KT3-r2-P-FG-t0": {
+  "x_hash": "ccf3e0f6fa7874b1",
+  "y_hash": "6afee89037e620f1"
+ },
+ "XYD-R1A-I-KT3-r2-P-FG-t1": {
+  "x_hash": "ccf3e0f6fa7874b1",
+  "y_hash": "6afee89037e620f1"
+ },
+ "XYD-R1A-I-KT3-r3-P-FG-t0": {
+  "x_hash": "fbfeb8f49eabcd08",
+  "y_hash": "dfb84a8664e9e00b"
+ },
+ "XYD-R1A-I-KT3-r3-P-FG-t1": {
+  "x_hash": "fbfeb8f49eabcd08",
+  "y_hash": "dfb84a8664e9e00b"
+ },
+ "XYD-R1A-I-KT3-r4-P-FG-t0": {
+  "x_hash": "7888bdd80f6c2110",
+  "y_hash": "5412dd0a5f553c18"
+ },
+ "XYD-R1A-I-KT3-r4-P-FG-t1": {
+  "x_hash": "7888bdd80f6c2110",
+  "y_hash": "5412dd0a5f553c18"
+ },
+ "XYD-R1A-I-KT3-r5-P-FG-t0": {
+  "x_hash": "fbd4d6a0b3f7a4c5",
+  "y_hash": "6675383de3ebf87c"
+ },
+ "XYD-R1A-I-KT3-r5-P-FG-t1": {
+  "x_hash": "fbd4d6a0b3f7a4c5",
+  "y_hash": "6675383de3ebf87c"
+ },
+ "XYD-R1A-I-KT3-r6-P-FG-t0": {
+  "x_hash": "57116a915d0f2756",
+  "y_hash": "455a2fd313c872ea"
+ },
+ "XYD-R1A-I-KT3-r6-P-FG-t1": {
+  "x_hash": "57116a915d0f2756",
+  "y_hash": "455a2fd313c872ea"
+ },
+ "XYD-R1A-I-KT3-r7-P-FG-t0": {
+  "x_hash": "3f19e8682418e752",
+  "y_hash": "a5efce8ed33484ca"
+ },
+ "XYD-R1A-I-KT3-r7-P-FG-t1": {
+  "x_hash": "3f19e8682418e752",
+  "y_hash": "a5efce8ed33484ca"
+ },
+ "XYD-R1A-I-KT3-r8-P-FG-t0": {
+  "x_hash": "39a4635b784f0566",
+  "y_hash": "6621600adc301c27"
+ },
+ "XYD-R1A-I-KT3-r8-P-FG-t1": {
+  "x_hash": "39a4635b784f0566",
+  "y_hash": "6621600adc301c27"
+ },
+ "XYD-R1A-I-KT3-r9-P-FG-t0": {
+  "x_hash": "3bd933f8fc6ed59a",
+  "y_hash": "43c3195c811933fb"
+ },
+ "XYD-R1A-I-KT3-r9-P-FG-t1": {
+  "x_hash": "3bd933f8fc6ed59a",
+  "y_hash": "43c3195c811933fb"
+ },
+ "XYD-R1A-I-KT7-r0-P-FG-t0": {
+  "x_hash": "141fb023b592e55c",
+  "y_hash": "42d779a356723dcf"
+ },
+ "XYD-R1A-I-KT7-r0-P-FG-t1": {
+  "x_hash": "141fb023b592e55c",
+  "y_hash": "42d779a356723dcf"
+ },
+ "XYD-R1A-I-KT7-r1-P-FG-t0": {
+  "x_hash": "714b6718afb3ac4a",
+  "y_hash": "193ed21cafe72325"
+ },
+ "XYD-R1A-I-KT7-r1-P-FG-t1": {
+  "x_hash": "714b6718afb3ac4a",
+  "y_hash": "193ed21cafe72325"
+ },
+ "XYD-R1A-I-KT7-r2-P-FG-t0": {
+  "x_hash": "b1869bcead7aec23",
+  "y_hash": "0fbb8ee60d30deed"
+ },
+ "XYD-R1A-I-KT7-r2-P-FG-t1": {
+  "x_hash": "b1869bcead7aec23",
+  "y_hash": "0fbb8ee60d30deed"
+ },
+ "XYD-R1A-I-KT7-r3-P-FG-t0": {
+  "x_hash": "4783235053a8ec69",
+  "y_hash": "8119c7db52b63a03"
+ },
+ "XYD-R1A-I-KT7-r3-P-FG-t1": {
+  "x_hash": "4783235053a8ec69",
+  "y_hash": "8119c7db52b63a03"
+ },
+ "XYD-R1A-I-KT7-r4-P-FG-t0": {
+  "x_hash": "4923d93967fbe005",
+  "y_hash": "c9cd5b05fe2f9111"
+ },
+ "XYD-R1A-I-KT7-r4-P-FG-t1": {
+  "x_hash": "4923d93967fbe005",
+  "y_hash": "c9cd5b05fe2f9111"
+ },
+ "XYD-R1A-I-KT7-r5-P-FG-t0": {
+  "x_hash": "ffbc1ba8cf7e7765",
+  "y_hash": "478a2ec93e1036e5"
+ },
+ "XYD-R1A-I-KT7-r5-P-FG-t1": {
+  "x_hash": "ffbc1ba8cf7e7765",
+  "y_hash": "478a2ec93e1036e5"
+ },
+ "XYD-R1A-I-KT7-r6-P-FG-t0": {
+  "x_hash": "d64796df194df50d",
+  "y_hash": "3c3a7d2fc88d2911"
+ },
+ "XYD-R1A-I-KT7-r6-P-FG-t1": {
+  "x_hash": "d64796df194df50d",
+  "y_hash": "3c3a7d2fc88d2911"
+ },
+ "XYD-R1A-I-KT7-r7-P-FG-t0": {
+  "x_hash": "562e49ea065a9979",
+  "y_hash": "a3fdb35e6c0095b4"
+ },
+ "XYD-R1A-I-KT7-r7-P-FG-t1": {
+  "x_hash": "562e49ea065a9979",
+  "y_hash": "a3fdb35e6c0095b4"
+ },
+ "XYD-R1A-I-KT7-r8-P-FG-t0": {
+  "x_hash": "b34d3c0098c5096f",
+  "y_hash": "2c9cdf58c3e749f5"
+ },
+ "XYD-R1A-I-KT7-r8-P-FG-t1": {
+  "x_hash": "b34d3c0098c5096f",
+  "y_hash": "2c9cdf58c3e749f5"
+ },
+ "XYD-R1A-I-KT7-r9-P-FG-t0": {
+  "x_hash": "56af2846855a4275",
+  "y_hash": "d1fc1fc66dbd59f5"
+ },
+ "XYD-R1A-I-KT7-r9-P-FG-t1": {
+  "x_hash": "56af2846855a4275",
+  "y_hash": "d1fc1fc66dbd59f5"
+ }
+}

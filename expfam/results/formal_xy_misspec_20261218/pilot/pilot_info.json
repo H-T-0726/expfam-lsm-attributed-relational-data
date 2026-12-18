@@ -1,0 +1,59 @@
+{
+  "protocol_sha256": "970150d8e48adeba1a51fa93cad77b767fe3b4d8191dde4ef682cb15ca6af80d",
+  "git_head": "5018a39f1aad254c8bbe9b69a68e08742fac3115",
+  "n_fits": 6,
+  "reproduction": [
+    {
+      "kind": "C",
+      "fit_id": "YMP-A2-P-XP-KT7-r0-F1-t0",
+      "x_hash": true,
+      "y_hash": true,
+      "rmse_c_mean": true,
+      "Q_strict": true,
+      "w_hat": true,
+      "all_equal": true
+    },
+    {
+      "kind": "C",
+      "fit_id": "YMB-R1A-I-KT7-r0-P-COR-t0",
+      "x_hash": true,
+      "y_hash": true,
+      "rmse_c_mean": true,
+      "Q_strict": true,
+      "w_hat": true,
+      "all_equal": true
+    },
+    {
+      "kind": "B",
+      "fit_id": "A2-P-XP-KT7-r0-FG-t0",
+      "x_hash": true,
+      "y_hash": true,
+      "rmse_c_mean": true,
+      "Q_strict": true,
+      "w_hat": true,
+      "all_equal": true
+    },
+    {
+      "kind": "B",
+      "fit_id": "R1A-I-KT7-r0-P-FG-t0",
+      "x_hash": true,
+      "y_hash": true,
+      "rmse_c_mean": true,
+      "Q_strict": true,
+      "w_hat": true,
+      "all_equal": true
+    }
+  ],
+  "all_ok": true,
+  "wall_s": 265.9,
+  "runtime_s": {
+    "PILOT-XYD-YM-P-KT7-r101-t0": 187.89,
+    "PILOT-XYD-YM-B-KT7-r101-t0": 195.95,
+    "YMP-A2-P-XP-KT7-r0-F1-t0": 231.64,
+    "YMB-R1A-I-KT7-r0-P-COR-t0": 239.61,
+    "A2-P-XP-KT7-r0-FG-t0": 242.91,
+    "R1A-I-KT7-r0-P-FG-t0": 262.99
+  },
+  "note": "technical pilot, not a result",
+  "time": "2026-12-18T20:50:31+0900"
+}

@@ -1,0 +1,15 @@
+APPROVED-BY-RESEARCHER (recorded in session)
+
+protocol.json SHA-256: 970150d8e48adeba1a51fa93cad77b767fe3b4d8191dde4ef682cb15ca6af80d
+
+Source of the approval: the researcher's written instruction to Claude Code on 2026-12-18
+(session instruction section 6 "X・Yの同時誤指定実験", 6.7 "実行承認の範囲", and section 15 "承認済み"):
+"以下の条件による新規80 fitの実行を承認します" - cell D (X Gaussian + Y Gaussian), X generated Poisson,
+Y generated Bernoulli (YM-B, all pairs) / Poisson (YM-P, A2 80 % training mask), n 150, d 15, K_TRUE 3 / 7,
+K_fit = K_TRUE, 10 datasets x 2 inits each, L 10, 40 iterations, mu estimated; A, B, C reused from existing results;
+primary metric rmse_c_mean, primary contrast D - A.  The instruction states that, if the conditions hold and no
+serious research / implementation problem is found, the main run proceeds without waiting for a further approval.
+
+This file was written by Claude Code (agent) on the researcher's behalf from that instruction; the researcher did
+not type this file.  Scope: the technical pilot (6 fits, rep 101 pilot data + 4 reproductions of existing B / C
+fits), the 80 main fits, resumes with --resume, and the single run of the frozen analysis.  Nothing else.
