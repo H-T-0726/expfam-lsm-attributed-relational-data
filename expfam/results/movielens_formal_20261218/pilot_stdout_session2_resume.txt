@@ -1,0 +1,7 @@
+removed 4 empty tmp directories (no file inside): ['tmp/MLP-s00-M2-t0', 'tmp/MLP-s00-M2-t1', 'tmp/MLP-s00-M3-t0', 'tmp/MLP-s00-M3-t1']
+4 recorded, 4 to run, quarantined 0
+[5] MLP-s00-M3-t0 OK 131.91s 
+[6] MLP-s00-M3-t1 OK 132.36s 
+[7] MLP-s00-M2-t0 OK 155.55s 
+[8] MLP-s00-M2-t1 OK 158.38s 
+{"rows": 8, "ok": 8, "failed": 0, "missing": [], "finished": "2026-12-18T22:03:03+0900"}

@@ -1,0 +1,18 @@
+{
+  "protocol_sha256": "6f574805783454461358637a67c6af29f499b96c7ad2cee355302801259c9290",
+  "git_head": "7b8f3c148c475763ffb3097df9f9399d4cde51ed",
+  "git_dirty": "?? expfam/results/movielens_formal_20261218/pilot_stdout_session1.txt",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "workers": 6,
+  "command": "tools/research_audit/run_movielens_formal.py pilot",
+  "zip_sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+  "session_version": "run-session-v3 (resume fix 2026-12-14)",
+  "removed_empty_tmp_dirs": [],
+  "started": "2026-12-18T21:57:51+0900",
+  "already_recorded": 0,
+  "failed_among_recorded": 0,
+  "failed_among_first_80_rows": 0,
+  "quarantined": [],
+  "to_run": 8
+}
