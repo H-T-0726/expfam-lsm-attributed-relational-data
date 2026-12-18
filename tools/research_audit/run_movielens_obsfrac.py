@@ -1,4 +1,4 @@
-"""MovieLens 100K, formal model: observation-fraction experiment (PREPARED, NOT RUN; on hold by the researcher).
+"""MovieLens 100K, formal model: observation-fraction experiment (540 fits approved by the researcher on 2026-12-19).
 
 Exploratory follow-up to ML-FORMAL_20261218 (designed after the evaluation-group results were seen).
 Question: does the value of the attributes (M1 / M2 vs M0) change when fewer training movie pairs are observed?
@@ -169,22 +169,114 @@ def cmd_manifest() -> None:
     print(len(js), js[0]["fit_id"], js[-1]["fit_id"])
 
 
+HYPOTHESES = {
+    "status": "exploratory follow-up designed after the ML-FORMAL evaluation results were seen; written before any "
+              "fit of this experiment; directions only, no significance test",
+    "H1_primary": "the attribute benefit grows as fewer relation pairs are observed: the per-split paired difference "
+                  "(M2 - M0) on the evaluation-group RMSE becomes more negative as the fraction decreases, i.e. "
+                  "(M2 - M0)_f - (M2 - M0)_80 < 0 for f = 40, 20, 10 % (largest at 10 %)",
+    "H2": "specifying each attribute's family adds little at every fraction: (M2 - M1) stays near 0 (A1 of the "
+          "synthetic study: Bernoulli attributes treated as Gaussian did not change the Z accuracy)",
+    "H3": "M1 - M0 behaves like M2 - M0",
+    "H4_information": "with the estimates of each fraction, the X/Y information ratio rises as the fraction falls "
+                      "and the relative reduction of the approximate posterior sd of z_i due to X grows (reference "
+                      "calculation at the 80 % estimates: ratio 0.017 / 0.033 / 0.067 / 0.13, sd reduction about "
+                      "2 / 5 / 10 / 21 % at 80 / 40 / 20 / 10 %); the RMSE improvement is expected to be much "
+                      "smaller than the sd reduction because most of the evaluation error is between-group variation",
+    "H5_stability": "init-to-init differences (latent Procrustes, prediction, RMSE) grow as the fraction falls",
+    "reading_rule": "a hypothesis is described as 'consistent' when the median over splits has the predicted sign "
+                    "and more than half of the valid splits have that sign; otherwise 'not consistent'; both are "
+                    "reported with the full distribution, and neither is a test"}
+ANALYSIS_PLAN = {
+    "unit": "split (30); each fit scored separately, then the 2 inits averaged within the split",
+    "primary_metric": "RMSE on the 990 hidden pairs vs the EVALUATION group's co-rating counts",
+    "secondary_metrics": ["MAE vs evaluation group", "RMSE and MAE vs the TRAINING group's own counts on the same "
+                          "990 hidden pairs (never given to any fit)", "init-to-init differences",
+                          "failures and numerical diagnostics"],
+    "prediction": "mean over the L = 10 final samples of exp(w0 + w z_i'z_j)",
+    "fractions": "80 % = the ML-FORMAL fits ML-s<ss>-<cond>-t<t> (reused, not refitted); 40 / 20 / 10 % = this run",
+    "contrasts": {"M2-M0": "primary of this experiment: value of the attributes (per-column families)",
+                  "M2-M1": "value of the per-column family specification (ML-FORMAL primary)",
+                  "M1-M0": "value of the attributes treated as Gaussian"},
+    "change_of_contrast": "per split: (A - B)_f - (A - B)_80 for f in 40, 20, 10 % and each contrast; same split, "
+                          "same seeds",
+    "summary": "mean, median, SD, 10th / 90th percentiles, improved (< 0) / worse (> 0) / equal (== 0) split counts, "
+               "number of valid splits; negative = first model better / benefit grows",
+    "validity": "a (split, fraction, model) is valid only with both inits OK; contrasts use splits valid for both "
+                "terms (and for 80 % in the change of contrast); failures are reported with their reasons, never "
+                "re-run",
+    "no_test": "the splits share users: no test, CI or p-value treating them as independent",
+    "information": "per node, J_X,i = sum_c A_c''(mu_c + f_c'z_i)/phi_c f_c f_c', J_Y,i = w^2 sum_{observed j} "
+                   "exp(w0 + w z_i'z_j) z_j z_j' (the E-step precision A_i, RESEARCH_MASTER 6; same as "
+                   "formal_robust_design.predicted_rmse), averaged over the L samples; (1) reference: 80 % estimates "
+                   "with the fraction's mask; (2) the fraction's own estimates and mask; (3) the observed RMSE; "
+                   "plug-in values at estimates, not true information",
+    "extra": "per fraction: centred Procrustes / Gram correlation / prediction difference between models and between "
+             "inits; |F| rows, mu, w0, w; sparse Bernoulli columns; observed-pair degree per movie and the error of "
+             "the pairs of low-degree movies",
+    "representative_split": "none needed (all 30 splits are summarised)"}
+
+
 def cmd_freeze() -> None:
     rm = rmf._rm()
-    PDIR.mkdir(parents=True, exist_ok=True)
-    if (PDIR / "protocol.json").exists():
-        raise SystemExit("protocol exists; not overwritten")
-    rm.write_csv_new(PDIR / "manifest.csv", manifest(), list(manifest()[0]))
-    exp = {j["fit_id"]: hashes(int(j["split"]), float(j["obs_frac"])) for j in manifest()}
-    (PDIR / "expected_hashes.json").write_text(json.dumps(exp, indent=1))
+    if PDIR.exists():
+        raise rm.Stop(f"{PDIR} exists (write-once)")
     code = rmf._code_files() + ["tools/research_audit/run_movielens_obsfrac.py"]
-    proto = {"version": PROTOCOL_VERSION, "exploratory": True, "reuses_80pct": REUSED_80,
-             "code_sha256_lf": {p: rmf.sha_lf(ROOT / p) for p in code},
-             "manifest_sha256": rm.manifest_sha(manifest()),
-             "support_files_sha256_lf": {f: rmf.sha_lf(PDIR / f) for f in ("manifest.csv", "expected_hashes.json")},
-             "frozen": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "git_head": rm._git("rev-parse", "HEAD")}
-    (PDIR / "protocol.json").write_text(json.dumps(proto, indent=2))
-    print("frozen; sha256", rm.sha256_file(PDIR / "protocol.json"))
+    dirty = rm._git("status", "--porcelain", "--", *code)
+    if dirty:
+        raise rm.Stop(f"commit the code first: {dirty}")
+    old = json.loads((rmf.PDIR / "protocol.json").read_text())
+    stale = [p for p, v in old["code_sha256_lf"].items() if rmf.sha_lf(ROOT / p) != v]
+    if stale:
+        raise rm.Stop(f"code differs from the ML-FORMAL protocol, 80 % reuse invalid: {stale}")
+    js = manifest()
+    PDIR.mkdir(parents=True, exist_ok=False)
+    rm.write_csv_new(PDIR / "manifest.csv", js, list(js[0]))
+    exp = {j["fit_id"]: hashes(int(j["split"]), float(j["obs_frac"])) for j in js}
+    with open(PDIR / "expected_hashes.json", "x", newline="\n") as f:
+        json.dump(exp, f, indent=1, sort_keys=True)
+    ms = [mask_stats(s, f) for s in range(rmf.N_SPLITS) for f in (0.8,) + NEW_FRACS]
+    with open(PDIR / "mask_stats.json", "x", newline="\n") as f:
+        json.dump(ms, f, indent=1)
+    proto = {
+        "experiment": "MovieLens 100K, formal model, observation fraction of the training movie pairs",
+        "protocol_version": "ml-obsfrac-v1", "exploratory": True,
+        "decision": "the researcher approved on 2026-12-19 the 540 fits (3 fractions x M0 / M1 / M2 x 30 splits x 2 "
+                    "inits) on the PR #220 design, as the last major MovieLens experiment",
+        "base_experiment": {"id": "ML-FORMAL_20261218", "protocol_sha256": rm.sha256_file(rmf.PDIR / "protocol.json"),
+                            "reused_80pct": REUSED_80, "code_unchanged": True},
+        "masks": {"rule": "the 3,960 training pairs of split s in the order default_rng(270000 + s).permutation; "
+                          "the first 1,980 / 990 / 495 are 40 / 20 / 10 %; nested exactly; no rating value read",
+                  "n_pairs": {str(k): v for k, v in N_KEEP.items()}},
+        "fixed": "30 splits, user split, 100 movies, 16 X columns, K = 3, L = 10, 40 iterations, 2 inits, formal "
+                 "model with attribute intercepts, the 990 hidden pairs, scoring",
+        "conditions": {c: fit_kwargs_text(c) for c in CONDS},
+        "seeds": {"init": "240000 + 2 s + t", "mc": "250000 + 2 s + t", "note": "identical to ML-FORMAL for the same "
+                  "(s, t); shared by M0 / M1 / M2 and every fraction"},
+        "hypotheses": HYPOTHESES, "analysis_plan": ANALYSIS_PLAN,
+        "stop_conditions": rmf.STOP_CONDITIONS,
+        "expected_fits": len(js), "cap": len(js), "manifest_sha256": rm.manifest_sha(js),
+        "saved_state": "run/states/<fit_id>.npz as ML-FORMAL (Z_samples, Z_est, F, mu, mu_init, sigma_x, w0, w, var_z, "
+                       "sigma_y, Q_strict, mstep_q_history, movie_ids, test_mask, meta_json incl. job with obs_frac and "
+                       "mask_seed); the train mask is regenerated from (s, fraction) and checked by its hash",
+        "approval_scope": "APPROVAL.txt naming this SHA-256 + APPROVED-BY-RESEARCHER approves the 540 fits, resumes "
+                          "and the analysis of this plan",
+        "time_estimate": "540 fits / 6 workers, about 3.5 h", "workers": rmf.N_WORKERS,
+        "frozen_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "git_head": rm._git("rev-parse", "HEAD"),
+        "python": sys.version, "numpy": np.__version__,
+        "code_sha256_lf": {p: rmf.sha_lf(ROOT / p) for p in code},
+        "support_files_sha256_lf": {f: rmf.sha_lf(PDIR / f) for f in ("manifest.csv", "expected_hashes.json",
+                                                                       "mask_stats.json")},
+        "hash_convention": "text files: SHA-256 after CRLF -> LF; arrays: SHA-256 of the C-contiguous bytes"}
+    with open(PDIR / "protocol.json", "x", newline="\n") as f:
+        json.dump(proto, f, indent=2, sort_keys=True, default=list)
+    print("protocol sha256", rm.sha256_file(PDIR / "protocol.json"))
+
+
+def fit_kwargs_text(c: str) -> dict:
+    return {**rmf.fit_kwargs(c), "text": {"M0": "no attributes (F = 0, no mu), Y Poisson",
+                                          "M1": "16 attributes Gaussian + mu, Y Poisson",
+                                          "M2": "genres Bernoulli, year Gaussian + mu, Y Poisson"}[c]}
 
 
 def verify_frozen() -> str:
@@ -214,7 +306,15 @@ def cmd_execute(resume: bool) -> None:
                     n_workers=rmf.N_WORKERS,
                     runinfo={"protocol_sha256": sha, "git_head": rm._git("rev-parse", "HEAD"),
                              "git_dirty": rm._git("status", "--porcelain"), "python": sys.version,
-                             "numpy": np.__version__, "workers": rmf.N_WORKERS, "command": " ".join(sys.argv)})
+                             "numpy": np.__version__, "workers": rmf.N_WORKERS, "command": " ".join(sys.argv),
+                             "zip_sha256": rmf.mlv.file_sha256(rmf.mlv.ZIP_PATH)})
+    rows = list(csv.DictReader(open(RUN / "per_fit.csv", newline="")))
+    fin = {"rows": len(rows), "ok": sum(r["status"] == "OK" for r in rows),
+           "failed": sum(r["status"] != "OK" for r in rows),
+           "missing": sorted({j["fit_id"] for j in js} - {r["fit_id"] for r in rows}),
+           "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+    (RUN / f"finished_{time.strftime('%Y%m%dT%H%M%S')}.json").write_text(json.dumps(fin, indent=2))
+    print(json.dumps(fin))
 
 
 if __name__ == "__main__":

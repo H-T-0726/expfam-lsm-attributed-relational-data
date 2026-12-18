@@ -41,3 +41,5 @@ docs/data_management/backup_manifests/** -text
 
 # MovieLens formal run outputs: keep bytes stable for SHA-256 checks
 expfam/results/movielens_formal_20261218/** -text
+expfam/results/movielens_obsfrac_20261219/protocol/** -text
+expfam/results/movielens_obsfrac_20261219/run/** -text
