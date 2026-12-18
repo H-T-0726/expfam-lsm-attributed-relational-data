@@ -1,0 +1,141 @@
+path,category,note,bytes
+expfam/data/ml-100k.zip,A raw dataset (official zip),redistribution of the dataset itself,4924029
+expfam/data/movielens_pilot/movielens_movies_metadata.csv,B copy of dataset metadata (u.item excerpt),part of the dataset,7981
+expfam/results/overdispersion/movielens_ppc_summary.csv,C derived table with movie/pair-level observed statistics,small excerpts of observed values,681
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_data_summary.csv,C derived table with movie/pair-level observed statistics,small excerpts of observed values,538
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_factor_top_movies.csv,C derived table with movie/pair-level observed statistics,small excerpts of observed values,20582
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_recommendation_examples.csv,C derived table with movie/pair-level observed statistics,small excerpts of observed values,53408
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_top_predicted_pairs.csv,C derived table with movie/pair-level observed statistics,small excerpts of observed values,11075
+expfam/results/real_data/movielens_userdisjoint/movielens_userdisjoint_20260822_provenance.csv,C derived table with movie/pair-level observed statistics,small excerpts of observed values,396355
+expfam/figures/real_data/common_reconstruction_eval/movielens_F_heatmap_k5.pdf,D figure,derived; check figures showing individual observed values,23754
+expfam/figures/real_data/common_reconstruction_eval/movielens_F_heatmap_k5.png,D figure,derived; check figures showing individual observed values,41487
+expfam/figures/real_data/common_reconstruction_eval/movielens_F_heatmap_k8.pdf,D figure,derived; check figures showing individual observed values,25078
+expfam/figures/real_data/common_reconstruction_eval/movielens_F_heatmap_k8.png,D figure,derived; check figures showing individual observed values,44845
+expfam/figures/real_data/common_reconstruction_eval/movielens_reconstruction_k_metrics.pdf,D figure,derived; check figures showing individual observed values,17399
+expfam/figures/real_data/common_reconstruction_eval/movielens_reconstruction_k_metrics.png,D figure,derived; check figures showing individual observed values,94574
+expfam/figures/real_data/movielens_bernoulli_t80_pilot/movielens_bernoulli_t80_heldout_metrics.pdf,D figure,derived; check figures showing individual observed values,21414
+expfam/figures/real_data/movielens_bernoulli_t80_pilot/movielens_bernoulli_t80_heldout_metrics.png,D figure,derived; check figures showing individual observed values,157638
+expfam/figures/real_data/movielens_bernoulli_t80_pilot/movielens_bernoulli_t80_k_metrics.pdf,D figure,derived; check figures showing individual observed values,23914
+expfam/figures/real_data/movielens_bernoulli_t80_pilot/movielens_bernoulli_t80_k_metrics.png,D figure,derived; check figures showing individual observed values,211767
+expfam/figures/real_data/movielens_bernoulli_t80_pilot/movielens_bernoulli_t80_z_by_genre.pdf,D figure,derived; check figures showing individual observed values,24974
+expfam/figures/real_data/movielens_bernoulli_t80_pilot/movielens_bernoulli_t80_z_by_genre.png,D figure,derived; check figures showing individual observed values,106047
+expfam/figures/real_data/movielens_colike_clean/main_k_interpretation_summary.pdf,D figure,derived; check figures showing individual observed values,19268
+expfam/figures/real_data/movielens_colike_clean/main_k_interpretation_summary.png,D figure,derived; check figures showing individual observed values,67938
+expfam/figures/real_data/movielens_colike_clean/main_poisson_k_summary.pdf,D figure,derived; check figures showing individual observed values,17124
+expfam/figures/real_data/movielens_colike_clean/main_poisson_k_summary.png,D figure,derived; check figures showing individual observed values,46751
+expfam/figures/real_data/movielens_colike_clean/supp_lift_baseline_comparison.pdf,D figure,derived; check figures showing individual observed values,16549
+expfam/figures/real_data/movielens_colike_clean/supp_lift_baseline_comparison.png,D figure,derived; check figures showing individual observed values,50030
+expfam/figures/real_data/movielens_colike_interpretation/movielens_colike_baseline_comparison.pdf,D figure,derived; check figures showing individual observed values,17864
+expfam/figures/real_data/movielens_colike_interpretation/movielens_colike_baseline_comparison.png,D figure,derived; check figures showing individual observed values,77521
+expfam/figures/real_data/movielens_colike_interpretation/movielens_colike_data_distribution.pdf,D figure,derived; check figures showing individual observed values,19947
+expfam/figures/real_data/movielens_colike_interpretation/movielens_colike_data_distribution.png,D figure,derived; check figures showing individual observed values,128679
+expfam/figures/real_data/movielens_colike_interpretation/movielens_colike_factor_correlation_heatmap.pdf,D figure,derived; check figures showing individual observed values,34164
+expfam/figures/real_data/movielens_colike_interpretation/movielens_colike_factor_correlation_heatmap.png,D figure,derived; check figures showing individual observed values,127878
+expfam/figures/real_data/movielens_colike_interpretation/movielens_colike_poisson_k_metrics.pdf,D figure,derived; check figures showing individual observed values,21900
+expfam/figures/real_data/movielens_colike_interpretation/movielens_colike_poisson_k_metrics.png,D figure,derived; check figures showing individual observed values,220129
+expfam/figures/real_data/movielens_colike_interpretation/movielens_colike_z_by_factor.pdf,D figure,derived; check figures showing individual observed values,24505
+expfam/figures/real_data/movielens_colike_interpretation/movielens_colike_z_by_factor.png,D figure,derived; check figures showing individual observed values,98895
+expfam/figures/real_data/movielens_data_prep/movielens_genre_distribution_by_strategy.pdf,D figure,derived; check figures showing individual observed values,17784
+expfam/figures/real_data/movielens_data_prep/movielens_genre_distribution_by_strategy.png,D figure,derived; check figures showing individual observed values,88436
+expfam/figures/real_data/movielens_data_prep/movielens_threshold_density_by_strategy.pdf,D figure,derived; check figures showing individual observed values,17445
+expfam/figures/real_data/movielens_data_prep/movielens_threshold_density_by_strategy.png,D figure,derived; check figures showing individual observed values,94847
+expfam/figures/real_data/movielens_data_prep/movielens_y_count_hist_by_strategy.pdf,D figure,derived; check figures showing individual observed values,21771
+expfam/figures/real_data/movielens_data_prep/movielens_y_count_hist_by_strategy.png,D figure,derived; check figures showing individual observed values,137148
+expfam/figures/real_data/movielens_heldout_count/movielens_heldout_count_metrics.pdf,D figure,derived; check figures showing individual observed values,24512
+expfam/figures/real_data/movielens_heldout_count/movielens_heldout_count_metrics.png,D figure,derived; check figures showing individual observed values,230675
+expfam/figures/real_data/movielens_heldout_count/movielens_heldout_y_true_vs_pred.pdf,D figure,derived; check figures showing individual observed values,73178
+expfam/figures/real_data/movielens_heldout_count/movielens_heldout_y_true_vs_pred.png,D figure,derived; check figures showing individual observed values,271964
+expfam/figures/real_data/movielens_heldout_count/movielens_heldout_z_by_genre.pdf,D figure,derived; check figures showing individual observed values,24781
+expfam/figures/real_data/movielens_heldout_count/movielens_heldout_z_by_genre.png,D figure,derived; check figures showing individual observed values,105311
+expfam/figures/real_data/movielens_poisson_pilot/movielens_poisson_k_metrics.pdf,D figure,derived; check figures showing individual observed values,23694
+expfam/figures/real_data/movielens_poisson_pilot/movielens_poisson_k_metrics.png,D figure,derived; check figures showing individual observed values,235787
+expfam/figures/real_data/movielens_poisson_pilot/movielens_poisson_y_true_vs_pred.pdf,D figure,derived; check figures showing individual observed values,67226
+expfam/figures/real_data/movielens_poisson_pilot/movielens_poisson_y_true_vs_pred.png,D figure,derived; check figures showing individual observed values,200846
+expfam/figures/real_data/movielens_poisson_pilot/movielens_poisson_z_by_genre.pdf,D figure,derived; check figures showing individual observed values,24829
+expfam/figures/real_data/movielens_poisson_pilot/movielens_poisson_z_by_genre.png,D figure,derived; check figures showing individual observed values,106584
+expfam/results/archive/real_movielens_plot.png,D figure,derived; check figures showing individual observed values,359644
+figures/overdispersion/movielens_mean_variance.pdf,D figure,derived; check figures showing individual observed values,21097
+figures/overdispersion/movielens_mean_variance.png,D figure,derived; check figures showing individual observed values,70690
+figures/overdispersion/movielens_strict_heldout_comparison_k3.pdf,D figure,derived; check figures showing individual observed values,21662
+figures/overdispersion/movielens_strict_heldout_comparison_k3.png,D figure,derived; check figures showing individual observed values,67737
+figures/overdispersion/movielens_strict_heldout_comparison_k5.pdf,D figure,derived; check figures showing individual observed values,21566
+figures/overdispersion/movielens_strict_heldout_comparison_k5.png,D figure,derived; check figures showing individual observed values,63715
+figures/overdispersion/movielens_y_distribution.pdf,D figure,derived; check figures showing individual observed values,20030
+figures/overdispersion/movielens_y_distribution.png,D figure,derived; check figures showing individual observed values,58948
+figures/per_column_family/movielens_mixed_x_test_y_ll.pdf,D figure,derived; check figures showing individual observed values,18565
+figures/per_column_family/movielens_mixed_x_test_y_ll.png,D figure,derived; check figures showing individual observed values,43238
+figures/real_data/movielens_userdisjoint/movielens_userdisjoint_20260822_condition_ll.png,D figure,derived; check figures showing individual observed values,45303
+figures/real_data/movielens_userdisjoint/movielens_userdisjoint_20260822_decomposition.png,D figure,derived; check figures showing individual observed values,34834
+figures/real_data/movielens_userdisjoint/movielens_userdisjoint_20260822_delta_stability.png,D figure,derived; check figures showing individual observed values,38421
+figures/shared_z_ablation/movielens_shared_z_ablation.pdf,D figure,derived; check figures showing individual observed values,21864
+figures/shared_z_ablation/movielens_shared_z_ablation.png,D figure,derived; check figures showing individual observed values,71186
+figures/story_diagnostics/movielens_attribute_test_y_ll_smoke.png,D figure,derived; check figures showing individual observed values,57771
+figures/story_diagnostics/movielens_attribute_test_y_ll_trials4.png,D figure,derived; check figures showing individual observed values,57923
+figures/story_diagnostics/movielens_count_treatment_comparison_smoke.png,D figure,derived; check figures showing individual observed values,66633
+figures/story_diagnostics/movielens_count_treatment_comparison_trials4.png,D figure,derived; check figures showing individual observed values,66635
+expfam/results/archive/real_movielens_bic.csv,E aggregate / metric / runinfo table,results of analysis,199
+expfam/results/archive/real_movielens_results.csv,E aggregate / metric / runinfo table,results of analysis,409
+expfam/results/overdispersion/movielens_overdispersion_diagnostics.csv,E aggregate / metric / runinfo table,results of analysis,1226
+expfam/results/overdispersion/movielens_overdispersion_runinfo.csv,E aggregate / metric / runinfo table,results of analysis,326
+expfam/results/overdispersion/movielens_strict_heldout_agg.csv,E aggregate / metric / runinfo table,results of analysis,5713
+expfam/results/overdispersion/movielens_strict_heldout_runinfo.csv,E aggregate / metric / runinfo table,results of analysis,388
+expfam/results/overdispersion/movielens_strict_heldout_summary.csv,E aggregate / metric / runinfo table,results of analysis,17313
+expfam/results/per_column_family/movielens_mixed_x_agg.csv,E aggregate / metric / runinfo table,results of analysis,647
+expfam/results/per_column_family/movielens_mixed_x_runinfo.csv,E aggregate / metric / runinfo table,results of analysis,3109
+expfam/results/per_column_family/movielens_mixed_x_summary.csv,E aggregate / metric / runinfo table,results of analysis,3662
+expfam/results/real_data/common_reconstruction_eval/movielens_factor_top_genres.csv,E aggregate / metric / runinfo table,results of analysis,2966
+expfam/results/real_data/movielens_bernoulli_t80_pilot/movielens_bernoulli_t80_agg.csv,E aggregate / metric / runinfo table,results of analysis,1432
+expfam/results/real_data/movielens_bernoulli_t80_pilot/movielens_bernoulli_t80_bestk.csv,E aggregate / metric / runinfo table,results of analysis,183
+expfam/results/real_data/movielens_bernoulli_t80_pilot/movielens_bernoulli_t80_data_summary.csv,E aggregate / metric / runinfo table,results of analysis,253
+expfam/results/real_data/movielens_bernoulli_t80_pilot/movielens_bernoulli_t80_heldout_agg.csv,E aggregate / metric / runinfo table,results of analysis,1180
+expfam/results/real_data/movielens_bernoulli_t80_pilot/movielens_bernoulli_t80_heldout_summary.csv,E aggregate / metric / runinfo table,results of analysis,4053
+expfam/results/real_data/movielens_bernoulli_t80_pilot/movielens_bernoulli_t80_summary.csv,E aggregate / metric / runinfo table,results of analysis,2540
+expfam/results/real_data/movielens_colike_clean/claims_and_cautions.csv,E aggregate / metric / runinfo table,results of analysis,2791
+expfam/results/real_data/movielens_colike_clean/k_interpretation_stability_audit.csv,E aggregate / metric / runinfo table,results of analysis,1295
+expfam/results/real_data/movielens_colike_clean/main_k_interpretation_table.csv,E aggregate / metric / runinfo table,results of analysis,1318
+expfam/results/real_data/movielens_colike_clean/main_poisson_table.csv,E aggregate / metric / runinfo table,results of analysis,404
+expfam/results/real_data/movielens_colike_clean/main_recommendation_examples.csv,E aggregate / metric / runinfo table,results of analysis,2587
+expfam/results/real_data/movielens_colike_clean/supp_lift_baseline_table.csv,E aggregate / metric / runinfo table,results of analysis,678
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_baseline_metrics.csv,E aggregate / metric / runinfo table,results of analysis,7706
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_bestk_summary.csv,E aggregate / metric / runinfo table,results of analysis,210
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_factor_correlations.csv,E aggregate / metric / runinfo table,results of analysis,19520
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_factor_interpretation_summary.csv,E aggregate / metric / runinfo table,results of analysis,4828
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_lift_heldout_agg.csv,E aggregate / metric / runinfo table,results of analysis,994
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_lift_heldout_summary.csv,E aggregate / metric / runinfo table,results of analysis,5305
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_pair_factor_contributions.csv,E aggregate / metric / runinfo table,results of analysis,83457
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_poisson_agg.csv,E aggregate / metric / runinfo table,results of analysis,863
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_poisson_summary.csv,E aggregate / metric / runinfo table,results of analysis,3847
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_query_recommendation_metrics.csv,E aggregate / metric / runinfo table,results of analysis,237107
+expfam/results/real_data/movielens_colike_interpretation/movielens_colike_threshold_audit.csv,E aggregate / metric / runinfo table,results of analysis,5882
+expfam/results/real_data/movielens_data_prep/movielens_genre_summary.csv,E aggregate / metric / runinfo table,results of analysis,361
+expfam/results/real_data/movielens_data_prep/movielens_ratings_metadata.csv,E aggregate / metric / runinfo table,results of analysis,266
+expfam/results/real_data/movielens_data_prep/movielens_recommended_subset.csv,E aggregate / metric / runinfo table,results of analysis,402
+expfam/results/real_data/movielens_data_prep/movielens_subset_summary.csv,E aggregate / metric / runinfo table,results of analysis,849
+expfam/results/real_data/movielens_data_prep/movielens_threshold_density.csv,E aggregate / metric / runinfo table,results of analysis,740
+expfam/results/real_data/movielens_final_clean/movielens_file_inventory.csv,E aggregate / metric / runinfo table,results of analysis,2419
+expfam/results/real_data/movielens_final_clean/movielens_main_k_interpretation_table.csv,E aggregate / metric / runinfo table,results of analysis,1581
+expfam/results/real_data/movielens_final_clean/movielens_main_poisson_table.csv,E aggregate / metric / runinfo table,results of analysis,681
+expfam/results/real_data/movielens_final_clean/movielens_supp_lift_baseline_table.csv,E aggregate / metric / runinfo table,results of analysis,1134
+expfam/results/real_data/movielens_final_clean/movielens_use_in_notion_plan.csv,E aggregate / metric / runinfo table,results of analysis,3229
+expfam/results/real_data/movielens_heldout_count/movielens_heldout_count_agg.csv,E aggregate / metric / runinfo table,results of analysis,2109
+expfam/results/real_data/movielens_heldout_count/movielens_heldout_count_bestk.csv,E aggregate / metric / runinfo table,results of analysis,88
+expfam/results/real_data/movielens_heldout_count/movielens_heldout_count_data_summary.csv,E aggregate / metric / runinfo table,results of analysis,401
+expfam/results/real_data/movielens_heldout_count/movielens_heldout_count_summary.csv,E aggregate / metric / runinfo table,results of analysis,7714
+expfam/results/real_data/movielens_poisson_pilot/movielens_poisson_agg.csv,E aggregate / metric / runinfo table,results of analysis,2193
+expfam/results/real_data/movielens_poisson_pilot/movielens_poisson_bestk.csv,E aggregate / metric / runinfo table,results of analysis,91
+expfam/results/real_data/movielens_poisson_pilot/movielens_poisson_data_summary.csv,E aggregate / metric / runinfo table,results of analysis,331
+expfam/results/real_data/movielens_poisson_pilot/movielens_poisson_summary.csv,E aggregate / metric / runinfo table,results of analysis,4200
+expfam/results/real_data/movielens_userdisjoint/movielens_userdisjoint_20260822_agg.csv,E aggregate / metric / runinfo table,results of analysis,7661
+expfam/results/real_data/movielens_userdisjoint/movielens_userdisjoint_20260822_paired.csv,E aggregate / metric / runinfo table,results of analysis,29671
+expfam/results/real_data/movielens_userdisjoint/movielens_userdisjoint_20260822_runinfo.csv,E aggregate / metric / runinfo table,results of analysis,1538
+expfam/results/real_data/movielens_userdisjoint/movielens_userdisjoint_20260822_splitdiag.csv,E aggregate / metric / runinfo table,results of analysis,3653
+expfam/results/real_data/movielens_userdisjoint/movielens_userdisjoint_20260822_summary.csv,E aggregate / metric / runinfo table,results of analysis,204717
+expfam/results/shared_z_ablation/movielens_shared_z_ablation_agg.csv,E aggregate / metric / runinfo table,results of analysis,3478
+expfam/results/shared_z_ablation/movielens_shared_z_ablation_runinfo.csv,E aggregate / metric / runinfo table,results of analysis,338
+expfam/results/shared_z_ablation/movielens_shared_z_ablation_summary.csv,E aggregate / metric / runinfo table,results of analysis,9110
+expfam/results/story_diagnostics/movielens_attribute_diagnosis_20260713_smoke.csv,E aggregate / metric / runinfo table,results of analysis,2842
+expfam/results/story_diagnostics/movielens_attribute_diagnosis_20260713_smoke_agg.csv,E aggregate / metric / runinfo table,results of analysis,1673
+expfam/results/story_diagnostics/movielens_attribute_diagnosis_20260713_smoke_runinfo.csv,E aggregate / metric / runinfo table,results of analysis,9558
+expfam/results/story_diagnostics/movielens_attribute_diagnosis_20260713_trials4.csv,E aggregate / metric / runinfo table,results of analysis,10688
+expfam/results/story_diagnostics/movielens_attribute_diagnosis_20260713_trials4_agg.csv,E aggregate / metric / runinfo table,results of analysis,1893
+expfam/results/story_diagnostics/movielens_attribute_diagnosis_20260713_trials4_runinfo.csv,E aggregate / metric / runinfo table,results of analysis,9558
