@@ -1,0 +1,9 @@
+fit_id,phase,split,cond,t,n,k,L,num_iter,family_y,x_spec,init_seed,mc_seed
+MLP-s00-M0-t0,pilot,0,M0,0,100,3,10,40,poisson,none,340000,350000
+MLP-s00-M0-t1,pilot,0,M0,1,100,3,10,40,poisson,none,340001,350001
+MLP-s00-M1-t0,pilot,0,M1,0,100,3,10,40,poisson,all_gaussian,340000,350000
+MLP-s00-M1-t1,pilot,0,M1,1,100,3,10,40,poisson,all_gaussian,340001,350001
+MLP-s00-M2-t0,pilot,0,M2,0,100,3,10,40,poisson,per_column,340000,350000
+MLP-s00-M2-t1,pilot,0,M2,1,100,3,10,40,poisson,per_column,340001,350001
+MLP-s00-M3-t0,pilot,0,M3,0,100,3,10,40,gaussian,per_column,340000,350000
+MLP-s00-M3-t1,pilot,0,M3,1,100,3,10,40,gaussian,per_column,340001,350001

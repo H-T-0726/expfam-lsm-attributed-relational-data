@@ -1,0 +1,12 @@
+protocol.json SHA-256: 6f574805783454461358637a67c6af29f499b96c7ad2cee355302801259c9290
+APPROVED-BY-RESEARCHER
+
+Record written by the agent (Claude Code) on 2026-12-18, not by the researcher.
+Source: the researcher's instruction in the Claude Code session on 2026-12-18 ("MovieLensの実データ実験",
+sections 1-5 and 10), which approves the 8 pilot fits (split 0, training side only) and, if the pilot shows no
+serious problem and the approved conditions hold, the 240 main fits without a further approval:
+MovieLens 100K, design B (user split + 20 % movie-pair mask), 100 movies, 471 train / 471 evaluation users,
+16 fixed X columns (15 genres + standardised release year; unknown, Animation, Documentary, Western excluded),
+K = 3, L = 10, 40 iterations, 30 splits, 2 inits, formal model with attribute intercepts; M0-M3; baselines IND_S,
+IND, CONST (COPY excluded); primary contrast M2 - M1; RMSE primary, MAE secondary.
+Not approved here: R2-K/R3-K, K sensitivity runs, new family-selection experiments, model changes, any other fit.
