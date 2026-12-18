@@ -1,0 +1,7 @@
+{
+  "zip_sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+  "n_splits": 30,
+  "time": "2026-12-18T20:55:18+0900",
+  "evaluation_group_read": false,
+  "note": "aggregates only; no pair-level data written"
+}
