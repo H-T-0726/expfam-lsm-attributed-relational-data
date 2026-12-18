@@ -1,0 +1,78 @@
+{
+  "nested": true,
+  "frac80_equals_original": true,
+  "range_over_splits": {
+    "0.8": {
+      "deg_min": [
+        66,
+        72
+      ],
+      "isolated": [
+        0,
+        0
+      ],
+      "components": [
+        1,
+        1
+      ],
+      "overlap_with_hidden": [
+        0,
+        0
+      ]
+    },
+    "0.4": {
+      "deg_min": [
+        24,
+        30
+      ],
+      "isolated": [
+        0,
+        0
+      ],
+      "components": [
+        1,
+        1
+      ],
+      "overlap_with_hidden": [
+        0,
+        0
+      ]
+    },
+    "0.2": {
+      "deg_min": [
+        7,
+        13
+      ],
+      "isolated": [
+        0,
+        0
+      ],
+      "components": [
+        1,
+        1
+      ],
+      "overlap_with_hidden": [
+        0,
+        0
+      ]
+    },
+    "0.1": {
+      "deg_min": [
+        1,
+        5
+      ],
+      "isolated": [
+        0,
+        0
+      ],
+      "components": [
+        1,
+        1
+      ],
+      "overlap_with_hidden": [
+        0,
+        0
+      ]
+    }
+  }
+}
