@@ -1,0 +1,170 @@
+{
+  "analysis_plan": {
+    "change_of_contrast": "per split: (A - B)_f - (A - B)_80 for f in 40, 20, 10 % and each contrast; same split, same seeds",
+    "contrasts": {
+      "M1-M0": "value of the attributes treated as Gaussian",
+      "M2-M0": "primary of this experiment: value of the attributes (per-column families)",
+      "M2-M1": "value of the per-column family specification (ML-FORMAL primary)"
+    },
+    "extra": "per fraction: centred Procrustes / Gram correlation / prediction difference between models and between inits; |F| rows, mu, w0, w; sparse Bernoulli columns; observed-pair degree per movie and the error of the pairs of low-degree movies",
+    "fractions": "80 % = the ML-FORMAL fits ML-s<ss>-<cond>-t<t> (reused, not refitted); 40 / 20 / 10 % = this run",
+    "information": "per node, J_X,i = sum_c A_c''(mu_c + f_c'z_i)/phi_c f_c f_c', J_Y,i = w^2 sum_{observed j} exp(w0 + w z_i'z_j) z_j z_j' (the E-step precision A_i, RESEARCH_MASTER 6; same as formal_robust_design.predicted_rmse), averaged over the L samples; (1) reference: 80 % estimates with the fraction's mask; (2) the fraction's own estimates and mask; (3) the observed RMSE; plug-in values at estimates, not true information",
+    "no_test": "the splits share users: no test, CI or p-value treating them as independent",
+    "prediction": "mean over the L = 10 final samples of exp(w0 + w z_i'z_j)",
+    "primary_metric": "RMSE on the 990 hidden pairs vs the EVALUATION group's co-rating counts",
+    "representative_split": "none needed (all 30 splits are summarised)",
+    "secondary_metrics": [
+      "MAE vs evaluation group",
+      "RMSE and MAE vs the TRAINING group's own counts on the same 990 hidden pairs (never given to any fit)",
+      "init-to-init differences",
+      "failures and numerical diagnostics"
+    ],
+    "summary": "mean, median, SD, 10th / 90th percentiles, improved (< 0) / worse (> 0) / equal (== 0) split counts, number of valid splits; negative = first model better / benefit grows",
+    "unit": "split (30); each fit scored separately, then the 2 inits averaged within the split",
+    "validity": "a (split, fraction, model) is valid only with both inits OK; contrasts use splits valid for both terms (and for 80 % in the change of contrast); failures are reported with their reasons, never re-run"
+  },
+  "approval_scope": "APPROVAL.txt naming this SHA-256 + APPROVED-BY-RESEARCHER approves the 540 fits, resumes and the analysis of this plan",
+  "base_experiment": {
+    "code_unchanged": true,
+    "id": "ML-FORMAL_20261218",
+    "protocol_sha256": "6f574805783454461358637a67c6af29f499b96c7ad2cee355302801259c9290",
+    "reused_80pct": "expfam/results/movielens_formal_20261218/run/per_fit.csv (fit_id ML-s<ss>-<cond>-t<t>)"
+  },
+  "cap": 540,
+  "code_sha256_lf": {
+    "expfam/src/experimental/data_generator_canonical.py": "b59ae2fac05c10f9e4ed46af49bffff6ebd164fcc9e689f6b8a651ed6f3a8e7a",
+    "expfam/src/experimental/data_generator_canonical_mixed.py": "1d25aa77e4ca408e6ee6281e42608fa83a48b15d29953a216feda6ecaf842c41",
+    "expfam/src/experimental/diagnostics.py": "65e00ef37a8f8f242f16f0a087fc548c6e5b3de085f8ecf9c3e63dda3bc825d0",
+    "expfam/src/experimental/em_runner.py": "5723c1131ceb8f424d21c1c35d5eda274c57d98a18b7178cd213e77d89433513",
+    "expfam/src/experimental/em_runner_intercept.py": "a136efc6e1eba7753b1c7b8304c53f5407beb0a650fc1ab7da2dd5056f488a64",
+    "expfam/src/experimental/eval_utils.py": "169e3f2ea9e14df815df350c2a2badb2a5bb694b6fc59c7c446e6038ca2d485d",
+    "expfam/src/experimental/fair_x_design.py": "27bab614777c1130230c97add461961d1a6d74e21a1935d87f6d41db431938a0",
+    "expfam/src/experimental/family_selection.py": "7b5d5a91d5b80aa41f5ae01b62137962863157734d0b6aeba8a851c1294bdf8d",
+    "expfam/src/experimental/formal_model.py": "81d0821e1c5f0f9894ef2252b36c7f938d9310bd7a08c8c979238a81782de0ab",
+    "expfam/src/experimental/formal_r1b_v2_design.py": "a94dbbeaeb9ff224179ad3989ac9536f94b6ec03caa2840ead2c967c25d7d07f",
+    "expfam/src/experimental/formal_r1r3_design.py": "60fd1e9981859ce344556a831b1fa8b1e46e7bb60d57359353fe1dddf349f22b",
+    "expfam/src/experimental/formal_r2k_r3k_design.py": "18804f18154fc393aa6ea03e0f721564ec76b0163ab6d65528580e51d2eb28d6",
+    "expfam/src/experimental/formal_robust_design.py": "ce488835b1b9f9fbaef7d52343b85dddc4363df3083c060a566f95b3b76be8c1",
+    "expfam/src/experimental/k_exp2_design.py": "9f9435a55eab09062378c69f982762478328f23e57408d02c0a7ffdd6a2124a5",
+    "expfam/src/experimental/laplace_k_criterion.py": "eb9e2e5a34b16ff1d81daed71de089cc3ed868ea07fe26fb00e9df2b3fcae27b",
+    "expfam/src/experimental/matched_k_true_design.py": "f73de60b3b271986f0d9c8ca9c8b0d17580b732dbfd6879a6f4558d94d6171ec",
+    "expfam/src/experimental/model_dual_expfam_consistent.py": "575c52f38c9ff28de2365c0827ee326e275e36e1f945aca71e1038aa9418af5e",
+    "expfam/src/experimental/model_dual_expfam_intercept.py": "ca0aebfcc48241ba2e6fe5daa51c87b9b15bbf0521c5f651c71b99d8ad8a7174",
+    "expfam/src/experimental/model_dual_expfam_masked.py": "9538bd29ffcc2d717fb7aa5501e3ee3a56b2c31bee97307a5a9da4c9f9671e7b",
+    "expfam/src/experimental/model_dual_expfam_nb.py": "042cd4ae3f738a284779697aef16cf00b190168dc4ef6fcd817ad021fdc8b40b",
+    "expfam/src/experimental/model_dual_expfam_percolumn.py": "b4cf8db30c3de198e02757169936ced74b17f15e03a5be5cd75f332b945d8817",
+    "expfam/src/experimental/mu_x_design.py": "b000bacc1cf9777773b642a9cae76f3aea428a5d45010febe27d7bdb551588bb",
+    "expfam/src/experimental/objective_consistent_numerics.py": "8022e250329e67337d75aa7ae47c218500371506c19ad83c5d2ca0c7c866e9c5",
+    "expfam/src/experimental/run_family_selection_pilot.py": "81f601b8519793f77df661323fea70f395f76e9ca14127d03444c57dad5ac58e",
+    "expfam/src/experimental/run_joint_family_k_selection.py": "00e29016de16722bc04d15082dd34028fe13296dc572ae91f88fc58218684fff",
+    "expfam/src/experimental/run_lap_vs_cq_20.py": "60a4f9ea4f3abbbb2f0c08ac863b6aac5e4b3e7fba7d101e8d5c26f8202b5201",
+    "expfam/src/experimental/run_laplace_pilot.py": "dbcdd9d5d0d77fb7e586b0f6a697c43819dac4637f1f5c88f3ffee9cfbf2b18c",
+    "expfam/src/model_dual_expfam.py": "f56e3843790948acc4c8a92b2640c06153730b1e9be7c68343ae99b36823d357",
+    "expfam/src/model_dual_expfam_fixed.py": "a610ad61bb31ae527ae039156306aedac56fa358801332d39c9ea89c5313cca3",
+    "expfam/src/model_expfam.py": "e47bbc60b53bcd9ab9385918875b84158ca83c9c6f904c82a3da137681fd8bca",
+    "reproduction/src/model.py": "f95620f45695156bd8c0864d51625fced0719d2f7dcaa1ab3f466f01b16fc499",
+    "tools/research_audit/analyze_movielens_formal.py": "429075afc8a430bedeadd7dc48f10e9bb23ea4b2e26cd747060307faf0c9e6bb",
+    "tools/research_audit/formal_run_session_v3.py": "98c187d1c4c6fcc4619a7c1eb05b059a7fbdbf4b3402268c131ee3bb7982199a",
+    "tools/research_audit/movielens_formal_prep.py": "6032ab640a419765eade3b9abaf7abf17efc0b9cd58b8e2ad9bb3d00a5f8e7c1",
+    "tools/research_audit/run_formal_r1b_v2.py": "634662c8ab1814fced1777af1e83beb5f349f365ecfab062636d09a3290dfcad",
+    "tools/research_audit/run_formal_r1r3.py": "cc36b8905e027a29f1a7350601e0c90811944a1c71bfe77f7dc3e57d5db5a5ae",
+    "tools/research_audit/run_formal_r2k_r3k.py": "2ba424e1413c123074d655a028117594ba45e7e9c103f2e7cebecbede5258a64",
+    "tools/research_audit/run_formal_robust.py": "962383ffe7de073209fea14f0fdcc277ff6e360d7875aaa7d3ea82fb6c9b624b",
+    "tools/research_audit/run_movielens_formal.py": "66a3f8d1b5a3a8194cbdafafb410b2f7c2b3308e82e20563c6b18030e87e7e9e",
+    "tools/research_audit/run_movielens_obsfrac.py": "dbc9adbdf6bb81a0c0f8c04524c4108d9c56794aed6308b278c9abd4e4e1f147",
+    "tools/research_audit/run_movielens_userdisjoint_validation.py": "3eb2b93e193bbc50ddea4d696b4180a60f27e6bdbc04f04a713b81cdbcc1ed4a",
+    "tools/research_audit/run_mux_comparison.py": "0e20441b4212a07df6e9d76097ba054b0dbd111b2bb1826ceb1e6b6261b2c9f0"
+  },
+  "conditions": {
+    "M0": {
+      "estimate_mu": false,
+      "family_x": "gaussian",
+      "family_x_list": null,
+      "family_y": "poisson",
+      "fix_x": true,
+      "text": "no attributes (F = 0, no mu), Y Poisson"
+    },
+    "M1": {
+      "estimate_mu": true,
+      "family_x": "gaussian",
+      "family_x_list": null,
+      "family_y": "poisson",
+      "fix_x": false,
+      "text": "16 attributes Gaussian + mu, Y Poisson"
+    },
+    "M2": {
+      "estimate_mu": true,
+      "family_x": null,
+      "family_x_list": [
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "bernoulli",
+        "gaussian"
+      ],
+      "family_y": "poisson",
+      "fix_x": false,
+      "text": "genres Bernoulli, year Gaussian + mu, Y Poisson"
+    }
+  },
+  "decision": "the researcher approved on 2026-12-19 the 540 fits (3 fractions x M0 / M1 / M2 x 30 splits x 2 inits) on the PR #220 design, as the last major MovieLens experiment",
+  "expected_fits": 540,
+  "experiment": "MovieLens 100K, formal model, observation fraction of the training movie pairs",
+  "exploratory": true,
+  "fixed": "30 splits, user split, 100 movies, 16 X columns, K = 3, L = 10, 40 iterations, 2 inits, formal model with attribute intercepts, the 990 hidden pairs, scoring",
+  "frozen_at": "2026-12-19T00:39:14+0900",
+  "git_head": "c0564aa2be47d841bf1c1afe04dc9e5be6a8ab0d",
+  "hash_convention": "text files: SHA-256 after CRLF -> LF; arrays: SHA-256 of the C-contiguous bytes",
+  "hypotheses": {
+    "H1_primary": "the attribute benefit grows as fewer relation pairs are observed: the per-split paired difference (M2 - M0) on the evaluation-group RMSE becomes more negative as the fraction decreases, i.e. (M2 - M0)_f - (M2 - M0)_80 < 0 for f = 40, 20, 10 % (largest at 10 %)",
+    "H2": "specifying each attribute's family adds little at every fraction: (M2 - M1) stays near 0 (A1 of the synthetic study: Bernoulli attributes treated as Gaussian did not change the Z accuracy)",
+    "H3": "M1 - M0 behaves like M2 - M0",
+    "H4_information": "with the estimates of each fraction, the X/Y information ratio rises as the fraction falls and the relative reduction of the approximate posterior sd of z_i due to X grows (reference calculation at the 80 % estimates: ratio 0.017 / 0.033 / 0.067 / 0.13, sd reduction about 2 / 5 / 10 / 21 % at 80 / 40 / 20 / 10 %); the RMSE improvement is expected to be much smaller than the sd reduction because most of the evaluation error is between-group variation",
+    "H5_stability": "init-to-init differences (latent Procrustes, prediction, RMSE) grow as the fraction falls",
+    "reading_rule": "a hypothesis is described as 'consistent' when the median over splits has the predicted sign and more than half of the valid splits have that sign; otherwise 'not consistent'; both are reported with the full distribution, and neither is a test",
+    "status": "exploratory follow-up designed after the ML-FORMAL evaluation results were seen; written before any fit of this experiment; directions only, no significance test"
+  },
+  "manifest_sha256": "eb09c3ebb231fbb1697afda25360ef0d56b42be60d6c6b6cb58af4cc8a1a40e5",
+  "masks": {
+    "n_pairs": {
+      "0.1": 495,
+      "0.2": 990,
+      "0.4": 1980,
+      "0.8": 3960
+    },
+    "rule": "the 3,960 training pairs of split s in the order default_rng(270000 + s).permutation; the first 1,980 / 990 / 495 are 40 / 20 / 10 %; nested exactly; no rating value read"
+  },
+  "numpy": "2.3.5",
+  "protocol_version": "ml-obsfrac-v1",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "saved_state": "run/states/<fit_id>.npz as ML-FORMAL (Z_samples, Z_est, F, mu, mu_init, sigma_x, w0, w, var_z, sigma_y, Q_strict, mstep_q_history, movie_ids, test_mask, meta_json incl. job with obs_frac and mask_seed); the train mask is regenerated from (s, fraction) and checked by its hash",
+  "seeds": {
+    "init": "240000 + 2 s + t",
+    "mc": "250000 + 2 s + t",
+    "note": "identical to ML-FORMAL for the same (s, t); shared by M0 / M1 / M2 and every fraction"
+  },
+  "stop_conditions": [
+    "STOP_DATA_HASH (a data hash differs from protocol/expected_hashes.json)",
+    "more than 8 failed fits among the first 80 recorded rows (session v3 rule)",
+    "free disk < 5 GB",
+    "an exception outside a fit"
+  ],
+  "support_files_sha256_lf": {
+    "expected_hashes.json": "9030cef46da7b2ac6b9969081057fa7c4fc28799113b69e02b1dbd738fb81518",
+    "manifest.csv": "c4bd689dc48a36eeb114695480840c5f04d00042c93b8f7906bed04a9e0160cd",
+    "mask_stats.json": "e5cada94bccba9a3bc2b1f61e0566f8a06cc73574aab4b4e5df858d0f095d6b8"
+  },
+  "time_estimate": "540 fits / 6 workers, about 3.5 h",
+  "workers": 6
+}
