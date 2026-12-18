@@ -1,0 +1,11 @@
+{
+  "script": "tools/research_audit/bernoulli_column_diagnosis.py",
+  "git_head": "60f7d2ea2d808c3e68c99db46f6b4a0fcdeb30aa",
+  "states_root": "None",
+  "rows": 9000,
+  "wall_s": 155.2,
+  "time": "2026-12-18T22:02:40+0900",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "note": "no model fit; the logistic oracle on the TRUE Z is a reference computation"
+}
