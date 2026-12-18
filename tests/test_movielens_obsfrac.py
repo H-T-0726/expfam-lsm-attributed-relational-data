@@ -102,3 +102,22 @@ def test_frac80_data_is_the_frozen_main_run_data():
         hs = rof.hashes(s, 0.8)
         e = exp[f"ML-s{s:02d}-M2-t0"]
         assert all(hs[k] == e[k] for k in e)
+
+
+@pytest.mark.skipif(not mp.mlv.ZIP_PATH.exists(), reason="needs the local MovieLens zip")
+def test_fit_job_wrapper_with_real_data_frac(monkeypatch):
+    """Unmocked data_frac inside the patched rmf.data (the v1 RecursionError): the wrapper must see the masked
+    real data and restore rmf.data."""
+    seen = {}
+
+    def fake(job, tmpdir, expected):
+        d = rmf.data(job["split"])
+        seen["n_obs"] = int((d["train_mask"] & rof.UP).sum())
+        seen["y_out"] = float(np.abs(d["Y_fit"][~d["train_mask"]]).sum())
+        seen["diag"] = bool(d["train_mask"].diagonal().all())
+        return {"fit_id": job["fit_id"], "status": "OK"}
+    monkeypatch.setattr(rmf, "fit_job", fake)
+    orig = rmf.data
+    row = rof.fit_job(rof._job(1, 0.1, "M0", 0), None, None)
+    assert seen == {"n_obs": 495, "y_out": 0.0, "diag": True} and rmf.data is orig
+    assert row["train_mask_sha256"] == rof.hashes(1, 0.1)["train_mask_sha256"]

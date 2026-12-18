@@ -40,8 +40,10 @@ import run_movielens_formal as rmf  # noqa: E402
 
 ROOT = rmf.ROOT
 OUT = ROOT / "expfam" / "results" / "movielens_obsfrac_20261219"
-PDIR = OUT / "protocol"
-RUN = OUT / "run"
+# v1 (protocol/, run/) stopped at its first job by a code bug (RecursionError: data_frac called the patched
+# rmf.data); 0 fits recorded.  v1 is kept as it is; v2 fixes only that bug, conditions unchanged.
+PDIR = OUT / "protocol_v2"
+RUN = OUT / "run_v2"
 PROTOCOL_VERSION = "ml-obsfrac-v1-draft"
 APPROVAL_LINE = rmf.APPROVAL_LINE
 N = 100
@@ -52,6 +54,7 @@ MASK_SEED_BASE = 270000
 CONDS = ("M0", "M1", "M2")
 REUSED_80 = "expfam/results/movielens_formal_20261218/run/per_fit.csv (fit_id ML-s<ss>-<cond>-t<t>)"
 UP = np.triu(np.ones((N, N), bool), 1)
+_BASE_DATA = rmf.data            # the unpatched ML-FORMAL data function (fit_job patches rmf.data)
 
 
 # ------------------------------------------------------------------------------------------------ masks
@@ -83,7 +86,7 @@ def apply_mask(Y: np.ndarray, mask: np.ndarray) -> np.ndarray:
 
 @lru_cache(maxsize=8)
 def data_frac(s: int, frac: float) -> dict:
-    d = rmf.data(s)
+    d = _BASE_DATA(s)
     if frac == 0.8:
         return d
     m = train_mask(s, frac)
@@ -240,7 +243,10 @@ def cmd_freeze() -> None:
         json.dump(ms, f, indent=1)
     proto = {
         "experiment": "MovieLens 100K, formal model, observation fraction of the training movie pairs",
-        "protocol_version": "ml-obsfrac-v1", "exploratory": True,
+        "protocol_version": "ml-obsfrac-v2",
+        "v1_record": "protocol/ and run/ (v1, SHA-256 e8cf8f05...) stopped at the first job: RecursionError in the "
+                     "fit wrapper (data_frac called the patched run_movielens_formal.data); 0 fits recorded; v2 "
+                     "changes only that line (data_frac uses the unpatched function); conditions unchanged", "exploratory": True,
         "decision": "the researcher approved on 2026-12-19 the 540 fits (3 fractions x M0 / M1 / M2 x 30 splits x 2 "
                     "inits) on the PR #220 design, as the last major MovieLens experiment",
         "base_experiment": {"id": "ML-FORMAL_20261218", "protocol_sha256": rm.sha256_file(rmf.PDIR / "protocol.json"),

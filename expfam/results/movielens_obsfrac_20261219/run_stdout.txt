@@ -1,0 +1,21 @@
+0 recorded, 540 to run, quarantined 0
+Traceback (most recent call last):
+  File "D:\tento\kennkyu-mlo\tools\research_audit\run_movielens_obsfrac.py", line 329, in <module>
+    cmd_execute("--resume" in sys.argv)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tento\kennkyu-mlo\tools\research_audit\run_movielens_obsfrac.py", line 305, in cmd_execute
+    sv3.run_session(js, RUN, fit_job, lambda j: exp[j["fit_id"]], resume=resume, cap=len(js), fields=FIELDS,
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    n_workers=rmf.N_WORKERS,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+                             "numpy": np.__version__, "workers": rmf.N_WORKERS, "command": " ".join(sys.argv),
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             "zip_sha256": rmf.mlv.file_sha256(rmf.mlv.ZIP_PATH)})
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tento\kennkyu-mlo\tools\research_audit\formal_run_session_v3.py", line 54, in run_session
+    return rk.run_session(jobs, rdir, worker, expected_of, resume=resume, runinfo=info, **kw)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tento\kennkyu-mlo\tools\research_audit\run_formal_r2k_r3k.py", line 684, in run_session
+    raise rm.Stop(stop_reason)
+run_mux_comparison.Stop: exception outside a fit (MLF10-s00-M0-t0): RecursionError('maximum recursion depth exceeded')
