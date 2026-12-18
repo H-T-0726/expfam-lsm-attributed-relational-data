@@ -1,0 +1,18 @@
+{
+  "protocol_sha256": "e8cf8f050a8761f4436addba6153ffc8467431c7b5fb47014d0c6ca065c65188",
+  "git_head": "179f4d08e21b3a4d3ac8a84605062003371c0b87",
+  "git_dirty": "?? expfam/results/movielens_obsfrac_20261219/run_stdout.txt",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "workers": 6,
+  "command": "tools/research_audit/run_movielens_obsfrac.py execute",
+  "zip_sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+  "session_version": "run-session-v3 (resume fix 2026-12-14)",
+  "removed_empty_tmp_dirs": [],
+  "started": "2026-12-19T00:39:37+0900",
+  "already_recorded": 0,
+  "failed_among_recorded": 0,
+  "failed_among_first_80_rows": 0,
+  "quarantined": [],
+  "to_run": 540
+}

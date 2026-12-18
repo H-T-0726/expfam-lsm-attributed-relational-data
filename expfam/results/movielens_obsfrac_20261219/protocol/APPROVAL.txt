@@ -1,0 +1,10 @@
+protocol.json SHA-256: e8cf8f050a8761f4436addba6153ffc8467431c7b5fb47014d0c6ca065c65188
+APPROVED-BY-RESEARCHER
+
+Record written by the agent (Claude Code) on 2026-12-19, not by the researcher.
+Source: the researcher's instruction in the Claude Code session on 2026-12-19, which approves, on the PR #220
+design, the 540 fits of the MovieLens observation-fraction experiment (40 / 20 / 10 % of the training movie pairs,
+nested; 80 % reused from ML-FORMAL_20261218; M0 / M1 / M2; 30 splits; 2 inits; K = 3, L = 10, 40 iterations;
+formal model with attribute intercepts; the same 990 evaluation pairs), as an exploratory experiment designed after
+the ML-FORMAL results were seen, with primary contrast M2 - M0 and the hypotheses recorded in protocol.json.
+Not approved here: R2-K/R3-K, MovieLens K sensitivity, negative binomial, family auto-selection, any other fit.

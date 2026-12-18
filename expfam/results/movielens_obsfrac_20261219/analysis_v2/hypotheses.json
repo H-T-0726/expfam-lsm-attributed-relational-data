@@ -1,0 +1,93 @@
+{
+  "rule": "consistent = median has the predicted sign and more than half of the valid splits have it; descriptive, not a test",
+  "H1_primary": {
+    "0.4": {
+      "change_median": -0.0037072389920838056,
+      "reading": "not consistent"
+    },
+    "0.2": {
+      "change_median": -0.04856767723633881,
+      "reading": "consistent"
+    },
+    "0.1": {
+      "change_median": -0.39493161743957295,
+      "reading": "consistent"
+    }
+  },
+  "H2": {
+    "0.8": {
+      "median": -0.0010163807104390798,
+      "improved": 16,
+      "n_valid": 30
+    },
+    "0.4": {
+      "median": -0.0029222370428798605,
+      "improved": 16,
+      "n_valid": 30
+    },
+    "0.2": {
+      "median": -0.008343478619902811,
+      "improved": 17,
+      "n_valid": 30
+    },
+    "0.1": {
+      "median": -0.07947362284092208,
+      "improved": 20,
+      "n_valid": 30
+    }
+  },
+  "H3": {
+    "0.4": {
+      "change_median": -0.01005837474869109,
+      "reading": "consistent"
+    },
+    "0.2": {
+      "change_median": -0.06281901809105372,
+      "reading": "consistent"
+    },
+    "0.1": {
+      "change_median": -0.31852681009601014,
+      "reading": "consistent"
+    }
+  },
+  "H4_information_M2": {
+    "0.8": {
+      "own_x_over_y_median": 0.016600449669959723,
+      "own_sd_reduction_median": 0.024364628368240382
+    },
+    "0.4": {
+      "own_x_over_y_median": 0.03485695374409502,
+      "own_sd_reduction_median": 0.04759568767017658
+    },
+    "0.2": {
+      "own_x_over_y_median": 0.07669363406834973,
+      "own_sd_reduction_median": 0.0988324920125686
+    },
+    "0.1": {
+      "own_x_over_y_median": 0.22117192725505075,
+      "own_sd_reduction_median": 0.21733821790664543
+    }
+  },
+  "H5_init_spread_procrustes_median": {
+    "0.8": {
+      "M0": 0.003988210160520391,
+      "M1": 0.0036766887690526397,
+      "M2": 0.003730875218749843
+    },
+    "0.4": {
+      "M0": 0.009453188389127704,
+      "M1": 0.008678467795349372,
+      "M2": 0.008544526276851554
+    },
+    "0.2": {
+      "M0": 0.03270546724671949,
+      "M1": 0.020692749433060556,
+      "M2": 0.02044692417217292
+    },
+    "0.1": {
+      "M0": 0.26148016069353075,
+      "M1": 0.046282259821217434,
+      "M2": 0.05206560964650113
+    }
+  }
+}
