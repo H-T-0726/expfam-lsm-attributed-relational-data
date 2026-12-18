@@ -1,0 +1,17 @@
+{
+  "protocol_sha256": "970150d8e48adeba1a51fa93cad77b767fe3b4d8191dde4ef682cb15ca6af80d",
+  "git_head": "5018a39f1aad254c8bbe9b69a68e08742fac3115",
+  "git_dirty": "",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "workers": 6,
+  "command": "tools/research_audit/run_formal_xy_misspec.py execute",
+  "session_version": "run-session-v3 (resume fix 2026-12-14)",
+  "removed_empty_tmp_dirs": [],
+  "started": "2026-12-18T20:51:29+0900",
+  "already_recorded": 0,
+  "failed_among_recorded": 0,
+  "failed_among_first_80_rows": 0,
+  "quarantined": [],
+  "to_run": 80
+}

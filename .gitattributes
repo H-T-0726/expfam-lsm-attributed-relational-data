@@ -38,3 +38,6 @@ expfam/results/formal_dens_bal_20261212/protocol/** -text
 expfam/results/formal_dens_m_k_20261214/protocol/** -text
 # Backup manifests and restore tools (2026-12-18): byte-identical copies of the files in the OneDrive backups; their SHA-256 must not change on checkout.
 docs/data_management/backup_manifests/** -text
+
+# FORMAL XY-MISSPEC (2026-12-18): protocol.json is named by SHA-256 in APPROVAL.txt
+expfam/results/formal_xy_misspec_20261218/** -text

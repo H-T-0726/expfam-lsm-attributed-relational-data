@@ -1,0 +1,23 @@
+{
+  "exp": "XYD",
+  "per_fit_source": "expfam/results/formal_xy_misspec_20261218/run/per_fit.csv",
+  "per_fit_sha256_lf": "bcdf9b50dffac90092e7bb18c02e88c08a0b71e9c08e004a1c45c0af29add6ad",
+  "states_dir": "D:\\tento\\kennkyu-xyd\\expfam\\results\\formal_xy_misspec_20261218\\run\\states",
+  "rows_in_source": 80,
+  "evaluated": 80,
+  "status_counts": {
+    "OK": 80
+  },
+  "not_evaluable": 0,
+  "not_evaluable_reasons": {},
+  "z_rmse_matches_stored": 80,
+  "git_head": "5018a39f1aad254c8bbe9b69a68e08742fac3115",
+  "git_dirty_tool": "A  tools/research_audit/param_accuracy_formal.py",
+  "tool_sha256_lf": "da67fcf02a1714811b9ff6c420dc6d36a1a8d1b2cd2fda5ea0b0b9413eaae645",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "wall_s": 8.4,
+  "time": "2026-12-18T21:34:17+0900",
+  "command": "tools/research_audit/param_accuracy_formal.py XYD --workers 4",
+  "no_new_fit": true
+}
