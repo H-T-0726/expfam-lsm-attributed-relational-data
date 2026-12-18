@@ -93,6 +93,7 @@ def split_train(s: int) -> dict:
     return {"s": s, "movie_ids": mids, "X": X, "fams": fams, "x_names": names, "Y_train": Ytr,
             "count_train": a["count_train_int"], "year": a["year_int"], "train_uids": sp["train_uids"],
             "dropped_genres": [mlv.GENRES[j] for j in range(g.shape[1]) if j not in keep],
+            "genre19": g, "year_z": a["year_z"], "mean_rating_train": a["mean_rating_train_raw"],
             "_e_train": sp["e_train"], "_e_test": sp["e_test"]}
 
 

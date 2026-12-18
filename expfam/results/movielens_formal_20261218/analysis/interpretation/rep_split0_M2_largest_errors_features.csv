@@ -1,0 +1,21 @@
+rank,title_i,genres_i,title_j,genres_j,shared_genres,train_count_rank_i,train_count_rank_j,error_sign
+1,Ghost (1990),Comedy;Romance;Thriller,Pretty Woman (1990),Comedy;Romance,2,50,58,under
+2,Mrs. Doubtfire (1993),Comedy,Grease (1978),Comedy;Musical;Romance,1,19,50,under
+3,Mrs. Doubtfire (1993),Comedy,Pretty Woman (1990),Comedy;Romance,1,19,58,under
+4,Ghost (1990),Comedy;Romance;Thriller,Grease (1978),Comedy;Musical;Romance,2,50,50,under
+5,Grease (1978),Comedy;Musical;Romance,Dave (1993),Comedy;Romance,2,50,23,under
+6,Cape Fear (1991),Thriller,Interview with the Vampire (1994),Drama;Horror,0,42,76,under
+7,"Birds, The (1963)",Horror,Carrie (1976),Horror,1,47,83,under
+8,Full Metal Jacket (1987),Action;Drama;War,"Nutty Professor, The (1996)",Comedy;Fantasy;Romance;Sci-Fi,0,8,33,over
+9,Ghost (1990),Comedy;Romance;Thriller,Batman (1989),Action;Adventure;Crime;Drama,0,50,23,under
+10,Sabrina (1995),Comedy;Romance,Lawrence of Arabia (1962),Adventure;War,0,4,19,over
+11,While You Were Sleeping (1995),Comedy;Romance,Full Metal Jacket (1987),Action;Drama;War,0,47,8,over
+12,While You Were Sleeping (1995),Comedy;Romance,Mrs. Doubtfire (1993),Comedy,1,47,19,under
+13,Full Metal Jacket (1987),Action;Drama;War,Donnie Brasco (1997),Crime;Drama,1,8,38,over
+14,Carrie (1976),Horror,Interview with the Vampire (1994),Drama;Horror,1,83,76,under
+15,Grosse Pointe Blank (1997),Comedy;Crime,Sleepers (1996),Crime;Drama,1,33,31,over
+16,Full Metal Jacket (1987),Action;Drama;War,Mrs. Doubtfire (1993),Comedy,0,8,19,over
+17,"Bridge on the River Kwai, The (1957)",Drama;War,Chinatown (1974),Film-Noir;Mystery;Thriller,0,19,45,over
+18,Cape Fear (1991),Thriller,"Birds, The (1963)",Horror,0,42,47,under
+19,"Nightmare on Elm Street, A (1984)",Horror,Carrie (1976),Horror,1,91,83,under
+20,Lost Highway (1997),Mystery,Con Air (1997),Action;Adventure;Thriller,0,68,58,over

@@ -1,0 +1,31 @@
+kind,rank,mid_i,title_i,genres_i,mid_j,title_j,genres_j,year_i,year_j,w_inner_product,predicted_mean,shared_genres,hidden_pair,train_count_rank_i,train_count_rank_j
+largest,1,230,Star Trek IV: The Voyage Home (1986),Action;Adventure;Sci-Fi,385,True Lies (1994),Action;Adventure;Comedy;Romance,1986,1994,1.7911558859940693,68.2122868118102,2,False,16,1
+largest,2,385,True Lies (1994),Action;Adventure;Comedy;Romance,403,Batman (1989),Action;Adventure;Crime;Drama,1994,1989,1.7520479169809018,65.65566909176489,2,False,1,23
+largest,3,188,Full Metal Jacket (1987),Action;Drama;War,385,True Lies (1994),Action;Adventure;Comedy;Romance,1987,1994,1.7286828810183672,64.08892427206158,1,True,8,1
+largest,4,385,True Lies (1994),Action;Adventure;Comedy;Romance,566,Clear and Present Danger (1994),Action;Adventure;Thriller,1994,1994,1.722317407635567,63.68080925749844,2,False,1,29
+largest,5,385,True Lies (1994),Action;Adventure;Comedy;Romance,393,Mrs. Doubtfire (1993),Comedy,1994,1993,1.6906885715570452,61.707153479805925,1,False,1,19
+largest,6,230,Star Trek IV: The Voyage Home (1986),Action;Adventure;Sci-Fi,403,Batman (1989),Action;Adventure;Crime;Drama,1986,1989,1.6834248702300065,61.32085270585486,2,False,16,23
+largest,7,226,Die Hard 2 (1990),Action;Thriller,385,True Lies (1994),Action;Adventure;Comedy;Romance,1990,1994,1.639179967918677,58.595147190398315,1,False,52,1
+largest,8,230,Star Trek IV: The Voyage Home (1986),Action;Adventure;Sci-Fi,566,Clear and Present Danger (1994),Action;Adventure;Thriller,1986,1994,1.6359787669701915,58.445885364103525,2,False,16,29
+largest,9,215,Field of Dreams (1989),Drama,385,True Lies (1994),Action;Adventure;Comedy;Romance,1989,1994,1.6328671653744142,58.219771175980284,0,True,1,1
+largest,10,188,Full Metal Jacket (1987),Action;Drama;War,230,Star Trek IV: The Voyage Home (1986),Action;Adventure;Sci-Fi,1987,1986,1.6316146505625095,58.16516236947069,1,False,8,16
+largest,11,230,Star Trek IV: The Voyage Home (1986),Action;Adventure;Sci-Fi,393,Mrs. Doubtfire (1993),Comedy,1986,1993,1.6218518995794236,57.589986745058425,0,False,16,19
+largest,12,403,Batman (1989),Action;Adventure;Crime;Drama,566,Clear and Present Danger (1994),Action;Adventure;Thriller,1989,1994,1.5982179985916924,56.280935000879325,2,False,23,29
+largest,13,188,Full Metal Jacket (1987),Action;Drama;War,403,Batman (1989),Action;Adventure;Crime;Drama,1987,1989,1.596722161688885,56.16511140437076,2,False,8,23
+largest,14,227,Star Trek VI: The Undiscovered Country (1991),Action;Adventure;Sci-Fi,385,True Lies (1994),Action;Adventure;Comedy;Romance,1991,1994,1.5960485052053528,56.17521195180641,2,False,54,1
+largest,15,188,Full Metal Jacket (1987),Action;Drama;War,566,Clear and Present Danger (1994),Action;Adventure;Thriller,1987,1994,1.5906869031786144,55.83278643881116,1,False,8,29
+smallest,1,199,"Bridge on the River Kwai, The (1957)",Drama;War,682,I Know What You Did Last Summer (1997),Horror;Mystery;Thriller,1957,1997,-1.0871404922707024,3.8636149511003994,0,False,19,98
+smallest,2,514,Annie Hall (1977),Comedy;Romance,682,I Know What You Did Last Summer (1997),Horror;Mystery;Thriller,1977,1997,-1.0866753071273183,3.8705015994929752,0,True,4,98
+smallest,3,480,North by Northwest (1959),Comedy;Thriller,682,I Know What You Did Last Summer (1997),Horror;Mystery;Thriller,1959,1997,-1.0548908654448528,3.9867376006796276,1,False,1,98
+smallest,4,133,Gone with the Wind (1939),Drama;Romance;War,682,I Know What You Did Last Summer (1997),Horror;Mystery;Thriller,1939,1997,-1.03059547350679,4.104339130473543,0,False,38,98
+smallest,5,654,Chinatown (1974),Film-Noir;Mystery;Thriller,682,I Know What You Did Last Summer (1997),Horror;Mystery;Thriller,1974,1997,-1.030553801450642,4.104831359907979,2,False,45,98
+smallest,6,498,"African Queen, The (1951)",Action;Adventure;Romance;War,682,I Know What You Did Last Summer (1997),Horror;Mystery;Thriller,1951,1997,-1.0144446017088293,4.158638272958132,0,False,38,98
+smallest,7,479,Vertigo (1958),Mystery;Thriller,682,I Know What You Did Last Summer (1997),Horror;Mystery;Thriller,1958,1997,-0.9912289853238379,4.253431191606822,2,False,12,98
+smallest,8,511,Lawrence of Arabia (1962),Adventure;War,682,I Know What You Did Last Summer (1997),Horror;Mystery;Thriller,1962,1997,-0.9801097955739566,4.287994493833721,0,False,19,98
+smallest,9,230,Star Trek IV: The Voyage Home (1986),Action;Adventure;Sci-Fi,312,Midnight in the Garden of Good and Evil (1997),Comedy;Crime;Drama;Mystery,1986,1997,-0.978197171224152,4.27769376433926,0,True,16,97
+smallest,10,312,Midnight in the Garden of Good and Evil (1997),Comedy;Crime;Drama;Mystery,385,True Lies (1994),Action;Adventure;Comedy;Romance,1997,1994,-0.9587303594917087,4.363672845867656,1,False,97,1
+smallest,11,227,Star Trek VI: The Undiscovered Country (1991),Action;Adventure;Sci-Fi,312,Midnight in the Garden of Good and Evil (1997),Comedy;Crime;Drama;Mystery,1991,1997,-0.9409690644152437,4.4443344484320075,0,False,54,97
+smallest,12,484,"Maltese Falcon, The (1941)",Film-Noir;Mystery,682,I Know What You Did Last Summer (1997),Horror;Mystery;Thriller,1941,1997,-0.9401404729457296,4.465434853166456,1,False,54,98
+smallest,13,443,"Birds, The (1963)",Horror,682,I Know What You Did Last Summer (1997),Horror;Mystery;Thriller,1963,1997,-0.9367977253302838,4.4962427378343985,1,False,47,98
+smallest,14,312,Midnight in the Garden of Good and Evil (1997),Comedy;Crime;Drama;Mystery,403,Batman (1989),Action;Adventure;Crime;Drama,1997,1989,-0.9357747473023798,4.469462990853702,2,False,97,23
+smallest,15,312,Midnight in the Garden of Good and Evil (1997),Comedy;Crime;Drama;Mystery,393,Mrs. Doubtfire (1993),Comedy,1997,1993,-0.9309520306737669,4.490789198150952,1,False,97,19

@@ -1,0 +1,14 @@
+{
+  "split": 0,
+  "model": "M2",
+  "init": 0,
+  "Q_strict": -11821.183731096244,
+  "rule": {
+    "representative": "split 0, model M2, the init with the larger final Q_strict (training criterion; fixed before any main-run result)",
+    "rotation": "only rotation-invariant quantities: posterior mean of w z_i'z_j (mean over the L samples), Euclidean distances between posterior-mean latent positions, R^2 of a column regressed on [1, Z_bar], cosines between rows of F_hat; no latent axis is named",
+    "lists": "15 largest / 15 smallest posterior inner products; 3 nearest movies of the 10 movies with the most training-group ratings; 20 hidden pairs with the largest |error| (local only, not in Git)",
+    "all_splits": "R^2 of each X column, the training-group mean rating (not an input) and log training count on Z_bar for M2 AND M0 (M0 never sees X, so its R^2 is not fitted by construction), per split, summarised over the 30 splits; within-genre minus all-pair mean posterior inner product; Spearman correlation of |error| with log(n_i n_j), genre overlap and the prediction",
+    "caution": "relations with inputs used by the model (genres, year) are a fit check, not independent validation; nothing is claimed about a 'true' K or a true latent structure"
+  },
+  "local_only_file": "D:\\tento\\kennkyu_artifacts\\movielens_formal_20261218_local\\rep_split0_M2_largest_errors_with_counts_20261218T233101.csv"
+}

@@ -728,3 +728,9 @@ MUX-EXT KSEL（探索的、8 データ）の「μ なしで K を過大選択」
 | 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
 |---|---|---|---|---|---|---|---|
 | ML-FORMAL-PREP_20261218 | MovieLens 100K を正式モデルで扱う実データ実験の設計と実装準備（学習群のみの基礎集計、M0〜M3、比較法、評価コード） | `tools/research_audit/movielens_formal_prep.py` | `reports/movielens_formal_prep_20261218/train_descriptives.csv`, `within_train_half_baselines.csv` | — | 設計のみ。**実データの fit は未承認・未実行** | 5.7 候補 | 評価群は未使用。MovieLens は再配布不可（ml-100k.zip が公開リポジトリで追跡されている件は要判断）。報告 `reports/movielens_formal_prep_20261218/01_design.md` |
+
+<!-- forward append 2026-12-18 (experiment/movielens-formal-run-20261218) -->
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| ML-FORMAL_20261218 | MovieLens 100K を正式モデルで扱う実データ実験（設計 B：利用者分割＋映画対 20% マスク、X 16 列固定、K = 3、M0〜M3 × 30 分割 × 2 初期値 = 240 fit、予備 8 fit） | `tools/research_audit/run_movielens_formal.py`, `tools/research_audit/analyze_movielens_formal.py`, `tools/research_audit/figures_movielens_formal.py` | `expfam/results/movielens_formal_20261218/run/per_fit.csv`, `expfam/results/movielens_formal_20261218/analysis/contrasts.csv`, `expfam/results/movielens_formal_20261218/analysis/descriptive.csv` | `expfam/results/movielens_formal_20261218/figures/fig_ml_scores.png`, `expfam/results/movielens_formal_20261218/figures/fig_ml_contrasts.png` | 完了（240/240、失敗 0） | 5.7 候補 | protocol は実行前に凍結（SHA-256 6f574805…）。主比較 M2 − M1 は差なし。分割は利用者を共有するため検定なし。NPZ は Git の外（`NPZ_SHA256SUMS.txt`）。報告 `reports/movielens_formal_20261218/03_results.md` |
