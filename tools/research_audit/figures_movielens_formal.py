@@ -25,8 +25,8 @@ DEFAULT = ROOT / "expfam" / "results" / "movielens_formal_20261218" / "analysis"
 INK, INK2, GRID = "#1f2328", "#6e7781", "#d0d7de"
 BLUE, ORANGE, AQUA, GRAY = "#257de0", "#f47230", "#00b894", "#8c959f"
 MODELS = ["M0", "M1", "M2", "M3", "IND_S", "CONST", "IND"]
-LABEL = {"M0": "M0\n属性なし", "M1": "M1\n属性すべて\nGaussian", "M2": "M2\n列ごとの分布\n（主）",
-         "M3": "M3\nM2＋Y\nGaussian", "IND_S": "IND_S\n独立×倍率", "CONST": "CONST\n定数", "IND": "IND\n独立"}
+LABEL = {"M0": "M0\n属性なし", "M1": "M1\n属性は\n全て G", "M2": "M2\n列ごと\nB/G（主）",
+         "M3": "M3\nM2 で\nY を G", "IND_S": "IND_S\n独立×\n倍率", "CONST": "CONST\n定数", "IND": "IND\n独立"}
 plt.rcParams.update({"font.family": ["Yu Gothic", "Meiryo", "MS Gothic", "sans-serif"], "font.size": 8.5,
                      "axes.edgecolor": INK, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
                      "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none",
@@ -53,7 +53,7 @@ def write_src(path: Path, rs: list[dict]) -> None:
 
 def fig_scores(an: Path, out: Path) -> None:
     ps = rows(an / "per_split.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.6))
+    fig, axes = plt.subplots(1, 2, figsize=(12, 3.8))
     src = []
     for ax, metric, title in zip(axes, ("rmse", "mae"), ("RMSE（主指標）", "MAE（補助指標）")):
         for i, m in enumerate(MODELS):
@@ -73,7 +73,7 @@ def fig_scores(an: Path, out: Path) -> None:
         ax.grid(axis="y", color=GRID, lw=.6)
         ax.set_axisbelow(True)
     fig.text(0.01, -0.08, "点＝分割（30）、横線＝中央値、縦線＝10–90 パーセンタイル。モデルは 2 初期値の平均。"
-             "隠した 990 映画対（学習に未使用）を評価群 471 人の共評価人数と比較。分割は利用者を共有するため独立標本ではない。",
+             "G = Gaussian、B = Bernoulli。隠した 990 映画対（学習に未使用）を評価群 471 人の共評価人数と比較。分割は利用者を共有するため独立標本ではない。",
              fontsize=7, color=INK2)
     save(fig, out, "fig_ml_scores")
     write_src(out / "figure_source_scores.csv", src)
@@ -161,8 +161,8 @@ def fig_fcos(an: Path, out: Path) -> None:
             if i != j and abs(M[i, j]) >= .5:
                 ax.text(j, i, f"{M[i, j]:.1f}", ha="center", va="center", fontsize=5.5,
                         color="white" if abs(M[i, j]) > .75 else INK)
-    fig.colorbar(im, ax=ax, shrink=.8, label="F̂ の行どうしの余弦（30 分割の中央値）")
-    ax.set_title("M2 の属性負荷の向きの近さ（回転に不変）", fontsize=9)
+    fig.colorbar(im, ax=ax, shrink=.8, label="推定した F の行どうしの余弦（30 分割の中央値）")
+    ax.set_title("M2 の属性負荷の向きの近さ（回転に不変、K = 3 の空間）", fontsize=9)
     save(fig, out, "fig_ml_f_cosine")
 
 

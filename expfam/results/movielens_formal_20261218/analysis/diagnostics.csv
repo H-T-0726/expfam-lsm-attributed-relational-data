@@ -1,0 +1,5 @@
+cond,fits,ok,failed,failure_reasons,n_pred_negative_hidden_total,fits_with_negative_hidden,n_pred_negative_all_total,n_pred_above_471_hidden_total,n_pred_above_train_pair_bound_hidden_total,runtime_mean_s,runtime_max_s,peak_mem_max_mb,warnings_total,warning_kinds,mstep_q_decreases_total,sigma_y_hat_mean
+M0,60,60,0,,0,0,0,0,2,112.92800000000001,117.53,239.3,0,,0,
+M1,60,60,0,,0,0,0,0,2,112.9235,119.75,238.5,0,,0,
+M2,60,60,0,,0,0,0,0,2,162.688,165.46,238.6,0,,0,
+M3,60,60,0,,6,6,19,0,0,130.03733333333332,134.45,239.3,0,,0,3.769704598203306

@@ -1,0 +1,51 @@
+{
+  "n_fit_rows": 240,
+  "n_ok": 240,
+  "npz_sha_verified": 240,
+  "evaluation_group_read": "only here, for scoring",
+  "analysis_plan": {
+    "unit": "split (30).  Each fit is scored on the 990 hidden pairs of its split (upper triangle, diagonal excluded, each pair once, zeros included) against the evaluation group's co-rating counts; a model's split value is the mean of the 2 inits' RMSE (MAE); baselines have no init",
+    "primary_metric": "RMSE on the hidden pairs (original count scale)",
+    "secondary_metric": "MAE",
+    "prediction": "mean over the L = 10 final latent samples of the inverse-link conditional mean (Poisson exp(w0 + w z_i'z_j), Gaussian w0 + w z_i'z_j); negative Gaussian predictions are scored as they are and counted",
+    "models": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "IND_S",
+      "IND",
+      "CONST"
+    ],
+    "baselines": {
+      "IND": "n_i n_j / 471 (train-group movie counts, independent rating)",
+      "IND_S": "IND x c, c = sum Y_train / sum IND over the TRAINING pairs only",
+      "CONST": "mean of Y_train over the training pairs",
+      "COPY": "excluded (it would use the hidden pairs' own training-group values)"
+    },
+    "contrasts": {
+      "M2-M1": "primary: does specifying each attribute's own family (genres Bernoulli, year Gaussian) improve the prediction over treating every attribute as Gaussian, with Y Poisson in both",
+      "M2-M0": "does adding the attributes (with per-column families) improve the prediction over relations only",
+      "M2-M3": "does the relation family matter: Y Poisson (log link) vs Y Gaussian (identity link), X the same",
+      "M2-IND_S": "does the latent structure predict better than the independent-rating baseline rescaled on the training pairs (popularity only)",
+      "M2-CONST": "does the latent structure predict better than a constant (the training-pair mean)"
+    },
+    "contrast_summary": "per-split paired difference (model 1 - model 2; negative = M2 better): mean, median, SD, 10th and 90th percentiles, number of splits improved (< 0) / worse (> 0) / equal (== 0, exact float comparison); RMSE and MAE",
+    "no_test": "the 30 splits share users (each split permutes the same 943 users), so no test, CI or p-value treats them as independent samples",
+    "init_spread": "per model: |RMSE(t0) - RMSE(t1)| per split, mean and max",
+    "failures": "a failed fit is a result (never re-run); a (split, model) is complete only with both inits OK; each contrast uses the splits where both models are complete; counts are reported",
+    "diagnostics": "per model: failed fits, negative predictions (hidden / all pairs), predictions above 471 (the number of evaluation users), runtime, peak memory, numerical warnings, M-step Q decreases",
+    "auxiliary_target": "the same hidden pairs' TRAINING-group counts (reported as auxiliary, never primary)",
+    "interpretation": {
+      "representative": "split 0, model M2, the init with the larger final Q_strict (training criterion; fixed before any main-run result)",
+      "rotation": "only rotation-invariant quantities: posterior mean of w z_i'z_j (mean over the L samples), Euclidean distances between posterior-mean latent positions, R^2 of a column regressed on [1, Z_bar], cosines between rows of F_hat; no latent axis is named",
+      "lists": "15 largest / 15 smallest posterior inner products; 3 nearest movies of the 10 movies with the most training-group ratings; 20 hidden pairs with the largest |error| (local only, not in Git)",
+      "all_splits": "R^2 of each X column, the training-group mean rating (not an input) and log training count on Z_bar for M2 AND M0 (M0 never sees X, so its R^2 is not fitted by construction), per split, summarised over the 30 splits; within-genre minus all-pair mean posterior inner product; Spearman correlation of |error| with log(n_i n_j), genre overlap and the prediction",
+      "caution": "relations with inputs used by the model (genres, year) are a fit check, not independent validation; nothing is claimed about a 'true' K or a true latent structure"
+    },
+    "not_done": "no re-run, no change of K / columns / seeds / metric after results; no evaluation-group data in fitting, column selection, K or baseline calibration"
+  },
+  "time": "2026-12-18T23:31:01+0900",
+  "git_head": "9a622794fe22078be08729f1bbdb7c43a5714122",
+  "local_only_dir": "D:\\tento\\kennkyu_artifacts\\movielens_formal_20261218_local"
+}

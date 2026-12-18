@@ -1,0 +1,31 @@
+mid,title,genres,year,neighbour_rank,nb_mid,nb_title,nb_genres,nb_year,distance,median_distance_from_movie
+215,Field of Dreams (1989),Drama,1989,1,732,Dave (1993),Comedy;Romance,1993,0.0983537573294622,1.2434030467437873
+215,Field of Dreams (1989),Drama,1989,2,154,Monty Python's Life of Brian (1979),Comedy,1979,0.2260749410221435,1.2434030467437873
+215,Field of Dreams (1989),Drama,1989,3,393,Mrs. Doubtfire (1993),Comedy,1993,0.29102658532699105,1.2434030467437873
+385,True Lies (1994),Action;Adventure;Comedy;Romance,1994,1,566,Clear and Present Danger (1994),Action;Adventure;Thriller,1994,0.20276281604992039,1.431967163999659
+385,True Lies (1994),Action;Adventure;Comedy;Romance,1994,2,230,Star Trek IV: The Voyage Home (1986),Action;Adventure;Sci-Fi,1986,0.2386789439487578,1.431967163999659
+385,True Lies (1994),Action;Adventure;Comedy;Romance,1994,3,403,Batman (1989),Action;Adventure;Crime;Drama,1989,0.267985227364828,1.431967163999659
+480,North by Northwest (1959),Comedy;Thriller,1959,1,511,Lawrence of Arabia (1962),Adventure;War,1962,0.17204516481543583,1.6258774994858496
+480,North by Northwest (1959),Comedy;Thriller,1959,2,133,Gone with the Wind (1939),Drama;Romance;War,1939,0.19309899611448286,1.6258774994858496
+480,North by Northwest (1959),Comedy;Thriller,1959,3,498,"African Queen, The (1951)",Action;Adventure;Romance;War,1951,0.21304274833358858,1.6258774994858496
+274,Sabrina (1995),Comedy;Romance,1995,1,13,Mighty Aphrodite (1995),Comedy,1995,0.45645480836084845,1.2840713250361837
+274,Sabrina (1995),Comedy;Romance,1995,2,283,Emma (1996),Drama;Romance,1996,0.5301101780195643,1.2840713250361837
+274,Sabrina (1995),Comedy;Romance,1995,3,591,Primal Fear (1996),Drama;Thriller,1996,0.6054226157903294,1.2840713250361837
+307,"Devil's Advocate, The (1997)",Crime;Horror;Mystery;Thriller,1997,1,326,G.I. Jane (1997),Action;Drama;War,1997,0.23958608515619087,2.1266726297511864
+307,"Devil's Advocate, The (1997)",Crime;Horror;Mystery;Thriller,1997,2,324,Lost Highway (1997),Mystery,1997,0.3269361647216426,2.1266726297511864
+307,"Devil's Advocate, The (1997)",Crime;Horror;Mystery;Thriller,1997,3,343,Alien: Resurrection (1997),Action;Horror;Sci-Fi,1997,0.371291821223595,2.1266726297511864
+514,Annie Hall (1977),Comedy;Romance,1977,1,484,"Maltese Falcon, The (1941)",Film-Noir;Mystery,1941,0.33790930794660295,1.8725366249806872
+514,Annie Hall (1977),Comedy;Romance,1977,2,498,"African Queen, The (1951)",Action;Adventure;Romance;War,1951,0.3511041368844873,1.8725366249806872
+514,Annie Hall (1977),Comedy;Romance,1977,3,654,Chinatown (1974),Film-Noir;Mystery;Thriller,1974,0.35578687578450047,1.8725366249806872
+597,Eraser (1996),Action;Thriller,1996,1,250,"Fifth Element, The (1997)",Action;Sci-Fi,1997,0.2850351707427818,1.4473403859874021
+597,Eraser (1996),Action;Thriller,1996,2,24,Rumble in the Bronx (1995),Action;Adventure;Crime,1995,0.3660628025015272,1.4473403859874021
+597,Eraser (1996),Action;Thriller,1996,3,472,Dragonheart (1996),Action;Adventure;Fantasy,1996,0.43993384062201346,1.4473403859874021
+13,Mighty Aphrodite (1995),Comedy,1995,1,283,Emma (1996),Drama;Romance,1996,0.37261909741030613,1.6265497601189598
+13,Mighty Aphrodite (1995),Comedy,1995,2,274,Sabrina (1995),Comedy;Romance,1995,0.45645480836084845,1.6265497601189598
+13,Mighty Aphrodite (1995),Comedy,1995,3,14,"Postino, Il (1994)",Drama;Romance,1994,0.5839965953180355,1.6265497601189598
+188,Full Metal Jacket (1987),Action;Drama;War,1987,1,566,Clear and Present Danger (1994),Action;Adventure;Thriller,1994,0.14552295243851723,1.3077157390587246
+188,Full Metal Jacket (1987),Action;Drama;War,1987,2,684,In the Line of Fire (1993),Action;Thriller,1993,0.250869108753688,1.3077157390587246
+188,Full Metal Jacket (1987),Action;Drama;War,1987,3,218,Cape Fear (1991),Thriller,1991,0.2758269870278465,1.3077157390587246
+250,"Fifth Element, The (1997)",Action;Sci-Fi,1997,1,1016,Con Air (1997),Action;Adventure;Thriller,1997,0.2844383679165663,1.5918332162137343
+250,"Fifth Element, The (1997)",Action;Sci-Fi,1997,2,597,Eraser (1996),Action;Thriller,1996,0.2850351707427818,1.5918332162137343
+250,"Fifth Element, The (1997)",Action;Sci-Fi,1997,3,252,"Lost World: Jurassic Park, The (1997)",Action;Adventure;Sci-Fi;Thriller,1997,0.40214788471364177,1.5918332162137343
