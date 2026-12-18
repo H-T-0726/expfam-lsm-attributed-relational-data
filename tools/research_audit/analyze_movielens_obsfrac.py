@@ -18,7 +18,8 @@ Outputs
   table1.csv, table2.csv thesis tables
   similarity.csv         per fraction: between models (same t) and between inits
   parameters.csv         per fit: w0, w, |F| rows, mu (16 columns), max |eta_X|
-  degree_error.csv       per fraction x model: RMSE on hidden pairs grouped by the smaller observed degree
+  degree_error.csv       per fit: RMSE on the hidden pairs split into thirds by the smaller observed degree of the
+                         two movies under the fraction's mask (low / mid / high; ties broken by pair order)
   diagnostics.json       failures, warnings, Q decreases, runtimes
 """
 from __future__ import annotations
@@ -46,7 +47,7 @@ UP = amf.UP
 STATES80 = ame.STATES                      # verified backup of ML-FORMAL run/
 K = 3
 FAMS = {"M0": None, "M1": ["gaussian"] * 16, "M2": rmf.FAMS_PER_COLUMN}
-DEG_BINS = ((0, 3), (4, 6), (7, 10), (11, 20), (21, 99))
+DEG_GROUPS = ("low", "mid", "high")   # thirds of the hidden pairs by the smaller observed degree (per split/fraction)
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
@@ -115,6 +116,14 @@ def main(argv: list[str]) -> None:
             mask = rof.train_mask(s, f)
             deg = mask.sum(1)
             mindeg = np.minimum.outer(deg, deg)
+            hi_, hj_ = np.nonzero(hid)
+            order = np.argsort(mindeg[hi_, hj_], kind="stable")
+            groups = {}
+            for gi, gname in enumerate(DEG_GROUPS):
+                sel = np.zeros_like(hid)
+                part = order[gi * len(order) // 3:(gi + 1) * len(order) // 3]
+                sel[hi_[part], hj_[part]] = True
+                groups[gname] = sel
             st, pr = {}, {}
             for c in CONDS:
                 for t in (0, 1):
@@ -149,12 +158,11 @@ def main(argv: list[str]) -> None:
                                 **{f"mu_{n}": float(x["mu"][i]) for i, n in enumerate(rmf.X_NAMES)},
                                 **{f"fnorm_{n}": float(np.linalg.norm(x["F"][i])) for i, n in enumerate(rmf.X_NAMES)},
                                 **{f"pos_{n}": int(X[:, i].sum()) for i, n in enumerate(rmf.X_GENRES)}})
-                    for lo, hi in DEG_BINS:
-                        sel = hid & (mindeg >= lo) & (mindeg <= hi)
-                        if sel.any():
-                            ee = p[sel] - y_ev[sel]
-                            degerr.append({"frac": f, "split": s, "cond": c, "t": t, "deg_lo": lo, "deg_hi": hi,
-                                           "n_pairs": int(sel.sum()), "rmse_eval": float(np.sqrt(np.mean(ee ** 2)))})
+                    for gname, sel in groups.items():
+                        ee = p[sel] - y_ev[sel]
+                        degerr.append({"frac": f, "split": s, "cond": c, "t": t, "group": gname,
+                                       "deg_min": int(mindeg[sel].min()), "deg_max": int(mindeg[sel].max()),
+                                       "n_pairs": int(sel.sum()), "rmse_eval": float(np.sqrt(np.mean(ee ** 2)))})
             # information (1) reference at the 80 % estimates, (2) own estimates; per init
             for c in CONDS:
                 for t in (0, 1):
