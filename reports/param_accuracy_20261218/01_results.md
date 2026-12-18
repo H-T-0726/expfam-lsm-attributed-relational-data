@@ -79,3 +79,21 @@ python tools/research_audit/param_accuracy_formal.py A1 A2 YM R1A R3 --workers 4
 python tools/research_audit/summarize_param_accuracy.py
 ```
 NPZ の場所は `--states-root` で変更できる（既定は上表のローカル原本。OneDrive の複製は `OneDrive/research_backups/formal_model_backup_20261217/data/<worktree>/...`）。実行環境：Python 3.13.14、NumPy 2.3.5（`runinfo.json`）。
+
+## 6. 追記（2026-12-18）：Bernoulli 列の誤差の原因（既存データのみ、新しい fit なし）
+コード：`tools/research_audit/bernoulli_column_diagnosis.py`。出力：`expfam/results/param_accuracy_20261218/bernoulli_diagnosis/{per_column.csv, summary.csv, runinfo.json}`（9,000 列×fit、NPZ・データハッシュ照合済み）。
+対象：A1 BB（F1）、A2 P-bernoulli（F1）、R1A I（M-COR、同じ fit の Poisson・Gaussian 列と比較）。
+参照計算：各 Bernoulli 列を**真の Z** に対してロジスティック回帰した最尤推定（切片あり、Newton）。研究モデルの fit ではなく、「Z を推定すること」の影響と「ロジスティック尤度そのものの小標本での性質」を分けるための計算。全列で収束した。
+
+| 対象 | K | ‖F̂‖/‖F‖ の中央値：正式モデル | 同：真の Z でのロジスティック回帰 | μ の絶対誤差：モデル / 参照 | 2 初期値間の相関（log 比） |
+|---|---|---|---|---|---|
+| A1 BB | 3 / 7 | 1.15 / 1.21 | 1.11 / 1.18 | 0.16 / 0.16、0.22 / 0.21 | 0.99 / 0.98 |
+| A2 P-bernoulli（Y の情報が少ない） | 3 / 7 | 1.34 / 1.43 | 1.19 / 1.21 | 0.24 / 0.19、0.38 / 0.23 | 0.94 / 0.95 |
+| R1A I（M-COR） | 1–9 | 1.00–1.19 | 1.04–1.19 | 0.17–0.50 / 0.17–0.36 | 0.97–0.99 |
+| 同じ R1A fit の Poisson 列 / Gaussian 列 | 1–9 | 0.99–1.04 / 1.02–1.04 | — | 0.05–0.07 / 0.06–0.09 | — |
+
+- **OBSERVED**：真の Z を使っても、ロジスティック回帰の負荷はほぼ同じ程度に過大になる（A1・R1A ではモデルと参照の差は小さい）。過大推定の大部分は、1 列あたり n = 150 個の 0/1 から負荷を推定するときの最尤推定の偏り（0 から離れる方向）と整合する。
+- **OBSERVED**：Z の推定が悪い A2 P-bernoulli（Z RMSE 約 0.72）では、モデルの比（1.34〜1.43）が参照（1.19〜1.21）を上回り、μ の誤差も大きい。Z の推定誤差が上乗せされていると読める。
+- **OBSERVED**：2 初期値間の相関が 0.94〜0.99 と高く、初期値の偶然ではなくデータで決まる系統的な誤差。陽性率の偏った列・真の負荷が小さい列ほど比が大きい傾向（A1・A2）。
+- **HYPOTHESIS（未検証）**：固定予算の Adam による M-step（KI-024）の寄与は、既存データからは分離できない。Firth 型の補正などの検証は新しい実験になるため行っていない。
+- 修論での扱い（案）：Bernoulli 列の負荷と切片は「0/1 の 1 列から得られる情報が少ないため不確かで、大きさを過大に推定しやすい」と限界として書き、Z の回復や条件付き平均の評価を主にする。
