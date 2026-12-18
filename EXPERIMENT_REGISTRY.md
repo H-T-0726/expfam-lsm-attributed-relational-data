@@ -734,3 +734,10 @@ MUX-EXT KSEL（探索的、8 データ）の「μ なしで K を過大選択」
 | 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
 |---|---|---|---|---|---|---|---|
 | ML-FORMAL_20261218 | MovieLens 100K を正式モデルで扱う実データ実験（設計 B：利用者分割＋映画対 20% マスク、X 16 列固定、K = 3、M0〜M3 × 30 分割 × 2 初期値 = 240 fit、予備 8 fit） | `tools/research_audit/run_movielens_formal.py`, `tools/research_audit/analyze_movielens_formal.py`, `tools/research_audit/figures_movielens_formal.py` | `expfam/results/movielens_formal_20261218/run/per_fit.csv`, `expfam/results/movielens_formal_20261218/analysis/contrasts.csv`, `expfam/results/movielens_formal_20261218/analysis/descriptive.csv` | `expfam/results/movielens_formal_20261218/figures/fig_ml_scores.png`, `expfam/results/movielens_formal_20261218/figures/fig_ml_contrasts.png` | 完了（240/240、失敗 0） | 5.7 候補 | protocol は実行前に凍結（SHA-256 6f574805…）。主比較 M2 − M1 は差なし。分割は利用者を共有するため検定なし。NPZ は Git の外（`NPZ_SHA256SUMS.txt`）。報告 `reports/movielens_formal_20261218/03_results.md` |
+
+<!-- forward append 2026-12-19 (experiment/movielens-obsfrac-prep-20261219) -->
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| ML-FORMAL-EXTRA_20261219 | ML-FORMAL_20261218 の保存済み 240 fit の追加分析（潜在構造の類似度、plug-in 情報量、分割 2、疎な Bernoulli 列）。新規 fit なし | `tools/research_audit/analyze_movielens_extra.py`, `tools/research_audit/figures_movielens_extra.py` | `expfam/results/movielens_formal_20261218/extra_analysis_20261219/information.csv`, `expfam/results/movielens_formal_20261218/extra_analysis_20261219/similarity.csv` | `expfam/results/movielens_formal_20261218/extra_analysis_20261219/figures/fig_ml_info_fraction.png` | 完了（探索的、評価結果を見たあとの分析） | 5.7 候補 | 情報量は推定値に基づく plug-in で真値ではない。報告 `reports/movielens_formal_20261218/04_extra_analysis_and_obsfrac_design.md` |
+| ML-OBSFRAC_20261219 | 観測割合（40/20/10%）を変えた M0〜M2 の追加実験の設計とコード（540 fit）。**未実行・保留** | `tools/research_audit/run_movielens_obsfrac.py` | `expfam/results/movielens_obsfrac_20261219/check/mask_stats.csv` | — | 設計のみ（fit なし） | — | 探索的。実行には protocol の凍結と研究者の承認が必要 |
