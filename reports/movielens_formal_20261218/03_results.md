@@ -1,5 +1,7 @@
 # MovieLens 100K：正式モデルによる実データ実験の結果（2026-12-18）
 
+> 2026-12-19 修正：§7 で公開年を「入力外の量」に含めていた誤りを直した（公開年は M1・M2 の入力属性）。また、R² が近いことから「M0 でもほぼ同じ構造」と書いていた箇所を、仮説の表現に改めた。数値は変更していない。
+
 系列：**正式モデル（μ_x あり、`formal_model.fit_formal`、K = 3、L = 10、40 反復）**。設計 B（利用者分割＋映画対の 20% マスク）。
 protocol：`expfam/results/movielens_formal_20261218/protocol/protocol.json`（SHA-256 `6f574805783454461358637a67c6af29f499b96c7ad2cee355302801259c9290`）。予備実験の前に凍結し、解析コードもこのとき固定した。結果を見たあとで条件は変えていない。
 
@@ -79,11 +81,11 @@ protocol：`expfam/results/movielens_formal_20261218/protocol/protocol.json`（S
 - **内積の大きい対**：True Lies、Star Trek IV、Batman、Clear and Present Danger、Full Metal Jacket など、80〜90 年代の人気作どうし（学習群の評価人数順位 1〜29 位が中心）。
 - **内積の小さい対**：1997 年公開で評価人数の少ない作品（I Know What You Did Last Summer、Midnight in the Garden of Good and Evil：96〜98 位）と、古典作品（Bridge on the River Kwai、Annie Hall、North by Northwest、Gone with the Wind）や人気作との組。
 - **近い映画**：North by Northwest の近傍は Lawrence of Arabia、Gone with the Wind、African Queen（古典）。Fifth Element の近傍は Con Air、Eraser、Lost World（1996〜97 年のアクション）。Mighty Aphrodite の近傍は Emma、Sabrina、Il Postino（1994〜96 年の恋愛・ドラマ）。公開時期と傾向のまとまりが見える（代表分割の記述）。
-- **入力外の量との関係**（30 分割、潜在位置への線形回帰の R²、中央値 [10%, 90%]）：学習群の評価人数（対数）0.77 [0.74, 0.81]、学習群の平均評価値（X に含まない）0.64 [0.57, 0.67]、公開年 0.66 [0.61, 0.72]。**属性を使わない M0 でもほぼ同じ**（0.79、0.63、0.63）。ジャンルの R² は 0.02〜0.27（Mystery 0.27、Action 0.26、Horror 0.21 が大きい）で、M0 と M2 の差は 0.00〜0.03。
+- **潜在位置への線形回帰の R²**（30 分割、中央値 [10%, 90%]、M2）：入力に使っていない量は、学習群の評価人数（対数）0.77 [0.74, 0.81]、学習群の平均評価値 0.64 [0.57, 0.67]。公開年（year_z）は **M1・M2 の入力属性**で、M2 の R² 0.66 [0.61, 0.72] は当てはめの確認にすぎない（M0 では入力外で 0.63）。属性を使わない M0 の R² も近い値（評価人数 0.79、平均評価値 0.63）。ジャンルの R² は 0.02〜0.27（Mystery 0.27、Action 0.26、Horror 0.21 が大きい）で、M0 と M2 の差は 0.00〜0.03。**R² が近いことだけでは、M0 と M2 の潜在構造が同一とは言えない**（回転を合わせた比較は 2026-12-19 の追加分析で行う）。
 - **ジャンル内の内積**（全対の平均との差、30 分割の中央値）：Film-Noir +0.53、War +0.35、Fantasy +0.35、Adventure +0.23 は同じジャンルどうしが近い。Children −0.43、Mystery −0.39、Horror −0.19 は同じジャンルでも離れている（例：Mystery には古典と 1997 年作品が混在する）。
 - **属性の係数**：F̂ の行どうしの余弦（30 分割の中央値、`fig_ml_f_cosine`）では、Action・Adventure・Sci-Fi・Fantasy が同じ向き、Comedy・Romance・Musical・War が同じ向き、Horror と Romance が逆向き（−1.0）。ただし 16 本のベクトルが 3 次元にあるため、余弦は大きくなりやすい。
 - **予測誤差の大きい対**：代表分割では、Ghost、Pretty Woman、Grease、Mrs. Doubtfire などコメディ・恋愛作品どうしを過小に予測し、Full Metal Jacket とコメディなどジャンルの異なる組を過大に予測していた。30 分割では、|誤差| と予測値の順位相関が 0.25、人気度（log n_i n_j）との相関が 0.14、ジャンルの重なりとの相関は 0.03 だった。
-- **INTERPRETATION**：K = 3 の潜在構造は、主に人気度・公開時期・評価の高さ（古典かどうか）を表している。ジャンルとの対応は部分的で、属性を使わない M0 でもほぼ同じ構造が得られる。したがって、この構造は「属性と関係が共有する構造」というより、主に関係データ（共評価）から決まっていると読める。
+- **INTERPRETATION**：K = 3 の潜在構造は、主に人気度・公開時期・評価の高さ（古典かどうか）と線形に関係している。ジャンルとの対応は部分的である。M0 でも入力外の量との R² が近いことから、構造の大部分は関係データ（共評価）から決まっている可能性がある（HYPOTHESIS。R² の一致は構造の一致を意味しない）。
 
 ## 8. 元論文との対応
 | | Mikawa et al. 2022（SMC、`paper/2.pdf`） | Mikawa et al. 2024 | 本実験 |
@@ -98,7 +100,7 @@ protocol：`expfam/results/movielens_formal_20261218/protocol/protocol.json`（S
 
 ## 9. 修論での位置づけ（案）
 - 第 5 章 5.7（実データ）：表（§4 のモデル別 RMSE・MAE）、図 `fig_ml_scores`、`fig_ml_contrasts`。主比較 M2 − M1 は「差は検出されなかった」と明記する。
-- 第 5 章 5.7 の解釈、または第 6 章の考察：`fig_ml_latent_r2`（M0 と M2 で潜在構造がほぼ同じこと）、内積の最大・最小の対の表、近傍の表。
+- 第 5 章 5.7 の解釈、または第 6 章の考察：`fig_ml_latent_r2`（M0 と M2 で入力外の量との R² が近いこと）、内積の最大・最小の対の表、近傍の表。
 - 第 6 章（考察・限界）：属性の分布指定が予測に効かなかったこと、関係の分布指定はわずかに効いたこと、過分散、群全体の活動量の差（分割 2）、Children など疎なジャンル列の推定の不安定さ、K = 3 固定。
 - 付録：`fig_ml_f_cosine`、全分割の表（`analysis/*.csv`）、予備実験と中断・再開の記録。
 
