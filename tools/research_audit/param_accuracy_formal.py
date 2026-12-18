@@ -203,6 +203,7 @@ def metrics(z, d: dict, c: dict) -> dict:
         Fa = Fh @ R
         if match.any():
             out.update(f_rmse=rmse(Fa[match], Ft[match]), f_relF=rel_f(Fa[match], Ft[match]),
+                       f_norm_ratio=float(np.linalg.norm(Fh[match]) / np.linalg.norm(Ft[match])),
                        fft_relF=rel_f(Fh[match] @ Fh[match].T, Ft[match] @ Ft[match].T),
                        mu_rmse=rmse(muh[match], mut[match]),
                        mu_c_rmse=rmse(muh[match] + Fh[match] @ Zm.mean(axis=0), mut[match] + Ft[match] @ Zt.mean(0)))
@@ -223,6 +224,9 @@ def metrics(z, d: dict, c: dict) -> dict:
             if mi:
                 out[f"mu_rmse_{fam}"] = rmse(muh[mi], mut[mi])
                 out[f"f_rmse_{fam}"] = rmse(Fa[mi], Ft[mi])
+                out[f"f_relF_{fam}"] = rel_f(Fa[mi], Ft[mi])
+                out[f"fft_relF_{fam}"] = rel_f(Fh[mi] @ Fh[mi].T, Ft[mi] @ Ft[mi].T)
+                out[f"f_norm_ratio_{fam}"] = float(np.linalg.norm(Fh[mi]) / np.linalg.norm(Ft[mi]))
         gi = np.where((tf == "gaussian") & (ff == "gaussian"))[0]
         sig = np.asarray(z["sigma"], float)
         if len(gi) and sig.ndim == 2:
@@ -291,7 +295,10 @@ def _work(args) -> list[dict]:
 
 
 # ------------------------------------------------------------------------------------------------ aggregation
-KEY_METRICS = ("z_rmse_c_mean", "z_rmse_c_last", "z_gram_relF", "f_rmse", "f_relF", "fft_relF", "mu_rmse",
+KEY_METRICS = ("z_rmse_c_mean", "z_rmse_c_last", "z_gram_relF", "f_rmse", "f_relF", "fft_relF", "f_norm_ratio",
+               "f_relF_bernoulli", "f_relF_poisson", "f_relF_gaussian", "fft_relF_bernoulli", "fft_relF_poisson",
+               "fft_relF_gaussian", "f_norm_ratio_bernoulli", "f_norm_ratio_poisson", "f_norm_ratio_gaussian",
+               "mu_rmse_bernoulli", "mu_rmse_poisson", "mu_rmse_gaussian", "ymean_rmse_plugin", "mu_rmse",
                "mu_c_rmse", "w_err", "w0_err", "w_relerr", "ymean_rmse_mc", "ymean_nrmse_mc", "ymean_rmse_mc_test",
                "y_test_rmse_obs", "y_test_rmse_obs_const", "y_test_rmse_obs_truemean",
                "xmean_rmse_mc_bernoulli", "xmean_rmse_mc_poisson", "xmean_rmse_mc_gaussian",
