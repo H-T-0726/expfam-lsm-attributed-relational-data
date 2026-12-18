@@ -722,3 +722,9 @@ MUX-EXT KSEL（探索的、8 データ）の「μ なしで K を過大選択」
 | 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
 |---|---|---|---|---|---|---|---|
 | data_management_20261218 | 正式モデルの結果の main への統合記録と、GitHub・OneDrive の保存場所の対応表（新しい fit なし） | `docs/data_management/backup_manifests/formal_model_backup_20261217/tools/verify_backup.py` | `docs/data_management/experiment_storage_map.csv`, `docs/data_management/thesis_experiment_map.csv` | — | 記録 | — | NPZ・ログは Git の外（OneDrive の `research_backups/`）。manifest の SHA-256 で照合する |
+
+<!-- forward append 2026-12-18 (experiment/param-accuracy-20261218) -->
+
+| 実験ID | 内容 | 実装/スクリプト | 結果CSV | 図 | 状態 | 原稿採用 | 注意 |
+|---|---|---|---|---|---|---|---|
+| PARAM-ACC_20261218 | 保存済みの正式モデル fit（A1 480・A2 800・R1A 1080・R3 1880・Y-MISSPEC 80）のパラメータ推定精度（Z、F・FFᵀ、μ、w、w0、条件付き平均、Σ_X、σ_Y、初期値の扱い）。新しい fit なし | `tools/research_audit/param_accuracy_formal.py`, `tools/research_audit/summarize_param_accuracy.py` | `expfam/results/param_accuracy_20261218/<exp>/`, `summary/table_*.csv` | `expfam/results/param_accuracy_20261218/summary/fig_r1a_vs_k.*`, `fig_r3_vs_d.*` | 完了（4,320/4,320 算出、NPZ・データハッシュ全件一致） | 5.3.2・付録 D 候補 | NPZ は Git の外（ローカル原本、OneDrive 複製）。報告 `reports/param_accuracy_20261218/01_results.md`。40 反復の結果で収束は保証しない |
